@@ -26,7 +26,7 @@ Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab.
 
 ## Lernvideos und Aufgaben
 
-Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 51 der 120 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 51 der 120 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Ergebnisse gibt es Hinweise zum Rechenweg. Die erste selbstständige Lösung bringt 10 XP. Wer die Lösung einblendet, kann im selben Durchgang ohne XP weiterüben. Der Fortschritt wird in der Lernstandsicherung mitgeführt.
 

@@ -927,3 +927,44 @@
     display: none;
   }
 }
+.clip-step .disc {
+  background: linear-gradient(145deg, #a480ff, #7350d4);
+  box-shadow:
+    0 6px 0 #5832ab,
+    inset 0 3px #ffffff42;
+  color: white;
+  border-radius: 21px;
+  padding-left: 3px;
+}
+.clip-step.solved .disc {
+  background: #08af90;
+  box-shadow:
+    0 6px 0 #008571,
+    inset 0 3px #ffffff42;
+}
+.clip-step .disc b {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 27px;
+  height: 27px;
+  border: 3px solid var(--canvas);
+  border-radius: 50%;
+  background: #007b68;
+  display: grid;
+  place-items: center;
+}
+.clip-step .caption {
+  color: var(--ink);
+}
+.clip-step .caption small {
+  color: var(--violet);
+  font-weight: 900;
+}
+.clip-step.solved .caption small {
+  color: var(--teal);
+}
+.clip-step:hover .caption strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

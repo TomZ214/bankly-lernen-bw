@@ -327,8 +327,12 @@ export function Film({ session, data, update, exit, go }) {
         <div className="film-actions">
           {finished ? (
             <>
-              <button type="button" className="primary" onClick={exit}>
-                Fertig <ArrowRight size={16} />
+              <button
+                type="button"
+                className="primary"
+                onClick={() => exit(session.pathLesson ? 'lesson' : undefined)}
+              >
+                {session.pathLesson ? 'Zur Lektion' : 'Fertig'} <ArrowRight size={16} />
               </button>
               <button type="button" className="secondary" onClick={retry}>
                 Noch einmal üben

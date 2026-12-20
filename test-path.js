@@ -1,0 +1,85 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const films = JSON.parse(fs.readFileSync('src/films.json'))
+const b = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+try {
+  const p = await b.newPage({ viewport: { width: 375, height: 835 }, reducedMotion: 'reduce' })
+  p.setDefaultTimeout(7500)
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  const loc = (s) => p.locator(s)
+  const text = (s) => p.getByText(s, { exact: true }).filter({ visible: true }).first().click()
+  await p.goto(url)
+  await loc('.clip-step').first().waitFor()
+  if (process.env.GAME_SHOTS) await p.screenshot({ path: process.env.GAME_SHOTS + '/path.png' })
+  const clip = loc('[data-clip=konto]')
+  await clip.click()
+  await loc('.film input').fill('8')
+  await text('Antwort prüfen')
+  await text('Zur Lektion')
+  await loc('dialog').getByText('Bedarf & Kontomodelle').waitFor()
+  await p.keyboard.press('Escape')
+  await loc('dialog').waitFor({ state: 'detached' })
+  assert.match(await clip.textContent(), /Gelöst/)
+  assert.match(await loc('.step.now').textContent(), /Bedarf/)
+  const covered = new Set()
+  for (const lf of [1, 2, 3, 4, 5, 'A', 6, 7, 8, 9, 10, 11, 12, 13, 'B', 'W']) {
+    const gap = lf <= 5 || lf === 'A' ? 1 : 2
+    await p.evaluate(
+      ({ lf, gap }) => {
+        const storage = 'bankly.de.v1'
+        const d = JSON.parse(localStorage.getItem(storage))
+        d.gap = gap
+        d.view[gap] = lf
+        d.introduced = true
+        localStorage.setItem(storage, JSON.stringify(d))
+      },
+      { lf, gap },
+    )
+    await p.reload()
+    await loc('.step.now').waitFor()
+    const ids = await loc('.clip-step').evaluateAll((nodes) => nodes.map((el) => el.dataset.clip))
+    assert.equal(new Set(ids).size, ids.length)
+    assert(ids.length > 0)
+    for (const id of ids) {
+      covered.add(id)
+      assert(films[id].lessons.some((l) => l.startsWith(lf + '-')))
+    }
+    for (const width of [320, 390, 540, 810, 1440]) {
+      await p.setViewportSize({ width, height: 800 })
+      const overflow = await p.evaluate(() => {
+        const path = document.querySelector('.path').getBoundingClientRect()
+        return Array.from(document.querySelectorAll('.path .caption'))
+          .filter((n) => {
+            const r = n.getBoundingClientRect()
+            return r.right > path.right + 10 || r.left < path.left - 10
+          })
+          .map((n) => n.textContent)
+      })
+      assert.deepEqual(overflow, [], lf + ' at ' + width + 'px ' + overflow.join(' | '))
+    }
+  }
+  assert.equal(covered.size, Object.keys(films).length)
+  await loc('.clip-step').last().click()
+  await loc('[aria-label="Video schließen"]').click()
+  await loc('.clip-step').last().waitFor()
+  assert(
+    await loc('.clip-step')
+      .last()
+      .evaluate((n) => n === document.activeElement && n.getBoundingClientRect().top < innerHeight),
+  )
+  assert.deepEqual(errors, [])
+  console.log(
+    'Alle ' +
+      covered.size +
+      ' Videos auf den Lernpfaden, 16 Bereiche, 5 Breiten, Fortschritt und Rücksprung OK',
+  )
+} finally {
+  await b.close()
+}

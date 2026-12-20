@@ -35,6 +35,7 @@ import { Profile, PassLink, Pass, PriorDays } from './pass'
 import { equipment } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
+import films from './films.json'
 import { Welcome } from './fino'
 import { BrandLaunch, shouldLaunch } from './launch'
 import './play.css'
@@ -186,7 +187,23 @@ function Right({ data, setModal, quick, go, begin, page }) {
     </section>
   )
 }
-function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
+function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begin, pathReturn }) {
+  // A clip has one stop per field, even when it is useful for several lessons.
+  const seen = new Set()
+  const stops = f.lessons.flatMap((l, i) => {
+    const before = Object.entries(films).filter(([id, film]) => !seen.has(id) && film.lessons.includes(l.id))
+    for (const [id] of before) seen.add(id)
+    return [...before.map(([id, film]) => ({ id, film, l })), { l, i }]
+  })
+  const length = stops.length
+  const path = React.useRef(null)
+  useLayoutEffect(() => {
+    if (!pathReturn.current) return
+    const node = path.current.querySelector('[data-clip="' + pathReturn.current + '"]')
+    pathReturn.current = null
+    node?.scrollIntoView({ block: 'center' })
+    node?.focus({ preventScroll: true })
+  }, [pathReturn])
   const { scene, trail } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
@@ -194,7 +211,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
     .map(findField)
     .find((field) => field !== f && score(field, data) < field.lessons.length)
   const current = f.lessons.findIndex((l) => !data.done[l.id])
-  const coords = Array.from({ length: total + 1 }, (_, i) => [42, 26, 34, 52, 65, 58][i % 6])
+  const currentStop = stops.findIndex((s) => s.i === current)
+  const coords = Array.from({ length: length + 1 }, (_, i) => [42, 26, 34, 52, 65, 58][i % 6])
   const spaced = 128
   return (
     <>
@@ -225,14 +243,15 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
       </div>
       <Welcome {...{ data, update, go, justOpened, field: f }} key={f.lf} />
       <div
-        className={'path current' + current + (trail ? ' star-path' : '')}
-        style={{ height: total * spaced + 165, '--track': trail?.color }}
+        ref={path}
+        className={'path current' + currentStop + (trail ? ' star-path' : '')}
+        style={{ height: length * spaced + 165, '--track': trail?.color }}
       >
         <svg
           className="trail"
           preserveAspectRatio="none"
-          viewBox={'0 0 100 ' + spaced * total}
-          style={{ height: spaced * total }}
+          viewBox={'0 0 100 ' + spaced * length}
+          style={{ height: spaced * length }}
           aria-hidden="true"
         >
           <path
@@ -240,8 +259,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
               'M ' +
               coords[0] +
               ' 0 ' +
-              f.lessons
-                .map((l, i) => {
+              stops
+                .map((_, i) => {
                   const y = i * spaced,
                     x = coords[i],
                     x2 = coords[i + 1]
@@ -272,10 +291,10 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
         </svg>
         {trail && (
           <div className="trail track-stars" aria-hidden="true">
-            {f.lessons.map((l, i) => (
+            {stops.map(({ l, id }, i) => (
               <Star
                 fill="#ffda54"
-                key={l.id}
+                key={id || l.id}
                 size={21}
                 style={{ top: i * spaced + spaced / 2, left: (coords[i] + coords[i + 1]) / 2 + '%' }}
               />
@@ -284,14 +303,50 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
         )}
         <img src="/bank.webp" className="bank" alt="" />
         {total >= 4 && <Coins />}
-        {f.lessons.map((l, i) => {
+        {stops.map(({ l, i, id, film }, row) => {
+          const position = { top: row * spaced + 79, '--pos': coords[row] + '%' }
+          const side = row % 6 >= 3 ? ' left' : ''
+          if (film) {
+            const solved = data.clips[id]
+            return (
+              <button
+                key={id}
+                data-clip={id}
+                style={position}
+                className={'step clip-step' + side + (solved ? ' solved' : '')}
+                aria-label={
+                  'Video · ' +
+                  film.title +
+                  ' · ' +
+                  film.duration +
+                  (solved ? ' · Aufgabe gelöst' : ' · 10 XP')
+                }
+                onClick={() => begin({ film: id, pathLesson: l })}
+              >
+                <span className="disc">
+                  <Play fill="currentColor" size={29} />
+                  {solved && (
+                    <b>
+                      <Check size={15} strokeWidth={4} />
+                    </b>
+                  )}
+                </span>
+                <span className="caption">
+                  <small>
+                    Video · {film.duration} · {solved ? 'Gelöst' : '10 XP'}
+                  </small>
+                  <strong>{film.title}</strong>
+                </span>
+              </button>
+            )
+          }
           const done = data.done[l.id],
             now = i === current
           return (
             <button
               key={l.id}
-              style={{ top: i * spaced + 79, '--pos': coords[i] + '%' }}
-              className={'step ' + (now ? 'now' : done ? 'done' : 'later') + (i % 6 >= 3 ? ' left' : '')}
+              style={position}
+              className={'step ' + (now ? 'now' : done ? 'done' : 'later') + side}
               onClick={() => lesson(l)}
               aria-label={
                 'Lektion ' +
@@ -327,7 +382,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
         <button
           className={'step final ' + (count === total ? 'won' : '')}
           onClick={() => (count === total ? (next ? show(next) : go(4)) : setModal('trophy'))}
-          style={{ top: total * spaced + 79, '--pos': coords[total] + '%' }}
+          style={{ top: length * spaced + 79, '--pos': coords[length] + '%' }}
           aria-label="Lernfeldziel"
         >
           <span className="disc">
@@ -354,6 +409,7 @@ function App({ account }) {
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
+  const pathReturn = React.useRef(null)
   const videoView = React.useRef(null)
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
@@ -429,6 +485,7 @@ function App({ account }) {
     account,
     justOpened,
     videoView,
+    pathReturn,
     setLaunching,
     passPanel,
     go,
@@ -451,8 +508,10 @@ function App({ account }) {
           key={session.seq}
           {...ctx}
           session={session}
-          exit={() => {
+          exit={(next) => {
+            if (session.pathLesson) pathReturn.current = session.film
             go(page)
+            if (session.pathLesson && next === 'lesson') setModal(session.pathLesson)
             if (session.lessonVideo) setModal(session.lessonVideo)
           }}
         />

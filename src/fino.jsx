@@ -58,7 +58,7 @@ function FinoVoice({ line }) {
 }
 
 const tour = [
-  [greetings.hello[0], 'Tippe auf den Stern, um mit fünf Fragen zu starten.'],
+  [greetings.hello[0], 'Tippe auf ▶ für ein Lernvideo oder auf den Stern für fünf Fragen.'],
   [
     'Was steht bei dir an?',
     'Stell unter „Klassenarbeit“ deine Schulthemen zusammen. Am Handy heißt der Bereich „Schule“. Spiele und Videos findest du unter „Üben“.',
