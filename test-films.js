@@ -21,6 +21,8 @@ const solutions = {
   import: 6000 / 1.25,
   wohnung: 250000 + 25000 - 80000,
   wert: 1500 - 500 - 150,
+  freistellung: (1400 - 600) / 4,
+  fonds: 60 * 80 + 60 * 4 * 0.75,
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -155,6 +157,8 @@ try {
       key === 'wohnung'
         ? '195 000,00 Euro'
         : f.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €'
+    if (key === 'freistellung') await check('800', /Bemessungsgrundlage stimmt/)
+    if (key === 'fonds') await check('83', /für einen Anteil stimmt/)
     await check(amount, /Richtig!.*\+10 XP/)
     if (key === 'rate') await snap('film-right', '.film form')
     assert((await feedback.textContent()).includes(f.why))

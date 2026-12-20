@@ -196,6 +196,19 @@ export function Film({ session, data, update, exit, go }) {
     }
     if (key === 'zins' && n === 36)
       return '36 € sind die Zinsen für 90 Tage im Video. In der Aufgabe läuft die Anlage doppelt so lange.'
+    if (key === 'freistellung') {
+      if (n === 350)
+        return 'Du hast 25 % auf alle Zinsen gerechnet. Ziehe zuerst die noch verfügbaren 600 € ab.'
+      if (n === 800) return 'Die Bemessungsgrundlage stimmt. Gesucht ist die Steuer auf diesen Betrag.'
+      if (n === 211)
+        return 'Du hast den Solidaritätszuschlag einbezogen. Die Aufgabe fragt nur nach der Kapitalertragsteuer.'
+    }
+    if (key === 'fonds') {
+      if (n === 83) return 'Der Preis für einen Anteil stimmt. Wie viel kosten alle 60 Anteile zusammen?'
+      if (n === 5040) return 'Das ist der reguläre Preis. Auf den Aufschlag gibt die Bank hier 25 % Rabatt.'
+      if (n === 180)
+        return 'Der ermäßigte Aufschlag für 60 Anteile stimmt. Addiere noch den Wert der Anteile.'
+    }
     return f.hint
   }
   const check = (e) => {

@@ -13,6 +13,8 @@ function draw({ t, marks, name, chapter }) {
     PI = Math.PI,
     accent = chapter
       ? {
+          tax: '#7eedc4',
+          discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
           stack: '#8bf6c9',
@@ -63,6 +65,8 @@ function draw({ t, marks, name, chapter }) {
     0,
     chapter
       ? {
+          tax: '#154458',
+          discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
           stack: '#114846',
@@ -126,6 +130,78 @@ function draw({ t, marks, name, chapter }) {
       arc(mid, 465, 157, 25, amber, 0.765, 0.765 + a * 0.225)
       animate(0.1, () => text('?', mid, 447, 159, '#fff'))
       animate(0.5, () => text('Dein Fall', mid, 551, 31, dim))
+    } else if (kind === 'tax') {
+      const [gross, free, pct] = graph
+      const base = gross - free
+      const tax = (base * pct) / 100
+      const show = (step, lag = 0) => (phase > step ? 1 : phase === step ? reveal(lag) : 0)
+      text('Zinsgutschrift', mid, 297, 32, dim)
+      text(euro(gross), mid, 350, 55)
+      for (let i = 0; i < gross / 100; i++) {
+        const x = left + (i % 6) * 73,
+          y = 400 + Math.floor(i / 6) * 55
+        rect(x, y, 66, 48, 9, soft)
+        const part = i < free / 100,
+          a = show(part ? 1 : 2, 0.25 + 0.1 * (part ? i : i - free / 100))
+        if (a > 0) rect(x, y + 48 * (1 - a), 66, 48 * a, 9, part ? accent : amber)
+      }
+      if (phase === 0) text('Ein Feld = 100 €', mid, 570, 32, dim)
+      if (phase >= 1) {
+        fit('Freigestellt', left, 547, 29, accent, 'left')
+        text(euro(free), 492, 547, 34, accent, 'right')
+      }
+      if (phase >= 2) {
+        fit('Steuerpflichtig', left, 598, 29, amber, 'left')
+        text(euro(base), 492, 598, 34, amber, 'right')
+      }
+      if (phase >= 3) {
+        const pctWidth = (432 * pct) / 100
+        rect(left, 635, 432, 41, 12, soft)
+        rect(left, 635, pctWidth * show(3, 0.3), 41, 12, amber)
+        text(pct + ' %', left + pctWidth / 2, 658, 27, navy)
+        if (phase >= 4) fit(euro(tax) + ' Steuer', 343, 658, 28)
+      }
+    } else if (kind === 'discount') {
+      const [unit, fee, discount, count] = graph
+      const base = (unit * fee) / 100
+      const remaining = base * (1 - discount / 100)
+      const move = phase === 2 ? reveal(0.3, 1.35) : phase > 2 ? 1 : 0
+      const cut = (move * discount) / 100
+      const y = 458
+      for (let j = 0; j < 20; j++) {
+        const a = j / 20 + 0.003,
+          b = (j + 1) / 20 - 0.003
+        const part = j < (20 * discount) / 100
+        const r = 146 + (part ? move * 18 : 0)
+        arc(mid, y, r, 36, soft, a, b)
+        if (phase > 0)
+          arc(
+            mid,
+            y,
+            r,
+            36,
+            part && a < cut ? amber : accent,
+            a,
+            Math.min(b, phase === 1 ? reveal(0.1, 1.1) : 1),
+          )
+      }
+      text(phase === 0 ? 'Anteilswert' : 'Aufschlag', mid, y - 32, 31, dim)
+      const value =
+        phase === 0 ? euro(unit) : phase < 3 ? euro(base) : remaining.toFixed(2).replace('.', ',') + ' €'
+      fit(value, mid, y + 26, 53, '#fff', 'center', 224)
+      if (phase < 2) text(phase === 0 ? 'Was wird billiger?' : '100 % des Aufschlags', mid, 673, 33, accent)
+      else if (phase === 5)
+        fit(
+          count + ' × ' + (base - remaining).toFixed(2).replace('.', ',') + ' €' + ' gespart',
+          mid,
+          673,
+          33,
+          amber,
+        )
+      else {
+        fit(discount + ' % Rabatt', left, 673, 30, amber, 'left', 210)
+        fit(100 - discount + ' % bleiben', 499, 673, 30, accent, 'right', 211)
+      }
     } else if (kind === 'ticket') {
       const cash = name === 'liquiditaet'
       const start = cash ? [0, 2, 3, 3] : [0, 2, 4, 4]

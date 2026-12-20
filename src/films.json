@@ -261,5 +261,36 @@
     "hint": "Ziehe die eingesetzten Vorleistungen ab. Die eigenen Löhne gehören nicht dazu.",
     "why": "500 € + 150 € = 650 € Vorleistungen. Bruttowertschöpfung = 1.500 € − 650 € = 850 €. Die Löhne mindern den Gewinn, nicht die Bruttowertschöpfung.",
     "transcript": "Vom Produktionswert von 1.500 € gehen 500 € für Mehl und 100 € für Energie ab. Die Bäckerei schafft 900 € neuen Wert. Löhne für eigene Beschäftigte sind keine Vorleistungen."
+  },
+  "freistellung": {
+    "title": "Was bleibt steuerpflichtig?",
+    "duration": "1:00",
+    "topic": "Freistellungsauftrag",
+    "lf": "A",
+    "lessons": [
+      "A-1",
+      "4-3",
+      "4-6"
+    ],
+    "question": "Eine Kundin erhält 1.400 € Zinsen. Bei der Bank sind noch 600 € aus ihrem Freistellungsauftrag frei. Es gibt keine verrechenbaren Verluste und keine Kirchensteuer. Wie hoch ist allein die Kapitalertragsteuer bei 25 %, ohne Solidaritätszuschlag?",
+    "answer": 200,
+    "hint": "Ziehe zuerst den noch freien Betrag von den Zinsen ab. Teile nur den Rest durch vier.",
+    "why": "1.400 € − 600 € = 800 € steuerpflichtige Zinsen. Die Kapitalertragsteuer beträgt 800 € × 0,25 = 200 €. Der Solidaritätszuschlag ist hier nicht gefragt.",
+    "transcript": "Von 1.200 € Zinsen bleiben 700 € durch den Freistellungsauftrag vom Steuerabzug verschont. Ohne Verlustverrechnung und Kirchensteuer ergeben 500 € × 25 % genau 125 € Kapitalertragsteuer. Diese Steuer bildet die Grundlage für den Solidaritätszuschlag."
+  },
+  "fonds": {
+    "title": "Rabatt beim Fondskauf",
+    "duration": "0:57",
+    "topic": "Ausgabeaufschlag",
+    "lf": "B",
+    "lessons": [
+      "B-2",
+      "8-2"
+    ],
+    "question": "Ein Fondsanteil ist 80 € wert. Die Bank berechnet regulär 5 % Aufschlag auf den Anteilswert und gibt 25 % Rabatt auf diesen Aufschlag. Was kosten 60 Anteile insgesamt, wenn sonst keine Kosten anfallen?",
+    "answer": 4980,
+    "hint": "Berechne zuerst den vollen Aufschlag für einen Anteil. 75 % davon bleiben nach dem Rabatt übrig. Addiere diesen Betrag zum Anteilswert und multipliziere erst dann mit 60.",
+    "why": "Der Aufschlag beträgt 80 € × 0,05 = 4 €. Nach 25 % Rabatt bleiben 3 € Aufschlag. Ein Anteil kostet 83 €, zusammen sind es 60 × 83 € = 4.980 €.",
+    "transcript": "Der Rabatt gilt nur für den Ausgabeaufschlag. Bei 80 € Anteilswert und 5 % Aufschlag sind das vor Rabatt 4 €. Bei 40 % Rabatt bleiben 2,40 € Aufschlag. 50 Anteile zu je 82,40 € kosten insgesamt 4.120 €."
   }
 }

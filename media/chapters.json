@@ -253,5 +253,44 @@
       ["Zwei verschiedene Größen", "Wertschöpfung", "900 €", "nicht gleich Gewinn", "Die Wertschöpfung ist also kein Gewinn. Aus ihr werden unter anderem die Beschäftigten bezahlt."],
       ["Höhere Energiekosten", "Jetzt bist du dran", "150 € für Energie", "Was bleibt?", "Die Energiekosten steigen auf 150 Euro. Wie hoch ist jetzt die Bruttowertschöpfung bei gleichem Produktionswert?"]
     ]
+  },
+  "freistellung": {
+    "chapter": "BW    /    ZINSEN IN FREIBURG",
+    "symbol": "%",
+    "kind": "tax",
+    "graph": [
+      1200,
+      700,
+      25
+    ],
+    "scenes": [
+      ["Alles versteuern?", "Zinsgutschrift", "1.200 €", "Auf alles 25 %?", "Eine Freiburgerin spart für ein Auto und erhält 1.200 Euro Zinsen. Zieht die Bank davon einfach ein Viertel ab?"],
+      ["Was ist noch frei?", "Freistellungsauftrag", "noch 700 € frei", "erst verrechnen", "Bei ihrer Bank sind noch 700 Euro vom Freistellungsauftrag verfügbar. So viel kann die Bank ohne Steuerabzug auszahlen."],
+      ["Nur der Rest zählt", "Keine offenen Verluste", "1.200 € − 700 €", "= 500 €", "Es gibt keine Verluste zu verrechnen. Die Bank berechnet die Steuer deshalb nur auf die übrigen 500 Euro."],
+      ["Welche Steuer ist gefragt?", "Kapitalertragsteuer", "25 % von 500 €", "ohne Kirchensteuer", "Die Kundin zahlt keine Kirchensteuer. Gesucht ist nur die Kapitalertragsteuer. Sie beträgt hier 25 Prozent."],
+      ["Ein Viertel vom Rest", "Kapitalertragsteuer", "500 € ÷ 4", "= 125 €", "Ein Viertel von 500 Euro sind 125 Euro. Hättest du mit allen Zinsen gerechnet, wären es fälschlich 300 Euro."],
+      ["Was ist mit dem Soli?", "Solidaritätszuschlag", "eigener Posten", "Basis sind 125 €", "Der Solidaritätszuschlag ist ein eigener Posten. Seine Grundlage sind die 125 Euro Steuer, nicht die Zinsen."],
+      ["Deine Abrechnung", "Jetzt bist du dran", "1.400 € Zinsen", "noch 600 € frei", "Nun sind es 1.400 Euro Zinsen und 600 Euro sind noch frei. Wie hoch ist allein die Kapitalertragsteuer?"]
+    ]
+  },
+  "fonds": {
+    "chapter": "BW    /    FONDS IN FREIBURG",
+    "symbol": "%",
+    "kind": "discount",
+    "graph": [
+      80,
+      5,
+      40,
+      50
+    ],
+    "scenes": [
+      ["40 % Rabatt worauf?", "Ein Fondsanteil", "80 € Anteilswert", "Preis = 48 €?", "Bei einem Fonds in Freiburg gibt es 40 Prozent Rabatt. Kostet ein Anteil im Wert von 80 Euro jetzt nur noch 48 Euro?"],
+      ["Nur auf den Aufschlag", "Regulärer Aufschlag", "5 % von 80 €", "= 4 €", "Der Rabatt gilt allein für den Ausgabeaufschlag. Der beträgt im Beispiel fünf Prozent vom Anteilswert, also vier Euro."],
+      ["Was fällt weg?", "Rabatt je Anteil", "4 € × 0,40", "= 1,60 €", "Vierzig Prozent von vier Euro sind ein Euro und sechzig Cent. Um diesen Betrag sinkt der Aufschlag je Anteil."],
+      ["Was bleibt übrig?", "Ermäßigter Aufschlag", "4 € − 1,60 €", "= 2,40 €", "Vom Aufschlag bleiben zwei Euro und vierzig Cent übrig. Der Anteilswert selbst bleibt gleich."],
+      ["Jetzt den Preis bilden", "Preis je Anteil", "80 € + 2,40 €", "= 82,40 €", "Addiere den ermäßigten Aufschlag zum Anteilswert. Der Ausgabepreis beträgt 82 Euro und 40 Cent."],
+      ["Der gesamte Kauf", "50 Anteile", "50 × 82,40 €", "= 4.120 €", "Für fünfzig Anteile zahlt der Kunde 4.120 Euro. Ohne Rabatt wären es achtzig Euro mehr."],
+      ["Ein neuer Rabatt", "Jetzt bist du dran", "25 % Rabatt", "60 Anteile", "Nun gibt es nur noch 25 Prozent Rabatt auf den gleichen Aufschlag. Was kosten sechzig Anteile?"]
+    ]
   }
 }
