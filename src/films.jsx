@@ -1,52 +1,123 @@
-import React, { useState } from 'react'
-import { CirclePlay, ArrowRight, Check, X } from 'lucide-react'
-import { day } from './model'
+import React, { useEffect, useRef, useState } from 'react'
+import {
+  CirclePlay,
+  ArrowRight,
+  Search,
+  ChevronDown,
+  X,
+  CircleCheck,
+  Lightbulb,
+  CircleAlert,
+} from 'lucide-react'
+import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
 import { parseInput } from './advanced'
-const films = {
-  zins: {
-    title: 'Zinsen für 90 Tage',
-    duration: '0:43',
-    topic: 'Anlage',
-    lf: 4,
-    lessons: ['4-2', '4-5', '4-8', '4-9'],
-    question:
-      'Wie viele Euro Zinsen bringen 4.800 € bei 3 % pro Jahr in 180 Tagen? Rechne vor Steuern mit 360 Tagen.',
-    answer: 72,
-    hint: '180 Tage sind genau die Hälfte des Modelljahres. Wie hoch sind die Zinsen für ein ganzes Jahr?',
-    why: '4.800 € × 0,03 × 180 / 360 = 72 €. Die Laufzeit hat sich verdoppelt, also verdoppeln sich auch die Zinsen.',
-    transcript:
-      'Bei 3 % pro Jahr bringen 4.800 € in einem Jahr 144 € Zinsen. Hier hat ein Zinsjahr 360 Tage. 90 von 360 Tagen entsprechen einem Viertel. Darum fallen nur 144 € × 0,25 = 36 € vor Steuern an.',
-  },
-  rate: {
-    title: 'Was tilgt die Rate?',
-    duration: '0:40',
-    topic: 'Finanzierung',
-    lf: 9,
-    lessons: ['5-8', '9-3', '9-5', '9-7'],
-    question:
-      'Wie hoch ist der Zinsanteil im zweiten Monat bei 59.600 € Restschuld und 4 % Sollzins pro Jahr? Runde auf Cent.',
-    answer: 198.67,
-    hint: 'Rechne mit der Restschuld zu Beginn des zweiten Monats. Teile den Jahreszins durch zwölf.',
-    why: '59.600 € × 0,04 / 12 = 198,67 €. Bei unveränderter Rate steigt der Tilgungsanteil auf 401,33 €.',
-    transcript:
-      'Bei 60.000 € Restschuld und jährlich 4 % Sollzins beträgt der Zinsanteil der ersten Monatsrate 60.000 € × 0,04 / 12 = 200 €. Von 600 € bleiben 400 € für die Tilgung. Die neue Restschuld beträgt 59.600 €.',
-  },
+import films from './films.json'
+
+const entries = Object.entries(films)
+const nameOf = (lf) =>
+  typeof lf === 'number' ? 'LF ' + lf : lf === 'W' ? 'WiSo BW' : 'Praxis BW · GAP ' + findField(lf).gap
+const norm = (s) =>
+  s.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss')
+const searchText = Object.fromEntries(
+  entries.map(([id, f]) => [
+    id,
+    norm(
+      [
+        nameOf(f.lf),
+        label(f.lf),
+        findField(f.lf).title,
+        f.topic,
+        f.title,
+        f.transcript,
+        ...lessons.filter((l) => f.lessons.includes(l.id)).map((l) => l.title),
+      ].join(' '),
+    ),
+  ]),
+)
+
+export function LessonFilms({ lesson, begin }) {
+  return entries
+    .filter(([, f]) => f.lessons.includes(lesson.id))
+    .map(([key, f]) => (
+      <button className="secondary wide" key={key} onClick={() => begin({ film: key, lessonVideo: lesson })}>
+        <CirclePlay size={19} />
+        Video · {f.title}
+      </button>
+    ))
 }
-export function FilmList({ data, begin, topics }) {
-  const entries = Object.entries(films).filter(
-    ([, film]) => !topics || film.lessons.some((id) => topics.includes(id)),
-  )
-  if (!entries.length) return null
+
+export function FilmList({ data, begin, topics, videoView }) {
+  const section = useRef(null)
+  const [view, setView] = useState(() => videoView?.current || { query: '', mode: 'all', expanded: false })
+  const { query, mode, expanded } = view
+  const matching = entries.filter(([, f]) => !topics || f.lessons.some((id) => topics.includes(id)))
+  const filtered = matching.filter(([key, f]) => {
+    if (mode === 'open' && data.clips[key]) return false
+    if (mode === 'bw' && typeof f.lf === 'number') return false
+    if ((mode === '1' || mode === '2') && findField(f.lf).gap !== Number(mode)) return false
+    return norm(query.trim())
+      .split(/\s+/)
+      .every((word) => searchText[key].includes(word))
+  })
+  const limited = !topics && !query.trim() && mode === 'all' && !expanded
+  const shown = limited ? filtered.slice(0, 4) : filtered
+  const completed = matching.filter(([key]) => data.clips[key]).length
+  useEffect(() => {
+    if (!videoView?.current) return
+    const target =
+      section.current?.querySelector('[data-film="' + videoView.current.key + '"]') || section.current
+    videoView.current = null
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'center' })
+  }, [videoView])
+  if (!matching.length) return null
   return (
-    <section className="videos">
-      <h3 className="withicon">
-        <CirclePlay size={22} />
-        Lernvideos
-      </h3>
+    <section className="videos" ref={section} tabIndex={-1} aria-label="Lernvideos">
+      <div className="video-heading">
+        <h3 className="withicon">
+          <CirclePlay size={22} />
+          Lernvideos
+        </h3>
+        <small>
+          {completed} von {matching.length} gelöst
+        </small>
+      </div>
+      {!topics && (
+        <div className="film-filters">
+          <label className="search">
+            <Search size={18} />
+            <input
+              aria-label="Lernvideos durchsuchen"
+              type="search"
+              placeholder="Thema oder Lernfeld"
+              value={query}
+              onChange={(e) => setView({ ...view, query: e.target.value })}
+            />
+          </label>
+          <select
+            aria-label="Videos filtern"
+            value={mode}
+            onChange={(e) => setView({ ...view, mode: e.target.value })}
+          >
+            <option value="all">Alle</option>
+            <option value="1">GAP 1</option>
+            <option value="2">GAP 2</option>
+            <option value="bw">BW</option>
+            <option value="open">Offen</option>
+          </select>
+        </div>
+      )}
       <div className="film-grid">
-        {entries.map(([key, f]) => (
-          <button key={key} onClick={() => begin({ film: key })}>
+        {shown.map(([key, f]) => (
+          <button
+            key={key}
+            data-film={key}
+            onClick={() => {
+              if (videoView) videoView.current = { ...view, key }
+              begin({ film: key })
+            }}
+          >
             <span className="poster">
               <img src={'/filme/' + key + '.jpg'} alt="" loading="lazy" />
               <span>
@@ -56,12 +127,37 @@ export function FilmList({ data, begin, topics }) {
             </span>
             <strong>
               {f.title}
-              {data.clips[key] && <Check size={18} />}
+              {data.clips[key] && <CircleCheck size={18} aria-label="Gelöst" />}
             </strong>
-            <small>LF {f.lf} · Mit Rechenaufgabe</small>
+            <small>
+              {nameOf(f.lf)} · {f.topic}
+            </small>
           </button>
         ))}
       </div>
+      {!shown.length && (
+        <p role="status">
+          {mode === 'open' && !query.trim() ? 'Alle Videoaufgaben gelöst!' : 'Kein passendes Video gefunden.'}
+        </p>
+      )}
+      {!topics &&
+        (mode !== 'all' || query.trim() ? (
+          <button className="video-more" onClick={() => setView({ mode: 'all', query: '', expanded: false })}>
+            Filter zurücksetzen
+          </button>
+        ) : (
+          <button
+            className="video-more"
+            aria-expanded={expanded}
+            onClick={() => {
+              if (expanded) section.current?.scrollIntoView({ block: 'start' })
+              setView({ ...view, expanded: !expanded })
+            }}
+          >
+            {expanded ? 'Weniger anzeigen' : 'Alle ' + matching.length + ' Videos anzeigen'}
+            <ChevronDown className={expanded ? 'rotate' : ''} size={18} />
+          </button>
+        ))}
     </section>
   )
 }
@@ -71,21 +167,85 @@ export function Film({ session, data, update, exit, go }) {
     f = films[key],
     src = '/filme/' + key
   const [value, setValue] = useState(''),
-    [msg, tell] = useState(''),
-    [solved, finish] = useState(null)
+    [result, setResult] = useState(null),
+    [revealed, setRevealed] = useState(false)
+  const input = useRef(null),
+    feedback = useRef(null)
+  const finished = result?.kind === 'correct' || result?.kind === 'solution'
+  const practice = data.clips[key] || revealed
+  const answer = f.answer.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
+  const Icon = result?.kind === 'correct' ? CircleCheck : finished ? Lightbulb : CircleAlert
+
+  useEffect(() => {
+    if (!result) return
+    feedback.current.focus({ preventScroll: true })
+    feedback.current.scrollIntoView({ block: 'center' })
+  }, [result])
+
+  function hint(n) {
+    if (key === 'rate') {
+      if (n === 200)
+        return '200 € sind die Zinsen im ersten Monat. Nach 400 € Tilgung bleiben 59.600 € Restschuld. Berechne darauf die Zinsen für Monat 2.'
+      if (n === 400 || n === 401.33)
+        return `Das ist die Tilgung im ${n === 400 ? 'ersten' : 'zweiten'} Monat. Gesucht sind die Zinsen im zweiten Monat. Rechne 59.600 € × 0,04 ÷ 12.`
+      if (n === 600)
+        return 'Die Rate von 600 € enthält Zinsen und Tilgung. Gesucht ist nur der Zinsanteil für einen Monat auf 59.600 €.'
+      if (n === 2384) return 'Du hast den Jahreszins berechnet. Teile ihn für einen Monat durch 12.'
+      if (Math.abs(n - f.answer) < 0.02)
+        return 'Runde erst nach der Division durch 12 auf Cent. Die dritte Nachkommastelle ist eine 6, also rundest du die zweite Stelle auf.'
+    }
+    if (key === 'zins' && n === 36)
+      return '36 € sind die Zinsen für 90 Tage im Video. In der Aufgabe läuft die Anlage doppelt so lange.'
+    return f.hint
+  }
   const check = (e) => {
     e.preventDefault()
-    if (solved !== null) return
-    const n = parseInput(value, '€')
-    if (n === null) return tell('Bitte gib einen Eurobetrag ein.')
-    if (n !== f.answer) return tell(f.hint)
-    const xp = data.clips[key] ? 0 : 10
+    if (finished) return
+    const amount = value
+      .trim()
+      .replace(/^€\s*|\s*(€|Euro)$/i, '')
+      .replace(/(\d)\s(?=\d{3}(?:[.,\s]|$))/g, '$1.')
+    const n = amount.includes('€') ? null : parseInput(amount, '€')
+    // A decimal point followed by three digits can also look like a German thousands separator.
+    const raw = Number(amount.replace(',', '.'))
+    if (n !== f.answer && /^\d+[.,]\d{3,}$/.test(amount) && Math.abs(raw - f.answer) < 0.01)
+      return setResult({
+        kind: 'bad',
+        title: 'Runde auf Cent',
+        detail: key === 'rate' ? hint(raw) : 'Runde das Endergebnis auf zwei Nachkommastellen.',
+      })
+    if (!Number.isFinite(n))
+      return setResult({
+        kind: 'bad',
+        title: 'Eurobetrag eingeben',
+        detail:
+          'Gib eine Zahl mit höchstens zwei Nachkommastellen ein, zum Beispiel 12,50 oder 12.50 €. Runde erst am Ende auf Cent.',
+      })
+    if (n !== f.answer)
+      return setResult({
+        kind: 'bad',
+        title: n < f.answer ? 'Dein Ergebnis ist zu niedrig' : 'Dein Ergebnis ist zu hoch',
+        detail: hint(n),
+      })
+    setValue(n.toLocaleString('de-DE', { minimumFractionDigits: 2 }))
+    const xp = practice ? 0 : 10
+    const today = day()
     if (xp)
       update({
         clips: { ...data.clips, [key]: true },
-        days: { ...data.days, [day()]: (data.days[day()] || 0) + xp },
+        days: { ...data.days, [today]: (data.days[today] || 0) + xp },
       })
-    finish(xp)
+    setResult({ kind: 'correct', title: 'Richtig!', detail: f.why, xp })
+  }
+  function retry() {
+    if (finished) {
+      setValue('')
+      setResult(null)
+    }
+    requestAnimationFrame(() => {
+      input.current?.focus()
+      input.current?.select()
+    })
   }
   return (
     <main className="session film">
@@ -94,7 +254,7 @@ export function Film({ session, data, update, exit, go }) {
           <X />
         </button>
         <small>
-          Lernfeld {f.lf} · {f.topic}
+          {label(f.lf)} · {f.topic}
         </small>
       </div>
       <h1>{f.title}</h1>
@@ -112,39 +272,81 @@ export function Film({ session, data, update, exit, go }) {
           Dein Ergebnis
           <span>
             <input
+              ref={input}
               inputMode="decimal"
+              aria-label="Dein Ergebnis in Euro"
+              autoComplete="off"
               placeholder="0,00"
-              disabled={solved !== null}
+              disabled={finished}
+              aria-invalid={result?.kind === 'bad'}
+              aria-describedby={result?.kind === 'bad' ? 'film-feedback' : undefined}
               value={value}
               onChange={(e) => {
                 setValue(e.target.value)
-                tell('')
+                setResult(null)
               }}
             />
-            €
+            {/[€]|Euro/i.test(value) ? null : '€'}
           </span>
         </label>
-        {solved !== null ? (
-          <div role="status">
-            <h3 className="good">Richtig!{solved ? ' +10 XP' : ''}</h3>
-            <p>{f.why}</p>
-            {solved > 0 && <Earned {...{ data, go, xp: solved }} />}
-            <button type="button" className="primary wide" onClick={exit}>
-              Fertig <ArrowRight size={16} />
-            </button>
-          </div>
-        ) : (
-          <>
-            {msg && (
-              <p role="status" className="bad">
-                {msg}
-              </p>
-            )}
-            <button className="primary wide" disabled={!value.trim()}>
+        <div role="status" aria-atomic="true">
+          {result && (
+            <div id="film-feedback" className={'film-feedback ' + result.kind} ref={feedback} tabIndex={-1}>
+              <h3 className={result.kind === 'correct' ? 'good' : undefined}>
+                <Icon size={22} aria-hidden="true" />
+                {result.title}
+              </h3>
+              {finished && <strong>{answer}</strong>}
+              <p>{result.detail}</p>
+              {finished && (
+                <b>
+                  {result.xp
+                    ? '+10 XP · Zum ersten Mal gelöst'
+                    : result.kind === 'solution'
+                      ? 'Lösung angesehen · Ohne XP'
+                      : 'Wiederholung · Ohne XP'}
+                </b>
+              )}
+            </div>
+          )}
+        </div>
+        {result?.xp > 0 && <Earned {...{ data, go, xp: result.xp }} />}
+        <div className="film-actions">
+          {finished ? (
+            <>
+              <button type="button" className="primary" onClick={exit}>
+                Fertig <ArrowRight size={16} />
+              </button>
+              <button type="button" className="secondary" onClick={retry}>
+                Noch einmal üben
+              </button>
+            </>
+          ) : result ? (
+            <>
+              <button type="button" className="primary" onClick={retry}>
+                Eingabe ändern
+              </button>
+              {value.trim() && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => {
+                    setRevealed(true)
+                    setResult({ kind: 'solution', title: 'Lösungsweg', detail: f.why })
+                  }}
+                >
+                  Lösung anzeigen · ohne XP
+                </button>
+              )}
+            </>
+          ) : (
+            <button type="submit" className="primary">
               Antwort prüfen
             </button>
-            <small>{data.clips[key] ? 'Schon gelöst · Wiederholung' : '10 XP beim ersten Lösen'}</small>
-          </>
+          )}
+        </div>
+        {!finished && (
+          <small>{practice ? 'Wiederholung · Ohne XP' : '10 XP beim ersten selbstständigen Lösen'}</small>
         )}
       </form>
     </main>

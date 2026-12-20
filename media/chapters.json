@@ -1,0 +1,257 @@
+{
+  "gehalt": {
+    "chapter": "LF 1    /    ENTGELTABRECHNUNG",
+    "symbol": "€",
+    "kind": "ticket",
+    "graph": [
+      ["Brutto", 1400],
+      ["Sozialabgaben", -280],
+      ["Steuern", -30],
+      ["Netto", 1090]
+    ],
+    "scenes": [
+      ["Was landet auf dem Konto?", "Ausbildungsvergütung", "1.400 € brutto", "Auszahlung = ?", "Lea bekommt 1.400 Euro brutto. Kann sie für diesen Monat mit dem ganzen Betrag planen?"],
+      ["Oben steht das Brutto", "Vor den Abzügen", "1.400 €", "Noch kein Netto", "Das Brutto ist der Betrag vor den Abzügen. Lies die Abrechnung von oben nach unten."],
+      ["Welcher Anteil zählt?", "Sozialversicherung", "Leas Anteil", "280 €", "Leas eigener Anteil zur Sozialversicherung beträgt hier 280 Euro. Das ist ein Beispielwert."],
+      ["Einmal abziehen reicht", "Zwischensumme", "1.400 € − 280 €", "= 1.120 €", "Es bleiben 1.120 Euro. Den Anteil des Arbeitgebers ziehst du bei Lea nicht noch einmal ab."],
+      ["Jetzt die Steuer", "Laut Abrechnung", "1.120 € − 30 €", "= 1.090 €", "Auf dieser Abrechnung stehen außerdem 30 Euro Steuern. Damit sind wir bei 1.090 Euro netto."],
+      ["Die Gegenprobe", "Netto plus Abzüge", "1.090 € + 310 €", "= 1.400 €", "Weitere Posten gibt es hier nicht. Addierst du die Abzüge zum Netto, erhältst du wieder das Brutto."],
+      ["Ein neuer Monat", "Jetzt bist du dran", "1.500 € brutto", "Wie viel netto?", "Im nächsten Monat steigt das Brutto. Berechne die Auszahlung mit den neuen Abzügen unter dem Video."]
+    ]
+  },
+  "konto": {
+    "chapter": "LF 2    /    KONTOVERGLEICH",
+    "symbol": "€",
+    "kind": "compare",
+    "graph": [],
+    "scenes": [
+      ["Welches Konto ist günstiger?", "Kosten pro Monat", "6 € oder 7 €?", "Schau auf die Karte", "Sechs oder sieben Euro pro Monat? Auf den ersten Blick wirkt Konto A günstiger."],
+      ["Die Karte kostet extra", "Konto A", "6 € pro Monat", "+ 24 € im Jahr", "Bei Konto A kostet die Karte zusätzlich 24 Euro im Jahr. Die Kundin braucht diese Karte."],
+      ["Gleiche Zeiträume", "Karte pro Monat", "24 € ÷ 12", "= 2 €", "Für den Vergleich verteilst du die Jahresgebühr auf zwölf Monate. Das sind zwei Euro pro Monat."],
+      ["Alle Kosten für A", "Grundpreis und Karte", "6 € + 2 €", "= 8 € im Monat", "Damit kostet Konto A im Durchschnitt acht Euro pro Monat. Die Karte wird trotzdem jährlich abgerechnet."],
+      ["Konto B im Vergleich", "Karte inklusive", "7 € pro Monat", "1 € günstiger", "Konto B kostet sieben Euro inklusive Karte. Weitere Kosten fallen bei dieser Nutzung nicht an."],
+      ["Prüfe das ganze Jahr", "Ersparnis mit B", "96 € − 84 €", "= 12 € pro Jahr", "Die Jahreskosten bestätigen es. Konto B spart der Kundin zwölf Euro pro Jahr."],
+      ["Ein anderes Angebot", "Jetzt bist du dran", "5 € pro Monat", "+ 36 € im Jahr", "Ein drittes Konto kostet fünf Euro monatlich und die Karte 36 Euro im Jahr. Was kostet es pro Monat?"]
+    ]
+  },
+  "liquiditaet": {
+    "chapter": "LF 3    /    FIRMENKONTO",
+    "symbol": "€",
+    "kind": "ticket",
+    "graph": [
+      ["Anfang", 3200],
+      ["Eingang", 1800],
+      ["Zahlung", -4200],
+      ["Endbestand", 800]
+    ],
+    "scenes": [
+      ["Reicht das Guthaben?", "Montag früh", "3.200 € auf dem Konto", "4.200 € fällig", "Eine Firma muss am Freitag 4.200 Euro zahlen. Heute hat sie nur 3.200 Euro auf dem Konto."],
+      ["Wann kommt das Geld?", "Kundenrechnung", "1.800 € offen", "Termin prüfen", "Eine Rechnung über 1.800 Euro ist noch offen. Für die Liquidität zählt der tatsächliche Eingang."],
+      ["Geld am Mittwoch", "Verfügbares Guthaben", "3.200 € + 1.800 €", "= 5.000 €", "Der Kunde zahlt schon am Mittwoch. Damit stehen vor der Abbuchung 5.000 Euro zur Verfügung."],
+      ["Die Rechnung geht ab", "Freitag", "5.000 € − 4.200 €", "= 800 €", "Nach der Zahlung am Freitag bleiben 800 Euro übrig. Weitere Buchungen gibt es hier nicht."],
+      ["Und bei Verspätung?", "Geldeingang erst Montag", "Heute verfügbar", "nur 3.200 €", "Jetzt verschieben wir den Eingang auf den nächsten Montag. Am Freitag fehlt das Geld noch."],
+      ["Die Lücke am Freitag", "Fehlender Betrag", "4.200 € − 3.200 €", "= 1.000 €", "Ohne Kreditlinie fehlen der Firma am Freitag 1.000 Euro. Der spätere Eingang hilft ihr an diesem Tag nicht."],
+      ["Eine Teilzahlung", "Jetzt bist du dran", "600 € vorab", "Was fehlt noch?", "Der Kunde überweist vor Freitag immerhin 600 Euro. Wie groß ist die Lücke jetzt?"]
+    ]
+  },
+  "haushalt": {
+    "chapter": "LF 5    /    HAUSHALTSRECHNUNG",
+    "symbol": "€",
+    "kind": "stack",
+    "graph": [
+      ["Ausgaben", 1650],
+      ["Reserve", 200],
+      ["Für die Rate", 450]
+    ],
+    "scenes": [
+      ["Passt die Rate ins Budget?", "Monatsrate", "500 €", "Machbar?", "Ein Kunde möchte monatlich 500 Euro zurückzahlen. In seinem Haushalt bleibt doch genug übrig. Oder?"],
+      ["Das sichere Einkommen", "Monatlich netto", "2.300 €", "ohne Bonus", "Wir starten mit 2.300 Euro sicherem Nettoeinkommen. Einen ungewissen Bonus lassen wir hier weg."],
+      ["Die Ausgaben bündeln", "Miete und Lebenshaltung", "900 € + 750 €", "= 1.650 €", "Miete und übrige Ausgaben kosten zusammen 1.650 Euro. Alle Beträge beziehen sich auf einen Monat."],
+      ["Was bleibt übrig?", "Haushaltsüberschuss", "2.300 € − 1.650 €", "= 650 €", "Der Überschuss beträgt 650 Euro. Auf den ersten Blick passen 500 Euro also ins Budget."],
+      ["Der Puffer bleibt frei", "Geplante Rücklage", "650 € − 200 €", "= 450 €", "Der Kunde will 200 Euro als Reserve zurücklegen. Für die Rate bleiben in diesem Plan 450 Euro."],
+      ["Knapp daneben", "Gewünschte Rate", "500 € − 450 €", "50 € zu viel", "Die gewünschte Rate ist 50 Euro zu hoch. Die Haushaltsrechnung allein ersetzt keine Kreditprüfung."],
+      ["Wie viel bleibt jetzt?", "Jetzt bist du dran", "2.400 € netto", "gleiche Ausgaben", "Das sichere Einkommen steigt auf 2.400 Euro. Wie viel bleibt bei gleichen Ausgaben und gleicher Reserve für die Rate?"]
+    ]
+  },
+  "markt": {
+    "chapter": "LF 6    /    MARKTGLEICHGEWICHT",
+    "symbol": "p",
+    "kind": "market",
+    "graph": [],
+    "scenes": [
+      ["Wo trifft sich der Markt?", "Ein Markt, zwei Seiten", "Angebot = Nachfrage", "Bei welchem Preis?", "Auf dem Wochenmarkt verkaufen Höfe Apfelkisten. Bei welchem Preis passen Angebot und Nachfrage zusammen?"],
+      ["Die Käuferseite", "Nachfrage in Kisten", "100 − 2 × Preis", "fallende Kurve", "Die blaue Linie steht für die Nachfrage. Mit jedem Euro mehr wollen Kunden zwei Kisten weniger kaufen."],
+      ["Die Verkäuferseite", "Angebot in Kisten", "20 + 2 × Preis", "steigende Kurve", "Die gelbe Linie zeigt das Angebot. Mit jedem Euro mehr bieten die Höfe zwei zusätzliche Kisten an."],
+      ["Der Schnittpunkt", "Gleiche Menge gesucht", "100 − 2p = 20 + 2p", "p ist der Preis", "Am Schnittpunkt sind die Mengen gleich. Setze beide Ausdrücke gleich. Der Buchstabe p steht für den Preis."],
+      ["Den Preis bestimmen", "Auf beiden Seiten", "+ 2p und − 20", "80 = 4p", "Addiere auf beiden Seiten zweimal p und ziehe jeweils 20 ab. Übrig bleibt 80 gleich viermal p."],
+      ["Stimmt die Menge?", "Preis je Kiste", "80 ÷ 4 = 20 €", "60 Kisten", "Der Preis ist 20 Euro. Setze ihn ein. Hundert minus vierzig und zwanzig plus vierzig ergeben jeweils sechzig Kisten."],
+      ["Mehr Nachfrage", "Jetzt bist du dran", "120 − 2p", "neuer Preis = ?", "Die Nachfrage steigt. Sie beträgt jetzt 120 minus zweimal p. Welcher Preis bringt den Markt wieder ins Gleichgewicht?"]
+    ]
+  },
+  "bilanz": {
+    "chapter": "LF 7    /    BANKBILANZ",
+    "symbol": "=",
+    "kind": "duo",
+    "graph": [
+      ["Kasse", 500],
+      ["Einlagen", 500]
+    ],
+    "scenes": [
+      ["Wem gehören die 500 €?", "Bareinzahlung", "Kunde zahlt 500 € ein", "Gewinn der Bank?", "Ein Kunde zahlt 500 Euro auf sein Girokonto ein. Hat die Bank jetzt 500 Euro verdient?"],
+      ["Die Sicht der Bank", "Aktivseite", "Kassenbestand", "+ 500 €", "Betrachte den Vorgang aus Sicht der Bank. Der Kassenbestand steigt auf der Aktivseite um 500 Euro."],
+      ["Der Anspruch des Kunden", "Passivseite", "Kundeneinlagen", "+ 500 €", "Der Kunde kann sein Guthaben zurückfordern. Deshalb steigen auch die Verbindlichkeiten der Bank um 500 Euro."],
+      ["Beide Seiten wachsen", "Aktiva und Passiva", "jeweils + 500 €", "Bilanzverlängerung", "Auf beiden Seiten steht derselbe Zuwachs. Diesen Vorgang nennen wir Bilanzverlängerung."],
+      ["Warum nicht 1.000 Euro?", "Bilanzsumme", "nur eine Seite zählen", "+ 500 €", "Für die Bilanzsumme addierst du nur eine Seite. Du darfst den Betrag deshalb nicht doppelt zählen."],
+      ["Mehr Geld, kein Ertrag", "Erfolgswirkung", "ohne Gebühren", "0 € Gewinn", "Die Einzahlung selbst ist kein Ertrag. Ohne Gebühren ändert sich der Gewinn der Bank hier um null Euro."],
+      ["Bargeld wieder abheben", "Jetzt bist du dran", "180 € Auszahlung", "Was bleibt übrig?", "Am Nachmittag hebt der Kunde 180 Euro ab. Um wie viel ist die Bilanzsumme gegenüber dem Morgen noch gestiegen?"]
+    ]
+  },
+  "kupon": {
+    "chapter": "LF 8    /    ANLEIHEN",
+    "symbol": "%",
+    "kind": "ring",
+    "graph": [
+      ["Nennwert", 2000],
+      ["Kaufkurs", 96],
+      ["Kupon", 3]
+    ],
+    "scenes": [
+      ["Worauf gibt es Zinsen?", "Anleihe", "3 % Kupon", "Wovon genau?", "Eine Anleihe kostet weniger als ihren Nennwert. Zahlt der Emittent deshalb auch weniger Zinsen?"],
+      ["Der Nennwert", "Laut Anleihebedingungen", "2.000 €", "Basis für den Kupon", "Laut Anleihebedingungen beträgt der Nennwert 2.000 Euro. Auf diesen Betrag bezieht sich der feste Kupon."],
+      ["Der Kurswert", "Kurs von 96 %", "2.000 € × 0,96", "= 1.920 €", "Der Kurs liegt bei 96 Prozent. Der reine Kurswert beträgt also 1.920 Euro. Kosten und Stückzinsen lassen wir weg."],
+      ["Der jährliche Kupon", "Zinsen für ein Jahr", "2.000 € × 0,03", "= 60 €", "Für den Jahreskupon nimmst du trotzdem den Nennwert. Drei Prozent von 2.000 Euro ergeben 60 Euro."],
+      ["Die typische Falle", "Falsche Bezugsgröße", "1.920 € × 0,03", "57,60 € wäre falsch", "Wer mit dem Kaufpreis rechnet, kommt auf 57 Euro und 60 Cent. Damit würde sich der Kupon mit dem Börsenkurs ändern."],
+      ["Was bleibt konstant?", "Kupon fest vereinbart", "Nennwert × Satz", "60 € pro Jahr", "Bei festem Kupon bleibt der vereinbarte Jahreszins gleich. Die Rendite hängt dagegen auch vom Kaufpreis ab."],
+      ["Ein anderer Nennwert", "Jetzt bist du dran", "3.000 € zu 4 %", "Jahreskupon = ?", "Für eine zweite Anleihe beträgt der Nennwert 3.000 Euro. Wie hoch ist der Jahreskupon bei vier Prozent?"]
+    ]
+  },
+  "kaufkraft": {
+    "chapter": "LF 10    /    KAUFKRAFT",
+    "symbol": "%",
+    "kind": "ring",
+    "graph": [
+      ["Früher", 100],
+      ["Heute", 125],
+      ["Budget", 100]
+    ],
+    "scenes": [
+      ["25 % teurer, 25 % weniger?", "Ein fester Warenkorb", "100 € werden 125 €", "Wie viel bleibt?", "Ein Warenkorb kostet jetzt 125 statt 100 Euro. Ist die Kaufkraft damit um 25 Prozent gesunken?"],
+      ["Der alte Vergleichswert", "Früher", "100 € pro Warenkorb", "100 % Kaufkraft", "Früher reichten 100 Euro für den ganzen Warenkorb. Das ist unser Ausgangspunkt."],
+      ["Was passt ins Budget?", "Heute", "Budget bleibt 100 €", "Preis jetzt 125 €", "Der Preis steigt um ein Viertel. Das Budget bleibt aber bei 100 Euro. Stell dir vor, alle Mengen sind teilbar."],
+      ["Drehe die Rechnung um", "Anteil am Warenkorb", "100 € ÷ 125 €", "= 0,8", "Teile dein Budget durch den neuen Preis. Du kannst noch null Komma acht Warenkörbe kaufen."],
+      ["Der tatsächliche Verlust", "Restliche Kaufkraft", "100 % − 80 %", "20 % weniger", "Achtzig Prozent bleiben. Der Verlust beträgt also zwanzig Prozent. Die beiden Prozentangaben haben verschiedene Bezugswerte."],
+      ["In alten Preisen", "Heutige 100 €", "100 € ÷ 1,25", "= 80 € von früher", "Mit 100 Euro bekommst du jetzt so viel wie früher mit 80 Euro. Darum teilen wir durch den Preisfaktor."],
+      ["Was sind 250 Euro wert?", "Jetzt bist du dran", "250 € ÷ 1,25", "in alten Preisen", "Rechne nun 250 Euro in die Kaufkraft von früher um. Verwende wieder den Preisfaktor eins Komma zwei fünf."]
+    ]
+  },
+  "beitrag": {
+    "chapter": "LF 11    /    KOSTENRECHNUNG",
+    "symbol": "€",
+    "kind": "stack",
+    "graph": [
+      ["Variable Kosten", 3],
+      ["Stückbeitrag", 5]
+    ],
+    "scenes": [
+      ["Was bringt ein Auftrag?", "Entgelt", "8 € pro Auftrag", "8 € Gewinn?", "Eine Bank verlangt acht Euro für einen Service. Sind diese acht Euro automatisch Gewinn?"],
+      ["Pro Vorgang", "Erlös für ein Stück", "8 €", "variable Kosten?", "Jeder weitere Auftrag löst zusätzliche Kosten aus. Diese variablen Kosten müssen wir zuerst abziehen."],
+      ["Den Beitrag berechnen", "Erlös minus variable Kosten", "8 € − 3 €", "= 5 €", "Pro Auftrag fallen drei Euro variable Kosten an. Die übrigen fünf Euro sind der Stückdeckungsbeitrag."],
+      ["Der ganze Monat", "120 Aufträge", "120 × 5 €", "= 600 €", "Die Filiale bearbeitet 120 Aufträge. Zusammen liefern sie 600 Euro zur Deckung der Fixkosten."],
+      ["Die Fixkosten abziehen", "Feste Kosten pro Monat", "600 € − 450 €", "= 150 €", "Für diesen Service entstehen im Monat 450 Euro Fixkosten. Nach ihrem Abzug bleiben 150 Euro als Ergebnis."],
+      ["Ab wann lohnt es sich?", "Gewinnschwelle", "450 € ÷ 5 €", "90 Aufträge", "Bei neunzig Aufträgen sind genau alle Kosten gedeckt. Jeder weitere Auftrag erhöht dann das Ergebnis um fünf Euro."],
+      ["Ein ruhiger Monat", "Jetzt bist du dran", "100 Aufträge", "Monatsergebnis?", "Im nächsten Monat sind es nur hundert Aufträge. Wie viel bleibt nach Abzug der gleichen Fixkosten übrig?"]
+    ]
+  },
+  "rente": {
+    "chapter": "LF 12    /    ALTERSVORSORGE",
+    "symbol": "€",
+    "kind": "stack",
+    "graph": [
+      ["Gesetzliche Rente", 1350],
+      ["Betriebsrente", 150],
+      ["Lücke", 400]
+    ],
+    "scenes": [
+      ["Wie weit reicht die Rente?", "Monatlicher Bedarf", "1.900 € netto", "Was fehlt?", "Eine Kundin möchte im Ruhestand monatlich 1.900 Euro ausgeben. Wie groß ist ihre Versorgungslücke?"],
+      ["Erst vergleichbar machen", "Alle Werte", "netto pro Monat", "heutige Kaufkraft", "Wir vergleichen Nettowerte pro Monat. Alle Beträge sind in heutiger Kaufkraft angegeben."],
+      ["Die erste Rente", "Gesetzliche Rente", "1.350 €", "550 € fehlen noch", "Aus der gesetzlichen Rente erwartet die Kundin 1.350 Euro. Zum Ziel fehlen damit noch 550 Euro."],
+      ["Eine zweite Leistung", "Betriebsrente", "+ 150 €", "zusammen 1.500 €", "Dazu kommen 150 Euro Betriebsrente. Insgesamt stehen voraussichtlich 1.500 Euro im Monat zur Verfügung."],
+      ["Die Lücke bestimmen", "Bedarf minus Leistungen", "1.900 € − 1.500 €", "= 400 € im Monat", "Ziehe die erwarteten Leistungen vom Bedarf ab. Die monatliche Versorgungslücke beträgt 400 Euro."],
+      ["Monat oder Jahr?", "Jährliche Lücke", "400 € × 12", "= 4.800 € im Jahr", "Für ein ganzes Jahr sind das 4.800 Euro. Das ist der Fehlbetrag für ein Jahr, noch kein Sparziel fürs ganze Leben."],
+      ["Zusätzliche Leistung", "Jetzt bist du dran", "100 € mehr im Monat", "Neue Monatslücke?", "Eine weitere Rente bringt monatlich hundert Euro netto. Welche Lücke bleibt dann pro Monat?"]
+    ]
+  },
+  "skonto": {
+    "chapter": "LF 13    /    LIEFERANTENKREDIT",
+    "symbol": "%",
+    "kind": "line",
+    "graph": [
+      ["Tag 10", 10],
+      ["Tag 30", 30]
+    ],
+    "scenes": [
+      ["Früher zahlen trotz Zinsen?", "Rechnung", "10.000 €", "2 % Skonto", "Eine Firma kann zwei Prozent Skonto nutzen. Soll sie dafür den Rechnungsbetrag kurzfristig vorfinanzieren?"],
+      ["Das Zahlungsziel", "Heute ist Tag 10", "Tag 30 − Tag 10", "20 Tage Kredit", "Am zehnten Tag gibt es Skonto. Ohne Abzug ist die Rechnung nach dreißig Tagen fällig. Es geht also um zwanzig Tage."],
+      ["Der Preisnachlass", "Skontobetrag", "10.000 € × 0,02", "= 200 €", "Zwei Prozent von 10.000 Euro sind 200 Euro. Das ist die mögliche Ersparnis vor den Zinsen."],
+      ["Was finanziert die Firma?", "Zahlbetrag", "10.000 € − 200 €", "= 9.800 €", "Überweisen muss die Firma nur 9.800 Euro. Für diesen Betrag braucht sie den Kredit."],
+      ["Der Zinsaufwand", "9 % pro Jahr, 360 Tage", "9.800 × 0,09 × 20 ÷ 360", "= 49 €", "Der Kredit kostet neun Prozent pro Jahr. Bei 360 Zinstagen zahlt die Firma für zwanzig Tage genau 49 Euro Zinsen."],
+      ["Was bleibt vom Skonto?", "Ohne weitere Kosten", "200 € − 49 €", "= 151 € Vorteil", "Von 200 Euro Skonto bleiben nach den Zinsen 151 Euro Vorteil. Weitere Kosten gibt es in diesem Fall nicht."],
+      ["Ein anderes Angebot", "Jetzt bist du dran", "60 € Zinsaufwand", "Neuer Vorteil?", "Eine andere Bank verlangt für die gleiche Zeit insgesamt 60 Euro Zinsen. Wie viel spart die Firma dann?"]
+    ]
+  },
+  "import": {
+    "chapter": "BW    /    IMPORT IN KARLSRUHE",
+    "symbol": "$",
+    "kind": "flow",
+    "graph": [
+      ["Rechnung", "6.000 $"],
+      ["Kurs", "1,20 $"],
+      ["Zahlung", "5.000 €"]
+    ],
+    "scenes": [
+      ["Malnehmen oder teilen?", "Import aus den USA", "6.000 US-Dollar", "Gesucht sind Euro", "Ein Betrieb aus Karlsruhe kauft eine Maschine für 6.000 Dollar. Wie viele Euro braucht er für die Überweisung?"],
+      ["Lies den Kurs", "Mengennotierung", "1 € = 1,20 $", "Dollar pro Euro", "Für einen Euro erhält der Betrieb einen Dollar und zwanzig Cent. Die Notierung sagt dir also, wie viele Dollar ein Euro kauft."],
+      ["Wie viele Euro sind nötig?", "Dollar in Euro", "6.000 $ ÷ 1,20", "= 5.000 €", "Du suchst die Anzahl der Euro. Teile die 6.000 Dollar durch eins Komma zwei. Der Betrieb braucht 5.000 Euro."],
+      ["Die Gegenprobe", "Euro in Dollar", "5.000 € × 1,20", "= 6.000 $", "Prüfe in der Gegenrichtung. Fünftausend Euro mal eins Komma zwei ergeben wieder 6.000 Dollar."],
+      ["Der Euro wird schwächer", "Neuer Kurs", "1 € = 1,00 $", "6.000 € statt 5.000 €", "Am Zahlungstag bringt ein Euro nur noch einen Dollar. Jetzt benötigt der Betrieb 6.000 Euro für dieselbe Rechnung."],
+      ["Das Kursrisiko", "Mehrbedarf", "6.000 € − 5.000 €", "= 1.000 € mehr", "Der schwächere Euro verteuert den Import um 1.000 Euro. Bankentgelte haben wir dabei weggelassen."],
+      ["Ein stärkerer Euro", "Jetzt bist du dran", "1 € = 1,25 $", "6.000 $ in Euro?", "Was wäre, wenn der Betrieb für einen Euro einen Dollar und 25 Cent erhält? Rechne wieder ohne Gebühren."]
+    ]
+  },
+  "wohnung": {
+    "chapter": "BW    /    WOHNUNG IN ULM",
+    "symbol": "€",
+    "kind": "stack",
+    "graph": [
+      ["Eigenkapital", 60000],
+      ["Darlehen", 215000]
+    ],
+    "scenes": [
+      ["Was kostet die Wohnung?", "Kaufpreis", "250.000 €", "Wie viel Kredit?", "Eine Wohnung in Ulm kostet 250.000 Euro. Das Paar hat 60.000 Euro Eigenkapital. Reicht ein Kredit über 190.000 Euro?"],
+      ["Die Nebenkosten", "Vorgabe im Beispiel", "250.000 € × 0,10", "= 25.000 €", "In diesem Fall rechnen wir pauschal mit zehn Prozent Kaufnebenkosten. Das sind 25.000 Euro."],
+      ["Der gesamte Bedarf", "Preis plus Nebenkosten", "250.000 € + 25.000 €", "= 275.000 €", "Zusammen müssen die beiden also 275.000 Euro aufbringen. Der Kaufpreis allein wäre zu wenig."],
+      ["Das eigene Geld", "Einsetzbares Eigenkapital", "275.000 € − 60.000 €", "= 215.000 €", "Ziehe jetzt die verfügbaren 60.000 Euro ab. Der benötigte Kredit beträgt 215.000 Euro."],
+      ["Die Probe", "Finanzierung zusammen", "60.000 € + 215.000 €", "= 275.000 €", "Eigenkapital und Kredit decken genau den Gesamtbedarf. Beim ersten Vorschlag hätten die gesamten Nebenkosten gefehlt."],
+      ["Und die Monatsrate?", "Zwei getrennte Fragen", "Wie viel fehlt?", "Ist die Rate tragbar?", "Der Kreditbedarf sagt noch nichts darüber, ob die monatliche Rate dauerhaft ins Haushaltsbudget passt."],
+      ["Mehr eigenes Geld", "Jetzt bist du dran", "80.000 € Eigenkapital", "Neuer Kreditbedarf?", "Das Paar kann nun 80.000 Euro einsetzen. Wie viel muss es bei unveränderten Gesamtkosten noch finanzieren?"]
+    ]
+  },
+  "wert": {
+    "chapter": "WISO BW    /    WERTSCHÖPFUNG",
+    "symbol": "+",
+    "kind": "duo",
+    "graph": [
+      ["Vorleistungen", 600],
+      ["Wertschöpfung", 900]
+    ],
+    "scenes": [
+      ["Was zählt beim Bäcker?", "Ein Tag in der Backstube", "1.500 € Produktion", "Alles selbst erzeugt?", "Eine Bäckerei produziert an einem Tag Brot im Wert von 1.500 Euro. Wie viel davon ist neu geschaffener Wert?"],
+      ["Der Produktionswert", "Alle Brote zusammen", "1.500 €", "ohne Umsatzsteuer", "Wir starten mit dem Produktionswert. Im Beispiel wird alles am selben Tag verkauft. Wir rechnen ohne Umsatzsteuer."],
+      ["Das steckt schon drin", "Mehl und Energie", "500 € + 100 €", "= 600 €", "Mehl für 500 Euro und Energie für 100 Euro stammen von anderen Betrieben. Das sind hier alle Vorleistungen."],
+      ["Doppelt zählen vermeiden", "Bruttowertschöpfung", "1.500 € − 600 €", "= 900 €", "Ziehe die Vorleistungen ab. Die Bäckerei schafft selbst 900 Euro an neuem Wert."],
+      ["Was ist mit den Löhnen?", "Arbeit im eigenen Betrieb", "Löhne sind keine", "Vorleistungen", "Löhne für die eigenen Beschäftigten ziehst du hier nicht ab. Sie sind keine zugekauften Vorleistungen."],
+      ["Zwei verschiedene Größen", "Wertschöpfung", "900 €", "nicht gleich Gewinn", "Die Wertschöpfung ist also kein Gewinn. Aus ihr werden unter anderem die Beschäftigten bezahlt."],
+      ["Höhere Energiekosten", "Jetzt bist du dran", "150 € für Energie", "Was bleibt?", "Die Energiekosten steigen auf 150 Euro. Wie hoch ist jetzt die Bruttowertschöpfung bei gleichem Produktionswert?"]
+    ]
+  }
+}

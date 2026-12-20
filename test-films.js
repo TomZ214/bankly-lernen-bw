@@ -1,0 +1,214 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const films = JSON.parse(fs.readFileSync('src/films.json'))
+const solutions = {
+  zins: (4800 * 0.03) / 2,
+  rate: Math.round(((59600 * 0.04) / 12) * 100) / 100,
+  gehalt: 1500 - 300 - 35,
+  konto: 5 + 36 / 12,
+  liquiditaet: 4200 - 3200 - 600,
+  haushalt: 2400 - 1650 - 200,
+  markt: (120 - 20) / (2 + 2),
+  bilanz: 500 - 180,
+  kupon: 3000 * 0.04,
+  kaufkraft: 250 / 1.25,
+  beitrag: 100 * (8 - 3) - 450,
+  rente: 1900 - 1350 - 150 - 100,
+  skonto: 10000 * 0.02 - 60,
+  import: 6000 / 1.25,
+  wohnung: 250000 + 25000 - 80000,
+  wert: 1500 - 500 - 150,
+}
+const lessonIds = new Set()
+const fields = new Map()
+for (const file of ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis']) {
+  for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + file + '.json'))) {
+    fields.set(lf, (fields.get(lf) || 0) + lessons.length)
+  }
+}
+for (const [lf, n] of fields) {
+  assert(
+    Object.values(films).some((f) => f.lf === lf),
+    'Missing video for ' + lf,
+  )
+  for (let i = 0; i < n; i++) lessonIds.add(lf + '-' + i)
+}
+const all = Object.entries(films)
+const covered = new Set()
+for (const [key, f] of all) {
+  assert.equal(f.answer, solutions[key], key + ' task')
+  for (const id of f.lessons) {
+    assert(lessonIds.has(id), 'Missing lesson ' + id)
+    covered.add(id)
+  }
+  for (const ext of ['jpg', 'mp4', 'vtt']) assert(fs.statSync('public/filme/' + key + '.' + ext).size > 500)
+}
+console.log(
+  all.length +
+    ' Filme in ' +
+    fields.size +
+    ' Bereichen, ' +
+    covered.size +
+    '/' +
+    lessonIds.size +
+    ' Lektionen verknüpft',
+)
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+try {
+  const page = await browser.newPage({
+    viewport: { width: 375, height: 740 },
+    colorScheme: 'dark',
+    reducedMotion: 'reduce',
+  })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.setDefaultTimeout(9000)
+  const loc = (s) => page.locator(s)
+  const text = async (name) => page.getByText(name, { exact: true }).filter({ visible: true }).first().click()
+  const play = (key) => loc('[data-film="' + key + '"]').click()
+  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))
+  const fit = async () =>
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page overflow')
+  const input = loc('.film input')
+  const feedback = loc('#film-feedback')
+  async function check(value, expect) {
+    await input.fill(value)
+    await text('Antwort prüfen')
+    await feedback.waitFor()
+    assert.match(await feedback.textContent(), expect, value)
+    assert(
+      await feedback.evaluate(
+        (e) =>
+          document.activeElement === e &&
+          e.getBoundingClientRect().top < innerHeight &&
+          e.getBoundingClientRect().bottom > 0,
+      ),
+    )
+  }
+  const snap = async (name, selector) => {
+    if (process.env.FILM_SHOTS)
+      await loc(selector).screenshot({ path: process.env.FILM_SHOTS + '/' + name + '.png' })
+  }
+  await page.goto(url)
+  await text('Üben')
+  await loc('.videos').scrollIntoViewIfNeeded()
+  await loc('.poster img')
+    .first()
+    .evaluate((img) => img.decode())
+  await snap('film-list', '.videos')
+  const filter = loc('.film-filters select')
+  await filter.selectOption('bw')
+  assert.equal(await loc('.film-grid button').count(), all.filter(([, f]) => typeof f.lf === 'string').length)
+  await filter.selectOption('2')
+  await loc('.film-filters input').fill('Tilgung')
+  await play('rate')
+  for (const [amount, expect] of [
+    ['abc', /Eurobetrag/],
+    ['200', /ersten Monat/],
+    ['401,33 €', /Tilgung im zweiten/],
+    ['2.384', /Jahreszins/],
+    ['198,66', /zu niedrig/],
+    ['198,6666', /Runde auf Cent/],
+    ['198.667', /Runde auf Cent/],
+  ]) {
+    await check(amount, expect)
+    if (amount === '200') await snap('film-wrong', '.film form')
+  }
+  await text('Lösung anzeigen · ohne XP')
+  assert.match(await feedback.textContent(), /198,67.*Ohne XP/)
+  await text('Noch einmal üben')
+  await check('198.67 €', /Richtig!.*Ohne XP/)
+  await text('Fertig')
+  assert.equal(await loc('.film-filters input').inputValue(), 'Tilgung')
+  assert.equal((await state()).clips.rate, undefined)
+  await text('Filter zurücksetzen')
+  await loc('.video-more').click()
+  assert.equal(await loc('.film-grid button').count(), all.length)
+  for (const [i, [key, f]] of all.entries()) {
+    await page.setViewportSize({ width: [320, 375, 390, 810, 1300][i % 5], height: 810 })
+    await page.emulateMedia({ colorScheme: i % 2 ? 'light' : 'dark' })
+    await fit()
+    await play(key)
+    await page.waitForFunction(() => document.querySelector('video')?.textTracks[0]?.cues?.length >= 7)
+    const seconds = await loc('video').evaluate(async (v) => {
+      v.muted = true
+      await v.play()
+      v.currentTime = v.duration / 2
+      return v.duration
+    })
+    const [m, s] = f.duration.split(':').map(Number)
+    assert(Math.abs(seconds - m * 60 - s) < 0.65, key + ' duration')
+    await page.waitForFunction(() => {
+      const v = document.querySelector('video')
+      return !v.seeking && v.readyState >= 2 && v.currentTime > v.duration / 2 + 0.03
+    })
+    await loc('video').evaluate((v) => v.pause())
+    if (key === 'import') await snap('film-import', '.film')
+    await fit()
+    const amount =
+      key === 'wohnung'
+        ? '195 000,00 Euro'
+        : f.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €'
+    await check(amount, /Richtig!.*\+10 XP/)
+    if (key === 'rate') await snap('film-right', '.film form')
+    assert((await feedback.textContent()).includes(f.why))
+    await fit()
+    await text('Fertig')
+    assert.equal((await state()).clips[key], true)
+  }
+  await filter.selectOption('open')
+  await page.getByText('Alle Videoaufgaben gelöst!').waitFor()
+  const data = await state()
+  assert.equal(Object.keys(data.clips).length, all.length)
+  assert.equal(
+    Object.values(data.days).reduce((sum, n) => sum + n, 0),
+    all.length * 10,
+  )
+  await loc('.profile').first().click()
+  await loc('input[type=file]').setInputFiles({
+    name: 'videos.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ version: 2, profile: data })),
+  })
+  await text('Lernstand übernehmen')
+  await page.getByText('Lernstand übernommen.').waitFor()
+  assert.deepEqual((await state()).clips, data.clips)
+  await text('Lernfelder')
+  await text('Privatkonten & Zahlungsverkehr')
+  await loc('.drawer .line').filter({ hasText: 'Bedarf & Kontomodelle' }).click()
+  await text('Video · Was kostet das Konto wirklich?')
+  await loc('.film video').waitFor()
+  await loc('button[aria-label="Video schließen"]').click()
+  await loc('dialog').getByText('Bedarf & Kontomodelle').waitFor()
+  await page.keyboard.press('Escape')
+  await page.setViewportSize({ width: 320, height: 780 })
+  await text('Schule')
+  const school = page.getByLabel('Schulthema suchen')
+  for (const topic of ['Bedarf & Kontomodelle', 'Import aus den USA']) {
+    await school.fill(topic)
+    await page.getByLabel(topic, { exact: true }).check()
+  }
+  await text('Lernen')
+  await loc('.videos').waitFor()
+  assert.deepEqual(
+    (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
+    ['import', 'konto'],
+  )
+  await play('import')
+  await loc('.film video').waitFor()
+  await fit()
+  await loc('button[aria-label="Video schließen"]').click()
+  await loc('[data-film="import"]').waitFor()
+  assert.deepEqual(errors, [])
+  console.log(
+    'Alle Clips, Untertitel, Transferaufgaben, Fehlerhinweise, XP, Wiederholung, Lernfeld und Sicherung OK',
+  )
+} finally {
+  await browser.close()
+}

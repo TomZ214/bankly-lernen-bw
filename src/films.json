@@ -1,0 +1,265 @@
+{
+  "zins": {
+    "title": "Zinsen für 90 Tage",
+    "duration": "0:43",
+    "topic": "Anlage",
+    "lf": 4,
+    "lessons": [
+      "4-2",
+      "4-5",
+      "4-8",
+      "4-9"
+    ],
+    "question": "Wie viele Euro Zinsen bringen 4.800 € bei 3 % pro Jahr in 180 Tagen? Rechne vor Steuern mit 360 Tagen.",
+    "answer": 72,
+    "hint": "180 Tage sind genau die Hälfte des Modelljahres. Wie hoch sind die Zinsen für ein ganzes Jahr?",
+    "why": "4.800 € × 0,03 × 180 / 360 = 72 €. Die Laufzeit hat sich verdoppelt, also verdoppeln sich auch die Zinsen.",
+    "transcript": "Bei 3 % pro Jahr bringen 4.800 € in einem Jahr 144 € Zinsen. Hier hat ein Zinsjahr 360 Tage. 90 von 360 Tagen entsprechen einem Viertel. Darum fallen nur 144 € × 0,25 = 36 € vor Steuern an."
+  },
+  "rate": {
+    "title": "Was tilgt die Rate?",
+    "duration": "0:40",
+    "topic": "Finanzierung",
+    "lf": 9,
+    "lessons": [
+      "5-8",
+      "9-3",
+      "9-5",
+      "9-7"
+    ],
+    "question": "Wie hoch ist der Zinsanteil im zweiten Monat bei 59.600 € Restschuld und 4 % Sollzins pro Jahr? Runde auf Cent.",
+    "answer": 198.67,
+    "hint": "Rechne mit der Restschuld zu Beginn des zweiten Monats. Teile den Jahreszins durch zwölf.",
+    "why": "59.600 € × 0,04 / 12 = 198,67 €. Bei unveränderter Rate steigt der Tilgungsanteil auf 401,33 €.",
+    "transcript": "Bei 60.000 € Restschuld und jährlich 4 % Sollzins beträgt der Zinsanteil der ersten Monatsrate 60.000 € × 0,04 / 12 = 200 €. Von 600 € bleiben 400 € für die Tilgung. Die neue Restschuld beträgt 59.600 €."
+  },
+  "gehalt": {
+    "title": "Vom Brutto zum Netto",
+    "duration": "0:50",
+    "topic": "Abrechnung",
+    "lf": 1,
+    "lessons": [
+      "1-4",
+      "W-0",
+      "A-2"
+    ],
+    "question": "Leas Abrechnung weist 1.500 € brutto, 300 € Arbeitnehmeranteil zur Sozialversicherung und 35 € Steuern aus. Sonst gibt es keine Posten. Was wird überwiesen?",
+    "answer": 1165,
+    "hint": "Addiere Leas Abzüge und ziehe die Summe vom Brutto ab.",
+    "why": "300 € + 35 € = 335 € Abzüge. Die Auszahlung beträgt 1.500 € − 335 € = 1.165 €.",
+    "transcript": "Von 1.400 € brutto gehen 280 € eigener Sozialversicherungsanteil und 30 € Steuern ab. Ohne weitere Posten bleiben 1.090 € netto. Der Arbeitgeberanteil gehört nicht zu Leas Abzügen."
+  },
+  "konto": {
+    "title": "Was kostet das Konto wirklich?",
+    "duration": "0:48",
+    "topic": "Kontomodelle",
+    "lf": 2,
+    "lessons": [
+      "2-0",
+      "A-2"
+    ],
+    "question": "Das Konto kostet 5 € im Monat und die Karte 36 € im Jahr. Wie hoch sind die durchschnittlichen Gesamtkosten pro Monat, wenn sonst nichts anfällt?",
+    "answer": 8,
+    "hint": "Rechne erst den Jahrespreis der Karte in Monatskosten um.",
+    "why": "36 € ÷ 12 = 3 € pro Monat für die Karte. Zusammen mit 5 € Grundpreis sind das 8 € im Monat oder 96 € im Jahr.",
+    "transcript": "Konto A kostet monatlich 6 € plus jährlich 24 € für die Karte. Das entspricht 8 € im Monat. Konto B kostet mit Karte nur 7 €. Bei gleicher Nutzung spart B somit 12 € pro Jahr."
+  },
+  "liquiditaet": {
+    "title": "Reicht das Geld am Freitag?",
+    "duration": "0:49",
+    "topic": "Liquiditätsplan",
+    "lf": 3,
+    "lessons": [
+      "3-8",
+      "13-4",
+      "A-3"
+    ],
+    "question": "Am Montag liegen 3.200 € auf dem Konto. Vor der Zahlung am Freitag gehen nur 600 € ein. Wie viele Euro fehlen am Freitag für die Rechnung über 4.200 €? Es gibt keine weiteren Buchungen.",
+    "answer": 400,
+    "hint": "Ermittle zuerst den Kontostand direkt vor der Zahlung. Spätere Eingänge zählen noch nicht.",
+    "why": "3.200 € + 600 € = 3.800 € verfügbar. Die Lücke beträgt 4.200 € − 3.800 € = 400 €.",
+    "transcript": "Bei 3.200 € Anfangsbestand und 1.800 € rechtzeitigem Eingang bleiben nach 4.200 € Auszahlung noch 800 €. Kommt der Eingang zu spät, fehlen zum Zahlungstermin 1.000 €."
+  },
+  "haushalt": {
+    "title": "Passt die Rate ins Budget?",
+    "duration": "0:55",
+    "topic": "Haushaltsrechnung",
+    "lf": 5,
+    "lessons": [
+      "5-1",
+      "5-5",
+      "9-0",
+      "B-1"
+    ],
+    "question": "Bei 2.400 € sicherem Monatsnetto, 1.650 € monatlichen Ausgaben und einer monatlichen Reserve von 200 € bleibt welcher Betrag für die Rate?",
+    "answer": 550,
+    "hint": "Ziehe sowohl die laufenden Ausgaben als auch die Reserve vom Nettoeinkommen ab.",
+    "why": "2.400 € − 1.650 € = 750 € Überschuss. Abzüglich 200 € Reserve bleiben 550 € für die Rate.",
+    "transcript": "Bei 2.300 € netto und 1.650 € Ausgaben bleiben 650 €. Wer 200 € als Puffer einplant, kann in dieser Rechnung 450 € für die Rate einsetzen. Eine vollständige Bonitätsprüfung geht darüber hinaus."
+  },
+  "markt": {
+    "title": "Angebot trifft Nachfrage",
+    "duration": "0:54",
+    "topic": "Marktgleichgewicht",
+    "lf": 6,
+    "lessons": [
+      "6-1",
+      "6-4",
+      "6-6",
+      "W-1"
+    ],
+    "question": "Die Nachfrage beträgt 120 − 2p, das Angebot 20 + 2p. Beide Mengen sind in Kisten angegeben. Wie hoch ist der Gleichgewichtspreis p in Euro je Kiste?",
+    "answer": 25,
+    "hint": "Setze die Mengen gleich und bringe alle Terme mit p auf eine Seite. Gesucht ist der Preis, nicht die Menge.",
+    "why": "120 − 2p = 20 + 2p. Also 100 = 4p und p = 25 €. Zur Probe ergeben sich auf beiden Seiten 70 Kisten.",
+    "transcript": "Im Marktgleichgewicht stimmen die Mengen überein. Aus 100 − 2p = 20 + 2p folgt 80 = 4p. Bei 20 € je Kiste werden 60 Kisten angeboten und nachgefragt."
+  },
+  "bilanz": {
+    "title": "Eine Einzahlung, zwei Seiten",
+    "duration": "0:49",
+    "topic": "Bankbilanz",
+    "lf": 7,
+    "lessons": [
+      "7-0",
+      "7-1",
+      "7-4"
+    ],
+    "question": "Ein Kunde zahlt 500 € bar auf sein bisher ausgeglichenes Girokonto ein und hebt später 180 € ab. Keine weiteren Buchungen. Um wie viel ist die Bilanzsumme der Bank am Ende gestiegen?",
+    "answer": 320,
+    "hint": "Kasse und Verbindlichkeiten verändern sich parallel. Für die Bilanzsumme genügt eine der beiden Seiten.",
+    "why": "500 € − 180 € = 320 €. Die Kasse und die Verbindlichkeiten gegenüber dem Kunden sind um je 320 € gestiegen. Die Bilanzsumme wächst um 320 €.",
+    "transcript": "Bei 500 € Bareinzahlung auf ein ausgeglichenes Girokonto steigen Kasse und Kundeneinlagen um jeweils 500 €. Die Bilanzsumme steigt nur um 500 €. Die Einzahlung selbst bringt keinen Ertrag."
+  },
+  "kupon": {
+    "title": "Kupon oder Kurswert?",
+    "duration": "0:56",
+    "topic": "Anleihen",
+    "lf": 8,
+    "lessons": [
+      "8-0",
+      "B-0"
+    ],
+    "question": "Eine festverzinsliche Anleihe hat 3.000 € Nennwert, einen Kurs von 96 % und einen Kupon von 4 % jährlich. Wie hoch ist die Zinszahlung für ein volles Jahr vor Steuern?",
+    "answer": 120,
+    "hint": "Der Kuponsatz bezieht sich auf den Nennwert. Der Kurs ist für diese Frage überflüssig.",
+    "why": "3.000 € × 0,04 = 120 €. Der reine Kurswert von 2.880 € ist für den Kupon keine Rechengröße.",
+    "transcript": "Bei 2.000 € Nennwert und 96 % Kurs beträgt der Kurswert 1.920 €. Für den festen Kupon von 3 % zählt der Nennwert. Pro vollem Jahr sind es 60 € vor Steuern."
+  },
+  "kaufkraft": {
+    "title": "Wie viel ist Geld noch wert?",
+    "duration": "0:54",
+    "topic": "Kaufkraft",
+    "lf": 10,
+    "lessons": [
+      "10-2",
+      "10-4",
+      "W-2"
+    ],
+    "question": "Seit dem Basisjahr ist das Preisniveau um 25 % gestiegen. Welchem Geldbetrag im Basisjahr entsprechen 250 € von heute in ihrer Kaufkraft?",
+    "answer": 200,
+    "hint": "Bestimme den Preisfaktor aus 100 % + 25 %. Teile das heutige Budget durch diesen Faktor.",
+    "why": "250 € ÷ 1,25 = 200 €. Als Probe kosten die Waren aus dem Basisjahr für 200 € heute 200 € × 1,25 = 250 €.",
+    "transcript": "Steigt der Preis eines Warenkorbs von 100 € auf 125 €, reichen 100 € noch für 80 % des Korbs. Die Preise sind um 25 % gestiegen, die Kaufkraft eines festen Geldbetrags sank um 20 %."
+  },
+  "beitrag": {
+    "title": "Was bleibt vom Entgelt?",
+    "duration": "0:54",
+    "topic": "Deckungsbeitrag",
+    "lf": 11,
+    "lessons": [
+      "11-0",
+      "11-2",
+      "11-3",
+      "11-5",
+      "W-1"
+    ],
+    "question": "Eine Filiale bearbeitet 100 Aufträge. Pro Auftrag erhält sie 8 € und trägt 3 € variable Kosten. Für den Monat fallen zusätzlich 450 € Fixkosten an. Wie hoch ist das Monatsergebnis?",
+    "answer": 50,
+    "hint": "Berechne zuerst den Beitrag pro Auftrag. Ziehe die monatlichen Fixkosten nur einmal ab.",
+    "why": "(8 € − 3 €) × 100 = 500 € Deckungsbeitrag. Nach 450 € Fixkosten bleiben 50 € Gewinn.",
+    "transcript": "Ein Auftrag bringt 8 € − 3 € = 5 € Deckungsbeitrag. Bei 120 Aufträgen sind das 600 €. Nach Abzug von 450 € Fixkosten bleiben 150 € Ergebnis. Die Gewinnschwelle liegt bei 90 Aufträgen."
+  },
+  "rente": {
+    "title": "Die monatliche Rentenlücke",
+    "duration": "0:56",
+    "topic": "Altersvorsorge",
+    "lf": 12,
+    "lessons": [
+      "12-0",
+      "12-1",
+      "12-6",
+      "B-0"
+    ],
+    "question": "Der Bedarf liegt bei 1.900 € im Monat. Die gesetzliche Rente beträgt 1.350 €, die Betriebsrente 150 € und eine weitere Rente 100 € monatlich. Alle Werte sind netto in heutiger Kaufkraft. Wie hoch ist die monatliche Lücke?",
+    "answer": 300,
+    "hint": "Addiere alle drei Monatsrenten. Vergleiche diese Summe mit dem monatlichen Bedarf.",
+    "why": "1.350 € + 150 € + 100 € = 1.600 € Renten. Die Versorgungslücke beträgt 1.900 € − 1.600 € = 300 € pro Monat.",
+    "transcript": "Rechne mit vergleichbaren Werten. Bei 1.900 € Nettobedarf und Renten von zusammen 1.500 € netto fehlen 400 € im Monat. Das entspricht 4.800 € im Jahr."
+  },
+  "skonto": {
+    "title": "Lohnt sich der Skontoabzug?",
+    "duration": "0:56",
+    "topic": "Lieferantenkredit",
+    "lf": 13,
+    "lessons": [
+      "13-0",
+      "13-4",
+      "B-3"
+    ],
+    "question": "Eine Firma kann von 10.000 € Rechnungsbetrag 2 % Skonto abziehen. Für die frühere Zahlung fallen insgesamt 60 € Kreditzinsen an. Wie hoch ist der Vorteil in Euro ohne weitere Kosten?",
+    "answer": 140,
+    "hint": "Berechne die Ersparnis aus dem Rechnungsbetrag. Die 60 € sind bereits der gesamte Zinsaufwand.",
+    "why": "10.000 € × 0,02 = 200 € Skonto. Die Finanzierung kostet 60 €, also bleiben 140 € Vorteil.",
+    "transcript": "Bei 2 % Skonto spart die Firma 200 €. Sie finanziert nur 9.800 € für die 20 Tage bis zum regulären Zahlungsziel. Bei 9 % und 360 Zinstagen fallen 49 € an. Der Vorteil beträgt 151 €."
+  },
+  "import": {
+    "title": "Dollarrechnung in Karlsruhe",
+    "duration": "0:53",
+    "topic": "Devisenkurs",
+    "lf": "A",
+    "lessons": [
+      "A-0",
+      "3-3",
+      "3-7",
+      "3-9",
+      "10-2",
+      "2-10"
+    ],
+    "question": "Ein Karlsruher Betrieb bezahlt 6.000 US-Dollar. Der Abrechnungskurs beträgt 1 € = 1,25 US-Dollar. Wie viele Euro benötigt die Firma ohne Gebühren?",
+    "answer": 4800,
+    "hint": "Für jeden Euro gibt es 1,25 Dollar. Teile den Dollarbetrag durch die Dollar je Euro.",
+    "why": "6.000 ÷ 1,25 = 4.800 €. Gegenprobe mit 4.800 € × 1,25 Dollar je Euro = 6.000 Dollar.",
+    "transcript": "Beim Import ist der Eurobetrag gesucht. Bei 1 € = 1,20 US-Dollar werden 6.000 Dollar durch 1,20 geteilt. Das ergibt 5.000 €. Sinkt der Kurs auf einen Dollar pro Euro, kostet die Rechnung 1.000 € mehr."
+  },
+  "wohnung": {
+    "title": "Wohnungskauf in Ulm",
+    "duration": "0:58",
+    "topic": "Kapitalbedarf",
+    "lf": "B",
+    "lessons": [
+      "B-1",
+      "9-0",
+      "9-3"
+    ],
+    "question": "Eine Wohnung kostet 250.000 €. Die vorgegebenen Nebenkosten betragen 10 % des Kaufpreises. 80.000 € Eigenkapital sind einsetzbar. Wie hoch ist der verbleibende Kreditbedarf?",
+    "answer": 195000,
+    "hint": "Addiere die Nebenkosten zum Kaufpreis, bevor du das Eigenkapital abziehst.",
+    "why": "250.000 € × 1,10 = 275.000 € Gesamtkosten. Davon 80.000 € Eigenkapital abziehen ergibt 195.000 € Kreditbedarf.",
+    "transcript": "Kaufpreis und Nebenkosten ergeben 275.000 €. Mit 60.000 € Eigenkapital braucht das Paar 215.000 € Fremdkapital. Ob die Rate bezahlbar ist, zeigt erst die Haushaltsrechnung."
+  },
+  "wert": {
+    "title": "Was zählt zur Wertschöpfung?",
+    "duration": "0:52",
+    "topic": "Bruttowertschöpfung",
+    "lf": "W",
+    "lessons": [
+      "W-1",
+      "10-6"
+    ],
+    "question": "Eine Bäckerei produziert für 1.500 €. Sie verbraucht für diese Produktion Mehl für 500 € und Energie für 150 €. Löhne für eigene Beschäftigte betragen 400 €. Keine weiteren Vorleistungen. Wie hoch ist die Bruttowertschöpfung?",
+    "answer": 850,
+    "hint": "Ziehe die eingesetzten Vorleistungen ab. Die eigenen Löhne gehören nicht dazu.",
+    "why": "500 € + 150 € = 650 € Vorleistungen. Bruttowertschöpfung = 1.500 € − 650 € = 850 €. Die Löhne mindern den Gewinn, nicht die Bruttowertschöpfung.",
+    "transcript": "Vom Produktionswert von 1.500 € gehen 500 € für Mehl und 100 € für Energie ab. Die Bäckerei schafft 900 € neuen Wert. Löhne für eigene Beschäftigte sind keine Vorleistungen."
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { Download, Upload } from 'lucide-react'
 import { day, defaults, lessons, paths, questions, sum } from './model'
+import films from './films.json'
 import { Dialog } from './session'
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0
@@ -39,7 +40,7 @@ export function decode(raw) {
         (id === null || (typeof id === 'string' && /^\d{4}-(0[1-9]|1[0-2])-[0-8]$/.test(id))),
     ) ||
     !record(p.cases, (k, v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(k) && v === true) ||
-    !record(p.clips, (k, v) => ['zins', 'rate'].includes(k) && v === true) ||
+    !record(p.clips, (k, v) => Object.hasOwn(films, k) && v === true) ||
     !record(
       p.arcade,
       (k, v) => /^(check|order)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,

@@ -4,14 +4,27 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { chromium } from 'playwright-core'
 
-function draw({ t, marks, name }) {
+function draw({ t, marks, name, chapter }) {
   const c = document.querySelector('canvas'),
     g = c.getContext('2d', { alpha: false })
   const phase = marks.findLastIndex((mark) => mark <= t),
     time = t - marks[phase]
   const z = name === 'zins',
     PI = Math.PI,
-    accent = z ? '#5BF2CC' : '#bba2ff',
+    accent = chapter
+      ? {
+          ticket: '#ffe092',
+          compare: '#6ee4ff',
+          stack: '#8bf6c9',
+          market: '#82eff7',
+          flow: '#c2afff',
+          duo: '#8bd7ff',
+          ring: '#63f2cf',
+          line: '#ffca85',
+        }[chapter.kind]
+      : z
+        ? '#5BF2CC'
+        : '#bba2ff',
     amber = '#ffcb54',
     dim = '#abc1db'
   const ease = (a) => 1 - (1 - Math.max(0, Math.min(1, a))) ** 3
@@ -46,108 +59,397 @@ function draw({ t, marks, name }) {
     g.restore()
   }
   const bg = g.createRadialGradient(195, 230, 30, 320, 250, 1040)
-  bg.addColorStop(0, z ? '#143d4d' : '#2e2c58')
+  bg.addColorStop(
+    0,
+    chapter
+      ? {
+          ticket: '#22415c',
+          compare: '#153f57',
+          stack: '#114846',
+          market: '#283864',
+          flow: '#342c60',
+          duo: '#1e4270',
+          ring: '#0e4450',
+          line: '#412d51',
+        }[chapter.kind]
+      : z
+        ? '#143d4d'
+        : '#2e2c58',
+  )
   bg.addColorStop(1, '#0e1a31')
   rect(0, 0, 1200, 900, 0, bg)
   for (let i = 20; i < 1200; i += 40) for (let j = 20; j < 900; j += 40) rect(i, j, 3, 3, 2, '#ceddff15')
   rect(61, 56, 52, 52, 15, accent)
-  text(z ? '%' : '€', 87, 85, 36, '#102842')
-  text(z ? 'GAP 1    /    ZINSRECHNUNG' : 'GAP 2    /    BAUFINANZIERUNG', 132, 85, 27, accent, 'left')
+  text(chapter ? chapter.symbol : z ? '%' : '€', 87, 85, 36, '#102842')
+  text(
+    chapter ? chapter.chapter : z ? 'GAP 1    /    ZINSRECHNUNG' : 'GAP 2    /    BAUFINANZIERUNG',
+    132,
+    85,
+    27,
+    accent,
+    'left',
+  )
   text('Bankly', 1138, 84, 38, '#fff', 'right', 1000)
-  const title = (
-    z
-      ? [
-          '90 Tage, 144 € Zinsen?',
-          'Der Zinssatz gilt pro Jahr',
-          'Zuerst die Jahreszinsen',
-          'Wie lang liegt das Geld an?',
-          'Ein Viertel des Jahres',
-          'Nur ein Viertel der Zinsen',
-          'Und bei 180 Tagen?',
-        ]
-      : [
-          '600 € weniger Schulden?',
-          'Der Kredit im ersten Monat',
-          'Vom Jahr zum Monat',
-          'Der Zinsanteil',
-          'Die Tilgung',
-          'Die neue Restschuld',
-          'Was passiert im Monat 2?',
-        ]
-  )[phase]
-  animate(0, () => text(title, 60, 195, 66, '#fff', 'left'))
-  // Headline starts at the same left edge as the chapter label.
-  function copy(i, arr) {
-    const [label, formula, result, delay] = arr[i]
-    animate(0.26, () => text(label, 565, 350, 34, dim, 'left', 750))
-    animate(0.72, () => text(formula, 565, 432, 47, '#ffffff', 'left'))
-    animate(delay, () => {
-      rect(565, 497, 565, 118, 26, '#ffffff12')
-      text(result, 598, 560, result.length > 15 ? 43 : 56, accent, 'left', 970)
-    })
+  function fit(str, x, y, size, color = '#fff', align = 'center', max = 440, weight = 900) {
+    g.font = weight + ' ' + size + 'px Nunito'
+    const width = g.measureText(str).width
+    text(str, x, y, Math.min(size, (size * max) / Math.max(1, width)), color, align, weight)
   }
-  if (z) {
-    const frac = [0.25, 1, 1, 0.25, 0.25, 0.25, 0.5]
-    const from = frac[phase - 1] ?? 0,
-      to = frac[phase],
-      part = from + (to - from) * reveal(0.22, 1.35)
-    const x = 281,
-      y = 475
-    for (let j = 0; j < 60; j++) arc(x, y, 202, j % 5 === 0 ? 16 : 6, '#a4ffe055', j / 60, j / 60 + 0.0016)
-    for (let j = 0; j < 4; j++) {
-      let start = j / 4 + 0.006,
-        stop = (j + 1) / 4 - 0.006
-      arc(x, y, 156, 56, '#446078', start, stop)
-      arc(x, y, 156, 56, j === 0 ? amber : accent, start, Math.min(stop, part))
+  const euro = (n) => new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }).format(n) + ' €'
+  function chapterDiagram() {
+    const { graph, kind } = chapter
+    const navy = '#102842',
+      soft = '#ffffff16',
+      pen = '#7696bb'
+    const left = 64,
+      mid = 280
+    const [heading, label, formula, outcome] = chapter.scenes[phase]
+    animate(0, () => fit(heading, 60, 195, 66, '#fff', 'left', 1080))
+    animate(0.26, () => fit(label, 565, 348, 34, dim, 'left', 560, 760))
+    animate(0.7, () => fit(formula, 565, 432, 47, '#ffffff', 'left', 566))
+    const wait = Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43)
+    animate(wait, () => {
+      rect(565, 497, 565, 118, 26, '#ffffff12')
+      fit(outcome, 594, 560, 54, accent, 'left', 507, 970)
+    })
+    function meter(y, n, max, title, value, color, part) {
+      fit(title, left, y, 33, dim, 'left', 260, 780)
+      fit(value, 496, y, 34, color, 'right', 165)
+      rect(left, y + 29, 432, 36, 14, soft)
+      if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
-    text(Math.round(part * 360), x, y - 13, 88)
-    text('Zinstage', x, y + 53, 32, dim)
-    copy(phase, [
-      ['Anlagebetrag', '4.800 €', '144 € Zinsen?', 2.9],
-      ['Zinssatz', '3 % pro Jahr', '360 Zinstage', 2.8],
-      ['Jahreszinsen', '4.800 € × 0,03', '= 144 €', 4.2],
-      ['Anlagedauer', '90 von 360 Tagen', 'Welcher Anteil?', 2.6],
-      ['Zeitanteil', '90 ÷ 360', '= 0,25', 2.5],
-      ['Zinsen vor Steuern', '144 € × 0,25', '= 36 €', 3.3],
-      ['Jetzt bist du dran', '144 € × 180 ÷ 360', '= ? €', 1.8],
-    ])
-  } else {
-    const ratio = (phase < 3 ? 0 : phase === 3 ? reveal(0.2, 1.05) : 1) / 3
-    const x = 80,
-      y = 370,
-      k = 400
-    text('Monatsrate', x + 200, y - 42, 33, dim)
-    const w = Math.min(1, ease(t / 1.15))
-    g.save()
-    g.beginPath()
-    g.roundRect(x, y, k * w, 140, 24)
-    g.clip()
-    rect(x, y, 400, 140, 0, phase < 4 ? '#6075ac' : accent)
-    rect(x, y, ratio * k, 140, 0, amber)
-    if (phase < 3) text('600 €', 280, 444, 62)
-    else {
-      text('200 €', x + 66, 444, 35, '#192943')
-      text(phase < 4 ? '?' : '400 €', x + 267, 444, 47, phase < 4 ? '#fff' : '#192943')
+    const intro = ease(t / 1.05)
+    if (phase === 6 && kind !== 'market') {
+      const a = reveal(0, 1.3)
+      arc(mid, 465, 157, 25, soft)
+      arc(mid, 465, 157, 25, accent, 0, a * 0.75)
+      arc(mid, 465, 157, 25, amber, 0.765, 0.765 + a * 0.225)
+      animate(0.1, () => text('?', mid, 447, 159, '#fff'))
+      animate(0.5, () => text('Dein Fall', mid, 551, 31, dim))
+    } else if (kind === 'ticket') {
+      const cash = name === 'liquiditaet'
+      const start = cash ? [0, 2, 3, 3] : [0, 2, 4, 4]
+      const rows =
+        cash && phase >= 4
+          ? [
+              ['Anfang', 3200],
+              ['Eingang', 0],
+              ['Zahlung', -4200],
+              ['Fehlbetrag', 1000],
+            ]
+          : graph
+      rect(62, 278, 438, 392, 25, '#ffffff0f')
+      rect(62, 278, 438, 65, 21, accent)
+      text(cash ? 'Firmenkonto' : 'Abrechnung', mid, 313, 32, navy)
+      for (let i = 0; i < 4; i++) {
+        const [title, n] = rows[i],
+          hidden = phase < start[i] || (cash && phase === 4 && i === 3)
+        const y = 390 + i * 71
+        if (i === 3) for (let j = 87; j < 472; j += 21) rect(j, y - 38, 10, 3, 1, pen)
+        fit(title, 86, y, 31, i === 3 ? accent : dim, 'left', 208)
+        const delay = phase === start[i] || (cash && phase === 4) ? (i === 3 ? wait : 0.35) : 0
+        const c = i === 3 ? accent : n < 0 ? amber : '#fff'
+        if (hidden) text('?', 474, y, 33, dim, 'right')
+        else
+          animate(delay, () =>
+            fit((n > 0 && i !== 0 && i !== 3 ? '+' : '') + euro(n), 474, y, 35, c, 'right', 173),
+          )
+      }
+    } else if (kind === 'compare') {
+      const a = phase < 3 ? 6 : 8
+      const step = phase === 3 ? reveal(0.3, 1.25) : 1
+      const annual = phase === 5
+      const mul = annual ? 12 : 1
+      text(annual ? 'Kosten im Jahr' : 'Kosten je Monat', mid, 320, 36)
+      meter(406, 6, 8, 'Konto A', euro(a * mul), accent, intro)
+      if (phase >= 3) rect(left + 324, 435, 108 * step, 36, 14, amber)
+      meter(535, 7, 8, 'Konto B', euro(7 * mul), accent, intro)
+      text(
+        phase < 3 ? 'Karte fehlt bei A' : annual ? 'Karte A    + 24 €' : 'Karte A    + 2 €',
+        mid,
+        655,
+        32,
+        amber,
+      )
+    } else if (kind === 'stack') {
+      const total = graph.reduce((sum, [, n]) => sum + n, 0)
+      let x = left
+      const colors = graph.length === 2 ? [amber, accent] : ['#7b95bc', amber, accent]
+      text(
+        name === 'rente'
+          ? 'Bedarf'
+          : name === 'wohnung'
+            ? 'Gesamtkosten'
+            : name === 'beitrag'
+              ? 'Entgelt pro Stück'
+              : 'Einkommen',
+        mid,
+        307,
+        32,
+        dim,
+      )
+      text(name === 'wohnung' && phase < 2 ? '?' : euro(total), mid, 367, 62)
+      rect(left, 423, 432, 63, 18, soft)
+      for (const [i, [legend, n]] of graph.entries()) {
+        const w = (n / total) * 432
+        const at = graph.length === 3 ? (name === 'rente' ? [2, 3, 4][i] : [2, 4, 4][i]) : [2, 3][i]
+        const a = phase > at ? 1 : phase === at ? reveal(0.3 + i * 0.2) : 0
+        if (a > 0) {
+          rect(x, 423, Math.max(1, (w - 3) * a), 63, 10, colors[i])
+          const y = 538 + i * 58
+          rect(left, y - 12, 22, 22, 6, colors[i])
+          fit(legend, left + 39, y, 30, dim, 'left', 218)
+          fit(euro(n), 496, y, 34, '#fff', 'right', 173)
+        }
+        x += w
+      }
+    } else if (kind === 'market') {
+      const x = (q) => 108 + q * 3.4,
+        y = (p) => 640 - 8 * p
+      const line = (q, p, q2, p2, c, w, part = 1) => {
+        g.lineWidth = w
+        g.strokeStyle = c
+        g.beginPath()
+        g.moveTo(x(q), y(p))
+        g.lineTo(x(q + (q2 - q) * part), y(p + (p2 - p) * part))
+        g.stroke()
+      }
+      for (let j = 10; j <= 40; j += 10) line(0, j, 110, j, soft, 3)
+      text('Preis in €', 108, 281, 28, dim, 'left')
+      text('Kisten', 475, 680, 27, dim, 'right')
+      line(0, 0, 110, 0, pen, 4)
+      line(0, 0, 0, 40, pen, 4)
+      const draw = (p) => (phase === p ? reveal(0.2, 1.3) : 1)
+      if (phase !== 1) line(20, 0, 100, 40, amber, 9, phase === 0 ? intro : draw(2))
+      line(20, 40, 100, 0, '#62cdff', 9, phase === 0 ? intro : draw(1))
+      if (phase >= 3 && phase < 6) {
+        g.setLineDash([9, 7])
+        line(60, 0, 60, 20, dim, 3)
+        line(0, 20, 60, 20, dim, 3)
+        g.setLineDash([])
+        arc(x(60), y(20), 13, 10, '#fff')
+        text(phase === 5 ? '20' : '?', 73, y(20), 30, '#fff')
+        text(phase === 5 ? '60' : '?', x(60), 680, 30, '#fff')
+      }
+      if (phase === 6) line(40, 40, 120, 0, accent, 8, draw(6))
+    } else if (kind === 'duo') {
+      const bank = name === 'bilanz'
+      const [one, two] = graph
+      const a = phase >= 1 ? (phase === 1 ? reveal(0.3) : 1) : 0
+      const b = phase >= (bank ? 2 : 3) ? (phase === (bank ? 2 : 3) ? reveal(0.3) : 1) : 0
+      if (bank) {
+        text('Bilanz der Bank', mid, 308, 36)
+        rect(left, 348, 432, 4, 2, pen)
+        rect(mid - 2, 348, 4, 263, 2, pen)
+        for (const [i, tit] of ['Aktiva', 'Passiva'].entries()) {
+          const x = left + 108 + i * 216
+          text(tit, x, 390, 32, dim)
+          const line = i ? two : one
+          const part = i ? b : a
+          if (part > 0) {
+            rect(x - 96, 565 - 119 * part, 192, 119 * part, 15, i ? amber : accent)
+            g.save()
+            g.globalAlpha = part
+            text(line[0], x, 484, 28, navy)
+            text('+ ' + euro(line[1]), x, 530, 36, navy)
+            g.restore()
+          } else text('?', x, 511, 61, pen)
+        }
+        if (phase >= 3) text('Beide Seiten gleich', mid, 650, 34, accent)
+      } else {
+        const total = one[1] + two[1]
+        text('Produktionswert', mid, 310, 36, dim)
+        text(euro(total), mid, 382, 62)
+        const cut = (432 * one[1]) / total
+        rect(left, 442, 432 * intro, 70, 19, soft)
+        if (phase >= 2) {
+          rect(left, 442, cut * (phase === 2 ? reveal(0.2) : 1), 70, 17, amber)
+          fit(one[0], left + cut / 2, 562, 28, amber, 'center', cut - 6)
+          text(euro(one[1]), left + cut / 2, 610, 39)
+        }
+        if (b > 0) {
+          rect(left + cut + 4, 442, (432 - cut - 4) * b, 70, 17, accent)
+          text(two[0], (left + cut + 496) / 2, 562, 28, accent)
+          text(euro(two[1]), (left + cut + 496) / 2, 610, 39)
+        }
+      }
+    } else if (kind === 'ring') {
+      const bond = name === 'kupon'
+      const [base, next, part] = graph
+      const p = phase < 2 ? 1 : bond ? next[1] / 100 : base[1] / next[1]
+      const f = phase < 2 ? intro : phase === 2 ? 1 + (p - 1) * reveal(0.25, 1.3) : p
+      const r = 146,
+        cy = 466
+      arc(mid, cy, r, 48, soft)
+      arc(mid, cy, r, 48, accent, 0, f)
+      if (!bond && phase >= 4) arc(mid, cy, r, 48, amber, 0.802, 0.998)
+      if (bond && phase >= 3) arc(mid, cy, 187, 17, amber, 0, 0.03 * (phase === 3 ? reveal(0.2) : 1))
+      const show = phase >= 3
+      text(bond ? 'Nennwert' : show ? 'Kaufkraft' : 'Budget', mid, cy - 36, 31, dim)
+      fit(bond ? euro(base[1]) : show ? '80 %' : euro(part[1]), mid, cy + 23, 53, '#fff', 'center', 220)
+      const value = bond
+        ? show
+          ? 'Kupon 3 % von 2.000 €'
+          : phase === 2
+            ? 'Kurswert 96 %'
+            : 'Nennwert entspricht 100 %'
+        : phase >= 4
+          ? 'Verlust 20 %'
+          : 'Warenkorb ' + euro(phase >= 2 ? 125 : 100)
+      fit(value, mid, 681, 32, show ? amber : dim)
+    } else if (kind === 'line') {
+      const [now, later] = graph
+      text('Zahlungstermin', mid, 315, 38)
+      const xx = (d) => left + d * 14
+      rect(left, 439, 429, 8, 4, pen)
+      const w = 280 * (phase === 1 ? reveal(0.3) : phase > 1 ? 1 : intro)
+      rect(xx(10), 439, w, 8, 4, accent)
+      for (let d = 0; d <= 30; d++) {
+        const big = d % 10 === 0
+        rect(xx(d), big ? 421 : 432, big ? 7 : 4, big ? 42 : 21, 3, big ? '#fff' : pen)
+      }
+      text(now[0], xx(10), 392, 30, amber)
+      text(later[0], xx(30), 392, 30, dim)
+      if (phase > 0) text('20 Tage', xx(20), 503, 34, accent)
+      rect(left, 546, 432, 110, 23, soft)
+      const leftText = phase < 3 ? 'Skonto' : phase < 5 ? 'Zahlbetrag' : 'Vorteil'
+      const rightText = phase < 2 ? '2 %' : phase === 2 ? '200 €' : phase < 5 ? '9.800 €' : '151 €'
+      text(leftText, 87, 602, 32, dim, 'left')
+      fit(rightText, 475, 602, 44, amber, 'right', 189)
+    } else if (kind === 'flow') {
+      const reverse = phase === 3,
+        late = phase >= 4
+      const rows = reverse
+        ? [
+            ['Euro', '5.000 €'],
+            ['mal Kurs', '× 1,20'],
+            ['Dollar', '6.000 $'],
+          ]
+        : [
+            ['Rechnung', '6.000 $'],
+            ['durch Kurs', phase < 1 ? '?' : late ? '÷ 1,00' : '÷ 1,20'],
+            ['Zahlung', phase < 2 ? '?' : late ? '6.000 €' : '5.000 €'],
+          ]
+      rows.forEach(([label, num], i) => {
+        animate(0.13 * i, () => {
+          const y = 276 + i * 145
+          rect(left, y, 432, 100, 23, i === 2 ? accent : soft)
+          fit(label, left + 22, y + 52, 30, i === 2 ? navy : dim, 'left', 183)
+          fit(num, 470, y + 52, 41, i === 2 ? navy : '#fff', 'right', 191)
+          if (i !== 2) {
+            const dy = y + 104 + 8 * reveal(0.1, 0.7)
+            g.beginPath()
+            g.moveTo(mid - 14, dy)
+            g.lineTo(mid + 14, dy)
+            g.lineTo(mid, dy + 19)
+            g.closePath()
+            g.fillStyle = amber
+            g.fill()
+          }
+        })
+      })
+    } else {
+      throw new Error('Missing diagram for ' + name)
     }
-    g.restore()
-    if (phase >= 3) {
-      text('Zinsen', x + 66, 553, 30, amber)
-      if (phase >= 4) text('Tilgung', x + 267, 553, 30, accent)
-    } else text('Zinsen + Tilgung', x + 200, 560, 34, '#fff')
-    if (phase >= 5) {
-      rect(x, 595, 400, 4, 2, '#91a7fb55')
-      const rest = 60000 - 400 * (phase === 5 ? reveal(0.4, 2) : 1)
-      text(Math.round(rest).toLocaleString('de-DE') + ' € offen', x + 200, 640, 36, accent)
+  }
+
+  if (chapter) chapterDiagram()
+  else {
+    const title = (
+      z
+        ? [
+            '90 Tage, 144 € Zinsen?',
+            'Der Zinssatz gilt pro Jahr',
+            'Zuerst die Jahreszinsen',
+            'Wie lang liegt das Geld an?',
+            'Ein Viertel des Jahres',
+            'Nur ein Viertel der Zinsen',
+            'Und bei 180 Tagen?',
+          ]
+        : [
+            '600 € weniger Schulden?',
+            'Der Kredit im ersten Monat',
+            'Vom Jahr zum Monat',
+            'Der Zinsanteil',
+            'Die Tilgung',
+            'Die neue Restschuld',
+            'Was passiert im Monat 2?',
+          ]
+    )[phase]
+    animate(0, () => text(title, 60, 195, 66, '#fff', 'left'))
+    // Headline starts at the same left edge as the chapter label.
+    function copy(i, arr) {
+      const [label, formula, result, delay] = arr[i]
+      animate(0.26, () => text(label, 565, 350, 34, dim, 'left', 750))
+      animate(0.72, () => text(formula, 565, 432, 47, '#ffffff', 'left'))
+      animate(delay, () => {
+        rect(565, 497, 565, 118, 26, '#ffffff12')
+        text(result, 598, 560, result.length > 15 ? 43 : 56, accent, 'left', 970)
+      })
     }
-    copy(phase, [
-      ['Monatliche Rate', '600 €', 'Tilgung = ?', 1.6],
-      ['Restschuld', '60.000 €', '4 % pro Jahr', 3.1],
-      ['Zinsen im 1. Monat', '60.000 € × 0,04', '÷ 12 Monate', 3.7],
-      ['Zinsen im 1. Monat', '2.400 € ÷ 12', '= 200 €', 0.85],
-      ['Tilgung', '600 € − 200 €', '= 400 €', 1.15],
-      ['Neue Restschuld', '60.000 € − 400 €', '= 59.600 €', 1.8],
-      ['Zinsanteil im 2. Monat', '59.600 € × 0,04 ÷ 12', 'Mehr oder weniger?', 1.5],
-    ])
+    if (z) {
+      const frac = [0.25, 1, 1, 0.25, 0.25, 0.25, 0.5]
+      const from = frac[phase - 1] ?? 0,
+        to = frac[phase],
+        part = from + (to - from) * reveal(0.22, 1.35)
+      const x = 281,
+        y = 475
+      for (let j = 0; j < 60; j++) arc(x, y, 202, j % 5 === 0 ? 16 : 6, '#a4ffe055', j / 60, j / 60 + 0.0016)
+      for (let j = 0; j < 4; j++) {
+        let start = j / 4 + 0.006,
+          stop = (j + 1) / 4 - 0.006
+        arc(x, y, 156, 56, '#446078', start, stop)
+        arc(x, y, 156, 56, j === 0 ? amber : accent, start, Math.min(stop, part))
+      }
+      text(Math.round(part * 360), x, y - 13, 88)
+      text('Zinstage', x, y + 53, 32, dim)
+      copy(phase, [
+        ['Anlagebetrag', '4.800 €', '144 € Zinsen?', 2.9],
+        ['Zinssatz', '3 % pro Jahr', '360 Zinstage', 2.8],
+        ['Jahreszinsen', '4.800 € × 0,03', '= 144 €', 4.2],
+        ['Anlagedauer', '90 von 360 Tagen', 'Welcher Anteil?', 2.6],
+        ['Zeitanteil', '90 ÷ 360', '= 0,25', 2.5],
+        ['Zinsen vor Steuern', '144 € × 0,25', '= 36 €', 3.3],
+        ['Jetzt bist du dran', '144 € × 180 ÷ 360', '= ? €', 1.8],
+      ])
+    } else {
+      const ratio = (phase < 3 ? 0 : phase === 3 ? reveal(0.2, 1.05) : 1) / 3
+      const x = 80,
+        y = 370,
+        k = 400
+      text('Monatsrate', x + 200, y - 42, 33, dim)
+      const w = Math.min(1, ease(t / 1.15))
+      g.save()
+      g.beginPath()
+      g.roundRect(x, y, k * w, 140, 24)
+      g.clip()
+      rect(x, y, 400, 140, 0, phase < 4 ? '#6075ac' : accent)
+      rect(x, y, ratio * k, 140, 0, amber)
+      if (phase < 3) text('600 €', 280, 444, 62)
+      else {
+        text('200 €', x + 66, 444, 35, '#192943')
+        text(phase < 4 ? '?' : '400 €', x + 267, 444, 47, phase < 4 ? '#fff' : '#192943')
+      }
+      g.restore()
+      if (phase >= 3) {
+        text('Zinsen', x + 66, 553, 30, amber)
+        if (phase >= 4) text('Tilgung', x + 267, 553, 30, accent)
+      } else text('Zinsen + Tilgung', x + 200, 560, 34, '#fff')
+      if (phase >= 5) {
+        rect(x, 595, 400, 4, 2, '#91a7fb55')
+        const rest = 60000 - 400 * (phase === 5 ? reveal(0.4, 2) : 1)
+        text(Math.round(rest).toLocaleString('de-DE') + ' € offen', x + 200, 640, 36, accent)
+      }
+      copy(phase, [
+        ['Monatliche Rate', '600 €', 'Tilgung = ?', 1.6],
+        ['Restschuld', '60.000 €', '4 % pro Jahr', 3.1],
+        ['Zinsen im 1. Monat', '60.000 € × 0,04', '÷ 12 Monate', 3.7],
+        ['Zinsen im 1. Monat', '2.400 € ÷ 12', '= 200 €', 0.85],
+        ['Tilgung', '600 € − 200 €', '= 400 €', 1.15],
+        ['Neue Restschuld', '60.000 € − 400 €', '= 59.600 €', 1.8],
+        ['Zinsanteil im 2. Monat', '59.600 € × 0,04 ÷ 12', 'Mehr oder weniger?', 1.5],
+      ])
+    }
   }
   for (let i = 0; i < 7; i++) {
     const x = 60 + i * 155
@@ -172,10 +474,19 @@ try {
       ')}</style><canvas width="1200" height="900"></canvas>',
   )
   await page.evaluate(() => document.fonts.load('900 38px Nunito').then(() => true))
-  for (const name of ['zins', 'rate']) {
+  const chapters = JSON.parse(fs.readFileSync('media/chapters.json'))
+  const selected = process.argv.slice(3).filter((a) => !a.startsWith('--'))
+  for (const name of selected.length ? selected : ['zins', 'rate', ...Object.keys(chapters)]) {
+    const chapter = chapters[name] || null
+    if (!chapter && !['zins', 'rate'].includes(name)) throw new Error(name)
+    console.log(name, 'starting')
     const marks = JSON.parse(fs.readFileSync(folder + '/' + name + '.json'))
-    const still = async (t) => Buffer.from(await page.evaluate(draw, { name, t, marks }), 'base64')
-    fs.writeFileSync('public/filme/' + name + '.jpg', await still(4.6))
+    const still = async (t) => Buffer.from(await page.evaluate(draw, { name, t, marks, chapter }), 'base64')
+    fs.writeFileSync('public/filme/' + name + '.jpg', await still(Math.min(4.6, marks[1] - 0.2)))
+    if (chapter) {
+      for (let i = 0; i < 7; i++)
+        fs.writeFileSync(folder + '/' + name + '-' + i + '.jpg', await still(marks[i + 1] - 0.18))
+    }
     if (process.argv.includes('--preview')) continue
     const out = spawn(
       'ffmpeg',

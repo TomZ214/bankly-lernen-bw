@@ -794,3 +794,136 @@
     }
   }
 }
+
+.film-feedback {
+  margin-top: 16px;
+  padding: clamp(14px, 4vw, 20px);
+  border-radius: 16px;
+  background: var(--violet-wash);
+  color: var(--violet);
+}
+.film-feedback.correct {
+  background: var(--pale);
+  color: var(--success);
+}
+.film-feedback.bad {
+  background: var(--mist);
+  color: var(--danger);
+}
+.film-feedback h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.film-feedback strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 900;
+}
+.film-feedback p {
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.film-feedback b {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.film-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.film-actions button {
+  flex: 1 1 200px;
+  min-height: 48px;
+}
+.videos {
+  scroll-margin-top: 85px;
+}
+.video-heading,
+.film-filters,
+.video-more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.video-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.video-heading small {
+  color: var(--teal);
+  font-weight: 850;
+  background: var(--pale);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+.film-filters {
+  margin-top: 14px;
+}
+.film-filters .search {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  gap: 7px;
+  padding: 10px 12px;
+  min-height: 46px;
+}
+.film-filters .search input {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+}
+.film-filters select {
+  max-width: 42%;
+  width: auto;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.film-grid button {
+  min-width: 0;
+  border-radius: 16px;
+}
+.film-grid strong svg {
+  color: var(--teal);
+}
+.film-grid small {
+  font-weight: 730;
+}
+.film-grid .poster img {
+  position: absolute;
+  inset: 0;
+}
+.film-grid .poster span {
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.video-more {
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 14px;
+  background: var(--pale);
+  color: var(--teal);
+  border-radius: 13px;
+  font-size: 15px;
+}
+.video-more:hover {
+  filter: brightness(0.96);
+}
+@media (max-width: 390px) {
+  .film-filters .search {
+    padding-inline: 9px;
+  }
+  .film-filters .search svg {
+    display: none;
+  }
+}

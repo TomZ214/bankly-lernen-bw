@@ -354,6 +354,7 @@ function App({ account }) {
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
+  const videoView = React.useRef(null)
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
   const closeLaunch = React.useCallback(() => setLaunching(false), [])
@@ -427,6 +428,7 @@ function App({ account }) {
   const ctx = {
     account,
     justOpened,
+    videoView,
     setLaunching,
     passPanel,
     go,
@@ -445,7 +447,15 @@ function App({ account }) {
     const Activity = session.game ? Game : session.film ? Film : session.vault ? Vault : Session
     return (
       <PriorDays.Provider value={prior}>
-        <Activity key={session.seq} {...ctx} session={session} exit={() => go(page)} />
+        <Activity
+          key={session.seq}
+          {...ctx}
+          session={session}
+          exit={() => {
+            go(page)
+            if (session.lessonVideo) setModal(session.lessonVideo)
+          }}
+        />
       </PriorDays.Provider>
     )
   }

@@ -33,7 +33,7 @@ import {
 } from './model'
 import { Account } from './account'
 import { Games } from './games.jsx'
-import { FilmList } from './films'
+import { FilmList, LessonFilms } from './films'
 import { PassLink, Profile } from './pass'
 import { CompanionSettings } from './fino'
 import { Backup } from './backup'
@@ -202,7 +202,7 @@ export function Pages(ctx) {
     </div>
   )
 }
-export function Practice({ data, begin, setModal }) {
+export function Practice({ data, begin, setModal, videoView }) {
   const pool = questions.filter((q) => findField(q.lf).gap === data.gap)
   const errors = pool.filter((q) => data.mistakes.includes(q.id))
   const numbers = pool.filter((q) => /\d/.test(q.prompt) && /[0-9]/.test(q.answer))
@@ -226,7 +226,7 @@ export function Practice({ data, begin, setModal }) {
     <div className="stack">
       <Games {...{ data, begin }} />
       <VaultTeaser data={data} begin={begin} />
-      <FilmList {...{ data, begin }} />
+      <FilmList {...{ data, begin, videoView }} />
       <AdvancedPicker data={data} setModal={setModal} />
       <article className="box">
         <h3>Ein Thema üben</h3>
@@ -543,8 +543,9 @@ export function Help() {
         <p>
           Unter „Üben“ findest du für beide Prüfungsteile das Ablauf-Puzzle und den Beleg-Detektiv. Pro
           richtig gelöstem Fall bekommst du 5 XP. Für die richtige Zeile mit falschem Betrag gibt es 2 XP.
-          Nach drei Fällen werden die Punkte gutgeschrieben. Die Rechenaufgabe zu jedem Video bringt einmalig
-          10 XP.
+          Nach drei Fällen werden die Punkte gutgeschrieben. Die Aufgabe zu jedem Video bringt beim ersten
+          selbstständigen Lösen 10 XP. Mit „Lösung anzeigen“ kannst du den Rechenweg ohne XP ansehen und
+          anschließend weiterüben.
         </p>
         <p>
           Die Filme nutzen eigene Animationen und eine lokal erzeugte KI-Stimme mit dem deutschen Sprachmodell{' '}
@@ -790,6 +791,7 @@ export function Modal(ctx) {
           {data.done[m.id] ? 'Wiederholen' : preview ? 'Direkt üben' : 'Lektion starten'}{' '}
           <ArrowRight size={19} />
         </button>
+        <LessonFilms lesson={m} begin={begin} />
         {guides[m.lf] && (
           <button className="secondary wide" onClick={() => setModal({ guide: m.lf })}>
             <BookOpen size={18} />
