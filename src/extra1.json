@@ -1,0 +1,642 @@
+[
+  {
+    "lf": 1,
+    "lessons": [
+      {
+        "title": "Verträge im Filialalltag",
+        "note": "Prüfe zuerst, wer rechtsgeschäftlich handelt und ob die Erklärung wirksam ist. Trenne dann die Verpflichtung zur Leistung von der Übertragung eines Rechts. Bei Minderjährigen kommt es auf die rechtlichen Folgen und den Umfang einer Zustimmung an.",
+        "q": [
+          [
+            "Eine 16-Jährige kauft ohne vorherige Zustimmung einen Laptop auf Raten. Die erste Rate zahlt sie aus frei verfügbarem Taschengeld. Welche Wirkung hat diese Zahlung auf den Kaufvertrag?",
+            "Er bleibt zunächst schwebend unwirksam.",
+            "Mit der ersten Rate wird er vollständig wirksam.",
+            "Er ist endgültig nichtig, weil sie in Raten zahlt.",
+            "§ 110 BGB setzt voraus, dass die geschuldete Leistung mit den überlassenen Mitteln vollständig bewirkt wurde. Solange noch Raten offen sind, kann die Genehmigung der gesetzlichen Vertreter erforderlich bleiben."
+          ],
+          [
+            "Ein 15-Jähriger erhält ein unbelastetes Fahrrad geschenkt. Der Nachbar übergibt es ihm und beide einigen sich auf den Eigentumsübergang. Es gibt keine Auflagen. Was gilt für den Eigentumserwerb?",
+            "Er ist ohne elterliche Zustimmung möglich.",
+            "Er wird erst mit der nächsten Taschengeldzahlung wirksam.",
+            "Er bedarf wegen des Werts eines Fahrrads immer der Genehmigung.",
+            "Der Eigentumserwerb bringt hier lediglich einen rechtlichen Vorteil. § 107 BGB stellt auf rechtliche Nachteile ab. Ein hoher Marktwert allein macht den Erwerb nicht zustimmungsbedürftig."
+          ],
+          [
+            "Die Bank bestellt einen Drucker. Lieferung und Eigentumsübergang erfolgen erst kommende Woche. Was hat die Bank unmittelbar nach dem wirksamen Kaufvertrag?",
+            "Einen Anspruch auf Übergabe und Übereignung",
+            "Das Eigentum, aber noch keinen Besitz",
+            "Unmittelbaren Besitz, aber noch kein Eigentum",
+            "Der Kaufvertrag begründet Leistungspflichten nach § 433 BGB. Bei einer beweglichen Sache folgen Einigung über den Eigentumsübergang und Übergabe hier erst später."
+          ],
+          [
+            "Ein Verkäufer verleiht einer Filiale einen Projektor. Ein Mitarbeiter verkauft ihn ohne Erlaubnis im Namen der Filiale an eine Kundin. Wem gehört der Projektor unmittelbar nach dem Kaufvertrag, wenn noch keine Übereignung erfolgt ist?",
+            "Dem Verleiher",
+            "Der Kundin wegen ihres guten Glaubens",
+            "Der Filiale wegen des Besitzes",
+            "Der bisherige Eigentümer behält sein Recht, solange es nicht übertragen wurde. Eine mögliche spätere gutgläubige Übereignung ist gesondert vom Kaufvertrag zu prüfen."
+          ],
+          [
+            "Ein Anbieter schreibt der Bank verbindlich „20 Stühle zu je 150 €“. Die Bank antwortet fristgerecht „Einverstanden zu je 140 €“. Welche Bedeutung hat ihre Erklärung?",
+            "Ablehnung des Angebots und neuer Antrag über 2.800 €",
+            "Annahme des ursprünglichen Angebots über 3.000 €",
+            "Wirksamer Vertrag über 2.800 € ohne weitere Erklärung",
+            "Eine Annahme mit Änderung gilt nach § 150 Abs. 2 BGB als Ablehnung verbunden mit einem neuen Antrag. 20 × 140 € ergeben den neuen Angebotspreis von 2.800 €."
+          ]
+        ]
+      },
+      {
+        "title": "Arbeitszeit & Schutzrechte",
+        "note": "Beachte bei Arbeitszeitfällen das Alter, den Bezugszeitraum und mögliche Sonderregeln. Mutterschutz schützt die Gesundheit, Elternzeit ermöglicht Freistellung und Elterngeld ersetzt unter Voraussetzungen einen Teil des Einkommens.",
+        "q": [
+          [
+            "Eine volljährige Angestellte arbeitet von 8:00 bis 18:15 Uhr mit 45 Minuten Pause. Wie viel Arbeitszeit ist nach Abzug der Pause auszugleichen, damit sie an diesem und einem zweiten Werktag im Schnitt acht Stunden erreicht?",
+            "1 Stunde 30 Minuten",
+            "2 Stunden 15 Minuten",
+            "45 Minuten",
+            "Die Anwesenheit dauert 10 Stunden 15 Minuten. Abzüglich 45 Minuten Pause bleiben 9 Stunden 30 Minuten. Für einen Zweitagesdurchschnitt von acht Stunden dürfte der zweite Tag 6 Stunden 30 Minuten umfassen."
+          ],
+          [
+            "Ein volljähriger Bankmitarbeiter beendet seine Arbeit um 20:15 Uhr. Wann darf er bei Anwendung der gesetzlichen Regelruhezeit ohne Ausnahme frühestens wieder beginnen?",
+            "Um 7:15 Uhr am Folgetag",
+            "Um 6:15 Uhr am Folgetag",
+            "Um 8:15 Uhr am Folgetag",
+            "Nach § 5 ArbZG gelten grundsätzlich elf ununterbrochene Stunden Ruhezeit. Von 20:15 Uhr bis Mitternacht sind es 3 Stunden 45 Minuten. Es fehlen noch 7 Stunden 15 Minuten."
+          ],
+          [
+            "Ein Azubi ist am 1. Januar 16 Jahre alt und wird im März 17. Wie hoch ist sein gesetzlicher Mindesturlaub für das volle Kalenderjahr in Werktagen nach dem JArbSchG?",
+            "27 Werktage",
+            "25 Werktage",
+            "30 Werktage",
+            "Maßgeblich ist das Alter zu Beginn des Kalenderjahres. Wer dann noch nicht 17 ist, aber bereits 16, erhält nach § 19 JArbSchG mindestens 27 Werktage auf Basis der Sechstagewoche."
+          ],
+          [
+            "Die reguläre Schutzfrist vor der Entbindung hat begonnen. Eine Bankangestellte möchte ausdrücklich weiterarbeiten. Es gibt kein anderes Beschäftigungsverbot. Welche Aussage trifft zu?",
+            "Sie darf freiwillig arbeiten und ihre Erklärung jederzeit für die Zukunft widerrufen.",
+            "Sie darf nur mit Zustimmung des Betriebsrats weiterarbeiten.",
+            "Die Entscheidung bindet sie bis zur Entbindung.",
+            "In den letzten sechs Wochen vor der Entbindung ist Beschäftigung mit ausdrücklicher Bereitschaft grundsätzlich möglich. § 3 MuSchG erlaubt den Widerruf für die Zukunft. Nach der Geburt gelten strengere Regeln."
+          ],
+          [
+            "Eine anerkannte schwerbehinderte Kollegin arbeitet das ganze Jahr regelmäßig an vier Tagen pro Woche. Welcher gesetzliche Zusatzurlaub steht ihr grundsätzlich zu?",
+            "Vier zusätzliche Arbeitstage",
+            "Fünf zusätzliche Arbeitstage",
+            "Sechs zusätzliche Werktage",
+            "§ 208 SGB IX sieht bei einer Fünftagewoche fünf zusätzliche Arbeitstage vor. Bei einer anderen Verteilung wird die Zahl angepasst. Hier entspricht der Zusatzurlaub vier Arbeitstagen."
+          ]
+        ]
+      },
+      {
+        "title": "Projektplanung & Auswertung",
+        "note": "Eine Filialaktion braucht ein messbares Ziel, Zuständigkeiten und einen Zeitplan. Bei parallelen Aufgaben bestimmt der längste notwendige Ablauf den Endtermin. Unterscheide bei der Auswertung Prozentpunkte, relative Veränderung und absolute Kosten.",
+        "q": [
+          [
+            "Für einen Bankworkshop dauern die Bedarfserhebung 2 Tage und anschließend die Folien 4 Tage. Parallel zu den Folien beginnt die 3-tägige Raumplanung. Erst nach beidem folgt ein Probetag. Wie lange dauert das Projekt mindestens?",
+            "7 Arbeitstage",
+            "10 Arbeitstage",
+            "6 Arbeitstage",
+            "Nach zwei Tagen beginnen zwei parallele Schritte. Der längere dauert vier Tage. Auf 2 + 4 folgt noch ein Probetag. Die Raumplanung hat einen Tag Puffer."
+          ],
+          [
+            "Eine Filiale möchte die Teilnahmequote von 40 % auf 50 % erhöhen. Wie groß ist die relative Steigerung gegenüber dem Ausgangswert?",
+            "25 %",
+            "10 %",
+            "20 %",
+            "Absolut steigt die Quote um zehn Prozentpunkte. Für die relative Veränderung teilst du 10 durch den Ausgangswert 40 und erhältst 25 %."
+          ],
+          [
+            "Ein Kurs hat ein Budget von 480 €. Der Raum kostet 160 €, Material kostet 12 € pro Person. Wie viele Personen können ohne Budgetüberschreitung teilnehmen?",
+            "26",
+            "27",
+            "40",
+            "Nach der Raummiete verbleiben 320 €. 320 / 12 = 26,67. Für 27 Personen wären insgesamt 484 € notwendig, also vier Euro mehr als verfügbar."
+          ],
+          [
+            "Ein Team meldet 90 % Zufriedenheit. Von 120 Teilnehmenden haben 40 geantwortet. Welchen Anteil aller Teilnehmenden kann das Team sicher als zufrieden belegen?",
+            "30 %",
+            "33,3 %",
+            "90 %",
+            "36 von 40 Rückmeldungen sind positiv. Bezogen auf alle 120 Personen sind das 30 %. Für die übrigen 80 fehlt eine Bewertung. Die Antwortquote ist eine andere Kennzahl."
+          ],
+          [
+            "Eine Schulklasse soll nach einem Vortrag selbst eine sichere Überweisung prüfen können. Welche Auswertung misst dieses Lernziel unmittelbar?",
+            "Eine neue Beispielüberweisung anhand vereinbarter Kriterien selbst prüfen lassen",
+            "Den Vortrag nach Verständlichkeit und Länge bewerten lassen",
+            "Die im Vortrag gezeigte Musterlösung gemeinsam wiederholen",
+            "Ein neuer Fall prüft den Transfer. Lege Kriterien wie Empfänger, Betrag und Abgleich mit der Freigabe vorher fest. Zufriedenheit und Wiedererkennen allein zeigen noch keine selbstständige Anwendung."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 2,
+    "lessons": [
+      {
+        "title": "Kontorechte in Grenzfällen",
+        "note": "Verwechsle Inhaberschaft, Verfügungsmacht und wirtschaftliche Berechtigung nicht. Eine Vollmacht wirkt in ihrem vereinbarten Umfang. Für Pfändungsschutz und gesetzliche Einlagensicherung ist die Zuordnung zum einzelnen Kontoinhaber wesentlich.",
+        "q": [
+          [
+            "Zwei Personen führen ein Oder-Konto. Die Vereinbarung erlaubt Einzelverfügungen, für die Kündigung sind beide Unterschriften nötig. Eine Person will allein 600 € aus dem Guthaben überweisen und danach kündigen. Was ist gedeckt?",
+            "Die Überweisung, für die Kündigung fehlt die zweite Unterschrift.",
+            "Beide Aufträge, weil Einzelverfügung vereinbart wurde.",
+            "Nur die Kündigung, weil sie keine Auszahlung auslöst.",
+            "Eine Einzelverfügung bewegt Guthaben. Eine Kündigung beendet das Vertragsverhältnis. Der Vertrag regelt die beiden Befugnisse hier ausdrücklich unterschiedlich."
+          ],
+          [
+            "Ein Kunde hat eine Vollmacht ausdrücklich auf Überweisungen bis insgesamt 2.000 € pro Kalendertag begrenzt. Um 10 Uhr wurden 1.350 € angewiesen. Wie viel darf die Bevollmächtigte heute noch überweisen, wenn es keine weiteren Einschränkungen gibt?",
+            "650 €",
+            "2.000 €",
+            "1.350 €",
+            "Die Grenze gilt für die Summe des Tages. 2.000 − 1.350 = 650 €. Auch eine Aufteilung auf mehrere Aufträge erhöht das noch verfügbare Volumen nicht."
+          ],
+          [
+            "Auf einem Gemeinschaftskonto liegen 160.000 €, die zwei Personen zu gleichen Teilen zustehen. Eine davon hat bei derselben Bank weitere 45.000 € auf einem Einzelkonto. Wie viel ihrer eigenen Einlagen übersteigt den regulären gesetzlichen Schutz von 100.000 € je Person ohne Sonderfall?",
+            "25.000 €",
+            "5.000 €",
+            "45.000 €",
+            "Ihr Anteil beträgt 80.000 €. Zusammen mit 45.000 € sind ihr 125.000 € zuzurechnen. Die andere Person kann ihren nicht ausgeschöpften Schutzbetrag nicht übertragen."
+          ],
+          [
+            "Ein Kontoinhaber führt bereits bei Bank A ein Pfändungsschutzkonto. Bei Bank B soll ein weiteres Einzelkonto ebenfalls als P-Konto geführt werden. Was ist vor einer Umstellung bei B erforderlich?",
+            "Die gleichzeitige Führung zweier P-Konten muss ausgeschlossen sein.",
+            "Es reicht, den Freibetrag auf beide Banken zu verteilen.",
+            "Beide Banken müssen nur verschiedene Zahlungseingänge vereinbaren.",
+            "Nach § 850k ZPO darf eine natürliche Person nur ein P-Konto unterhalten. Unterschiedliche Banken oder getrennte Einkommensquellen schaffen keinen zweiten Anspruch."
+          ],
+          [
+            "Eine Mutter erhält nach dem Tod ihrer Tochter erstmals eine wirksame Verfügungsbefugnis aus einer ausdrücklich postmortalen Vollmacht. Was belegt die Vollmacht für sich genommen?",
+            "Eine Vertretungsbefugnis ab dem Todesfall im vereinbarten Umfang",
+            "Dass ihr das gesamte Kontoguthaben als Erbin gehört",
+            "Eine rückwirkende Befugnis für Aufträge vor dem Tod",
+            "Postmortal bedeutet ab dem Tod. Die Vollmacht regelt die Vertretung. Die Zuordnung des Nachlasses folgt dem Erbrecht und kann unabhängig von der Vollmacht andere Personen betreffen."
+          ]
+        ]
+      },
+      {
+        "title": "Fristen & Zahlungsreklamationen",
+        "note": "Ermittle zuerst Zahlungsart, Autorisierung und Zugangszeitpunkt. Für Standardüberweisungen gelten Geschäftstage und vereinbarte Annahmeschlüsse. Bei Reklamationen sind Erstattungsanspruch, Haftung und die Pflicht zur unverzüglichen Anzeige getrennt zu prüfen.",
+        "q": [
+          [
+            "Ein elektronischer Euro-Standardauftrag innerhalb des EWR trifft am Freitag um 18 Uhr ein. Vereinbarter Annahmeschluss ist 16 Uhr. Samstag und Sonntag sind keine Geschäftstage, Feiertage gibt es nicht. Bis wann muss der Betrag grundsätzlich bei der Empfängerbank eingehen?",
+            "Bis Ende Dienstag",
+            "Bis Ende Montag",
+            "Bis Ende Mittwoch",
+            "Nach dem vereinbarten Annahmeschluss gilt der Auftrag für die Fristberechnung am Montag als zugegangen. Für diesen elektronischen Auftrag endet die reguläre Ausführungsfrist am folgenden Geschäftstag."
+          ],
+          [
+            "Eine Kundin reicht am Montag vor Annahmeschluss eine Euro-Überweisung innerhalb des EWR auf Papier ein. Die zulässige Verlängerung um einen Geschäftstag ist vereinbart. Alle Wochentage bis Freitag sind Geschäftstage. Wann endet die Frist bei der Empfängerbank?",
+            "Mittwoch am Tagesende",
+            "Dienstag am Tagesende",
+            "Donnerstag am Tagesende",
+            "Bei beleghafter Auslösung kann nach § 675s BGB ein weiterer Geschäftstag vereinbart werden. Auf Montag folgen Dienstag und Mittwoch als die beiden Ausführungstage."
+          ],
+          [
+            "Eine Kundin widerspricht sechs Wochen nach Belastung einer autorisierten SEPA-Basislastschrift. Das Fitnessstudio hat seine Leistung vertragsgemäß erbracht, die Forderung besteht. Welche Folge hat die Erstattung durch die Bank?",
+            "Die Buchung wird erstattet, die berechtigte Forderung bleibt bestehen.",
+            "Mit der Erstattung erlischt der zugrunde liegende Vertrag.",
+            "Die Bank darf nur nach Kündigung des Fitnessvertrags erstatten.",
+            "Die Erstattung im Zahlungsverkehr und die Forderung aus dem Vertrag sind getrennt zu behandeln. Die Kundin muss eine materiell geschuldete Zahlung weiterhin leisten."
+          ],
+          [
+            "Unmittelbar nach Verlust sperrt ein Verbraucher seine Karte ordnungsgemäß. Danach wird eine nicht autorisierte Zahlung über 380 € ausgelöst. Er hat nicht betrügerisch gehandelt. Wie viel trägt er für diesen Umsatz nach der gesetzlichen Grundregel?",
+            "0 €",
+            "50 €",
+            "380 €",
+            "Bei missbräuchlicher Nutzung nach der Sperranzeige haftet der Zahler grundsätzlich nicht. § 675v BGB unterscheidet den Zeitraum vor und nach der Anzeige. Betrügerisches Handeln ist ausgenommen."
+          ],
+          [
+            "Eine Kundin bestreitet die Autorisierung einer Zahlung. Die Bank kann bisher nur die technisch erfolgreiche Authentifizierung belegen. Welche Schlussfolgerung ist nach § 675w BGB richtig?",
+            "Die Aufzeichnung allein beweist die Autorisierung nicht notwendigerweise.",
+            "Die Kundin gilt dadurch stets als Auftraggeberin.",
+            "Damit ist bereits grobe Fahrlässigkeit bewiesen.",
+            "Authentifizierung beschreibt die technische Prüfung. Ob die Zahlung tatsächlich autorisiert wurde oder die Kundin grob fahrlässig handelte, kann zusätzliche Belege erfordern."
+          ]
+        ]
+      },
+      {
+        "title": "Rechnungsabschluss mit Wertstellung",
+        "note": "Für Zinsen zählt der wertgestellte Saldo. Teile den Zeitraum bei jeder Änderung von Saldo oder Zinssatz. Rechne Guthaben- und Sollzinsen separat und beachte, ob eine höhere Verzinsung nur den über die Kreditlinie hinausgehenden Betrag betrifft.",
+        "q": [
+          [
+            "Im Kontoabschluss stehen erst 12 Zinstage mit 1.500 € Soll, danach 18 Tage mit 500 € Soll. Der Sollzins beträgt 12 % jährlich, das Jahr hat 360 Tage. Welche Sollzinsen fallen insgesamt an?",
+            "9 €",
+            "10 €",
+            "15 €",
+            "Erster Abschnitt 1.500 × 0,12 × 12 / 360 = 6 €. Im zweiten Abschnitt kommen 500 × 0,12 × 18 / 360 = 3 € hinzu. Ein einfacher Durchschnitt der beiden Salden würde ihre unterschiedliche Dauer übergehen."
+          ],
+          [
+            "Der Saldo beträgt für 20 Zinstage 2.700 € im Soll. Für die ersten 1.800 € gelten 10 % jährlich, für den darüber hinausgehenden Betrag 14 %. Wie hoch sind die Zinsen bei 360 Tagen im Jahr?",
+            "17 €",
+            "21 €",
+            "15 €",
+            "Innerhalb der Linie fallen 1.800 × 0,10 × 20 / 360 = 10 € an. Darüber sind es 900 × 0,14 × 20 / 360 = 7 €. Der höhere Satz gilt nur für den Mehrbetrag."
+          ],
+          [
+            "Eine Korrektur bewirkt, dass ein Kontoguthaben von 12.000 € drei Zinstage früher berücksichtigt wird. Der Guthabenzins beträgt 1,8 % jährlich. Wie hoch ist die zusätzliche Bruttozinsgutschrift bei einem Zinsjahr von 360 Tagen?",
+            "1,80 €",
+            "18,00 €",
+            "0,60 €",
+            "Die nachzuholende Verzinsung beträgt 12.000 × 0,018 × 3 / 360 = 1,80 €. Die Wertstellung bestimmt hier die Zahl der zu verzinsenden Tage."
+          ],
+          [
+            "Ein Konto weist vor dem Abschluss 48,70 € Guthaben aus. Es werden 19,80 € Kontoführung, 34,60 € Sollzinsen und 1,20 € Guthabenzinsen gebucht. Wie lautet der neue Saldo ohne Steuerabzug?",
+            "4,50 € Soll",
+            "6,90 € Soll",
+            "4,50 € Haben",
+            "Der neue Saldo ist 48,70 − 19,80 − 34,60 + 1,20 = −4,50 €. Guthabenzinsen sind ein Zugang. Das negative Ergebnis wird aus Kundensicht als Sollsaldo ausgewiesen."
+          ],
+          [
+            "Ein Kunde schreibt „I was charged twice for one card purchase“. Welcher erste Prüfschritt geht dem konkreten Problem am besten nach?",
+            "Betrag, Händler und Status beider Umsätze abgleichen",
+            "Eine zweite Jahresgebühr für die Karte reklamieren",
+            "Eine verdoppelte Kreditlinie im Kartenvertrag prüfen",
+            "Der Kunde meldet eine mögliche Doppelbelastung. Prüfe, ob zwei endgültige Buchungen oder etwa eine Vormerkung und eine Buchung vorliegen. Daraus ergibt sich der passende Reklamationsweg."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 3,
+    "lessons": [
+      {
+        "title": "Haftung & Registerprüfung",
+        "note": "Trenne den Namen, unter dem ein Kaufmann auftritt, von der Person, die Rechte und Pflichten trägt. Prüfe bei Gesellschaften die aktuelle Vertretung und unterscheide bei der KG die eingetragene Haftsumme von der im Innenverhältnis vereinbarten Einlage.",
+        "q": [
+          [
+            "Eine bereits eingetragene KG schuldet der Bank 80.000 €. Für eine Kommanditistin sind 30.000 € Haftsumme eingetragen. Sie hat 18.000 € wirksam auf ihre Einlage geleistet, nichts zurückerhalten und keine anderen Gläubiger befriedigt. Wie hoch ist ihre verbleibende unmittelbare Haftung aus dieser Stellung?",
+            "12.000 €",
+            "30.000 €",
+            "18.000 €",
+            "Die Außenhaftung ist nach §§ 171, 172 HGB im Umfang der geleisteten Einlage ausgeschlossen. Von der Haftsumme bleiben 30.000 − 18.000 = 12.000 € offen."
+          ],
+          [
+            "Ein eingetragener Einzelkaufmann ändert nur die Firma seines Betriebs. Er bleibt Inhaber. Was ändert sich dadurch beim Bankkonto?",
+            "Die Geschäftsbezeichnung muss aktualisiert werden, der Rechtsträger bleibt gleich.",
+            "Die neue Firma wird selbst Kontoinhaberin neben dem Kaufmann.",
+            "Die Forderung gegen die Bank muss auf einen neuen Rechtsträger übertragen werden.",
+            "Die Firma ist nach § 17 HGB der Name, unter dem der Kaufmann seine Geschäfte betreibt. Ein bloßer Namenswechsel lässt die rechtliche Identität des Inhabers unberührt."
+          ],
+          [
+            "Eine GmbH wird laut aktuellem Register durch einen Geschäftsführer gemeinsam mit einem Prokuristen oder durch zwei Geschäftsführer vertreten. Ohne Sondervollmacht beantragen zwei Prokuristen zusammen die Kontoeröffnung. Reicht die genannte Regel als Nachweis ihrer gemeinsamen Befugnis?",
+            "Nein, aus dieser Regel ergibt sich keine Vertretung durch zwei Prokuristen.",
+            "Ja, zwei Prokuristen ersetzen nach dieser Regel einen Geschäftsführer.",
+            "Ja, weil eine Kontoeröffnung keine Kreditaufnahme ist.",
+            "Maßgeblich sind die erlaubten Kombinationen. Keine der genannten Varianten besteht aus zwei Prokuristen. Eine anderweitige Vertretungsbefugnis müsste gesondert nachgewiesen werden."
+          ],
+          [
+            "Eine GmbH-Geschäftsführerin bestellt ihren Buchhalter zum Einzelprokuristen. Er soll nun ohne weitere Ermächtigung ein Betriebsgrundstück mit einer Grundschuld belasten. Worauf muss die Bank achten?",
+            "Für die Grundstücksbelastung braucht er eine besondere Befugnis.",
+            "Einzelprokura umfasst jede Belastung eines Betriebsgrundstücks.",
+            "Eine zweite Unterschrift aus der Buchhaltung genügt immer.",
+            "§ 49 Abs. 2 HGB verlangt für die Veräußerung und Belastung von Grundstücken eine besondere Ermächtigung. Der Umfang einer Prokura ist hier gesetzlich begrenzt."
+          ],
+          [
+            "Eine GmbH hat vier natürliche Personen als Gesellschafter. A hält 25 %, B 26 %, C 24 % und D 25 % des Kapitals. Stimmrechte und Kapitalanteile stimmen überein. Sonstige Kontrolle gibt es nicht. Wer überschreitet die maßgebliche Beteiligungsschwelle des GwG?",
+            "Nur B",
+            "A, B und D",
+            "Alle vier Personen",
+            "Die unmittelbare Beteiligungsschwelle liegt bei mehr als 25 %. Exakt 25 % reichen hierfür nicht. Bei anderen Fällen sind auch Stimmrechte und eine Kontrolle auf vergleichbare Weise zu prüfen."
+          ]
+        ]
+      },
+      {
+        "title": "Kartenzahlungen & Firmenzugänge",
+        "note": "Ein Händler muss Zahlungsentgelte und Rückerstattungen in seiner Kalkulation berücksichtigen. Prüfe getrennt, wer Aufträge technisch erfassen, prüfen und verbindlich freigeben darf. Bei SEPA-Firmenlastschriften ist die Mandatsprüfung durch die Zahlstelle besonders wichtig.",
+        "q": [
+          [
+            "Ein Händler wickelt im Monat 250 Kartenzahlungen über insgesamt 18.000 € ab. Der Zahlungsdienst berechnet 0,7 % des Umsatzes, 0,08 € je Zahlung und 19 € monatlich. Wie hoch ist die Gutschrift nach sämtlichen genannten Abzügen?",
+            "17.835 €",
+            "17.854 €",
+            "17.815 €",
+            "Die umsatzabhängige Gebühr beträgt 126 €. Hinzu kommen 250 × 0,08 = 20 € und 19 € Grundentgelt. Von 18.000 € verbleiben 17.835 €."
+          ],
+          [
+            "Anbieter A berechnet 30 € monatlich und 0,5 % des Kartenumsatzes. Anbieter B berechnet 10 € monatlich und 0,7 %. Bei welchem Monatsumsatz sind die Gesamtkosten gleich?",
+            "10.000 €",
+            "4.000 €",
+            "1.000 €",
+            "Der höhere Grundpreis von A beträgt 20 € mehr. Sein Vorteil je Euro Umsatz beträgt 0,002 €. Die Schwelle liegt bei 20 / 0,002 = 10.000 €. Beide Angebote kosten dort 80 €."
+          ],
+          [
+            "Eine Buchhalterin darf Aufträge nur erfassen. Zwei Geschäftsführer müssen anschließend gemeinsam freigeben. Ein Geschäftsführer hat bereits freigegeben. Welcher Schritt fehlt?",
+            "Die unabhängige Freigabe des zweiten Geschäftsführers",
+            "Eine zweite Freigabe derselben Person mit einem anderen Gerät",
+            "Die Bestätigung der erfassenden Buchhalterin",
+            "Die technische Rolle der Buchhalterin umfasst keine Freigabe. Zwei Geräte ändern nichts an der Person des Unterzeichners. Die vereinbarte gemeinsame Vertretung erfordert die zweite berechtigte Person."
+          ],
+          [
+            "Eine Firma erteilt ihrem Lieferanten ein SEPA-Firmenlastschriftmandat. Was muss sie vor dem ersten Einzug gegenüber ihrer eigenen Bank veranlassen?",
+            "Die Mandatsdaten nach dem vereinbarten Verfahren bestätigen",
+            "Nur die Gläubiger-ID des Lieferanten an die Bundesbank melden",
+            "Eine gewöhnliche SEPA-Basislastschrift als Test ausführen",
+            "Bei der Firmenlastschrift prüft die Zahlstelle die Einzugsdaten gegen die bestätigten Mandatsinformationen. Die bloße Übergabe des Mandats an den Lieferanten genügt hierfür nicht."
+          ],
+          [
+            "Bei einer Firma gehen eine angebliche Lieferantenmail mit neuer IBAN und kurz darauf eine dringende Zahlungserinnerung ein. Welche Kontrolle klärt die Änderung am zuverlässigsten?",
+            "Die Änderung über einen unabhängig bekannten Kontakt des Lieferanten prüfen",
+            "Die neue Bankverbindung per Antwort auf dieselbe E-Mail bestätigen lassen",
+            "Die Telefonnummer aus der Änderungsmail anrufen",
+            "Eine manipulierte Nachricht kann auch die Antwortadresse und Telefonnummer enthalten. Ein Rückruf über einen bereits zuvor verifizierten Kanal prüft die Angaben unabhängig."
+          ]
+        ]
+      },
+      {
+        "title": "Kursrisiko & Lieferbedingungen",
+        "note": "Bei einer Mengennotierung in USD je EUR teilst du den Dollarbetrag durch den Kurs. Ordne gesicherte und ungesicherte Teilbeträge getrennt zu. Im Außenhandel können Gefahrübergang, Transportkosten und Zahlungssicherung zu unterschiedlichen Zeitpunkten ansetzen.",
+        "q": [
+          [
+            "Ein Exporteur erhält 55.000 USD. Für 33.000 USD gilt der vereinbarte Terminkurs von 1,10 USD je EUR. Der Rest wird zu 1,00 USD je EUR abgerechnet. Welche Eurogutschrift ergibt sich vor Entgelten?",
+            "52.000 €",
+            "50.000 €",
+            "55.000 €",
+            "Die gesicherten 33.000 USD ergeben 30.000 €. Für die offenen 22.000 USD kommen 22.000 € hinzu. Nur der ungesicherte Teil hängt hier vom Tageskurs ab."
+          ],
+          [
+            "Ein Importeur hat 120.000 USD zum Kurs von 1,20 USD je EUR auf Termin gekauft. Bei Fälligkeit gilt am Kassamarkt 1,25 USD je EUR. Wie viel mehr Euro kostet der feste Abschluss gegenüber einem ungesicherten Kauf am Fälligkeitstag?",
+            "4.000 €",
+            "5.000 €",
+            "4.800 €",
+            "Der feste Kauf erfordert 120.000 / 1,20 = 100.000 €. Zum späteren Kassakurs hätten 96.000 € gereicht. Die Sicherung legt die Kosten im Voraus fest und begrenzt damit auch die Chance auf einen günstigeren Kurs."
+          ],
+          [
+            "Ein Exportauftrag wird storniert. Der Exporteur hat die erwarteten 60.000 USD schon verbindlich auf Termin verkauft. Welche Folge muss er mit seiner Bank klären?",
+            "Die Erfüllung oder kostenwirksame Aufhebung des eigenständigen Termingeschäfts",
+            "Die automatische Aufhebung des Termingeschäfts durch die Auftragsstornierung",
+            "Die automatische Umwandlung des Terminverkaufs in einen Terminkauf",
+            "Der Liefervertrag und das Devisengeschäft sind rechtlich getrennt. Fehlt der geplante Zahlungseingang, muss die Fremdwährung möglicherweise anderweitig beschafft oder die Position geschlossen werden."
+          ],
+          [
+            "Im Kaufvertrag steht „CIF Hamburg, Incoterms 2020“. Die Ware wird nach ordnungsgemäßer Verladung an Bord in Shanghai auf See beschädigt. Wer trägt grundsätzlich die Transportgefahr und wer musste die vereinbarte Transportversicherung beschaffen?",
+            "Käufer trägt die Gefahr, Verkäufer beschafft die Versicherung.",
+            "Verkäufer trägt die Gefahr und beschafft die Versicherung.",
+            "Käufer trägt die Gefahr und beschafft die Versicherung.",
+            "Bei CIF geht die Gefahr grundsätzlich schon an Bord im Verschiffungshafen über. Der Verkäufer trägt dennoch die vereinbarten Kosten für Fracht und Versicherung bis zum Bestimmungshafen."
+          ],
+          [
+            "Ein Akkreditiv fordert ein „clean on board bill of lading“. Das vorgelegte Konnossement bestätigt die Verladung, vermerkt aber ausdrücklich beschädigte Verpackungen. Was ist bei der Dokumentenprüfung entscheidend?",
+            "Der ausdrückliche Mangelvermerk kann die geforderte Reinheit ausschließen.",
+            "Die Bestätigung der Verladung genügt trotz des Mangelvermerks.",
+            "Die Handelsrechnung ersetzt die Anforderung an das Konnossement.",
+            "„On board“ betrifft die Verladung. „Clean“ bezieht sich auf das Fehlen ausdrücklicher Mangelvermerke zu Ware oder Verpackung. Eine abweichende Vorlage ist nach den Akkreditivbedingungen zu behandeln."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 4,
+    "lessons": [
+      {
+        "title": "Zinsstaffeln & Laufzeiten",
+        "note": "Vergleiche bei gestaffelten Angeboten die tatsächlichen Euroerträge für denselben Zeitraum. Prüfe, ob ein Zinssatz für das gesamte Guthaben oder nur für eine Betragsstufe gilt. Eine Laufzeitenstaffel macht Teile des Kapitals zu verschiedenen Zeitpunkten verfügbar.",
+        "q": [
+          [
+            "Ein Tagesgeldkonto verzinst die ersten 10.000 € mit 3 % und nur den darüberliegenden Teil mit 1,2 % pro Jahr. Wie hoch ist der Bruttoertrag für 24.000 € bei unveränderten Konditionen nach einem vollen Jahr?",
+            "468 €",
+            "504 €",
+            "720 €",
+            "10.000 × 0,03 ergeben 300 €. Die übrigen 14.000 × 0,012 ergeben 168 €. Der gesamte Zinsertrag beträgt 468 € und entspricht 1,95 % des eingesetzten Kapitals."
+          ],
+          [
+            "Eine Kundin legt 18.000 € an. Für die ersten vier Monate erhält sie 3,6 % jährlich, danach acht Monate 1,5 % jährlich. Zinsgutschrift am Jahresende, Berechnung in Zwölfteln. Welcher einheitliche Jahreszins hätte denselben Ertrag gebracht?",
+            "2,20 %",
+            "2,55 %",
+            "2,90 %",
+            "Der höhere Zinssatz gilt nur für ein Drittel des Jahres. 3,6 × 4/12 + 1,5 × 8/12 = 2,2 %. Das entspricht 396 € Bruttoertrag."
+          ],
+          [
+            "Ein Kunde legt 12.000 € für sechs Monate zu 2,4 % jährlich an. Die Bruttozinsen werden bei Fälligkeit gutgeschrieben und zusammen mit dem Kapital für weitere sechs Monate zu 3 % jährlich angelegt. Wie hoch ist das Endkapital ohne Steuern?",
+            "12.326,16 €",
+            "12.324,00 €",
+            "12.329,76 €",
+            "Nach sechs Monaten stehen 12.000 × 1,012 = 12.144 € bereit. Der zweite Halbjahreszins beträgt 12.144 × 0,015 = 182,16 €. Durch Wiederanlage entstehen 2,16 € zusätzliche Zinsen."
+          ],
+          [
+            "Eine Kundin besitzt 40.000 €. 8.000 € müssen täglich verfügbar sein. In sechs Monaten benötigt sie weitere 14.000 €. Wie viel kann höchstens für zwölf Monate ohne vorzeitige Verfügung gebunden werden, wenn künftige Zinsen nicht eingeplant werden?",
+            "18.000 €",
+            "26.000 €",
+            "32.000 €",
+            "Die laufende Reserve und die geplante Ausgabe sind voneinander unabhängig. Nach 40.000 − 8.000 − 14.000 bleiben 18.000 € für die lange Laufzeit."
+          ],
+          [
+            "Ein Kunde sagt „I need access to the full amount in nine months“. Ein zwölfmonatiges Festgeld ohne vorzeitiges Verfügungsrecht bringt mehr Zinsen als ein neunmonatiges. Welche Empfehlung erfüllt den vereinbarten Bedarf ohne Zwischenfinanzierung?",
+            "Das Geld spätestens zum Neunmonatstermin frei werden lassen",
+            "Das gesamte Kapital zwölf Monate binden und nach neun Monaten kündigen",
+            "Die Hälfte zwölf Monate binden und nur die andere Hälfte neun Monate",
+            "Der Kunde braucht den vollständigen Betrag nach neun Monaten. Prüfe daher Fälligkeit und mögliche automatische Verlängerung. Ein höherer Zinssatz kompensiert keine fehlende Verfügbarkeit am Bedarfstermin."
+          ]
+        ]
+      },
+      {
+        "title": "Freistellung & Nettovergleich",
+        "note": "Für den Steuerabzug zählt der bei der jeweiligen Bank noch nutzbare Freistellungsbetrag. Trenne Kapitalertragsteuer und Solidaritätszuschlag. Vergleiche bei unterschiedlichen Angeboten die Nettoerträge nach Steuern und vereinbarten Kosten für denselben Zeitraum.",
+        "q": [
+          [
+            "Eine Kundin hat ihrer Bank einen Freistellungsauftrag über 740 € erteilt. Im selben Kalenderjahr wurden bereits 510 € genutzt. Jetzt werden 650 € Zinsen gutgeschrieben. Welche Bemessungsgrundlage bleibt ohne Verlustverrechnung für den Steuerabzug?",
+            "420 €",
+            "140 €",
+            "230 €",
+            "Vom Auftrag sind noch 740 − 510 = 230 € verfügbar. Die neue Gutschrift übersteigt diesen Rest um 650 − 230 = 420 €. Nur der verbleibende Rest des Auftrags ist hier nutzbar."
+          ],
+          [
+            "Bank A hat bereits 600 € eines Freistellungsauftrags über 800 € ausgeschöpft. Bei Bank B sind 200 € beauftragt. Die Kundin hat insgesamt 1.000 € zulässiges Volumen. Wie viel kann sie durch eine wirksame Anpassung bei A höchstens zusätzlich zu B verlagern, ohne die bisherigen Freistellungen anzutasten?",
+            "200 €",
+            "400 €",
+            "600 €",
+            "Bank A muss für die bisherigen freigestellten Erträge mindestens 600 € behalten. Von ihrem Auftrag können 200 € auf Bank B verlagert werden. Dort wären dann insgesamt 400 € beauftragt."
+          ],
+          [
+            "Ein Kunde erhält bei seiner Bank 1.040 € Zinsen. Es sind noch 240 € freigestellt. Auf den steuerpflichtigen Teil entfallen 25 % Kapitalertragsteuer und auf diese 5,5 % Solidaritätszuschlag. Keine Kirchensteuer oder Verluste. Welche Nettogutschrift folgt?",
+            "829 €",
+            "840 €",
+            "765,70 €",
+            "800 € bleiben steuerpflichtig. Darauf entfallen 200 € Kapitalertragsteuer und 11 € Zuschlag. Die Gutschrift beträgt 1.040 − 200 − 11 = 829 €."
+          ],
+          [
+            "Ein Sparangebot bringt 800 € Bruttozins und kostet 40 € im Jahr. Ein anderes bringt 760 € ohne Gebühr. Beide Zinsbeträge werden vollständig mit insgesamt 26,375 % belastet. Die Gebühr mindert die Steuerbasis nicht. Um wie viel ist das zweite Angebot netto besser?",
+            "10,55 €",
+            "0,00 €",
+            "29,45 €",
+            "Der erste Nettoertrag beträgt 800 × 0,73625 − 40 = 549 €. Das zweite Angebot bringt 760 × 0,73625 = 559,55 €. Die Gebühr wird aus bereits versteuertem Geld gezahlt."
+          ],
+          [
+            "Für ein verzinstes Konto liegt eine gültige Nichtveranlagungsbescheinigung vor. Die Voraussetzungen bestehen weiter, die Bank hat sie rechtzeitig erfasst. Was gilt für inländische Sparzinsen oberhalb des Sparer-Pauschbetrags?",
+            "Die Bank kann aufgrund der Bescheinigung auch für den darüberliegenden Betrag vom Steuerabzug absehen.",
+            "Der übersteigende Betrag wird zwingend mit 25 % zuzüglich Zuschlägen belastet.",
+            "Die Bescheinigung erhöht den verfügbaren Freistellungsauftrag um genau einen Pauschbetrag.",
+            "Die NV-Bescheinigung ist eine eigenständige Grundlage für die Abstandnahme vom Steuerabzug. Ändern sich die zugrunde liegenden Verhältnisse, ist die weitere Berechtigung zu prüfen."
+          ]
+        ]
+      },
+      {
+        "title": "Bausparplan & Fördergrenzen",
+        "note": "Beim Bausparen werden zunächst Guthaben und Bewertungszahl aufgebaut. Die Zuteilung hängt von den Tarifbedingungen ab. Rechne bei Förderungen zuerst die begünstigten Einzahlungen und die jeweilige Obergrenze aus. Die folgenden Beträge sind Vorgaben für die Rechenfälle.",
+        "q": [
+          [
+            "Bausparsumme 80.000 €, tarifliches Mindestguthaben 40 %, vorhandenes Guthaben 20.800 €. Der Kunde zahlt monatlich 320 € ein. Nach wie vielen vollen Monaten ist das erforderliche Guthaben ohne Zinsen und Kosten erreicht?",
+            "35 Monate",
+            "36 Monate",
+            "65 Monate",
+            "40 % von 80.000 € ergeben 32.000 €. Es fehlen 11.200 €. Bei 320 € monatlich dauert das 35 Monate. Die Zuteilung kann zusätzlich eine bestimmte Bewertungszahl voraussetzen."
+          ],
+          [
+            "Die Bausparsumme beträgt 60.000 €. Die Abschlussgebühr von 1,2 % wird vollständig aus den ersten Einzahlungen beglichen. In zwölf Monaten fließen je 250 € zu. Wie hoch ist das Guthaben nach dem ersten Jahr ohne weitere Kosten oder Zinsen?",
+            "2.280 €",
+            "2.964 €",
+            "2.400 €",
+            "Die Gebühr bemisst sich nach der Bausparsumme und beträgt 720 €. Von 3.000 € Einzahlungen verbleiben 2.280 €. Der Prozentsatz bezieht sich hier nicht auf die Jahresleistung."
+          ],
+          [
+            "Ein Bausparvertrag sieht einen monatlichen Zins- und Tilgungsbeitrag von 5 ‰ der Bausparsumme von 72.000 € vor. Das Darlehen beträgt 39.600 €, der Sollzins 3 % jährlich. Wie hoch ist bei monatlicher Zinsberechnung die erste Tilgung?",
+            "261 €",
+            "360 €",
+            "99 €",
+            "Der gesamte Beitrag beträgt 72.000 × 0,005 = 360 €. Auf das ausstehende Darlehen entfallen im ersten Monat 39.600 × 0,03 / 12 = 99 € Zins. Für Tilgung bleiben 261 €."
+          ],
+          [
+            "In einem Fördermodell werden 9 % der begünstigten vermögenswirksamen Leistungen bis zu einer jährlichen Bemessungsgrundlage von 470 € berücksichtigt. Arbeitnehmer und Arbeitgeber zahlen zusammen 42 € monatlich ein. Wie hoch ist der rechnerische Zuschuss vor einer etwaigen gesetzlichen Rundung, wenn alle Voraussetzungen vorliegen?",
+            "42,30 €",
+            "45,36 €",
+            "47,00 €",
+            "Die Einzahlungen summieren sich auf 504 €. Für die Modellrechnung werden höchstens 470 € berücksichtigt. 470 × 0,09 ergeben vor Rundung 42,30 €."
+          ],
+          [
+            "Für ein Ehepaar gelten in der Aufgabe 10 % Wohnungsbauprämie auf bis zu 1.400 € begünstigte Jahresaufwendungen. Von 1.620 € Einzahlung sind 420 € bereits der Arbeitnehmer-Sparzulage zugeordnet und hier ausgeschlossen. Alle weiteren Voraussetzungen sind erfüllt. Wie hoch ist die Prämie?",
+            "120 €",
+            "140 €",
+            "162 €",
+            "Zunächst werden die ausgeschlossenen 420 € abgezogen. Es bleiben 1.200 € unterhalb des Höchstbetrags. Davon sind 10 % genau 120 €. So wird eine Doppelförderung derselben Zahlung vermieden."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 5,
+    "lessons": [
+      {
+        "title": "Überziehungsrahmen & Beratung",
+        "note": "Unterscheide die vertraglich eingeräumte Kreditlinie von einer nur geduldeten Überschreitung. Bei längerer hoher Inanspruchnahme sind die gesetzlichen Beratungspflichten zu prüfen. Ein Vergleich der Kreditkosten muss auch die Entwicklung der Restschuld einbeziehen.",
+        "q": [
+          [
+            "Ein Girokonto steht mit 1.650 € im Soll. Die vertragliche Kreditlinie beträgt 2.000 €. Die Bank führt eine Überweisung über 790 € aus, ohne den Rahmen zu erhöhen. Wie viel entfällt danach auf die geduldete Überschreitung?",
+            "440 €",
+            "350 €",
+            "790 €",
+            "Neuer Sollsaldo 1.650 + 790 = 2.440 €. Von der Überweisung waren noch 350 € durch den Rahmen gedeckt. Der darüber hinausgehende Betrag von 440 € wird lediglich geduldet."
+          ],
+          [
+            "Ein Verbraucher nutzt seine eingeräumte Überziehungsmöglichkeit von 3.000 € ununterbrochen sechs Monate lang mit durchschnittlich 2.100 €. Die übrigen Voraussetzungen von § 504a BGB liegen vor. Welche Pflicht trifft die Bank?",
+            "Sie muss eine Beratung zur weiteren Nutzung anbieten.",
+            "Sie muss die Linie ohne Zustimmung in einen Ratenkredit umwandeln.",
+            "Sie muss erst nach vollständiger Ausschöpfung des Rahmens beraten.",
+            "Zwei Drittel der Linie entsprechen 2.000 €. Der Durchschnitt von 2.100 € überschreitet die Schwelle. Die Bank muss ein Beratungsangebot unterbreiten. Eine Umschuldung setzt eine Vereinbarung voraus."
+          ],
+          [
+            "Eine Kundin möchte einen konstanten Sollsaldo von 3.600 € über 90 Zinstage vergleichen. Die Linie kostet 12 % jährlich, eine Alternative bei gleichem Saldo 7 % jährlich plus einmalig 20 € Kosten. Bei beiden gelten 360 Tage. Was spart die Alternative?",
+            "25 €",
+            "45 €",
+            "65 €",
+            "Die erste Variante kostet 3.600 × 0,12 × 90 / 360 = 108 €. Die Alternative kostet 63 € Zinsen und 20 € weitere Kosten. Die Ersparnis beträgt 108 − 83 = 25 €."
+          ],
+          [
+            "Ein Kunde nutzt 2.400 € Kreditlinie. Nach jedem vollen Monat verringert er die Schuld um 400 € und bezahlt die Zinsen separat. Wie hoch sind die gesamten Zinsen der ersten drei Monate bei 12 % jährlich und monatlich einem Zwölftel des Jahreszinses?",
+            "60 €",
+            "72 €",
+            "48 €",
+            "Die verzinsten Anfangsschulden sind 2.400 €, 2.000 € und 1.600 €. Der monatliche Zinssatz beträgt 1 %. 24 + 20 + 16 ergeben 60 €. Die Tilgung am Monatsende wirkt jeweils erst im nächsten Monat."
+          ],
+          [
+            "Trotz regelmäßiger Gehaltseingänge wächst der Sollsaldo eines Kunden monatlich um 150 €. Er möchte den Dispo mit einem Ratenkredit ablösen. Welche Prüfung ist für die Tragfähigkeit besonders wichtig?",
+            "Klären, wie der laufende Fehlbetrag und die künftige Rate gedeckt werden",
+            "Nur den Sollzinssatz beider Produkte vergleichen",
+            "Die neue Rate auf den Betrag der bisherigen Überziehung festlegen",
+            "Ein strukturelles Defizit kann nach der Ablösung zu einer erneuten Überziehung führen. Erfasse regelmäßige und unregelmäßige Ausgaben und prüfe, ob nach realistischen Anpassungen Geld für Rate und Reserve bleibt."
+          ]
+        ]
+      },
+      {
+        "title": "Leasing, Kauf & Schlussrate",
+        "note": "Für einen fairen Vergleich brauchst du denselben Nutzungszeitraum. Addiere Anzahlungen, Raten und Schlusszahlungen. Berücksichtige beim Kauf den verbleibenden Fahrzeugwert und beim Leasing die vereinbarten Rückgabekosten. Prüfe zusätzlich, wann die Zahlungen fällig werden.",
+        "q": [
+          [
+            "Ein Leasingvertrag läuft 36 Monate mit je 270 € Rate. Hinzu kommen 2.400 € Sonderzahlung und 480 € einmalige Überführung. Welche durchschnittliche Monatsbelastung entsteht ohne weitere Kosten oder Zinseffekte?",
+            "350 €",
+            "336,67 €",
+            "283,33 €",
+            "Die Gesamtausgaben betragen 36 × 270 + 2.400 + 480 = 12.600 €. Auf 36 Monate verteilt sind das 350 €. Die Liquiditätsbelastung zu Beginn ist wegen der Einmalzahlungen höher."
+          ],
+          [
+            "Beim Kilometerleasing sind insgesamt 45.000 km vereinbart. Gefahren wurden 51.500 km. Die ersten 2.500 Mehrkilometer bleiben laut Vertrag auch bei Überschreitung frei. Jeder weitere kostet 0,14 €. Wie hoch ist die Nachzahlung?",
+            "560 €",
+            "910 €",
+            "350 €",
+            "Die Mehrleistung beträgt 6.500 km. Nach Abzug der vertraglichen Freimenge werden 4.000 km abgerechnet. 4.000 × 0,14 ergeben 560 €."
+          ],
+          [
+            "Ein Autokauf erfordert 4.000 € Anzahlung, 36 Raten zu 360 € und zusätzlich 8.000 € Schlussrate. Nach drei Jahren lässt sich das Auto für 12.000 € verkaufen. Die Leasingalternative kostet für dieselbe Zeit insgesamt 13.500 €. Welche Variante hat ohne Zinseffekte und bei sonst gleichen Kosten den geringeren Nettoaufwand?",
+            "Kauf um 540 €",
+            "Leasing um 540 €",
+            "Leasing um 11.460 €",
+            "Der Kauf führt zu 4.000 + 12.960 + 8.000 = 24.960 € Auszahlungen. Nach Verkauf bleiben 12.960 € Aufwand für die Nutzung. Gegenüber dem Leasing spart der Kauf 540 €."
+          ],
+          [
+            "Eine Finanzierung hat 48 Raten zu 245 € und zusätzlich eine Schlussrate von 9.600 €. Der Kunde hat für die Schlussrate schon 2.400 € zurückgelegt. Welche monatliche Belastung einschließlich gleichmäßiger weiterer Rücklage ergibt sich ohne Guthabenzins?",
+            "395 €",
+            "445 €",
+            "295 €",
+            "Für die Schlussrate fehlen 7.200 €. Verteilt auf 48 Monate sind das 150 € zusätzlich zur Rate von 245 €. Diese Rücklage gehört in die Haushaltsrechnung."
+          ],
+          [
+            "Eine Bank verlangt für das angebotene Darlehen zu den beworbenen Konditionen den Abschluss einer Zusatzversicherung. Die Prämie ist bekannt und vom Verbraucher zu zahlen. Wie ist sie beim Effektivzins grundsätzlich zu behandeln?",
+            "Als erforderliche bekannte Zusatzkosten einbeziehen",
+            "Nur im Tilgungsplan nennen, beim Effektivzins ausklammern",
+            "Nur dann einbeziehen, wenn die Versicherung bei derselben Bank abgeschlossen wird",
+            "Bei einer verpflichtenden Nebenleistung sind die dem Kreditgeber bekannten, vom Kunden zu tragenden Kosten grundsätzlich in die Gesamtkosten einzubeziehen. Prüfe deshalb, ob die Leistung wirklich freiwillig ist."
+          ]
+        ]
+      },
+      {
+        "title": "Vorzeitige Rückzahlung & Ausfall",
+        "note": "Bei vorzeitiger Rückzahlung eines Allgemein-Verbraucherdarlehens begrenzen mehrere Regeln die Entschädigung. Im Verzug gelten eigene Voraussetzungen für die Gesamtfälligstellung. Bei einer Verwertung ist der Nettoerlös der offenen Forderung gegenüberzustellen.",
+        "q": [
+          [
+            "Ein Verbraucher zahlt 8.000 € eines festverzinsten Allgemein-Verbraucherdarlehens vorzeitig zurück. Bis zur vereinbarten Rückzahlung bleiben zehn Monate. Der Anspruch auf Vorfälligkeitsentschädigung besteht dem Grunde nach. Schaden und verbleibende Sollzinsen liegen jeweils über 100 €. Wie hoch ist die zulässige Entschädigung höchstens?",
+            "40 €",
+            "80 €",
+            "100 €",
+            "Bei höchstens einem Jahr Restzeit gilt nach § 502 BGB hier die Grenze von 0,5 % des vorzeitig zurückgezahlten Betrags. 8.000 × 0,005 = 40 €. Die übrigen Grenzen liegen höher."
+          ],
+          [
+            "Bei einem festverzinsten Allgemein-Verbraucherdarlehen werden 12.000 € vorzeitig zurückgezahlt. Die Restzeit beträgt zwei Jahre. Der ersatzfähige Schaden vor Begrenzung wäre 160 €, die bis zum vereinbarten Rückzahlungstermin noch anfallenden Sollzinsen betragen 95 €. Welche Obergrenze ist bei bestehendem Anspruch maßgeblich?",
+            "95 €",
+            "120 €",
+            "160 €",
+            "Die prozentuale Grenze liegt bei 1 % von 12.000 €, also 120 €. Zusätzlich darf die Entschädigung die verbleibenden Sollzinsen nicht übersteigen. Deshalb sind höchstens 95 € möglich."
+          ],
+          [
+            "Ein Allgemein-Verbraucherdarlehen über nominal 24.000 € läuft vier Jahre. Zwei aufeinanderfolgende Raten sind mit zusammen 1.150 € im Verzug. Welcher Betrag fehlt noch bis zur betragsmäßigen Schwelle für eine Kündigung nach § 498 BGB?",
+            "50 €",
+            "1.250 €",
+            "0 €",
+            "Bei einer Laufzeit über drei Jahren liegt die Schwelle hier bei 5 % des Nennbetrags, also 1.200 €. Es fehlen 50 €. Zudem sind weitere Voraussetzungen wie die erfolglose qualifizierte Nachfrist zu prüfen."
+          ],
+          [
+            "Die fällige Forderung einer Bank beträgt 13.500 €. Ein sicherungsübereignetes Auto wird vereinbarungsgemäß für 11.800 € verwertet. Abzugsfähige Verwertungskosten betragen 650 €. Wie hoch ist die verbleibende Forderung ohne weitere Zahlungen oder Zinsen?",
+            "2.350 €",
+            "1.700 €",
+            "1.050 €",
+            "Der Nettoerlös beträgt 11.800 − 650 = 11.150 €. Die Bank verrechnet diesen Betrag mit 13.500 €. Eine ungedeckte Restforderung von 2.350 € bleibt bestehen."
+          ],
+          [
+            "Ein Kunde erhält einen gerichtlichen Mahnbescheid über eine bereits bezahlte Forderung. Wie kann er den Anspruch im Mahnverfahren fristgerecht bestreiten, solange noch kein Vollstreckungsbescheid ergangen ist?",
+            "Widerspruch beim zuständigen Mahngericht einlegen",
+            "Einspruch gegen den Mahnbescheid bei der Bank einlegen",
+            "Nur dem Gläubiger den Kontoauszug schicken und die gerichtliche Frist verstreichen lassen",
+            "Gegen den Mahnbescheid ist der Widerspruch beim Gericht vorgesehen. Die im Bescheid genannte Zweiwochenfrist sollte eingehalten werden. Der Einspruch ist dagegen das Rechtsmittel gegen einen Vollstreckungsbescheid."
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -251,8 +251,8 @@
           [
             "Was braucht die neue Bank, damit sie bei der gesetzlichen Kontowechselhilfe tätig wird?",
             "Die entsprechende Ermächtigung der Kundin",
-            "Die PIN des bisherigen Onlinebankings",
-            "Die Übertragung aller Wertpapiere",
+            "Ein unterschriebener Kontoeröffnungsantrag allein",
+            "Die vorherige Kündigungsbestätigung der bisherigen Bank",
             "Die Kundin legt mit ihrer Ermächtigung die gewünschten Schritte fest, etwa die Übermittlung von Informationen zu Daueraufträgen."
           ]
         ]
@@ -262,38 +262,38 @@
         "note": "Bei der Eröffnung prüft die Bank die Identität, die Vertretungsbefugnis und gegebenenfalls den wirtschaftlich Berechtigten. Kontoinhaber und verfügungsberechtigte Person können verschieden sein.",
         "q": [
           [
-            "Ein Paar will, dass jeder allein laufende Rechnungen vom gemeinsamen Konto bezahlt. Welche Variante passt?",
-            "Oder-Konto",
-            "Und-Konto",
-            "Einzelkonto ohne Vollmacht",
-            "Beim Oder-Konto kann grundsätzlich jeder Inhaber allein über Guthaben verfügen. Für bestimmte Vertragsänderungen sind trotzdem beide nötig."
+            "Ein Paar möchte ein Konto mit zwei gleichberechtigten Inhabern. Beide sollen laufende Rechnungen allein bezahlen dürfen. Welche Gestaltung erfüllt beide Bedingungen?",
+            "Oder-Konto mit Einzelverfügung",
+            "Und-Konto mit gemeinsamer Verfügung",
+            "Einzelkonto mit umfassender Vollmacht für den Partner",
+            "Beim Oder-Konto kann grundsätzlich jeder Inhaber allein über Guthaben verfügen. Für bestimmte Vertragsänderungen sind trotzdem beide nötig. Bei einer Vollmacht gibt es weiterhin nur einen Kontoinhaber."
           ],
           [
-            "Eine 15-Jährige möchte ein gebührenpflichtiges Girokonto eröffnen. Die Eltern sind gemeinsam sorgeberechtigt. Wer vertritt sie grundsätzlich?",
-            "Beide Eltern gemeinsam",
-            "Nur der Elternteil mit höherem Einkommen",
-            "Die Ausbilderin",
+            "Eine 15-Jährige möchte ein gebührenpflichtiges Girokonto eröffnen. Die Eltern sind gemeinsam sorgeberechtigt und haben sich nicht bevollmächtigt. Wer vertritt sie grundsätzlich?",
+            "Die Eltern gemeinsam",
+            "Ein Elternteil allein, weil das Konto im Guthaben geführt wird",
+            "Ein Elternteil allein, wenn die Jugendliche mit unterschreibt",
             "Der Vertrag begründet Pflichten. Gemeinsam sorgeberechtigte Eltern vertreten das Kind grundsätzlich gemeinsam, können sich aber bevollmächtigen."
           ],
           [
-            "Eine Tochter erhält Kontovollmacht für ihren Vater. Wer bleibt aus dem Kontovertrag Gläubiger des Guthabens?",
-            "Der Vater",
-            "Die Tochter",
-            "Beide zu gleichen Teilen",
+            "Ein Vater erteilt seiner Tochter eine Vollmacht, die über den Tod hinaus gilt. Die Tochter zahlt regelmäßig Geld auf sein Einzelkonto ein. Wer hat zu seinen Lebzeiten den Auszahlungsanspruch gegenüber der Bank?",
+            "Der Vater als Kontoinhaber",
+            "Beide entsprechend ihren Einzahlungen",
+            "Beide zu gleichen Teilen ab Erteilung der Vollmacht",
             "Die Vollmacht erlaubt Handlungen im festgelegten Umfang. Sie verschafft der Tochter keine eigene Inhaberstellung."
           ],
           [
-            "Ein Verwalter eröffnet im eigenen Namen ein offenes Treuhandkonto für fremdes Vermögen. Was ist neben seiner Identität zu klären?",
-            "Für wen er wirtschaftlich handelt",
-            "Nur seine private Steuerklasse",
-            "Nur der Wohnort des Filialleiters",
+            "Eine Hausverwaltung eröffnet im eigenen Namen ein offenes Treuhandkonto für einen Eigentümer. Welche Feststellung zum wirtschaftlich Berechtigten ist erforderlich?",
+            "Die Bank klärt, für welche Person die Verwaltung handelt.",
+            "Die Verwaltung gilt schon wegen ihrer Kontoinhaberschaft als alleinige Berechtigte.",
+            "Die Bank erfasst nur Personen mit eigener Verfügungsvollmacht.",
             "Die Bank muss das Treuhandverhältnis und die wirtschaftlich Berechtigten nach dem Geldwäschegesetz klären."
           ],
           [
-            "Ein Kunde möchte das Konto unter einem erfundenen Namen eröffnen. Was gilt?",
-            "Die Bank darf das Konto so nicht eröffnen.",
-            "Ein Fantasiename genügt bei reiner Onlineführung.",
-            "Ein Kennwort ersetzt die Identifizierung.",
+            "Ein Kunde hat sich mit Ausweis legitimiert, verlangt aber einen erfundenen Namen als offiziellen Kontoinhaber im Vertrag. Wie entscheidet die Bank?",
+            "Sie lehnt die falsche Inhaberangabe ab.",
+            "Sie darf zustimmen, wenn sie den echten Namen intern hinterlegt.",
+            "Sie darf zustimmen, wenn das Konto nur auf Guthabenbasis läuft.",
             "§ 154 AO verlangt Kontenwahrheit. Auch bei einem zulässigen digitalen Identifizierungsverfahren muss die Identität verlässlich festgestellt werden."
           ]
         ]
@@ -305,21 +305,21 @@
           [
             "Eine Miete von 790 € soll jeden Monat zum gleichen Termin vom Mieter überwiesen werden. Welches Instrument passt?",
             "Dauerauftrag",
-            "Einmallastschrift",
-            "Kartenvorautorisierung",
+            "SEPA-Basislastschrift durch den Vermieter",
+            "Terminüberweisung für den nächsten Monat",
             "Ein Dauerauftrag führt eine gleichbleibende Überweisung zu wiederkehrenden Terminen aus."
           ],
           [
             "Wer stößt bei einer SEPA-Basislastschrift den Einzug an?",
             "Der Zahlungsempfänger",
-            "Der Zahlungspflichtige mit einer Überweisung",
-            "Die Zentralbank",
+            "Der Zahlungspflichtige mit einem Zahlungsauftrag an seine Bank",
+            "Die Bank des Zahlungspflichtigen bei Vorlage des Mandats durch ihren Kunden",
             "Der Gläubiger reicht den Einzug über seine Bank ein. Das Mandat ermächtigt ihn und weist die Bank des Zahlers an, die Lastschrift einzulösen."
           ],
           [
             "Wie lange kann ein Verbraucher eine autorisierte SEPA-Basislastschrift grundsätzlich ohne Begründung erstatten lassen?",
             "Acht Wochen ab Belastung",
-            "14 Tage ab Mandat",
+            "Acht Wochen ab Ankündigung",
             "13 Monate ab Belastung",
             "Die Achtwochenfrist betrifft autorisierte Basislastschriften. Eine berechtigte Forderung des Gläubigers kann weiterhin bestehen."
           ],
@@ -327,7 +327,7 @@
             "Eine nicht autorisierte Belastung fällt auf. Bei ordnungsgemäßer Kontoinformation gilt neben der unverzüglichen Meldung nach Entdeckung welche regelmäßige Ausschlussfrist?",
             "13 Monate ab Belastung",
             "Acht Wochen ab Belastung",
-            "Zehn Tage ab Rechnungszugang",
+            "13 Monate ab dem Tag der Entdeckung",
             "§ 676b BGB sieht regelmäßig 13 Monate vor. Nach Feststellung ist die Bank trotzdem unverzüglich zu informieren."
           ],
           [
@@ -409,7 +409,7 @@
             "Ein Ehemann verlangt ohne Vollmacht Auskunft zum Einzelkonto seiner Frau. Eine andere Rechtsgrundlage fehlt. Was darf die Bank mitteilen?",
             "Keine Kontodaten",
             "Nur den Saldo",
-            "Alle Umsätze seit der Hochzeit",
+            "Kontostand und gemeinsame Haushaltsausgaben",
             "Die Ehe allein schafft keine Auskunftsbefugnis für das Einzelkonto. Die Bank prüft die Berechtigung vor jeder Auskunft."
           ],
           [
@@ -442,15 +442,15 @@
           [
             "Zwei Miterben wollen ein Nachlasskonto auflösen. Es gibt keine Vollmacht oder Sonderregelung. Wer verfügt über das Kontoguthaben?",
             "Die Erben gemeinschaftlich",
-            "Der ältere Erbe allein",
+            "Jeder allein mit einem Erbschein",
             "Jeder allein bis zur Hälfte",
             "Die Miterben verfügen grundsätzlich gemeinschaftlich über einzelne Nachlassgegenstände (§ 2040 BGB)."
           ],
           [
             "Wem meldet die Bank einen nach § 33 ErbStG anzeigepflichtigen Nachlass?",
             "Dem zuständigen Erbschaftsteuerfinanzamt",
-            "Der SCHUFA",
-            "Der zuständigen Industrie- und Handelskammer",
+            "Dem zuständigen Nachlassgericht",
+            "Dem Wohnsitzfinanzamt jedes einzelnen Erben",
             "Die gesetzliche Anzeigepflicht erfasst insbesondere verwahrte Vermögenswerte und Forderungen des Verstorbenen gegenüber der Bank."
           ],
           [

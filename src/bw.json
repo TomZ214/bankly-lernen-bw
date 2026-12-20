@@ -224,6 +224,7 @@
     "full": "Vermögensaufbau, Absicherung und Finanzierung · Regionale Vertiefung",
     "lessons": [
       {
+        "examField": 8,
         "title": "Depot & Altersvorsorge",
         "note": "Eine Kundin aus Mannheim vergleicht Abrechnung und Vorsorge. Beachte den Unterschied zwischen Handelstag und Wertstellung sowie das Bezugsjahr bei der Förderung. Themenbezug über GRIPS, Winter 2024/25 und Winter 2022/23.",
         "q": [
@@ -265,6 +266,7 @@
         ]
       },
       {
+        "examField": 9,
         "title": "Wohnung in Ulm",
         "note": "Kaufpreis und Erwerbsnebenkosten ergeben den gesamten Kapitalbedarf. Prüfe anschließend Eigenkapital, Kreditrate und Tragfähigkeit getrennt.",
         "q": [

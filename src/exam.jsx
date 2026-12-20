@@ -142,9 +142,7 @@ export function Exam({ data, begin, setModal, go }) {
   function test([title, , , numbers]) {
     const groups = numbers.map((n) =>
       sample(
-        questions.filter(
-          (q) => q.lf === n && (n !== 'B' || q.id.startsWith(numbers.includes(9) ? 'B-1' : 'B-0')),
-        ),
+        questions.filter((q) => q.lf === n && (!q.examField || numbers.includes(q.examField))),
         5,
       ),
     )

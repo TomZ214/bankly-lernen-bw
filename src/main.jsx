@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Map,
@@ -26,7 +26,11 @@ import { Flame, Bolt, Avatar, Scenery, Target, Weights, Coins } from './art'
 import { questions, paths, findField, label, sample, day, streak, sum, restore, key, score } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
+import { School } from './school'
 import './style.css'
+import './theme.css'
+import './extras.css'
+import { Vault, VaultTeaser } from './vault'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -36,6 +40,7 @@ const tabs = [
   ['Statistik', ChartNoAxesColumn],
   ['Einstellungen', Settings],
   ['Hilfe & Quellen', CircleHelp],
+  ['Klassenarbeit', GraduationCap],
 ]
 function Sidebar({ page, go, menu, setMenu }) {
   return (
@@ -47,21 +52,27 @@ function Sidebar({ page, go, menu, setMenu }) {
           Bankly
         </button>
         <nav>
-          {tabs.map(([title, Icon], i) => (
-            <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
-              <Icon />
-              {title}
-            </button>
-          ))}
+          {[0, 1, 7, 2, 3, 4, 5, 6].map((i) => {
+            const [title, Icon] = tabs[i]
+            return (
+              <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
+                <Icon />
+                {title}
+              </button>
+            )
+          })}
         </nav>
       </aside>
       <div className="mobileNav">
-        {tabs.slice(0, 5).map(([title, Icon], i) => (
-          <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
-            <Icon />
-            {title}
-          </button>
-        ))}
+        {[0, 1, 7, 2, 3, 4].map((i) => {
+          const [title, Icon] = tabs[i]
+          return (
+            <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
+              <Icon />
+              {i === 7 ? 'Schule' : title}
+            </button>
+          )
+        })}
       </div>
     </>
   )
@@ -101,7 +112,7 @@ function Top({ data, go, setMenu }) {
     </header>
   )
 }
-function Right({ data, setModal, quick, go }) {
+function Right({ data, setModal, quick, go, begin, page }) {
   const xp = data.days[day()] || 0,
     today = (new Date().getDay() + 6) % 7,
     chain = streak(data.days)
@@ -146,14 +157,17 @@ function Right({ data, setModal, quick, go }) {
           {chain === 0 ? 'Starte heute deine Serie!' : chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge'}
         </div>
       </article>
-      <article className="quick box">
-        <Weights />
-        <h3>Schnellübung</h3>
-        <p>5 Fragen aus GAP {data.gap}</p>
-        <button onClick={quick}>
-          Jetzt üben <ArrowRight size={18} />
-        </button>
-      </article>
+      {page !== 7 && (
+        <article className="quick box">
+          <Weights />
+          <h3>Schnellübung</h3>
+          <p>5 Fragen aus GAP {data.gap}</p>
+          <button onClick={quick}>
+            Jetzt üben <ArrowRight size={18} />
+          </button>
+        </article>
+      )}
+      {page !== 2 && page !== 7 && <VaultTeaser data={data} begin={begin} compact />}
     </section>
   )
 }
@@ -164,16 +178,24 @@ function MapPath({ f, data, go, show, lesson, setModal }) {
     .map(findField)
     .find((field) => field !== f && score(field, data) < field.lessons.length)
   const current = f.lessons.findIndex((l) => !data.done[l.id])
-  const coords = [42, 26, 34, 52, 65, 58, 42, 26]
+  const coords = Array.from({ length: total + 1 }, (_, i) => [42, 26, 34, 52, 65, 58][i % 6])
   const spaced = 128
   return (
     <>
       <div className="hero">
         <Scenery />
         <img className="fox" src="/fox.webp" alt="" />
-        <button className="fieldselect" onClick={() => setModal('fields')}>
-          {label(f.lf)} <ChevronDown size={16} strokeWidth={3} />
-        </button>
+        <div className="fieldtools">
+          <button className="fieldselect" onClick={() => setModal('fields')}>
+            {label(f.lf)} <ChevronDown size={16} strokeWidth={3} />
+          </button>
+          {typeof f.lf === 'number' && (
+            <button className="learn-link" onClick={() => setModal({ guide: f.lf })}>
+              <BookOpen size={16} />
+              Lernzettel
+            </button>
+          )}
+        </div>
         <h2>{f.lf === 2 ? 'Konten & Zahlungsverkehr' : f.title}</h2>
         <div className="amount">
           <progress value={count} max={total} />
@@ -234,9 +256,7 @@ function MapPath({ f, data, go, show, lesson, setModal }) {
             <button
               key={l.id}
               style={{ top: i * spaced + 79, '--pos': coords[i] + '%' }}
-              className={
-                'step ' + (now ? 'now' : done ? 'done' : 'later') + (i >= 3 && i <= 5 ? ' left' : '')
-              }
+              className={'step ' + (now ? 'now' : done ? 'done' : 'later') + (i % 6 >= 3 ? ' left' : '')}
               onClick={() => lesson(l)}
               aria-label={
                 'Lektion ' +
@@ -257,7 +277,7 @@ function MapPath({ f, data, go, show, lesson, setModal }) {
               </span>
               <span className="caption">
                 <span>
-                  <small>Lektion {i + 1}</small>
+                  <small>{l.advanced ? 'Vertiefung ' + l.advanced : 'Lektion ' + (i + 1)}</small>
                   <strong>{l.title}</strong>
                 </span>
                 {now && (
@@ -298,6 +318,17 @@ function App() {
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
   const [, setDate] = useState(day())
+  useLayoutEffect(() => {
+    const device = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => {
+      const current = data.theme === 'system' ? (device.matches ? 'dark' : 'light') : data.theme
+      document.documentElement.dataset.theme = current
+      document.querySelector('meta[name="theme-color"]').content = current === 'dark' ? '#0f1929' : '#ffffff'
+    }
+    sync()
+    device.addEventListener('change', sync)
+    return () => device.removeEventListener('change', sync)
+  }, [data.theme])
   useEffect(() => {
     try {
       localStorage.setItem(key, JSON.stringify(data))
@@ -344,7 +375,8 @@ function App() {
       ),
     })
   const ctx = { go, data, f, show, lesson, quick, update, begin, modal, setModal }
-  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help][page]
+  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School][page]
+  if (session?.vault) return <Vault {...ctx} exit={() => go(page)} />
   if (session) return <Session {...ctx} session={session} exit={() => go(page)} />
   return (
     <>
@@ -370,9 +402,9 @@ function App() {
                 </div>
               )}
             </div>
-            <Page key={page + '-' + data.gap} {...ctx} />
+            <Page key={Page === SettingsPage ? 'settings' : data.gap} {...ctx} />
           </main>
-          <Right {...ctx} />
+          <Right {...ctx} page={page} />
         </div>
       </div>
       {modal && <Modal {...ctx} />}

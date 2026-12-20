@@ -1,0 +1,698 @@
+[
+  {
+    "lf": 6,
+    "lessons": [
+      {
+        "title": "Marktgleichgewicht berechnen",
+        "note": "Setze im Gleichgewicht angebotene und nachgefragte Menge gleich. Setze den ermittelten Preis danach in eine der beiden Funktionen ein. Bei Preisvorgaben bestimmt die kürzere Marktseite die tatsächlich handelbare Menge. Für eine Elastizität nach der Ausgangswertmethode beziehst du beide relativen Änderungen auf ihre Ausgangswerte.",
+        "q": [
+          [
+            "Im Modell eines regionalen Servicemarkts gilt für den Preis p in Euro pro Auftrag die Nachfrage 600 − 20p und das Angebot 60 + 10p. Welches Wertepaar räumt den Markt?",
+            "18 € und 240 Aufträge",
+            "18 € und 360 Aufträge",
+            "22 € und 160 Aufträge",
+            "600 − 20p = 60 + 10p ergibt 540 = 30p. Bei p = 18 stimmen Nachfrage und Angebot bei 240 überein."
+          ],
+          [
+            "Für einen Dienst gelten Nachfrage 600 − 20p und Angebot 60 + 10p. Bei einem festen Preis von 15 € je Auftrag werden wie viele Aufträge höchstens abgewickelt und wie groß ist der Nachfrageüberhang?",
+            "210 Aufträge, Überhang 90",
+            "300 Aufträge, Überhang 90",
+            "210 Aufträge, Überhang 30",
+            "Bei p = 15 werden 300 Aufträge nachgefragt, aber nur 210 angeboten. Die Differenz von 90 bleibt ungedeckt."
+          ],
+          [
+            "Durch neue Technik steigt das Angebot bei jedem Preis um 90 Aufträge. Vorher galt Angebot 60 + 10p, die Nachfrage bleibt 600 − 20p. Welcher neue Gleichgewichtspreis ergibt sich?",
+            "15 €",
+            "13,50 €",
+            "21 €",
+            "Setze 150 + 10p = 600 − 20p. Die zusätzliche Menge senkt den Preis im Modell um 90 / 30 = 3 € gegenüber dem alten Gleichgewicht von 18 €."
+          ],
+          [
+            "Die Jahresgebühr sinkt von 80 auf 72 €, die Zahl der Verträge steigt von 2.500 auf 2.700. Welche Kombination ergibt sich aus den Ausgangswerten?",
+            "Elastizitätsbetrag 0,8 und 5.600 € weniger Umsatz",
+            "Elastizitätsbetrag 1,25 und 5.600 € mehr Umsatz",
+            "Elastizitätsbetrag 0,8 und 4.000 € weniger Umsatz",
+            "Die Menge wächst um 8 %, der Preis sinkt um 10 %. Der Betrag der Elastizität beträgt 0,8. Der Umsatz fällt von 200.000 auf 194.400 €."
+          ],
+          [
+            "Gleichzeitig steigen das Einkommen der Nachfrager eines normalen Gutes und die Produktionskosten aller Anbieter. Was folgt bei üblichen, streng steigenden Angebots- und fallenden Nachfragekurven für ein inneres Gleichgewicht?",
+            "Der Preis steigt, die Mengenänderung ist offen.",
+            "Die Menge steigt, die Preisänderung ist offen.",
+            "Preis und Menge steigen zwingend.",
+            "Die Nachfrage verschiebt sich nach rechts, das Angebot nach links. Beide Effekte erhöhen den Preis. Bei der Menge wirken sie gegeneinander."
+          ]
+        ]
+      },
+      {
+        "title": "Marktmacht und Kooperation",
+        "note": "Vergleiche bei einem Anbieter für jede Preisstufe den Gewinn aus Erlös abzüglich Gesamtkosten. Bei mehreren großen Anbietern spielen die Reaktionen der Konkurrenz eine Rolle. Prüfe bei Kooperationen, ob Unternehmen rechtlich und wirtschaftlich selbstständig handeln und ob der Wettbewerb beeinträchtigt wird.",
+        "q": [
+          [
+            "Ein Anbieter kann 300 Zugänge zu je 20 €, 240 zu je 25 € oder 180 zu je 30 € verkaufen. Fixkosten 2.000 €, variable Stückkosten 8 €. Welche Stufe bringt den höchsten Gewinn?",
+            "25 € mit 2.080 € Gewinn",
+            "20 € mit 1.600 € Gewinn",
+            "30 € mit 1.960 € Gewinn",
+            "Rechne jeweils (Preis − 8 €) × Menge − 2.000 €. Die genannten Gewinne stimmen jeweils. Bei gleichem Erlös der ersten beiden Stufen spart die zweite variable Kosten."
+          ],
+          [
+            "Eine Bank beobachtet, dass die beiden großen Wettbewerber Gebührensenkungen sofort nachvollziehen, Erhöhungen jedoch nicht. Welches Verhalten erklärt das im Oligopol?",
+            "Preisstarrheit aus Sorge vor Umsatz- oder Margenverlusten",
+            "Ein gesetzlich vorgeschriebenes Preisband",
+            "Eine stark gewinnsteigernde Wirkung jeder Preissenkung",
+            "Erhöht nur eine Bank die Gebühr, drohen Kundenverluste. Senkt sie den Preis und die anderen ziehen nach, gewinnt sie kaum Marktanteile und verliert Marge."
+          ],
+          [
+            "Drei Spezialanbieter bündeln ihre Leistungen nur für ein gemeinsames Rechenzentrumsprojekt. Jeder bleibt selbstständig. Welche Organisationsform passt am genauesten?",
+            "Projektbezogene Arbeitsgemeinschaft",
+            "Dauerhafte Verschmelzung durch Aufnahme",
+            "Geschäftsleitende Holding",
+            "Die Arbeitsgemeinschaft dient einem konkreten gemeinsamen Auftrag. Eine Holding hält Beteiligungen, bei der Verschmelzung geht mindestens ein Rechtsträger unter."
+          ],
+          [
+            "Eine Gesellschaft kauft die Mehrheit an zwei Softwarehäusern, hält deren Anteile und steuert ihre Strategie. Beide Tochtergesellschaften bestehen weiter. Was kennzeichnet die Mutter am treffendsten?",
+            "Managementholding",
+            "Einkaufsgemeinschaft",
+            "Übernehmender Rechtsträger nach Vollverschmelzung",
+            "Die Mutter verbindet Beteiligungsbesitz und strategische Leitung. Die Tochtergesellschaften behalten ihre Rechtspersönlichkeit, verlieren aber Entscheidungsspielraum."
+          ],
+          [
+            "Ein marktbeherrschender Anbieter verweigert ohne erkennbaren sachlichen Grund einzelnen Konkurrenten diskriminierend Zugang zu seiner Infrastruktur. Was steht bei der kartellrechtlichen Untersuchung dieses einseitigen Verhaltens im Mittelpunkt?",
+            "Missbrauchsaufsicht",
+            "Fusionskontrolle",
+            "Prüfung einer horizontalen Preisabsprache",
+            "Geprüft wird die Ausnutzung der Marktstellung, insbesondere eine mögliche Behinderung oder Ungleichbehandlung. Eine marktbeherrschende Stellung allein beweist noch keinen Missbrauch."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 7,
+    "lessons": [
+      {
+        "title": "Kundenkontokorrent und Anlageabgang",
+        "note": "Buche stets aus Sicht der Bank. Ein Kundenguthaben ist eine Verbindlichkeit, ein in Anspruch genommener Dispo eine Forderung. Wechselt ein Saldo das Vorzeichen, zerlege den Vorgang am Nullpunkt. Beim Verkauf von Anlagevermögen ergibt sich der Erfolg aus Nettoerlös minus Restbuchwert.",
+        "q": [
+          [
+            "Ein Kunde steht 850 € im Soll und zahlt 1.200 € bar ein. Wie verändert sich bei getrennter Darstellung von Forderungen und Verbindlichkeiten die Bilanzsumme der Bank?",
+            "Sie steigt um 350 €.",
+            "Sie steigt um 1.200 €.",
+            "Sie sinkt um 850 €.",
+            "Die Kasse steigt um 1.200 €, die Forderung sinkt um 850 €. Der verbleibende Betrag von 350 € ist ein neues Kundenguthaben auf der Passivseite."
+          ],
+          [
+            "Zwei Kunden derselben Bank führen Girokonten. A überweist 900 € aus ausreichendem Guthaben an B. B war 1.400 € im Soll. Welche Bilanzwirkung entsteht bei der Bank?",
+            "Bilanzverkürzung um 900 €",
+            "Passivtausch um 900 €",
+            "Aktivtausch um 900 €",
+            "Die Verbindlichkeit gegenüber A sinkt. Zugleich nimmt die Forderung an B ab, der noch 500 € schuldet. Die internen Konten liegen auf verschiedenen Bilanzseiten."
+          ],
+          [
+            "Eine Bank belastet dem bereits überzogenen Kundenkonto 65 € fällige Sollzinsen. Es gab keine vorherige Abgrenzung. Welcher Buchungssatz passt aus Banksicht?",
+            "Forderungen an Kunden an Zinserträge",
+            "Zinsaufwendungen an Verbindlichkeiten gegenüber Kunden",
+            "Zinserträge an Forderungen an Kunden",
+            "Der Kunde schuldet jetzt zusätzlich 65 €. Die Forderung wächst im Soll, der Zinsertrag im Haben. Ein Bargeldfluss ist für diesen Ertrag nicht erforderlich."
+          ],
+          [
+            "Ein Gerät kostet 10.000 € netto plus 19 % Umsatzsteuer. Die Bank kann 40 % des Steuerbetrags als Vorsteuer abziehen. Welche Anschaffungskosten werden ohne Nebenkosten aktiviert?",
+            "11.140 €",
+            "10.760 €",
+            "11.900 €",
+            "Abziehbar sind 760 € von 1.900 €. Die verbleibenden 1.140 € gehören zu den Anschaffungskosten. Der abziehbare Teil wird gesondert erfasst."
+          ],
+          [
+            "Der Restbuchwert eines Automaten beträgt am Verkaufstag 3.500 €. Der ausdrücklich umsatzsteuerpflichtige Verkauf bringt 4.760 € brutto inklusive 19 % Umsatzsteuer. Welcher Erfolg entsteht?",
+            "500 € Gewinn",
+            "1.260 € Gewinn",
+            "260 € Verlust",
+            "4.760 / 1,19 ergibt 4.000 € Nettoerlös. Die 760 € Umsatzsteuer sind kein Ertrag. Nach Abzug des Restbuchwerts verbleiben 500 € Gewinn."
+          ]
+        ]
+      },
+      {
+        "title": "Risiken zum Bilanzstichtag",
+        "note": "Ermittle die Einzelwertberichtigung (EWB) aus dem voraussichtlichen Ausfall nach realisierbaren Rückflüssen. Wende den vorgegebenen Satz der Pauschalwertberichtigung (PWB) nur auf den verbleibenden maßgeblichen Bestand an. Erfolgswirksam ist bei sonst unverändertem Bestand die Änderung des Wertberichtigungssaldos.",
+        "q": [
+          [
+            "Für eine Forderung von 140.000 € erwartet die Bank 35.000 € aus dem Betrieb sowie 80.000 € Bruttoerlös aus Sicherheiten. Die Verwertung kostet 8.000 €. Welche EWB ist ohne Abzinsung erforderlich?",
+            "33.000 €",
+            "25.000 €",
+            "17.000 €",
+            "Aus den Sicherheiten bleiben 72.000 €. Zusammen mit 35.000 € fließen voraussichtlich 107.000 € zurück. Der ungedeckte Teil von 33.000 € ist zu berichtigen."
+          ],
+          [
+            "Eine Forderung von 90.000 € war mit 36.000 € einzelwertberichtigt. Am neuen Stichtag erwartet die Bank insgesamt 66.000 € Rückfluss. Sonstige Veränderungen entfallen. Welche Buchungswirkung ergibt sich?",
+            "12.000 € Ertrag aus Auflösung",
+            "24.000 € zusätzlicher Aufwand",
+            "12.000 € zusätzlicher Aufwand",
+            "Die neue EWB beträgt 90.000 − 66.000 = 24.000 €. Der bisherige Bestand ist um 12.000 € zu hoch und wird entsprechend ertragswirksam vermindert."
+          ],
+          [
+            "Von 5 Mio. € Forderungen sind nach der Aufgabenregel 400.000 € individuell beurteilte Kredite und weitere 100.000 € risikofreie Positionen von der PWB-Basis auszunehmen. Zielquote 0,8 %, vorhandene PWB 31.000 €. Wie hoch ist die Zuführung?",
+            "5.000 €",
+            "36.000 €",
+            "9.000 €",
+            "Die Basis beträgt 4,5 Mio. €. Der Zielbestand ist 36.000 €. Als Aufwand zählt hier nur der noch fehlende Betrag von 5.000 €."
+          ],
+          [
+            "Zwei verschiedene Titel der Liquiditätsreserve kosteten jeweils 22.000 €. Am Stichtag notiert A bei 18.000 €, B bei 27.000 €. Was ist ohne frühere Abschreibungen und ohne zusätzliche Risikovorsorge nach striktem Niederstwertprinzip anzusetzen?",
+            "40.000 €",
+            "44.000 €",
+            "45.000 €",
+            "Bewerte einzeln. A steht mit 18.000 € in der Bilanz, B höchstens mit 22.000 € Anschaffungskosten. Ein nicht realisierter Gewinn bei B gleicht den Verlust von A nicht aus."
+          ],
+          [
+            "Ein Wertpapier der Liquiditätsreserve kostete 30.000 € und wurde im Vorjahr kursbedingt auf 24.000 € abgeschrieben. Der Abschreibungsgrund ist vollständig weggefallen, aktueller Kurswert 32.000 €. Welcher Betrag ist ohne zusätzliche Vorsorge zuzuschreiben?",
+            "6.000 €",
+            "8.000 €",
+            "2.000 €",
+            "Die Zuschreibung ist nach oben durch die ursprünglichen Anschaffungskosten begrenzt. Von 24.000 auf 30.000 € entsteht ein Ertrag von 6.000 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 8,
+    "lessons": [
+      {
+        "title": "Bezugsrechte und Depotabrechnung",
+        "note": "Bei einer Kapitalerhöhung gegen Einlagen verteilst du den Wert alter Aktien plus Emissionserlös auf alle Aktien. Ohne Dividendennachteil ist der rechnerische Wert eines Bezugsrechts die Differenz zwischen altem Kurs und Mischkurs. Berücksichtige beim Wertpapierverkauf auch Mindestprovisionen, Stückzinsen und weitere Spesen.",
+        "q": [
+          [
+            "Ein Grundkapital von 24 Mio. € wird gegen Einlagen um 6 Mio. € erhöht. Alle Aktien haben denselben rechnerischen Anteil. Eine Kundin mit 340 alten Aktien übt alle Bezugsrechte aus. Wie viele Aktien hält sie danach?",
+            "425",
+            "408",
+            "453",
+            "Das Verhältnis von altem Kapital zur Erhöhung ist 4 zu 1. Auf 340 alte Aktien entfallen 85 neue. Zusammen hält die Kundin 425 Aktien."
+          ],
+          [
+            "Auf vier alte Aktien zu je 58 € kommt eine neue zu 38 €. Gleiche Dividendenberechtigung, keine Kosten oder Kursreaktionen. Wie viel ist ein einzelnes Bezugsrecht rechnerisch wert?",
+            "4 €",
+            "5 €",
+            "16 €",
+            "Der Mischkurs beträgt (4 × 58 + 38) / 5 = 54 €. Ein Recht je alter Aktie gleicht den Wertabgang von 58 auf 54 € aus."
+          ],
+          [
+            "Ein Anleger hat 73 Bezugsrechte. Drei Rechte erlauben den Bezug einer jungen Aktie zu 45 €. Er möchte 26 junge Aktien und kauft fehlende Rechte zu je 2,40 €. Welche Belastung entsteht ohne Gebühren?",
+            "1.182,00 €",
+            "1.170,00 €",
+            "1.357,20 €",
+            "26 × 3 = 78 Rechte. Er kauft fünf hinzu, also für 12 €. Dazu kommen 26 × 45 € Bezugspreis. Die vorhandenen Rechte verursachen keine neue Kontobelastung."
+          ],
+          [
+            "Eine Kundin verkauft 30 Aktien zu 42 €. Die Provision beträgt 0,5 % vom Kurswert, mindestens 9,90 €, dazu kommen 2 € fremde Spesen. Welche Gutschrift ergibt sich vor Steuern?",
+            "1.248,10 €",
+            "1.251,70 €",
+            "1.250,10 €",
+            "Der Kurswert beträgt 1.260 €. Die rechnerische Provision von 6,30 € liegt unter dem Minimum. Die Bank zieht 9,90 € und zusätzlich 2 € ab."
+          ],
+          [
+            "Ein Verkäufer veräußert nominal 15.000 € einer Anleihe zu 101,20 % ohne Stückzinsen im Kurs. Kupon 3,6 % p. a., 80 Zinstage bei 30/360, Kosten 40 €. Wie hoch ist die Gutschrift vor Steuern?",
+            "15.260 €",
+            "15.020 €",
+            "15.140 €",
+            "Kurswert 15.180 €. Der Verkäufer erhält zusätzlich 15.000 × 0,036 × 80 / 360 = 120 € Stückzinsen. Nach Kosten verbleiben 15.260 €."
+          ]
+        ]
+      },
+      {
+        "title": "Orderbuch, Risiko und Verwahrung",
+        "note": "Im Orderbuch zählen je Preis alle ausführbaren Aufträge. Maßgeblich für den Umsatz ist die kleinere der beiden Seiten. Bei einer Kommission handelt die Bank im eigenen Namen für fremde Rechnung. Trenne bei der Beratung Marktrisiken, Emittentenrisiken und die rechtliche Verwahrung.",
+        "q": [
+          [
+            "In der Auktion liegen Kaufaufträge für 100 Stück unlimitiert, 150 mit Limit 52 € und 80 mit Limit 50 € vor. Verkäufe über 90 Stück sind unlimitiert, weitere 130 haben ein Limit von 51 €. Wie viele Stück können zu 51 € maximal umgesetzt werden?",
+            "220",
+            "250",
+            "90",
+            "Auf der Kaufseite sind 100 + 150 = 250 Stück ausführbar, auf der Verkaufsseite 90 + 130 = 220. Der niedrigere Kaufauftrag zählt nicht. Die kleinere Seite begrenzt den Umsatz."
+          ],
+          [
+            "Eine Bank führt die Börsenorder eines Kunden als Kommission aus. In welchem Verhältnis handelt die Bank beim Abschluss mit dem Handelspartner?",
+            "Im eigenen Namen für Rechnung des Kunden",
+            "Im Namen des Kunden für dessen Rechnung",
+            "Im eigenen Namen für eigene Rechnung",
+            "Die Bank wird gegenüber dem Handelspartner selbst Vertragspartnerin. Das wirtschaftliche Ergebnis des Ausführungsgeschäfts gehört dem Kunden. Eine unmittelbare Stellvertretung würde im Kundennamen erfolgen."
+          ],
+          [
+            "Eine Kundin hält vertretbare Aktien in deutscher Girosammelverwahrung. Was ist bei der Verwahrung rechtlich typisch?",
+            "Miteigentum nach Bruchteilen am Sammelbestand der betreffenden Wertpapierart",
+            "Alleineigentum an eindeutig nummerierten, persönlich zugeordneten Urkunden",
+            "Nur ein ungesicherter Rückzahlungsanspruch gegen die Depotbank",
+            "Bei der Sammelverwahrung entspricht der Anteil dem Verhältnis des eigenen Bestands zum Sammelbestand derselben Wertpapierart. Eine bestimmte Urkunde wird nicht zugeteilt."
+          ],
+          [
+            "Ein Indexfonds in der Rechtsform eines Sondervermögens und ein unbesichertes Indexzertifikat derselben Marktrichtung werden verglichen. Welches zusätzliche Risiko besteht bei der Forderung aus dem Zertifikat?",
+            "Ausfall des Zertifikateemittenten trotz positiver Indexentwicklung",
+            "Ein automatischer Nachschuss bei jedem Indexrückgang",
+            "Verlust des Stimmrechts bei der Fondsgesellschaft",
+            "Das Zertifikat ist eine Schuldverschreibung. Wird der Emittent zahlungsunfähig, kann die Rückzahlung trotz gestiegenem Index ausfallen. Ein Sondervermögen wird rechtlich getrennt gehalten."
+          ],
+          [
+            "Die Wertentwicklung eines Depots passt zum Renditeziel. Der Kunde hat nun aber deutlich geringeres Einkommen und braucht den Anlagebetrag früher. Wie sollte die Bank vor einer erneuten Empfehlung vorgehen?",
+            "Zeithorizont und Verlusttragfähigkeit neu erheben und die Eignung erneut begründen",
+            "Die bisherige Erklärung übernehmen, solange das Renditeziel gleich bleibt",
+            "Ausschließlich die subjektive Risikoneigung bestätigen lassen",
+            "Objektive finanzielle Belastbarkeit und Anlageziele können sich unabhängig von der Risikobereitschaft ändern. Die individuelle Begründung der Empfehlung muss die aktuelle Situation abbilden."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 9,
+    "lessons": [
+      {
+        "title": "Ertragswert und Beleihung",
+        "note": "Beim vereinfachten gespaltenen Ertragswertverfahren gehört ein Teil des jährlichen Reinertrags zum Boden. Ziehe die Bodenwertverzinsung ab, kapitalisiere nur den Gebäudeanteil und addiere anschließend den Bodenwert. Ein für die Finanzierung festgelegter Beleihungswert kann vom errechneten Ertragswert abweichen.",
+        "q": [
+          [
+            "Eine vermietete Immobilie bringt nachhaltig 3.800 € monatliche Nettokaltmiete. Nicht umlagefähige Bewirtschaftungskosten einschließlich Mietausfallwagnis betragen 22 % der Jahresnettokaltmiete. Wie hoch ist der jährliche Reinertrag vor Bodenwertverzinsung?",
+            "35.568 €",
+            "45.600 €",
+            "10.032 €",
+            "Der jährliche Rohertrag beträgt 45.600 €. Davon bleiben nach Abzug von 22 % noch 78 % oder 35.568 €. Die 10.032 € stellen die Kosten dar."
+          ],
+          [
+            "Der jährliche Reinertrag eines Objekts liegt bei 36.000 €. Der Bodenwert beträgt 180.000 €, der Liegenschaftszins 4 %. Welcher jährliche Anteil entfällt im gespaltenen Verfahren auf das Gebäude?",
+            "28.800 €",
+            "34.560 €",
+            "43.200 €",
+            "Auf den Boden entfallen jährlich 180.000 × 0,04 = 7.200 €. Vom Reinertrag bleiben nach Abzug dieses Betrags 28.800 € als Gebäudereinertrag."
+          ],
+          [
+            "Ein Grundstück hat 150.000 € Bodenwert, der jährliche Reinertrag des gesamten Objekts liegt bei 32.000 €. Verwende 4 % Bodenwertverzinsung und den vorgegebenen Gebäudefaktor 16. Welcher vereinfachte Ertragswert ergibt sich ohne weitere Anpassungen?",
+            "566.000 €",
+            "662.000 €",
+            "416.000 €",
+            "Die Bodenwertverzinsung beträgt 6.000 €. Auf das Gebäude entfallen jährlich 26.000 €. 26.000 × 16 + 150.000 = 566.000 €. Der Boden wird separat berücksichtigt."
+          ],
+          [
+            "Ein Bauplatz umfasst 520 m² zu 400 €/m². Der vorgegebene Gebäudesachwert vor Altersminderung ist 370.000 €, die Minderung 20 %. Wie hoch ist der vorläufige Sachwert ohne weitere Bestandteile und Marktanpassung?",
+            "504.000 €",
+            "462.400 €",
+            "578.000 €",
+            "Der Bodenwert beträgt 208.000 €. Die Altersminderung betrifft hier nur das Gebäude. 370.000 × 0,8 + 208.000 ergibt 504.000 €."
+          ],
+          [
+            "Die Bank begrenzt die Gesamtbeleihung auf 75 % von 480.000 € Beleihungswert. Vorrangig sind 85.000 € anzurechnen. Von einem Vorhaben über 330.000 € ist noch nichts bezahlt. Wie viele Eigenmittel fehlen mindestens, wenn nur diese Bank neu finanziert?",
+            "55.000 €",
+            "30.000 €",
+            "85.000 €",
+            "Die Grenze liegt bei 360.000 € einschließlich Vorlast. Für das neue Vorhaben bleiben 275.000 €. Die Differenz zu 330.000 € ist durch Eigenmittel zu decken."
+          ]
+        ]
+      },
+      {
+        "title": "Sondertilgung und Vertragsrisiken",
+        "note": "Lies den Darlehensvertrag auf Zahlungszeitpunkte, Sondertilgungsrechte und Zinsbindung. Eine frühere Rückzahlung verringert die Zinsbasis. Unterscheide das gesetzliche Kündigungsrecht vom vertraglichen Tilgungsrecht. Gebäude und bewegliches Inventar sind regelmäßig getrennt zu versichern.",
+        "q": [
+          [
+            "Eine Familie schuldet zu Jahresbeginn 180.000 €. Sie zahlt am Jahresende zunächst die Annuität von 12.600 € bei 4 % Jahreszins und danach 8.000 € Sondertilgung. Wie hoch ist die Restschuld?",
+            "166.600 €",
+            "159.400 €",
+            "166.280 €",
+            "Die Zinsen betragen 7.200 €. Von der Annuität tilgen 5.400 €. Erst danach vermindert die Sonderzahlung die Schuld um weitere 8.000 €. Sie spart in diesem Jahr noch keine Zinsen."
+          ],
+          [
+            "Zugelassen sind pro Kalenderjahr 5 % Sondertilgung bezogen auf den ursprünglichen Kredit von 280.000 €. Restschuld 230.000 €, dieses Jahr schon 6.000 € Sondertilgung. Was ist im laufenden Jahr zusätzlich möglich?",
+            "8.000 €",
+            "5.500 €",
+            "14.000 €",
+            "Der Vertrag verwendet den Ursprungsbetrag. Das Jahreslimit von 14.000 € verringert sich um die bereits geleisteten 6.000 €. Die Restschuld wäre eine andere Bezugsgröße."
+          ],
+          [
+            "Ein privates Baudarlehen hat 20 Jahre festen Sollzins. Vollständige Auszahlung vor genau zehn Jahren, seither keine neue Vereinbarung über Rückzahlungszeit oder Sollzins. Welche ordentliche Kündigung erlaubt § 489 Abs. 1 Nr. 2 BGB jetzt nach Ablauf der zehn Jahre?",
+            "Ganze oder teilweise Kündigung mit sechs Monaten Frist",
+            "Nur vollständige Kündigung mit drei Monaten Frist",
+            "Sofortige Teilkündigung ohne Frist",
+            "Maßgeblich ist hier der vollständige Empfang des Darlehens. Nach Ablauf der zehn Jahre gilt eine Kündigungsfrist von sechs Monaten. Die rechtzeitige Rückzahlung ist anschließend zu beachten."
+          ],
+          [
+            "Nach einer Trennung reicht das Einkommen absehbar für drei Monatsraten nicht aus. Welche Reaktion der Bank unterstützt eine tragfähige Lösung?",
+            "Haushaltsrechnung aktualisieren und Folgen einer möglichen Stundung beziffern",
+            "Die gesamte Restschuld sofort ohne weitere Prüfung fällig stellen",
+            "Die Rate dauerhaft absenken und die bisherige Laufzeit ungeprüft bestätigen",
+            "Prüfe zuerst Dauer und Höhe der Lücke. Eine vereinbarte Stundung kann kurzfristig helfen, erhöht aber je nach Vertrag die Zinslast oder verlängert die Laufzeit."
+          ],
+          [
+            "Ein versicherter Leitungswasserschaden zerstört den verklebten Fußboden im Eigenheim und ein frei stehendes Sofa des Eigentümers. Welche Zuordnung ist bei üblichem Schutz sachgerecht?",
+            "Fußboden zur Wohngebäudeversicherung, Sofa zur Hausratversicherung",
+            "Beides zur Wohngebäudeversicherung, da der Eigentümer selbst dort wohnt",
+            "Beides zur Hausratversicherung, da die Sachen in den Wohnräumen liegen",
+            "Der fest verbundene Bodenbelag zählt typischerweise zum Gebäude. Das Sofa ist beweglicher Hausrat. Für die Regulierung bleiben die konkret vereinbarten Bedingungen entscheidend."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 10,
+    "lessons": [
+      {
+        "title": "Preisniveau und reale Kaufkraft",
+        "note": "Ein Index fasst einzelne Preisänderungen mit den Gewichten eines Warenkorbs zusammen. Zur Preisbereinigung teilst du nominale Beträge durch den Preisfaktor. Eine Differenz von Prozentwerten liefert beim Realzins oder beim Reallohn nur eine Näherung.",
+        "q": [
+          [
+            "Der Modellwarenkorb eines Haushalts besteht zu 50 % aus Wohnen, 30 % aus Lebensmitteln und 20 % aus sonstigen Ausgaben. Die Preise ändern sich gegenüber dem Basisjahr um +6 %, +10 % und −5 %. Wie verändert sich der Gesamtindex bei festen Gewichten?",
+            "Er steigt um 5 %.",
+            "Er steigt um 3,67 %.",
+            "Er steigt um 7 %.",
+            "Die gewichteten Beiträge lauten 0,5 × 6 + 0,3 × 10 − 0,2 × 5 = 5 Prozentpunkte. Ein einfacher Durchschnitt vernachlässigt die unterschiedlichen Ausgabenanteile."
+          ],
+          [
+            "Eine Angestellte verdient nach einer Tariferhöhung 3.360 € brutto statt 3.200 €. Der Preisindex steigt gleichzeitig von 110 auf 121. Wie ändert sich ihr realer Bruttolohn auf zwei Nachkommastellen?",
+            "−4,55 %",
+            "−5,00 %",
+            "−5,45 %",
+            "Der Lohnfaktor beträgt 1,05, der Preisfaktor 121 / 110 = 1,10. Die reale Veränderung beträgt 1,05 / 1,10 − 1. Das bloße Abziehen der Raten ergäbe nur die Näherung −5 %."
+          ],
+          [
+            "Ein Konto bringt für ein volles Jahr 4 % Bruttozins. Die Fallannahme sieht 25 % Steuer auf sämtliche Zinsen und keine weiteren Abzüge vor. Die Inflation beträgt 2 %. Welche exakte Realrendite nach Steuern ergibt sich auf zwei Nachkommastellen?",
+            "0,98 %",
+            "1,00 %",
+            "1,96 %",
+            "4 % × 0,75 ergibt 3 % Nettozins. Der Quotient 1,03 / 1,02 abzüglich eins ergibt rund 0,98 %. Eine Rechnung mit dem Bruttozins überschätzt die Kaufkraft."
+          ],
+          [
+            "Das nominale BIP einer Region steigt von 500 auf 540 Mrd. €. Der dazugehörige BIP-Deflator steigt von 100 auf 106. Wie hoch ist das reale Wachstum auf zwei Nachkommastellen?",
+            "1,89 %",
+            "2,00 %",
+            "8,00 %",
+            "Das nominale Wachstum beträgt 8 %. Teile den Mengen- und Preisfaktor 1,08 durch den Preisfaktor 1,06. Übrig bleibt der Mengenfaktor 1,01887. Der Deflator bezieht sich auf die inländische Produktion."
+          ],
+          [
+            "Ein Haushalt hat einen Kredit mit langfristig fester nominaler Rate. Die Preise steigen unerwartet stark, das Nettoeinkommen bleibt konstant. Welche Aussage trennt Kaufkraft und Zahlungsfähigkeit richtig?",
+            "Die Rate sinkt real, die laufende Belastbarkeit kann trotzdem abnehmen.",
+            "Der Anteil der Rate am unveränderten Nettoeinkommen sinkt automatisch.",
+            "Steigende Preise verringern die vertragliche Euro-Rate jedes Jahr.",
+            "Der reale Wert einer festen Zahlung sinkt. Gleichzeitig verteuern sich andere Ausgaben, sodass das Geld für die unveränderte Rate im Haushaltsbudget knapper werden kann."
+          ]
+        ]
+      },
+      {
+        "title": "Außenwirtschaft und Zentralbank",
+        "note": "Die Leistungsbilanz umfasst Waren, Dienstleistungen, Primär- und Sekundäreinkommen. Bei einer Notierung in Fremdwährung je Euro rechnest du den Fremdwährungsbetrag durch Division in Euro um. Für die Bankberatung zählt die gemeinsame Wirkung von Zins, Wechselkurs und Kosten.",
+        "q": [
+          [
+            "Die Warenexporte eines Landes betragen 680 Mrd. €, die Warenimporte 615 Mrd. €. Die Salden aus Dienstleistungen, Primär- und Sekundäreinkommen betragen −28, +12 und −19 Mrd. €. Wie hoch ist der Leistungsbilanzsaldo?",
+            "+30 Mrd. €",
+            "+65 Mrd. €",
+            "+54 Mrd. €",
+            "Zuerst den Warensaldo bilden. 680 − 615 = 65. Dann die übrigen Salden mit Vorzeichen addieren. 65 − 28 + 12 − 19 = 30."
+          ],
+          [
+            "Ein Kunde wandelt 10.000 € zu 1,20 USD je Euro und erhält nach einem Jahr 5 % Zinsen in USD. Beim Rücktausch gilt 1,26 USD je Euro. Welche Rendite erzielt er in Euro vor Kosten und Steuern?",
+            "0 %",
+            "+5 %",
+            "−5 %",
+            "12.000 USD wachsen auf 12.600 USD. Geteilt durch 1,26 ergibt das wieder 10.000 €. Der nachteilige Wechselkurseffekt gleicht die Verzinsung genau aus."
+          ],
+          [
+            "Ein Unternehmen erwartet 264.000 CHF und plant mit mindestens 250.000 € Erlös. Bei welcher Notierung in CHF je Euro wird der Mindestbetrag exakt erreicht, wenn Gebühren entfallen?",
+            "1,056 CHF je Euro",
+            "0,947 CHF je Euro",
+            "1,140 CHF je Euro",
+            "Gesucht ist k mit 264.000 / k = 250.000. Das ergibt k = 1,056. Steigt die Notierung weiter, reichen die Franken für weniger Euro als geplant."
+          ],
+          [
+            "Eine Zentralbank verspricht einen festen Wechselkurs zum Euro. Die eigene Währung gerät unter Abwertungsdruck. Welche Devisenmarktintervention stützt den Kurs der eigenen Währung unmittelbar?",
+            "Euroreserven verkaufen und eigene Währung kaufen",
+            "Eigene Währung verkaufen und Euroreserven aufbauen",
+            "Euroreserven ohne Handel neu bewerten",
+            "Durch den Kauf entsteht zusätzliche Nachfrage nach der eigenen Währung. Dafür werden Devisenreserven verbraucht. Eine reine Bewertungsänderung erzeugt keine Marktnachfrage."
+          ],
+          [
+            "Eine solvente Geschäftsbank benötigt unerwartet Zentralbankgeld bis zum nächsten Geschäftstag und verfügt über ausreichende zugelassene Sicherheiten. Welches Instrument des Eurosystems ist genau für diesen Bedarf vorgesehen?",
+            "Spitzenrefinanzierungsfazilität",
+            "Einlagefazilität",
+            "Reguläres Hauptrefinanzierungsgeschäft mit einwöchiger Laufzeit",
+            "Die Spitzenrefinanzierungsfazilität bietet besicherte Übernachtliquidität auf Initiative der Bank. Mit der Einlagefazilität kann sie dagegen überschüssige Mittel über Nacht anlegen."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 11,
+    "lessons": [
+      {
+        "title": "Von der GuV zum Betriebsergebnis",
+        "note": "Bereinige das externe Ergebnis um neutrale Vorgänge. Neutrale Aufwendungen werden hinzugerechnet, neutrale Erträge abgezogen. Berücksichtige danach kalkulatorische Größen. Unterscheiden sich interne und externe Wertansätze für denselben Vorgang, wirkt nur die Differenz.",
+        "q": [
+          [
+            "Eine Filiale erzielt 180.000 € Gewinn laut GuV. Enthalten sind 14.000 € neutrale Aufwendungen und 25.000 € neutrale Erträge. Zusätzlich werden intern 9.000 € Zusatzkosten angesetzt. Wie hoch ist das Betriebsergebnis?",
+            "160.000 €",
+            "178.000 €",
+            "132.000 €",
+            "Vom Gewinn ausgehend rechnest du 180.000 + 14.000 − 25.000 − 9.000. Neutrale Vorgänge werden herausgerechnet, Zusatzkosten wirken nur intern."
+          ],
+          [
+            "Die GuV enthält bereits 48.000 € planmäßige Abschreibungen. Intern werden für dieselben Maschinen 62.000 € kalkulatorische Abschreibungen angesetzt. Wie ändert sich das Ergebnis bei sonst identischen Werten?",
+            "Es sinkt um 14.000 €.",
+            "Es sinkt um 62.000 €.",
+            "Es steigt um 14.000 €.",
+            "Der interne Ansatz ersetzt den externen. 48.000 € zurückrechnen und 62.000 € abziehen führt zu 14.000 € Mehrkosten. Es handelt sich um Anderskosten."
+          ],
+          [
+            "Eine Serviceeinheit bearbeitet 12.000 Fälle mit Gesamtkosten von 114.000 €. Bei 15.000 Fällen betragen die Kosten 135.000 €. Lineare Kostenfunktion und unveränderte Kapazität vorausgesetzt, wie hoch sind die Fixkosten?",
+            "30.000 €",
+            "21.000 €",
+            "84.000 €",
+            "Die Mehrkosten von 21.000 € verteilen sich auf 3.000 zusätzliche Fälle. Das ergibt 7 € je Fall. Von 114.000 € bleiben nach Abzug von 12.000 × 7 € genau 30.000 € Fixkosten."
+          ],
+          [
+            "Software A kostet pro Jahr 24.000 € fest plus 1,80 € je Vorgang, Software B 39.000 € fest plus 1,20 € je Vorgang. Bei welcher Jahresmenge sind beide gleich teuer?",
+            "25.000 Vorgänge",
+            "15.000 Vorgänge",
+            "12.500 Vorgänge",
+            "B hat 15.000 € höhere Fixkosten, spart jedoch 0,60 € je Vorgang. 15.000 / 0,60 ergibt die kritische Menge. Oberhalb davon wäre B bei gleicher Leistung günstiger."
+          ],
+          [
+            "Eine Filiale plant 9.000 Vorgänge mit variablen Stückkosten von 4 € und Fixkosten von 18.000 €. Tatsächlich bearbeitet sie 10.000 Fälle zu Gesamtkosten von 60.000 €. Wie hoch ist die Kostenüberschreitung gegenüber den Sollkosten für die tatsächliche Menge?",
+            "2.000 €",
+            "6.000 €",
+            "4.000 €",
+            "Die Sollkosten betragen 18.000 + 10.000 × 4 = 58.000 €. Der Vergleich mit den ursprünglichen Plankosten von 54.000 € würde zusätzlich den Mengeneffekt enthalten."
+          ]
+        ]
+      },
+      {
+        "title": "Deckungsbeiträge und Engpässe",
+        "note": "Trenne Konditionsbeitrag, Risikokosten, direkt zurechenbare Prozesskosten und Fixkosten der jeweiligen Stufe. Bei knapper Kapazität vergleiche den Deckungsbeitrag je Engpasseinheit. Bei Zusatzaufträgen mit freier Kapazität zählen die zusätzlichen Kosten und Erlöse.",
+        "q": [
+          [
+            "Ein Kredit über konstant 400.000 € erzielt 4,8 % p. a., der laufzeitgleiche Marktzins beträgt 3,2 %. Die jährlichen Risikokosten liegen bei 0,45 % des Volumens, direkte Prozesskosten bei 1.100 €. Welcher Jahresbeitrag bleibt nach diesen Kosten?",
+            "3.500 €",
+            "4.600 €",
+            "5.300 €",
+            "Der Konditionsbeitrag beträgt 400.000 × 0,016 = 6.400 €. Davon gehen 1.800 € Risikokosten und 1.100 € Prozesskosten ab. Der Rest steht für weitere Kosten und Gewinn zur Verfügung."
+          ],
+          [
+            "Eine Bank erwägt ein Festgeld über konstant 200.000 € für ein Jahr. Die gleichwertige Marktrefinanzierung kostet 3,2 %. Direkte Kosten 240 €, geforderter Beitrag nach direkten Kosten 560 €. Welchen Kundenzinssatz darf sie höchstens anbieten?",
+            "2,80 %",
+            "3,08 %",
+            "2,92 %",
+            "Die alternative Finanzierung kostet 6.400 €. Nach Abzug von 240 € und 560 € bleiben 5.600 € für Kundenzinsen. 5.600 / 200.000 = 2,8 %."
+          ],
+          [
+            "Ein Beratungsplatz ist vollständig ausgelastet. Leistung A liefert 45 € Deckungsbeitrag in 30 Minuten, B liefert 64 € in 48 Minuten. Welche Leistung bringt bei hinreichender Nachfrage den höheren Beitrag je Engpassstunde?",
+            "A mit 90 € je Stunde",
+            "B mit 80 € je Stunde",
+            "B mit 96 € je Stunde",
+            "Multipliziere den Beitrag je Minute mit 60. A erreicht 45 / 30 × 60 = 90 €, B dagegen 64 / 48 × 60 = 80 €. Der höhere Beitrag je Stück kann am Engpass täuschen."
+          ],
+          [
+            "Ein Produkt erzielt 48.000 € Deckungsbeitrag vor Fixkosten. Bei Streichung entfallen 30.000 € produktspezifische Fixkosten. Zugerechnete zentrale Kosten von 25.000 € bleiben vollständig bestehen. Wie ändert sich das Gesamtergebnis durch die Streichung ohne Folgeeffekte?",
+            "Es sinkt um 18.000 €.",
+            "Es steigt um 7.000 €.",
+            "Es sinkt um 48.000 €.",
+            "Die Bank verliert 48.000 € Beitrag und spart 30.000 €. Die umgelegten zentralen Kosten ändern sich durch die Entscheidung nicht. Der Vollkostenverlust von 7.000 € kann zur falschen Entscheidung führen."
+          ],
+          [
+            "Ein Antrag benötigt acht Minuten Sachbearbeitung zu 45 €/Stunde und drei Minuten Prüfung zu 60 €/Stunde. Direkte Sachkosten 1,20 €. Für die Vollkosten werden 25 % auf alle direkten Kosten zugeschlagen. Welcher Überschuss bleibt bei 15 € Entgelt?",
+            "2,25 €",
+            "4,80 €",
+            "2,55 €",
+            "Die Personalkosten betragen 6 € und 3 €. Mit Sachkosten sind es 10,20 €. Nach dem Zuschlag von 2,55 € betragen die Vollkosten 12,75 €. Der Überschuss ist 15 € minus 12,75 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 12,
+    "lessons": [
+      {
+        "title": "Hinterbliebene und Rentenbeginn",
+        "note": "Ermittle die laufende Versorgungslücke für jede Lebensphase getrennt. Prüfe, wie lange Leistungen fließen, und unterscheide laufenden Bedarf von einmaligen Verpflichtungen. Bei der Altersvorsorge müssen Zielbetrag und Prognose in derselben Kaufkraft und auf gleicher Steuerbasis vorliegen.",
+        "q": [
+          [
+            "Nach einem Todesfall benötigt die Familie monatlich 3.600 € netto. Das eigene Einkommen beträgt 1.950 €, die tatsächlich gezahlte Witwenrente 680 € und zwei Halbwaisenrenten je 170 €. Welche monatliche Lücke entsteht zunächst?",
+            "630 €",
+            "800 €",
+            "970 €",
+            "Die verfügbaren Mittel betragen 1.950 + 680 + 2 × 170 = 2.970 €. Der Bedarf übersteigt sie um 630 €. Beim späteren Wegfall einer Rente muss neu gerechnet werden."
+          ],
+          [
+            "Eine Familie müsste im Todesfall sofort 145.000 € Restschuld ablösen und zehn Jahre lang monatlich 700 € ergänzen. Frei verfügbare Rücklagen 25.000 €, zugesagte Todesfallleistung aus anderem Vertrag 40.000 €. Welche zusätzliche Summe fehlt ohne Zins und Inflation?",
+            "164.000 €",
+            "189.000 €",
+            "204.000 €",
+            "Zehn Jahre entsprechen 120 Monaten. 145.000 + 120 × 700 − 25.000 − 40.000 = 164.000 €. Die laufende Lücke ist hier bereits nach der Entschuldung berechnet."
+          ],
+          [
+            "Eine Kundin möchte in zwei Jahren eine Versorgung mit heutiger Kaufkraft von 2.500 € pro Monat. Die Preise steigen modellhaft jährlich um 2 %. Prognostizierte monatliche Nettorente zum Rentenbeginn 2.100 € nominal. Wie groß ist dann die nominale Lücke?",
+            "501 €",
+            "500 €",
+            "400 €",
+            "Der künftige Bedarf ist 2.500 × 1,02² = 2.601 €. Davon werden die bereits in künftigen Euro angegebenen 2.100 € abgezogen. Der Zinseszinseffekt erhöht die Lücke um einen Euro."
+          ],
+          [
+            "Für eine private Rentenversicherung gilt ein garantierter monatlicher Rentenfaktor von 26 € je 10.000 € Verrentungskapital. Zu Rentenbeginn stehen 185.000 € bereit. Wie hoch ist die Monatsrente bei anteiliger Berechnung ohne Überschüsse?",
+            "481 €",
+            "468 €",
+            "520 €",
+            "185.000 / 10.000 ergibt 18,5 Einheiten. 18,5 × 26 € = 481 €. Ein festgelegter Rentenfaktor allein garantiert noch keine feste Kapitalhöhe."
+          ],
+          [
+            "Eine Kundin bezieht eine ungeförderte private lebenslange Leibrente. Im Fall gilt ein Ertragsanteil von 18 %, die Jahresrente beträgt 12.000 €. Welcher Betrag fließt vor weiteren Abzügen als steuerpflichtiger Ertragsanteil in die Berechnung ein?",
+            "2.160 €",
+            "9.840 €",
+            "12.000 €",
+            "Die Bemessungsgröße ergibt sich aus 12.000 × 0,18. 2.160 € sind der steuerpflichtige Anteil, die endgültige Steuer hängt vom persönlichen Steuersatz und weiteren Umständen ab."
+          ]
+        ]
+      },
+      {
+        "title": "Leistungen und Vertragsklauseln",
+        "note": "Leistungsauslöser, Versicherungssumme und Laufzeit stehen im Vertrag. Bei einer Gliedertaxe wird der Prozentsatz für vollständigen Funktionsverlust mit der tatsächlichen Einschränkung gewichtet. Wende eine vereinbarte Progression erst auf den so ermittelten Invaliditätsgrad an.",
+        "q": [
+          [
+            "Die Gliedertaxe setzt den vollständigen Funktionsverlust einer Hand mit 60 % an. Nach einem versicherten Unfall ist die Funktion der Hand dauerhaft um ein Viertel beeinträchtigt. Grundsumme 180.000 €, keine Progression oder weiteren Abzüge. Welche Leistung ergibt sich?",
+            "27.000 €",
+            "45.000 €",
+            "108.000 €",
+            "60 % × 25 % ergibt einen Invaliditätsgrad von 15 %. Die Grundsumme wird mit 0,15 multipliziert. Eine Einschränkung der Hand um 25 % entspricht in diesem Vertrag nicht 25 % Gesamtinvalidität."
+          ],
+          [
+            "Ein Modellvertrag zahlt bei Invalidität für die ersten 25 Prozentpunkte einfach, für den Anteil darüber bis 50 % doppelt. Grundsumme 120.000 €, anerkannter Invaliditätsgrad 40 %. Was wird gezahlt?",
+            "66.000 €",
+            "48.000 €",
+            "96.000 €",
+            "Die ersten 25 Punkte zählen einmal und weitere 15 doppelt. Somit sind 55 % der Grundsumme fällig. Die Verdoppelung gilt nur für die höhere Stufe."
+          ],
+          [
+            "Der BU-Vertrag verlangt voraussichtlich mindestens sechs Monate lang wenigstens 50 % Berufsunfähigkeit im zuletzt ausgeübten Beruf und verzichtet auf abstrakte Verweisung. Leistungsausschlüsse greifen nicht. Welcher Befund erfüllt beide genannten Schwellen?",
+            "55 % für voraussichtlich acht Monate",
+            "65 % für voraussichtlich vier Monate",
+            "45 % für voraussichtlich zwölf Monate",
+            "Grad und Dauer müssen zusammen vorliegen. Die Prüfung bezieht sich auf die vertraglich beschriebene bisherige Tätigkeit. Andere Versicherungen können abweichende Kriterien haben."
+          ],
+          [
+            "Eine Versicherungsnehmerin hat ihrer Schwester ausdrücklich ein unwiderrufliches Bezugsrecht für den Todesfall eingeräumt. Sie will nun einseitig den Sohn einsetzen. Was ist im Regelfall erforderlich?",
+            "Zustimmung der bereits unwiderruflich begünstigten Schwester",
+            "Einseitige Mitteilung an den Versicherer genügt jederzeit",
+            "Ein abweichendes Testament genügt automatisch",
+            "Die unwiderruflich Begünstigte hat bereits ein eigenes Recht erworben. Ohne ihre Mitwirkung ist ein Austausch grundsätzlich ausgeschlossen. Prüfe die konkrete Bezugsrechtsvereinbarung."
+          ],
+          [
+            "Eine Kundin vergleicht Beitragsstundung und dauerhafte Beitragsfreistellung bei einer Lebensversicherung. Was ist für die Entscheidung wesentlich?",
+            "Bei Stundung die Nachzahlung, bei Freistellung die verbleibende Leistung prüfen",
+            "Bei Stundung entfallen die Beiträge endgültig, bei Freistellung bleibt die Leistung immer gleich",
+            "Beide Varianten lösen zwingend die sofortige Auszahlung des Rückkaufswerts aus",
+            "Eine Stundung verschiebt die Zahlung. Bei Beitragsfreistellung wird die Leistung in der Regel neu berechnet und fällt geringer aus. Zusatzversicherungen können betroffen sein."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 13,
+    "lessons": [
+      {
+        "title": "Zahlungsziele und Kapitaldienst",
+        "note": "Verwende für Debitoren und Kreditoren jeweils passende Umsätze oder Einkäufe mit derselben Umsatzsteuerbasis wie die Bestände. Das Zahlungsverhalten beeinflusst den Betriebsmittelbedarf. Zur Kapitaldienstprüfung gehören neben dem Cashflow auch notwendige Investitionen, Entnahmen und bestehende Verpflichtungen.",
+        "q": [
+          [
+            "Ein Betrieb hat zu Jahresbeginn 90.000 € und am Ende 150.000 € Lieferverbindlichkeiten. Zieleinkäufe 960.000 € im Jahr, gleiche Steuerbasis. Wie hoch ist das Kreditorenziel bei einfachem Durchschnitt und 360 Tagen?",
+            "45 Tage",
+            "56,25 Tage",
+            "33,75 Tage",
+            "Der durchschnittliche Bestand beträgt 120.000 €. Das Kreditorenziel ist 120.000 / 960.000 × 360 = 45 Tage. Der Endbestand allein würde das Ziel überschätzen."
+          ],
+          [
+            "Die Lagerdauer beträgt 52 Tage, das Debitorenziel 38 und das Kreditorenziel 26 Tage. Wie lange muss der Betrieb im vereinfachten Modell den Weg von der Lieferantenzahlung bis zum Kundeneingang finanzieren?",
+            "64 Tage",
+            "90 Tage",
+            "116 Tage",
+            "Lagerdauer und Forderungslaufzeit addieren. Das Lieferantenziel finanziert einen Teil vor. 52 + 38 − 26 = 64 Tage."
+          ],
+          [
+            "Ein Großhändler verkürzt das Debitorenziel von 54 auf 39 Tage. Die jährlichen Zielumsätze bleiben bei 2,16 Mio. €. Bei gleichmäßigem Umsatz und 360 Tagen sinkt der durchschnittliche Forderungsbestand um welchen Betrag?",
+            "90.000 €",
+            "234.000 €",
+            "324.000 €",
+            "Der Umsatz je Tag beträgt 6.000 €. 15 Tage kürzere Kapitalbindung setzen 90.000 € frei. 324.000 und 234.000 € sind die beiden Bestände vor und nach der Änderung."
+          ],
+          [
+            "Ein Unternehmen erzielt 90.000 € Jahresüberschuss nach 30.000 € Fremdkapitalzinsen. Das durchschnittliche Gesamtkapital beträgt 1,5 Mio. €. Welche Gesamtkapitalrentabilität ergibt die Formel mit Hinzurechnung der Fremdkapitalzinsen?",
+            "8 %",
+            "6 %",
+            "4 %",
+            "Für diese Kennzahl werden die Zinsen zum Jahresüberschuss addiert. 120.000 / 1.500.000 × 100 = 8 %. Ohne Hinzurechnung würde die Vergütung der Fremdkapitalgeber fehlen."
+          ],
+          [
+            "Vor Zins und Tilgung stehen jährlich 180.000 € liquide Mittel zur Verfügung. Erhaltungsinvestitionen 35.000 €, Privatentnahmen 45.000 €, bestehender Kapitaldienst 60.000 €. Die Bank verlangt zusätzlich 15.000 € Puffer. Was darf der neue jährliche Kapitaldienst maximal betragen?",
+            "25.000 €",
+            "40.000 €",
+            "85.000 €",
+            "180.000 − 35.000 − 45.000 − 60.000 − 15.000 = 25.000 €. Der neue Kapitaldienst umfasst Zins und Tilgung. Eine Jahresrate oberhalb dieser Grenze verletzt den geforderten Puffer."
+          ]
+        ]
+      },
+      {
+        "title": "Sicherheiten und Kreditausfall",
+        "note": "Unterscheide den Nominalwert einer Sicherheit vom vorsichtig angesetzten Erlös. Bei einer Insolvenz mindert die Befriedigung aus einer Sicherheit die verbleibende ungesicherte Forderung. Eine Quote auf diese Restforderung darf erst danach hinzugerechnet werden.",
+        "q": [
+          [
+            "Eine Bank akzeptiert ein verpfändetes Depot mit 60.000 € Anleihen zu 80 % und 45.000 € Aktien zu 50 % des jeweiligen Kurswerts. Welche Kreditlinie ist allein dadurch nach diesen Vorgaben gedeckt?",
+            "70.500 €",
+            "68.250 €",
+            "84.000 €",
+            "Die Bank gewichtet jede Anlageklasse getrennt. 60.000 × 0,80 + 45.000 × 0,50 = 70.500 €. Der einfache Durchschnitt der Beleihungssätze vernachlässigt die unterschiedlichen Depotanteile."
+          ],
+          [
+            "Ein Kredit von 200.000 € ist durch eine Maschine besichert. Die Bank erhält aus der Verwertung nach allen Kosten 95.000 €. Auf den festgestellten ungesicherten Ausfall zahlt die Insolvenzmasse 12 %. Wie hoch ist der endgültige Verlust ohne weitere Rückflüsse?",
+            "92.400 €",
+            "81.000 €",
+            "105.000 €",
+            "Die Restforderung beträgt 105.000 €. Darauf entfallen 12.600 € Quote. Der Verlust ist 105.000 − 12.600 = 92.400 €. Die Quote auf den gesamten Kredit anzuwenden würde den Rückfluss überschätzen."
+          ],
+          [
+            "Ein Lieferant hat sich im verlängerten Eigentumsvorbehalt die Forderungen aus dem Weiterverkauf seiner Ware im Voraus abtreten lassen. Die Bank plant eine Globalzession. Was sollte sie vor der Anrechnung dieser Forderungen klären?",
+            "Kollision der Abtretungen sowie Vorrang und Freigabeklauseln",
+            "Nur die Höhe der Warenrechnung, da die Bank stets vorrangig ist",
+            "Nur die Bonität der Abnehmer, da beide Sicherheiten parallel voll zählen",
+            "Dieselbe Forderung kann mehreren Sicherungsabreden unterliegen. Die Wirksamkeit und Reichweite der Abtretungen entscheiden über den verwertbaren Bestand. Eine doppelte Anrechnung wäre riskant."
+          ],
+          [
+            "Ein Hersteller erhält vor Produktionsbeginn 20 % des Auftragswerts von 480.000 €. Der Besteller verlangt für den möglichen Rückzahlungsanspruch eine Sicherheit genau in Höhe der Vorauszahlung. Welches Instrument passt?",
+            "Anzahlungsaval über 96.000 €",
+            "Gewährleistungsaval über 96.000 €",
+            "Anzahlungsaval über 384.000 €",
+            "Der abzusichernde Rückzahlungsanspruch beträgt 480.000 × 0,20 = 96.000 €. Ein Gewährleistungsaval betrifft dagegen Ansprüche wegen Mängeln nach Leistungserbringung."
+          ],
+          [
+            "Ein Kredit von 500.000 € hat im Modell 2 % jährliche Ausfallwahrscheinlichkeit. Die Bank rechnet bei Ausfall nach Verwertung mit 40 % Verlust des dann unveränderten Kreditbetrags. Wie hoch ist der erwartete Jahresverlust?",
+            "4.000 €",
+            "10.000 €",
+            "6.000 €",
+            "Der erwartete Verlust ist Kreditbetrag × Ausfallwahrscheinlichkeit × Verlustquote bei Ausfall. 500.000 × 0,02 × 0,40 = 4.000 €. Eigenkapital- und Prozesskosten sind davon getrennt zu kalkulieren."
+          ]
+        ]
+      }
+    ]
+  }
+]

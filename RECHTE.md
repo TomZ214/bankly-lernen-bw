@@ -1,0 +1,18 @@
+# Rechte und Vorbereitung auf den App Store
+
+Technische Checkliste für das Entwicklungsteam. Die Prüfung umfasst die Projektdateien und den Web-Build. Eine rechtliche Freigabe und eine vollständige Markenrecherche stehen aus.
+
+## Im Webprojekt geprüft
+
+- [x] Die Lizenztexte für React, React DOM, Scheduler (MIT) und Lucide einschließlich der Feather-Anteile (ISC und MIT) stimmen mit den installierten Paketen überein. Sie liegen in [THIRD-PARTY-NOTICES.txt](public/THIRD-PARTY-NOTICES.txt).
+- [x] Die App lädt Nunito lokal. Die [SIL Open Font License 1.1](public/Nunito-LICENSE.txt) und die Softwarehinweise liegen auch im Web-Build.
+- [x] „Hilfe & Quellen“ nennt Bildungsplan, Prüfungsverordnung und Referenzen. Die App kennzeichnet die Aufgaben als eigene Übungen. Der Build enthält keine Prüfungshefte oder Verlags-PDFs. Ein vollständiger Textvergleich mit Altprüfungen war nicht möglich.
+- [x] Laut Projektdokumentation wurden Fuchs und Bankgebäude für diese App mit KI erstellt. Weitere Illustrationen liegen im Quellcode, unter anderem in `src/art.jsx`.
+
+## Vor der Veröffentlichung im Store
+
+- [ ] **Namen prüfen.** [Bankly in Brasilien](https://www.bankly.com.br/) verwendet denselben Namen im Finanzbereich. Ob Schutzrechte in den Zielmärkten bestehen, ist offen. Den Arbeitstitel und ähnliche Schreibweisen in [DPMAregister](https://register.dpma.de/DPMAregister/marke/einsteiger), [TMview](https://www.tmdn.org/tmview/) und den jeweiligen App Stores prüfen. Bei Überschneidungen den Namen vor der Vermarktung fachlich prüfen lassen oder ändern.
+- [ ] **Herkunft sichern.** Entwürfe, Generierungsnachweise und Nutzungsbedingungen für Bilder, Icon und Store-Material aufbewahren. Logo, Figuren und Screenshots auf Verwechslungsgefahr prüfen. Keine fremden Logos, Prüfungstexte oder Lösungsschlüssel ohne passende Erlaubnis übernehmen.
+- [ ] **Release prüfen.** Lizenztexte nach Paketänderungen aktualisieren und auch im iOS-Paket zugänglich machen. Das öffentliche Repository enthält derzeit keine eigene Open-Source-Lizenz für Projektcode, Aufgaben und Illustrationen.
+- [ ] **Datenschutz und Nutzung klären.** Der Lernstand liegt im Browser. Hosting, externe Links und spätere SDKs bei den Datenschutzangaben berücksichtigen. Datenschutzerklärung, Supportkontakt und gegebenenfalls Anbieterangaben ergänzen.
+- [ ] **iOS-Version testen.** In den [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) insbesondere 4.1, 4.2, 5.1 und 5.2 prüfen. Eine reine Webansicht kann für die Zulassung zu wenig bieten. Den konkreten Mehrwert und die Bedienung auf echten Geräten testen.

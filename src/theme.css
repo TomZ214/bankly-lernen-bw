@@ -1,0 +1,281 @@
+:root {
+  color-scheme: light;
+  --canvas: #fff;
+  --card: #fff;
+  --soft: #f0f3f6;
+  --copy: #52677e;
+  --hover: #f1f7f8;
+  --violet: #6841c6;
+  --violet-wash: #f0ecff;
+  --success: #00725e;
+  --danger: #b63836;
+  --mist: #fff0eb;
+  --gold: #925610;
+  --gold-wash: #fff7d9;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0f1929;
+  --card: #19283b;
+  --soft: #26374c;
+  --hover: #22354b;
+  --ink: #f2f7ff;
+  --copy: #c4d2e4;
+  --muted: #a9bbd1;
+  --line: #31435a;
+  --teal: #58e5c1;
+  --strong: #20d6a9;
+  --pale: #133b38;
+  --success: #7df1c8;
+  --danger: #ffaca7;
+  --mist: #43282f;
+  --violet: #c4b4ff;
+  --violet-wash: #302951;
+  --gold: #ffe191;
+  --gold-wash: #453923;
+}
+:root,
+body {
+  color: var(--ink);
+  background: var(--canvas);
+}
+header,
+aside,
+.mobileNav,
+.box,
+dialog,
+.search,
+select,
+.input input,
+textarea,
+.now .caption,
+.now .caption:before {
+  background: var(--card);
+}
+p,
+nav button,
+.course,
+.metrics,
+.chain,
+.secondary,
+.filters button,
+.goals button,
+.line span,
+.fieldrow b,
+.center small,
+.mobileNav button {
+  color: var(--copy);
+}
+.switch,
+.calendar span,
+progress,
+.choice span {
+  background: var(--soft);
+}
+.switch button,
+.iconbtn,
+.calendar,
+.caption,
+.caption small,
+.choice span {
+  color: var(--muted);
+}
+.search,
+select,
+.input input,
+textarea {
+  border-color: var(--line);
+}
+input {
+  background: transparent;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+nav button:hover,
+.iconbtn:hover,
+.fieldrow:hover,
+.secondary:hover,
+.filters button:hover,
+.goals button:hover,
+.choice:hover:not(:disabled) {
+  background: var(--hover);
+}
+nav button[aria-current],
+.today span,
+.figures div,
+.tip,
+.choice.picked,
+.choice.picked:hover,
+.choice.right,
+.feedback.right {
+  background: var(--pale);
+}
+.choice.wrong,
+.feedback.wrong {
+  background: var(--mist);
+}
+.choice.picked,
+.choice.picked:hover,
+.choice.right,
+.feedback.right,
+.good {
+  color: var(--success);
+}
+.feedback.wrong,
+.choice.wrong,
+.bad {
+  color: var(--danger);
+}
+.line:hover {
+  color: var(--teal);
+}
+.feedback p {
+  color: inherit;
+}
+.xp {
+  background: var(--gold-wash);
+  color: var(--gold);
+}
+.themes button {
+  flex: 1;
+}
+@media (max-width: 440px) {
+  .themes {
+    gap: 5px;
+  }
+  .themes button {
+    padding: 10px 6px;
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+[data-theme='dark'] {
+  .hero {
+    background: linear-gradient(115deg, #113a40, #125354 75%, #12655b);
+  }
+  .scene {
+    opacity: 0.42;
+  }
+  .hero h2,
+  .tip h3,
+  .tip {
+    color: #e2fff7;
+  }
+  .fieldselect {
+    color: #86ffe0;
+    background: #166355;
+  }
+  .fieldselect:hover {
+    background: #167766;
+  }
+  .amount,
+  .tip p {
+    color: #b4eddf;
+  }
+  .amount progress {
+    background: #0b3739;
+  }
+  .bank,
+  .coins {
+    filter: brightness(0.91);
+  }
+  .trail path {
+    stroke: #3d516b;
+  }
+  .later .disc,
+  .final:not(.won) .disc {
+    background: #2b3f58;
+    color: #a6bad2;
+    box-shadow:
+      0 7px #203047,
+      inset 0 3px #ffffff18;
+  }
+  .now .disc:before {
+    border-color: #1d6e63;
+    box-shadow:
+      0 0 0 3px var(--canvas),
+      inset 0 0 0 6px var(--canvas);
+  }
+  .now .caption {
+    box-shadow: 0 3px #143f3c;
+  }
+  .now .disc,
+  .done .disc {
+    background: #00ae8d;
+    box-shadow:
+      0 8px #007864,
+      inset 0 3px #ffffff42;
+  }
+  .rail .quick {
+    background: var(--violet-wash);
+    color: #e5dcff;
+  }
+  .quick p {
+    color: #d2c9fa;
+  }
+  .weights ellipse,
+  .bullseye ellipse:first-child {
+    opacity: 0.25;
+  }
+  .primary:disabled {
+    background: #293b51;
+    color: #9eb0c8;
+    box-shadow: 0 3px #1c2b40;
+  }
+  .primary:not(:disabled):not(.danger),
+  .switch button[aria-pressed='true'] {
+    color: #082e2a;
+    background: #40dbb5;
+  }
+  .primary:not(:disabled):not(.danger):hover {
+    background: #75eccf;
+  }
+  .choice {
+    background: var(--card);
+  }
+  .choice.picked,
+  .choice.right {
+    background: var(--pale);
+  }
+  .choice.wrong {
+    background: var(--mist);
+  }
+  .choice.right span,
+  .choice.picked span {
+    background: #04896f;
+  }
+  .choice.wrong span {
+    background: #b04242;
+  }
+  .calendar span.activeDay {
+    background: #007c68;
+  }
+  .calendar .today span {
+    border-color: #36dbb0;
+  }
+  .quick button {
+    background: #7349d4;
+    box-shadow: 0 3px #543392;
+  }
+  .quick button:hover {
+    background: #6943c3;
+  }
+  .session .feedback {
+    box-shadow: none;
+  }
+  dialog::backdrop,
+  .backdrop {
+    background: #04080fc4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

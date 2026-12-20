@@ -1,15 +1,22 @@
 import early from './early.json'
 import late from './late.json'
 import bw from './bw.json'
+import extra1 from './extra1.json'
+import extra2 from './extra2.json'
+import extraBW from './extraBW.json'
+const extra = [...extra1, ...extra2, ...extraBW]
+// Append new material so saved lesson and question IDs remain stable.
 export const fields = [...early, ...late, ...bw].map((f) => ({
   ...f,
   gap: f.lf <= 5 || f.lf === 'A' ? 1 : 2,
-  lessons: f.lessons.map((l, i) => ({
+  lessons: [...f.lessons, ...(extra.find((x) => x.lf === f.lf)?.lessons ?? [])].map((l, i) => ({
+    advanced: Math.max(0, i - f.lessons.length + 1),
     ...l,
     id: f.lf + '-' + i,
     lf: f.lf,
     qs: l.q.map(([prompt, answer, b, c, explanation], n) => ({
       prompt,
+      examField: l.examField,
       answer,
       options: [answer, b, c],
       explanation,
@@ -22,19 +29,17 @@ export const fields = [...early, ...late, ...bw].map((f) => ({
 export const findField = (lf) => fields.find((f) => f.lf === lf)
 export const lessons = fields.flatMap((f) => f.lessons)
 export const questions = lessons.flatMap((l) => l.qs)
-export const sample = (pool, n = pool.length) => {
-  const items = pool.slice()
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[items[i], items[j]] = [items[j], items[i]]
-  }
-  return items.slice(0, n)
-}
+export { sample } from './random.js'
 export const paths = { 1: [2, 3, 4, 5, 1, 'A'], 2: [8, 9, 12, 13, 6, 7, 10, 11, 'W', 'B'] }
 export const label = (lf) =>
   typeof lf === 'number' ? 'Lernfeld ' + lf : lf === 'W' ? 'WiSo BW' : 'Praxis BW'
 export const defaults = {
   gap: 1,
+  theme: 'system',
+  vault: {},
+  solved: {},
+  subjects: [],
+  study: false,
   view: { 1: 2, 2: 8 },
   done: {},
   mistakes: [],

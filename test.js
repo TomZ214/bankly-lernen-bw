@@ -1,7 +1,15 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { decks } from './src/vault-data.js'
+import { challenges } from './src/challenge.js'
 const fields = ['early', 'late', 'bw'].flatMap((n) => JSON.parse(fs.readFileSync('src/' + n + '.json')))
+for (const name of ['extra1', 'extra2', 'extraBW']) {
+  for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + name + '.json'))) {
+    fields.find((f) => f.lf === lf).lessons.push(...lessons)
+  }
+}
+assert.equal(fields.flatMap((f) => f.lessons).length, 100)
 const prompts = new Map()
 assert.deepEqual(
   fields.slice(0, 13).map((f) => f.lf),
@@ -19,6 +27,7 @@ for (const field of fields) {
     }
   }
 }
+assert.equal(prompts.size, 500)
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
@@ -52,6 +61,30 @@ try {
       await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Überlauf bei ' + p.viewportSize().width + ' px',
     )
+  await p.emulateMedia({ colorScheme: 'dark' })
+  await p.locator('html[data-theme=dark]').waitFor()
+  await p.emulateMedia({ colorScheme: 'light' })
+  await p.locator('html[data-theme=light]').waitFor()
+  await text('Einstellungen')
+  await text('Dunkel')
+  await p.reload()
+  await p.locator('html[data-theme=dark]').waitFor()
+  await text('Einstellungen')
+  await text('System')
+  await p.locator('html[data-theme=light]').waitFor()
+  const icon = await p.locator('link[rel=apple-touch-icon]').getAttribute('href')
+  const manifestUrl = await p.locator('link[rel=manifest]').getAttribute('href')
+  const manifest = await p.evaluate(async (url) => (await fetch(url)).json(), manifestUrl)
+  for (const image of [...manifest.icons, { src: icon, sizes: '180x180' }]) {
+    const size = await p.evaluate(async (src) => {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      return img.naturalWidth + 'x' + img.naturalHeight
+    }, image.src)
+    assert.equal(size, image.sizes)
+  }
+  await text('Lernpfad')
   await click('.now')
   await click('dialog .primary')
   for (let i = 0; i < 5; i++) await answer(i === 0)
@@ -66,11 +99,91 @@ try {
       .then((s) => s.includes('20 XP')),
     true,
   )
+  // A previous release stored no theme, game or school data.
+  await p.evaluate(() => {
+    const key = 'bankly.de.v1',
+      old = JSON.parse(localStorage.getItem(key))
+    for (const prop of ['theme', 'vault', 'subjects', 'solved', 'study']) delete old[prop]
+    localStorage.setItem(key, JSON.stringify(old))
+  })
+  await p.reload()
+  assert.match(await p.locator('.step.now').textContent(), /Kontoeröffnung/)
   await text('Üben')
   await text('1 Frage starten')
   await answer()
   await text('Fertig')
   assert.equal((await state()).mistakes.length, 0)
+  const xp = async () => Object.values((await state()).days).reduce((a, b) => a + b, 0)
+  const before = await xp()
+  for (const gap of [1, 2]) {
+    await text('GAP ' + gap)
+    const cases = Object.keys(challenges).filter((key) => (gap === 1 ? Number(key) <= 5 : Number(key) > 5))
+    for (const id of cases) {
+      await p.getByLabel('Profi-Fall auswählen').selectOption(id)
+      await text('Profi-Fall starten')
+      const input = p.locator('input[inputmode=decimal]')
+      if (id === '2') {
+        await input.fill('keine Zahl')
+        await text('Ergebnis prüfen')
+        await p.locator('dialog .bad').waitFor()
+        await input.fill('1,21')
+        await text('Ergebnis prüfen')
+        await p.locator('dialog .bad').waitFor()
+      }
+      await input.fill(String(challenges[id].answer).replace('.', ','))
+      await text('Ergebnis prüfen')
+      await text('Fertig')
+      assert.equal((await state()).solved[id], true)
+    }
+    await text('Spiel starten')
+    await p.setViewportSize({ width: 320, height: 680 })
+    for (const [index, [, pairs]] of decks[gap].entries()) {
+      const match = new Map(pairs)
+      const tiles = p.locator('.board .tile')
+      await tiles.first().waitFor()
+      await fit()
+      assert.equal(match.size, 8)
+      assert.equal(new Set(pairs.map((pair) => pair[1])).size, 8)
+      for (let i = 0; i < 8; i += 2) {
+        const labels = await tiles.allTextContents()
+        const right = labels.indexOf(match.get(labels[i]))
+        assert(right % 2 === 1, labels[i])
+        await tiles.nth(i).click()
+        await tiles.nth(right).click()
+      }
+      if (index !== 2) await text('Zum nächsten Schloss')
+    }
+    await p.getByText('Tresor geöffnet!').waitFor()
+    assert.deepEqual((await state()).vault[gap], { count: 1, best: 0 })
+    await text('Fertig')
+    await p.setViewportSize({ width: 1280, height: 800 })
+  }
+  assert.equal(await xp(), before + 13 * 15 + 2 * 24)
+  await text('GAP 1')
+  await text('Klassenarbeit')
+  for (const subject of ['Zinsen berechnen', 'Anleihen und Rendite']) {
+    await p.locator('input[type=search]').fill(subject)
+    await p.getByRole('checkbox', { name: subject, exact: true }).check()
+  }
+  await text('Lernen')
+  await p.reload()
+  await text('Klassenarbeit')
+  assert.equal((await state()).subjects.length, 2)
+  await click('.school-count button')
+  await text('Probearbeit starten')
+  for (let i = 0; i < 5; i++) await answer(i === 0, true)
+  const rows = await p.locator('.results .log b').allTextContents()
+  assert.deepEqual(rows.map((row) => Number(row.split('/')[1])).sort(), [2, 3])
+  assert.equal((await state()).mistakes.length, 1)
+  await text('Zu meinen Themen')
+  await click('.line.study-sheet:last-child:has-text("Fehler")')
+  await answer()
+  await text('Zu meinen Themen')
+  assert.equal((await state()).mistakes.length, 0)
+  assert.deepEqual((await state()).done, { '2-0': 4 })
+  console.log(
+    'Gerätedesign, Icons, gespeicherter Lernstand, 13 Profi-Fälle, beide Tresore und Probearbeit OK',
+  )
   await text('Prüfung')
   await text('Kurztest starten')
   for (let i = 0; i < 10; i++) await answer(false, true)
@@ -110,14 +223,34 @@ try {
   for (let i = 0; i < 5; i++) await answer()
   await text('Fertig')
   await text('Einstellungen')
+  const saved = await state()
+  const downloaded = p.waitForEvent('download')
+  await text('Lernstand sichern')
+  const download = await downloaded
+  const path = await download.path()
   await text('Lernstand zurücksetzen')
   await text('Endgültig löschen')
   assert.equal((await state()).total, 0)
+  await text('Einstellungen')
+  const file = p.locator('input[type=file]')
+  await file.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+  await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  assert.equal((await state()).total, 0)
+  await file.setInputFiles(path)
+  await text('Lernstand übernehmen')
+  await p.getByText('Lernstand übernommen.').waitFor()
+  assert.deepEqual(await state(), saved)
+  await text('Lernstand zurücksetzen')
+  await text('Endgültig löschen')
+  assert.equal((await state()).total, 0)
+  console.log('Sicherung, ungültige Datei und Wiederherstellung OK')
   console.log(
     'Lektion, Speicherung, Fehlertraining, Kurztest, Gespräch, Suche, Einstellungen, Schnellübung OK',
   )
   for (const width of [320, 375, 390, 500, 680, 820, 881, 1024, 1131, 1180, 1280, 1366, 1440]) {
     await p.setViewportSize({ width, height: 860 })
+    await text(width <= 1130 ? 'Schule' : 'Klassenarbeit')
+    await fit()
     for (const name of ['Lernfelder', 'Üben', 'Prüfung', 'Statistik', 'Lernpfad']) {
       await text(name)
       await fit()

@@ -125,6 +125,13 @@ export function Session({ data, update, session, exit, go, show }) {
   })
   if (result) {
     const { correct, xp, pass } = result
+    const breakdown = {}
+    if (session.school)
+      qs.forEach((question, i) => {
+        const unit = (breakdown[question.title] ??= { right: 0, total: 0 })
+        unit.total++
+        if (answers[i] === question.answer) unit.right++
+      })
     return (
       <main className="session results">
         <div className="center">
@@ -148,13 +155,15 @@ export function Session({ data, update, session, exit, go, show }) {
             <Bolt />+{xp} XP
           </b>
           {lesson && !pass && <p>Ab 4 richtigen Antworten schließt du die Lektion ab.</p>}
-          {correct < qs.length && <p>Deine offenen Fragen findest du unter „Üben“.</p>}
+          {correct < qs.length && (
+            <p>Deine offenen Fragen findest du unter {session.school ? '„Klassenarbeit“.' : '„Üben“.'}</p>
+          )}
           <div className="actions">
             <button className="primary" onClick={() => (lesson ? show(findField(lesson.lf)) : exit())}>
-              {lesson ? 'Zum Lernpfad' : 'Fertig'}
+              {lesson ? 'Zum Lernpfad' : session.school ? 'Zu meinen Themen' : 'Fertig'}
               <ArrowRight size={19} />
             </button>
-            {correct < qs.length && (
+            {!session.school && correct < qs.length && (
               <button className="secondary" onClick={() => go(2)}>
                 <RotateCcw size={18} />
                 Fehler üben
@@ -162,6 +171,19 @@ export function Session({ data, update, session, exit, go, show }) {
             )}
           </div>
         </div>
+        {session.school && (
+          <article className="box">
+            <h3>Ergebnis nach Thema</h3>
+            {Object.entries(breakdown).map(([name, value]) => (
+              <div className="log between" key={name}>
+                <span>{name}</span>
+                <b>
+                  {value.right} / {value.total}
+                </b>
+              </div>
+            ))}
+          </article>
+        )}
         <h2>Deine Auswertung</h2>
         <Review qs={qs} answers={answers} />
         <button className="secondary wide" onClick={exit}>

@@ -1,14 +1,23 @@
 # Bankly
 
-Deutschsprachige Web-App für die gestreckte Abschlussprüfung der Bankkaufleute in Baden-Württemberg. Die Anwendung läuft ohne Konto und speichert den Lernstand ausschließlich im lokalen Browser-Speicher der jeweiligen Webadresse.
+Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüfung der Bankkaufleute in Baden-Württemberg. Die Anwendung läuft ohne Konto und speichert den Lernstand ausschließlich im lokalen Browser-Speicher der jeweiligen Webadresse.
 
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 65 Lektionen mit 325 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- 100 Lektionen mit 500 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
+- 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
+- Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - 62 durchsuchbare Karteikarten mit Wiederholung unsicherer Begriffe
 - Kurztests, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
+
+## Auf dem Handy
+
+In Safari auf dem iPhone über „Teilen“ und „Zum Home-Bildschirm“ hinzufügen. In Chrome auf Android „Zum Startbildschirm hinzufügen“ wählen. Das Webmanifest liefert PNGs mit 192 und 512 Pixeln, Safari bekommt ein Apple-Touch-Icon mit 180 Pixeln. Bei älteren Verknüpfungen kann das alte Symbol zwischengespeichert sein. Vor dem erneuten Hinzufügen in den Einstellungen den Lernstand als JSON-Datei sichern. Die installierte App kann einen eigenen Speicher verwenden. Das Laden einer Sicherung ersetzt nach Bestätigung den dortigen Lernstand. Die Datei enthält auch Einstellungen und gegebenenfalls das Prüfungsdatum.
+
+Der automatische Dunkelmodus folgt der Geräteeinstellung. Unter „Darstellung“ lässt sich das Farbschema fest einstellen. Die App benötigt beim Laden eine Internetverbindung.
 
 ## Lokal starten
 
@@ -34,10 +43,12 @@ Die Netlify-Konfiguration steht in `netlify.toml`. Der Build erzeugt statische D
 
 ## Inhalte pflegen
 
-Die Lernfelder stehen in `src/early.json` und `src/late.json`, die regionalen Ergänzungen in `src/bw.json`. Die erste Antwort je Datensatz ist korrekt. Die App mischt die angezeigte Reihenfolge. Bestehende Einträge möglichst nicht umsortieren, da Fortschrittsdaten die Positionsnummern enthalten. Die Karteikarten stehen in `src/cards.js`, die Prüfungsszenarien in `src/exam.jsx`.
+Die Lernfelder stehen in `src/early.json` und `src/late.json`, die regionalen Ergänzungen in `src/bw.json`. Die Vertiefungen in `src/extra1.json`, `src/extra2.json` und `src/extraBW.json` werden je Lernfeld angehängt. In den regionalen Fällen für GAP 2 regelt `examField` die Zuordnung zum richtigen Kurztest. Die erste Antwort je Datensatz ist korrekt. Die App mischt die angezeigte Reihenfolge. Bestehende Einträge möglichst nicht umsortieren, da Fortschrittsdaten die Positionsnummern enthalten. Die Karteikarten stehen in `src/cards.js`, die Prüfungsszenarien in `src/exam.jsx`.
 
 ## Quellen und Grenzen
 
 Grundlage sind der [Bildungsplan Baden-Württemberg](https://www.bildungsplaene-bw.de/site/bildungsplan-rebrush2024/get/documents_E-1823773991/lsbw/Bildungsplaene-BERS/MediaCenter/bs/bs_berufsbez/BS-Bankkaufleute-19-12-13.pdf) und die [Bankkaufleuteausbildungsverordnung](https://www.gesetze-im-internet.de/bankkflausbv/). „Hilfe & Quellen“ verweist auf weitere Quellen, darunter die [IHK Region Stuttgart](https://www.ihk.de/stuttgart/fuer-azubis/pruefungen/tipps-pruefungsvorbereitung2-1348454) und öffentliche Aktualisierungen des GRIPS-Verlags zu früheren Prüfungen. Die App enthält keine amtlichen Originalaufgaben. Sie deckt die Lernfelder auf Themenebene ab. Für den konkreten Prüfungsjahrgang sind aktuelle IHK- und Schulvorgaben maßgeblich. Eine fachliche Abnahme durch eine Prüfungskommission ist nicht erfolgt.
+
+Lernzettel, Rechenfälle und das Zuordnungsspiel verwenden `src/guides.js`, `src/challenge.js` und `src/vault-data.js`. Die [Checkliste für die Store-Vorbereitung](RECHTE.md) beschreibt den Prüfstand zu Rechten und Namenswahl.
 
 Die Schrift Nunito wird lokal eingebunden. Die zugehörige Lizenz liegt in `public/Nunito-LICENSE.txt`. Die Illustrationen von Fuchs und Bankgebäude wurden für die App mit KI erstellt.

@@ -1,6 +1,10 @@
 import React, { useState } from 'react'
 import {
   ArrowRight,
+  Monitor,
+  Moon,
+  Sun,
+  BookOpen,
   ChevronRight,
   ChevronDown,
   Check,
@@ -27,7 +31,12 @@ import {
   score,
   pct,
 } from './model'
+import { Backup } from './backup'
+import { guides } from './guides'
 import { cards } from './cards'
+import { VaultTeaser } from './vault'
+import { challenges } from './challenge'
+import { AdvancedPicker, Advanced } from './advanced'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 export { Exam } from './exam'
@@ -67,6 +76,13 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
       {expanded && (
         <div className="drawer">
           <p>{f.full}</p>
+          {guides[f.lf] && (
+            <button className="line" onClick={() => setModal({ guide: f.lf })}>
+              <BookOpen />
+              Lernzettel · {guides[f.lf].title}
+              <ChevronRight />
+            </button>
+          )}
           {f.lessons.map((l, i) => (
             <button key={l.id} className="line" onClick={() => lesson(l)}>
               {data.done[l.id] ? <Check color="#00a383" /> : <span>{i + 1}</span>}
@@ -74,6 +90,13 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
               <ChevronRight />
             </button>
           ))}
+          {challenges[f.lf] && (
+            <button className="line" onClick={() => setModal({ challenge: f.lf })}>
+              <Calculator />
+              {data.solved[f.lf] ? 'Profi-Fall wiederholen' : 'Profi-Fall lösen'}
+              <ChevronRight />
+            </button>
+          )}
           {cards[f.lf] && (
             <button className="line" onClick={() => setModal({ cards: cards[f.lf], title: label(f.lf) })}>
               <Layers />
@@ -170,6 +193,8 @@ export function Practice({ data, begin, setModal }) {
   ]
   return (
     <div className="stack">
+      <VaultTeaser data={data} begin={begin} />
+      <AdvancedPicker data={data} setModal={setModal} />
       <article className="box">
         <h3>Ein Thema üben</h3>
         <select
@@ -301,6 +326,26 @@ export function Stats({ data, show, go }) {
         </button>
       </article>
       <article className="box">
+        <h3>Profi-Fälle & Tresore</h3>
+        <p>{Object.keys(data.solved).length} von 13 Profi-Fällen gelöst</p>
+        {[1, 2].map((n) => (
+          <div key={n} className="log between">
+            <span>
+              GAP {n}
+              <small>
+                {data.vault[n]
+                  ? 'Bester Durchlauf mit ' + data.vault[n].best + ' Fehlversuchen'
+                  : 'Noch kein Tresor geöffnet'}
+              </small>
+            </span>
+            <b>{data.vault[n]?.count || 0} × geöffnet</b>
+          </div>
+        ))}
+        <button className="secondary" onClick={() => go(2)}>
+          Zum Üben <ChevronRight size={18} />
+        </button>
+      </article>
+      <article className="box">
         <h3>Letzte Runden</h3>
         {data.results.length ? (
           data.results.map((r, i) => (
@@ -309,7 +354,7 @@ export function Stats({ data, show, go }) {
                 {r.title}
                 <small>
                   {compactDate(r.day)}
-                  {r.exam ? ' · Kurztest' : ''}
+                  {r.exam && r.title !== 'Klassenarbeit auf Probe' ? ' · Kurztest' : ''}
                 </small>
               </span>
               <b>
@@ -333,6 +378,26 @@ export function SettingsPage({ data, update, setModal }) {
   return (
     <div className="stack">
       <article className="box">
+        <h3>Darstellung</h3>
+        <div className="goals themes" role="group" aria-label="Farbschema">
+          {[
+            [Monitor, 'system', 'System'],
+            [Sun, 'light', 'Hell'],
+            [Moon, 'dark', 'Dunkel'],
+          ].map(([Icon, value, name]) => (
+            <button key={value} aria-pressed={data.theme === value} onClick={() => update({ theme: value })}>
+              <Icon size={18} />
+              {name}
+            </button>
+          ))}
+        </div>
+        <p>
+          {data.theme === 'system'
+            ? 'Bankly übernimmt automatisch das Farbschema deines Geräts.'
+            : 'Mit „System“ wechselt die App automatisch zwischen Hell und Dunkel.'}
+        </p>
+      </article>
+      <article className="box">
         <h3>Dein Lernprofil</h3>
         <p>Bankkaufleute · Baden-Württemberg</p>
         <label className="input">
@@ -344,16 +409,33 @@ export function SettingsPage({ data, update, setModal }) {
       <article className="box">
         <h3>Tagesziel</h3>
         <p>
-          Eine richtige Antwort zählt 5 XP. Dein Ziel entspricht {data.goal / 5} richtigen Antworten pro Tag.
+          Eine richtige Quizantwort zählt 5 XP. Dein Ziel entspricht {data.goal / 5} richtigen Antworten pro
+          Tag.
         </p>
         <Goals {...{ data, update }} />
+      </article>
+      <article className="box">
+        <h3 className="withicon">
+          <img src="/apple-touch-icon.png" width="56" height="56" className="app-icon" alt="" />
+          Bankly auf dem Startbildschirm
+        </h3>
+        <p>
+          Auf dem iPhone öffnest du Bankly in Safari und wählst über „Teilen“ den Eintrag „Zum
+          Home-Bildschirm“. In Chrome auf Android findest du „Zum Startbildschirm hinzufügen“ im Menü.
+        </p>
+        <p>
+          Fehlt der Fuchs bei einer älteren Verknüpfung? Sichere zuerst unten deinen Lernstand und füge die
+          Seite erneut hinzu. In der installierten App kannst du die Sicherung bei Bedarf laden.
+        </p>
       </article>
       <article className="box">
         <h3>Lokaler Speicher</h3>
         <p>
           Bankly speichert deinen Lernstand automatisch in diesem Browser. Andere Geräte, andere Webadressen
-          und private Fenster haben einen eigenen Lernstand.
+          und private Fenster haben einen eigenen Lernstand. Mit einer Sicherungsdatei kannst du deinen Stand
+          übertragen.
         </p>
+        <Backup data={data} update={update} />
         <button className="secondary" onClick={() => setModal('reset')}>
           Lernstand zurücksetzen
         </button>
@@ -402,8 +484,24 @@ export function Help() {
           schaffst du eine Lektion. Über „Lernfelder“ kannst du jedes Thema direkt üben.
         </p>
         <p>
-          Eine abgeschlossene Runde zählt für deine Serie. Jede richtige Antwort gibt 5 XP. Die Serie wächst,
-          wenn du an aufeinanderfolgenden Tagen übst.
+          Eine abgeschlossene Runde zählt für deine Serie. Jede richtige Quizantwort gibt 5 XP. Die Serie
+          wächst, wenn du an aufeinanderfolgenden Tagen übst.
+        </p>
+      </article>
+      <article className="box">
+        <h3>Tresor-Challenge & Profi-Fälle</h3>
+        <p>
+          Unter „Üben“ öffnest du den Tresor mit zwölf passenden Paaren. Es gibt 12 XP fürs Öffnen und bis zu
+          12 weitere XP, je einen weniger pro Fehlversuch. Die Profi-Fälle bringen je 15 XP beim ersten Lösen.
+          Beide zählen für dein Tagesziel und haben eigene Statistiken.
+        </p>
+      </article>
+      <article className="box">
+        <h3>Für eine Klassenarbeit lernen</h3>
+        <p>
+          Wähle unter „Klassenarbeit“ (mobil „Schule“) einzelne Themen oder ganze Lernfelder. Deine Auswahl
+          ist unabhängig von GAP 1 und GAP 2. Wiederhole die Merksätze, übe einzelne Fragen und teste dich mit
+          einer Probearbeit. Der Lernpfad bleibt dabei unverändert.
         </p>
       </article>
       <article className="box">
@@ -445,6 +543,17 @@ export function Help() {
             <ExternalLink />
           </a>
         ))}
+      </article>
+      <article className="box">
+        <h3>Lizenzen</h3>
+        <a className="line" href="/Nunito-LICENSE.txt" target="_blank" rel="noopener noreferrer">
+          Schriftart Nunito
+          <ExternalLink />
+        </a>
+        <a className="line" href="/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">
+          React, Scheduler und Lucide
+          <ExternalLink />
+        </a>
       </article>
     </div>
   )
@@ -492,7 +601,38 @@ function Cards({ deck, close }) {
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
   const close = () => setModal(null)
+  if (m.guide) {
+    const g = guides[m.guide]
+    return (
+      <Dialog close={close}>
+        <small className="eyebrow">{label(m.guide)} · Lernzettel</small>
+        <h2 id="dialogtitle">{g.title}</h2>
+        <p>{g.intro}</p>
+        <div className="tip">{g.rule}</div>
+        <h3 className="example">Beispiel</h3>
+        <p>{g.example}</p>
+        <ol className="steps">
+          {g.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <p className="trap">
+          <strong>Häufiger Fehler</strong>
+          <br />
+          {g.trap}
+        </p>
+        <details className="selfcheck">
+          <summary>{g.check}</summary>
+          <p>{g.answer}</p>
+        </details>
+        <button className="primary wide" onClick={() => setModal({ challenge: m.guide })}>
+          Profi-Fall ausprobieren <ArrowRight size={17} />
+        </button>
+      </Dialog>
+    )
+  }
   if (m.cards) return <Cards deck={m} close={close} />
+  if (m.challenge) return <Advanced lf={m.challenge} data={data} update={update} close={close} />
   if (m.item) return <CaseDialog modal={m} close={close} />
   let content
   if (m === 'fields')
@@ -559,7 +699,7 @@ export function Modal(ctx) {
     content = (
       <>
         <small className="eyebrow">
-          {label(m.lf)} · GAP {field.gap} · 5 Fragen
+          {label(m.lf)} · GAP {field.gap} · {m.advanced ? 'Vertiefung · ' : ''}5 Fragen
         </small>
         <h2 id="dialogtitle">{m.title}</h2>
         <div className="tip">
@@ -579,6 +719,18 @@ export function Modal(ctx) {
           {data.done[m.id] ? 'Wiederholen' : preview ? 'Direkt üben' : 'Lektion starten'}{' '}
           <ArrowRight size={19} />
         </button>
+        {guides[m.lf] && (
+          <button className="secondary wide" onClick={() => setModal({ guide: m.lf })}>
+            <BookOpen size={18} />
+            Lernzettel lesen
+          </button>
+        )}
+        {challenges[m.lf] && (
+          <button className="secondary wide" onClick={() => setModal({ challenge: m.lf })}>
+            <Calculator size={19} />
+            Profi-Fall zum Lernfeld
+          </button>
+        )}
         {preview && (
           <button className="secondary wide" onClick={() => setModal(first)}>
             Zur nächsten offenen Lektion

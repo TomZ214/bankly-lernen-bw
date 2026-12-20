@@ -1,0 +1,178 @@
+[
+  {
+    "lf": "A",
+    "lessons": [
+      {
+        "title": "Erstes Gehalt in Mannheim",
+        "note": "Rechne beim Kontovergleich mit dem tatsächlichen Nutzungsprofil. Verteile Jahreskosten für den Budgetplan auf zwölf Monate. Prüfe bei Sonderkonditionen, welche Geldeingänge die Bank berücksichtigt.",
+        "q": [
+          [
+            "Eine Auszubildende erhält monatlich 965 € Nettogehalt. Davon gehen 410 € für Miete, 240 € für den Alltag und 65 € für Fahrten ab. Für Versicherungen fallen 360 € im Jahr an. Wie viel bleibt im Monatsdurchschnitt übrig?",
+            "220 €",
+            "250 €",
+            "190 €",
+            "Lege 360 / 12 = 30 € im Monat zurück. Nach 410 + 240 + 65 + 30 = 745 € Ausgaben bleiben 220 €."
+          ],
+          [
+            "Beim Kontomodell Neckar entfällt der Grundpreis ab 1.000 € Gehaltseingang im Monat. Sonst kostet es 6 € monatlich. Die Karte kostet immer 12 € pro Jahr. Jeden Monat gehen 965 € Gehalt und 100 € vom eigenen Tagesgeld ein. Was kostet das Konto jährlich?",
+            "84 €",
+            "12 €",
+            "72 €",
+            "Die Eigenüberweisung ist kein Gehalt. Die Kundin zahlt 12 × 6 € zuzüglich 12 € für die Karte."
+          ],
+          [
+            "Ein Konto kostet monatlich 3 € plus 0,25 € je Buchung ab der elften Buchung. Die Karte ist inklusive. Ab wie vielen Buchungen ist ein Pauschalkonto für 7 € im Monat erstmals günstiger?",
+            "27 Buchungen",
+            "26 Buchungen",
+            "17 Buchungen",
+            "4 € Preisdifferenz entsprechen 16 kostenpflichtigen Buchungen. Mit zehn freien Buchungen ist bei 26 Gleichstand. Ab 27 lohnt sich die Pauschale."
+          ],
+          [
+            "Am Montag stehen 250 € auf dem Girokonto. Eine vorgemerkte Kartenzahlung von 70 € ist im Saldo noch nicht enthalten. Vor dem nächsten Gehalt werden außerdem 145 € abgebucht. Wie viel kann die Kundin zusätzlich überweisen, wenn 20 € Reserve bleiben sollen?",
+            "15 €",
+            "35 €",
+            "85 €",
+            "Berücksichtige auch den vorgemerkten Umsatz. 250 − 70 − 145 − 20 = 15 €."
+          ],
+          [
+            "Der monatliche Überschuss beträgt 220 € vor Kontokosten. Die Kontokosten liegen bei 7 € monatlich. In sechs Monaten werden 960 € Kaution fällig, 180 € sind schon gespart. Welcher Betrag bleibt monatlich nach der nötigen Sparrate frei? Zinsen bleiben außen vor.",
+            "83 €",
+            "53 €",
+            "90 €",
+            "Es fehlen 780 €, also monatlich 130 €. Vom Überschuss bleiben 220 − 7 − 130 = 83 €."
+          ]
+        ]
+      },
+      {
+        "title": "Weiterbildung in Karlsruhe",
+        "note": "Berechne zuerst den Kapitalbedarf zum Zahlungstermin. Ein späterer Zuschuss senkt die Gesamtbelastung, hilft aber am ersten Fälligkeitstag noch nicht. Vergleiche bei Ratenangeboten auch Schlusszahlung und Gebühren.",
+        "q": [
+          [
+            "Ein Kurs kostet sofort 3.600 €. Auf dem Tagesgeld liegen 2.100 €, davon sollen 900 € als Reserve bleiben. Der Arbeitgeber erstattet nach Kursende 600 €. Welche Finanzierungslücke besteht heute?",
+            "2.400 €",
+            "1.800 €",
+            "1.500 €",
+            "Heute sind 2.100 − 900 = 1.200 € verfügbar. Die spätere Erstattung steht beim Kursbeginn noch aus. Es fehlen 2.400 €."
+          ],
+          [
+            "Eine Bank zahlt 2.400 € aus. Vereinbart sind elf Monatsraten zu 212 € und eine letzte Rate von 205 €. Wie viel kostet der Kredit über die reine Rückzahlung hinaus?",
+            "137 €",
+            "144 €",
+            "205 €",
+            "Die zwölf Zahlungen ergeben 11 × 212 + 205 = 2.537 €. Davon ziehst du den ausgezahlten Betrag von 2.400 € ab."
+          ],
+          [
+            "Für denselben Finanzierungsbetrag kann die Kundin zwischen 2.537 € Gesamtzahlung bei der Bank und zwölf Kursraten zu 208 € plus einmalig 55 € wählen. Welche Variante ist nach der Summe der Zahlungen günstiger?",
+            "Die Bank um 14 €",
+            "Der Kursanbieter um 41 €",
+            "Die Bank um 55 €",
+            "Der Kursanbieter verlangt 12 × 208 + 55 = 2.551 €. Das sind 14 € mehr als beim Bankangebot."
+          ],
+          [
+            "Nach den regelmäßigen Ausgaben bleiben 330 € im Monat. Zusätzlich sollen monatlich 75 € als Puffer bleiben. Während des Kurses kostet die Fahrt 49 € im Monat. Wie passt eine Rate von 212 € in den Plan?",
+            "Für den gewünschten Puffer fehlen 6 €.",
+            "Nach dem Puffer bleiben 43 € frei.",
+            "Nach dem Puffer bleiben 69 € frei.",
+            "Für die Rate stehen höchstens 330 − 75 − 49 = 206 € zur Verfügung. 212 € überschreiten diese Grenze um 6 €."
+          ],
+          [
+            "Alternativ startet der Kurs in 150 Zinstagen. Die Kundin legt 1.200 € für diese Zeit zu 3 % p. a. an und spart zusätzlich fünfmal 180 € unverzinst. Wie viel fehlt dann für 3.600 € Kursgebühr? Rechne brutto mit 360 Tagen.",
+            "1.485 €",
+            "1.500 €",
+            "1.464 €",
+            "1.200 × 0,03 × 150 / 360 = 15 € Zinsen. Dazu kommen 900 € Sparraten und 1.200 € Anfangskapital. 3.600 − 2.115 = 1.485 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": "B",
+    "lessons": [
+      {
+        "examField": 8,
+        "title": "Fondsabrechnung in Freiburg",
+        "note": "Beim hier verwendeten Aufschlag auf den Anteilswert gilt Ausgabepreis = Anteilswert × (1 + Aufschlagssatz). Für den Anlageerfolg zählen der tatsächliche Kapitaleinsatz und alle Rückflüsse. Unterscheide laufende Ausschüttungen und wiederangelegte Beträge.",
+        "q": [
+          [
+            "Ein Fonds hält Wertpapiere für 9,6 Mio. € und Bankguthaben von 0,7 Mio. €. Die Verbindlichkeiten betragen 0,3 Mio. €. Wie hoch ist der Anteilswert bei 125.000 umlaufenden Anteilen?",
+            "80,00 €",
+            "82,40 €",
+            "76,80 €",
+            "Das Nettofondsvermögen beträgt 9,6 + 0,7 − 0,3 = 10 Mio. €. Teile durch 125.000 Anteile."
+          ],
+          [
+            "Der Anteilswert liegt bei 80 €. Der reguläre Ausgabeaufschlag beträgt 5 % auf diesen Wert. Ein Kunde bekommt 40 % Rabatt auf den Aufschlag. Was bezahlt er für 50 Anteile?",
+            "4.120 €",
+            "4.080 €",
+            "4.200 €",
+            "Von 5 % bleiben nach 40 % Rabatt noch 3 %. Jeder Anteil kostet 82,40 €. Für 50 Anteile sind das 4.120 €."
+          ],
+          [
+            "Ein Anleger hat für 50 Anteile insgesamt 4.120 € bezahlt. Nach einem Jahr verkauft er alle zu je 85 €. Zwischendurch erhielt er 1,20 € Ausschüttung pro Anteil. Welche Rendite erzielt er vor Steuern ohne weitere Kosten? Runde auf zwei Nachkommastellen.",
+            "4,61 %",
+            "3,16 %",
+            "7,75 %",
+            "Der Rückfluss beträgt 50 × (85 + 1,20) = 4.310 €. Der Gewinn von 190 € entspricht 190 / 4.120 × 100 = 4,61 % des Einsatzes."
+          ],
+          [
+            "Eine Ausschüttung von 1,20 € je Anteil wird für alle 50 Anteile zu einem Ausgabepreis von 75 € wiederangelegt. Wie viele Anteile hält die Kundin anschließend, wenn Bruchteile erlaubt sind und keine Steuern anfallen?",
+            "50,80",
+            "50,75",
+            "51,20",
+            "Die 60 € Ausschüttung reichen für 60 / 75 = 0,80 zusätzliche Anteile. Zusammen sind es 50,80."
+          ],
+          [
+            "Ein Fondspreis sinkt im ersten Jahr um 20 % und steigt im zweiten Jahr um 20 %. Ausschüttungen gibt es keine. Wie hat sich ein Startwert von 5.000 € insgesamt verändert?",
+            "200 € Verlust",
+            "Keine Veränderung",
+            "200 € Gewinn",
+            "Nach dem Rückgang sind es 4.000 €. 20 % davon entsprechen 800 €. Am Ende liegen 4.800 € vor, also 4 % weniger als zu Beginn."
+          ]
+        ]
+      },
+      {
+        "examField": 13,
+        "title": "Betriebsmittel in Heilbronn",
+        "note": "Ein Lieferantenskonto verkürzt die Zahlungsfrist. Stelle den Skontoertrag dem Zins für den vorfinanzierten Zahlbetrag gegenüber. Bei einer gemeinsamen Kreditlinie können auch Avale den freien Rahmen verringern, obwohl kein Geld ausgezahlt wurde.",
+        "q": [
+          [
+            "Ein Betrieb erhält eine Rechnung über 24.000 € mit 2 % Skonto bis Tag 10, sonst netto bis Tag 40. Wie viel muss der Betrieb bei vollständiger Skontonutzung am zehnten Tag überweisen?",
+            "23.520 €",
+            "23.040 €",
+            "24.480 €",
+            "2 % von 24.000 € sind 480 €. Bei fristgerechter Zahlung überweist der Betrieb 24.000 − 480 = 23.520 €."
+          ],
+          [
+            "Die vorgezogene Zahlung von 23.520 € wird vom zehnten bis zum vierzigsten Tag zu 9 % p. a. vorfinanziert. Wie hoch ist der Vorteil aus 480 € Skonto nach Abzug der Kreditzinsen? Rechne mit 360 Tagen ohne Gebühren.",
+            "303,60 €",
+            "300,00 €",
+            "244,80 €",
+            "23.520 × 0,09 × 30 / 360 = 176,40 € Zinsen. Vom Skonto bleiben 480 − 176,40 = 303,60 €."
+          ],
+          [
+            "Wie hoch ist der einfache, auf 360 Tage hochgerechnete Jahreszins für den Verzicht auf 480 € Skonto, wenn dadurch 23.520 € für 30 Tage zur Verfügung stehen? Runde auf zwei Nachkommastellen.",
+            "24,49 %",
+            "24,00 %",
+            "18,37 %",
+            "Beziehe den Preis des Zahlungsaufschubs auf die tatsächlich länger verfügbaren 23.520 €. 480 / 23.520 × 360 / 30 × 100 ergibt 24,49 %."
+          ],
+          [
+            "Für Kontokorrent und Avale gilt eine gemeinsame Linie von 80.000 €. Das Konto steht mit 41.000 € im Soll. Ein Aval belegt 18.000 €. Um wie viel überschreitet eine weitere Zahlung von 23.520 € die Linie?",
+            "2.520 €",
+            "3.000 €",
+            "Es bleiben 15.480 € frei.",
+            "Der freie Rahmen beträgt 80.000 − 41.000 − 18.000 = 21.000 €. Damit fehlen für die Zahlung 2.520 €."
+          ],
+          [
+            "Für ein Aval über 18.000 € berechnet die Bank 1,8 % p. a., mindestens 60 € pro angefangenem Quartal. Das Aval läuft nur während der letzten 45 Tage eines Quartals. Welche Provision fällt bei 360 Tagen pro Jahr an?",
+            "60,00 €",
+            "40,50 €",
+            "81,00 €",
+            "Zeitanteilig ergeben sich 18.000 × 0,018 × 45 / 360 = 40,50 €. Deshalb greift die Mindestprovision von 60 € für das eine Quartal."
+          ]
+        ]
+      }
+    ]
+  }
+]
