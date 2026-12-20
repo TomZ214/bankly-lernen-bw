@@ -1,0 +1,310 @@
+[
+  {
+    "lf": "A",
+    "title": "Praxisfälle in BW",
+    "full": "Konten führen und Anschaffungen finanzieren · Regionale Vertiefung",
+    "lessons": [
+      {
+        "title": "Import aus den USA",
+        "note": "Ein Karlsruher Einzelunternehmer bestellt Ware in den USA. Erste Schritte bei einem Devisenfall sind die Klärung von Währung, Richtung des Geldflusses und Kursnotierung. Themenbezug über GRIPS, Sommer 2025 und Sommer 2023.",
+        "q": [
+          [
+            "Der Lieferant verlangt 5.500 USD. Die Bank rechnet mit 1 EUR = 1,10 USD. Wie viele Euro benötigt der Importeur ohne Gebühren?",
+            "5.000 €",
+            "6.050 €",
+            "5.500 €",
+            "Gesucht ist der Eurobetrag. Teile 5.500 USD durch 1,10 USD je EUR."
+          ],
+          [
+            "Der Kurs ändert sich vor der Zahlung auf 1 EUR = 1,00 USD. Wie ändert sich der Gegenwert von 5.500 USD gegenüber 1,10 USD je EUR?",
+            "Er steigt um 500 €.",
+            "Er sinkt um 500 €.",
+            "Er bleibt gleich.",
+            "Bei schwächerem Euro braucht der Importeur mehr Euro. Nun sind es 5.500 statt 5.000 €."
+          ],
+          [
+            "Der Importeur plant eine Überweisung in USD an eine US-Bank. Welche Aussage passt?",
+            "Er braucht die Angaben für eine Auslandsüberweisung.",
+            "Die SEPA-Basislastschrift in USD ist vorgeschrieben.",
+            "Er muss USD-Banknoten kaufen.",
+            "SEPA-Überweisungen werden in Euro abgewickelt. Eine US-Dollar-Zahlung erfordert auch keine Sorten."
+          ],
+          [
+            "Womit haftet der eingetragene Einzelkaufmann grundsätzlich für die Kaufpreisforderung?",
+            "Mit Geschäfts- und Privatvermögen",
+            "Nur mit dem Guthaben des Firmenkontos",
+            "Nur mit einer Hafteinlage",
+            "Bei einem e. K. besteht keine Haftungsbeschränkung durch Trennung von Unternehmen und Inhaber."
+          ],
+          [
+            "Das Zahlungsziel beträgt drei Monate. Wie lässt sich der Euro-Gegenwert heute verbindlich fixieren?",
+            "Mit einem passenden Devisentermingeschäft",
+            "Durch das Einrichten eines Dauerauftrags",
+            "Mit einer bloßen Kursabfrage",
+            "Beim Termingeschäft werden Betrag, Zeitpunkt und Kurs vereinbart. Auch bei später günstigerem Kurs bindet der Abschluss."
+          ]
+        ]
+      },
+      {
+        "title": "Zinsen & Fahrzeugkauf",
+        "note": "Eine Kundin aus Freiburg erhält Zinsen und plant ein neues Auto. Orientiere dich an den gegebenen Steuerannahmen und Vertragsklauseln. Themenbezug über GRIPS, Winter 2022/23.",
+        "q": [
+          [
+            "Eine Kundin erhält 1.200 € Zinsen. Noch 700 € sind über ihren Freistellungsauftrag verfügbar. Kein Verlusttopf. Auf welchen Betrag wird Steuer einbehalten?",
+            "500 €",
+            "1.200 €",
+            "700 €",
+            "1.200 € minus 700 € verfügbarer Freistellung ergeben 500 € steuerpflichtige Zinsen."
+          ],
+          [
+            "Bei 500 € steuerpflichtigen Zinsen und 8 % Kirchensteuer gilt hier 24,5098 % Kapitalertragsteuer. Wie hoch ist diese allein, kaufmännisch auf Cent gerundet?",
+            "122,55 €",
+            "125,00 €",
+            "132,35 €",
+            "500 × 0,245098 = 122,549 €. Bei Kirchensteuerpflicht reduziert sich der Satz in diesem Beispiel auf 25 / 1,02 Prozent."
+          ],
+          [
+            "Welcher Betrag dient im Standardfall als Bemessungsgrundlage für den Solidaritätszuschlag auf Kapitalerträge?",
+            "Die einbehaltene Kapitalertragsteuer",
+            "Der gesamte Bruttozins",
+            "Der Freistellungsauftrag",
+            "Der Zuschlag beträgt in diesem Fall 5,5 % der Kapitalertragsteuer."
+          ],
+          [
+            "Beim Leasing ist eine Vertragswerkstatt vorgeschrieben, beim angebotenen Autokredit besteht keine solche Klausel. Was unterscheidet die Angebote?",
+            "Beim Kredit bleibt die Werkstattwahl in diesem Vergleich frei.",
+            "Die Werkstattbindung gilt bei beiden kraft Gesetzes.",
+            "Die Klausel betrifft nur die Kreditrate.",
+            "Die in der Aufgabe vereinbarten Bedingungen entscheiden. Prüfe Werkstattkosten bei einem Vergleich mit."
+          ],
+          [
+            "Auto für 23.500 €, Eigenmittel 5.000 €, Inzahlungnahme 2.500 €. Welchen Kreditbetrag braucht die Kundin ohne weitere Kosten?",
+            "16.000 €",
+            "18.500 €",
+            "21.000 €",
+            "Vom Preis sind beide Deckungsbeiträge abzuziehen. 23.500 − 5.000 − 2.500 = 16.000 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": "W",
+    "title": "WiSo in BW",
+    "full": "Wirtschafts- und Sozialkunde · Kompetenzbereiche I bis III des Bildungsplans BW",
+    "lessons": [
+      {
+        "title": "I · Ausbildung & Beruf",
+        "note": "Kompetenzbereich I verbindet das Ausbildungsverhältnis mit Arbeitsschutz, Tarifautonomie, Interessenvertretung und sozialer Sicherung.",
+        "q": [
+          [
+            "Im Ausbildungsvertrag einer Bank sind sechs Monate Probezeit vorgesehen. Was bestimmt das BBiG für die reguläre Probezeit?",
+            "Mindestens einen und höchstens vier Monate",
+            "Immer sechs Monate",
+            "Höchstens zwei Wochen",
+            "§ 20 BBiG setzt für die Ausbildung eine andere Grenze als die oft vereinbarten sechs Monate in einem Arbeitsverhältnis."
+          ],
+          [
+            "Ein Azubi möchte nach der Probezeit die Berufsausbildung ganz aufgeben. Welche Frist gilt für seine Kündigung aus diesem Grund?",
+            "Vier Wochen",
+            "Zwei Monate zum Quartalsende",
+            "Immer fristlos",
+            "§ 22 BBiG erlaubt dem Azubi bei Aufgabe der Berufsausbildung die Kündigung mit vier Wochen Frist. Die Kündigung erfolgt schriftlich mit Angabe des Grundes."
+          ],
+          [
+            "In einer Filiale arbeitet eine 17-Jährige sechs Stunden und 30 Minuten. Welche Ruhepause ist nach der Grundregel des JArbSchG insgesamt mindestens nötig?",
+            "60 Minuten",
+            "30 Minuten",
+            "15 Minuten",
+            "Bei mehr als sechs Stunden Arbeitszeit sieht § 11 JArbSchG grundsätzlich 60 Minuten vor."
+          ],
+          [
+            "Wer verhandelt einen Branchentarifvertrag für das private Bankgewerbe?",
+            "Gewerkschaft und Arbeitgeberverband",
+            "Betriebsrat und JAV",
+            "Berufsschule und IHK",
+            "Die Tarifvertragsparteien handeln Arbeitsbedingungen selbstständig aus. Die betriebliche Interessenvertretung hat andere Aufgaben."
+          ],
+          [
+            "Wem zahlt die Bank als Arbeitgeberin grundsätzlich allein den Beitrag für die gesetzliche Unfallversicherung?",
+            "Dem zuständigen Unfallversicherungsträger",
+            "Der Rentenversicherung",
+            "Der Pflegekasse",
+            "Die Berufsgenossenschaft als Träger der gesetzlichen Unfallversicherung finanziert sich hier aus Arbeitgeberbeiträgen."
+          ]
+        ]
+      },
+      {
+        "title": "II · Soziale Marktwirtschaft",
+        "note": "Unterscheide gesamtwirtschaftliche Größen und einzelne Märkte. Für ein Gewinnmaximum zählen Erlöse abzüglich Kosten, beim BIP die im Inland entstandene Leistung.",
+        "q": [
+          [
+            "Arbeitnehmerentgelt 810 Mrd. €, Volkseinkommen 1.350 Mrd. €. Wie hoch ist die Lohnquote?",
+            "60 %",
+            "40 %",
+            "66,7 %",
+            "810 / 1.350 × 100 = 60. Der übrige Teil entfällt auf Unternehmens- und Vermögenseinkommen."
+          ],
+          [
+            "Der private Konsum beträgt 600, Staatskonsum 220, Bruttoinvestitionen 170, Exporte 160 und Importe 130. Wie hoch ist das BIP in derselben Einheit?",
+            "1.020",
+            "1.280",
+            "990",
+            "Zur inländischen Verwendung kommt der Außenbeitrag. 600 + 220 + 170 + 160 − 130 = 1.020."
+          ],
+          [
+            "Drei Banken sprechen verbindlich Mindestpreise für Girokonten ab. Welcher Bereich ist betroffen?",
+            "Kartellrecht",
+            "Grundbuchrecht",
+            "Erbrecht",
+            "Preisabsprachen zwischen Wettbewerbern sind grundsätzlich verboten. Sie schalten den Preiswettbewerb aus."
+          ],
+          [
+            "Bei Preis 8 € werden 100 Stück verkauft, Kosten 650 €. Bei Preis 10 € sind es 70 Stück, Kosten 500 €. Welche Variante hat den höheren Gewinn?",
+            "10 € mit 200 € Gewinn",
+            "8 € mit 800 € Gewinn",
+            "8 € mit 150 € als höchstem Gewinn",
+            "Gewinn = Preis × Absatz − Kosten. Der höhere Umsatz von 800 € bringt nur 150 € Gewinn, die zweite Variante 200 €."
+          ],
+          [
+            "Der Staat setzt einen bindenden Höchstpreis unterhalb des Gleichgewichtspreises. Was entsteht im Standardmodell?",
+            "Nachfrageüberhang",
+            "Angebotsüberhang",
+            "Keine Änderung",
+            "Mehr Einheiten werden nachgefragt als zum niedrigen Preis angeboten. Es besteht eine Knappheit."
+          ]
+        ]
+      },
+      {
+        "title": "III · Wirtschaftspolitik",
+        "note": "Beurteile die Konjunktur anhand mehrerer Indikatoren. Unterscheide Fiskalpolitik des Staates von Geldpolitik des Eurosystems und beachte mögliche Zielkonflikte.",
+        "q": [
+          [
+            "Zulieferer in Stuttgart melden seit Monaten sinkende Auftragseingänge. Welche Rolle spielen neue Bestellungen bei der Konjunkturbeobachtung?",
+            "Frühindikator",
+            "Spätindikator",
+            "Gesetzliches Wachstumsziel",
+            "Aufträge gehen der Produktion typischerweise voraus. Der einzelne Indikator reicht für eine Gesamtdiagnose nicht aus."
+          ],
+          [
+            "Eine Region hat 8.000 registrierte Arbeitslose bei 200.000 zivilen Erwerbspersonen. Wie hoch ist die Quote auf dieser Basis?",
+            "4 %",
+            "3,85 %",
+            "25 %",
+            "Die Bezugsgröße enthält bereits die Arbeitslosen. 8.000 / 200.000 = 0,04."
+          ],
+          [
+            "Software ersetzt dauerhaft einfache Erfassungsarbeiten. Offene Stellen erfordern andere Qualifikationen. Welche Arbeitslosigkeit liegt am ehesten vor?",
+            "Strukturelle",
+            "Saisonale",
+            "Friktionelle",
+            "Das Qualifikationsprofil passt nicht mehr zur Arbeitsnachfrage. Weiterbildung kann den Übergang erleichtern."
+          ],
+          [
+            "Der Verbraucherpreisindex steigt von 120 auf 126. Wie hoch ist die Preissteigerungsrate?",
+            "5 %",
+            "6 %",
+            "4,76 %",
+            "Die Veränderung von sechs Punkten wird auf den alten Stand 120 bezogen. 6 / 120 = 5 %."
+          ],
+          [
+            "Der Staat erhöht in einer Rezession seine Infrastrukturinvestitionen. Wie heißt diese Maßnahme?",
+            "Expansive Fiskalpolitik",
+            "Restriktive Geldpolitik",
+            "Devisenintervention",
+            "Zusätzliche staatliche Nachfrage kann die Konjunktur stützen. Geldpolitik liegt im Euroraum beim Eurosystem."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": "B",
+    "title": "Praxisfälle in BW",
+    "full": "Vermögensaufbau, Absicherung und Finanzierung · Regionale Vertiefung",
+    "lessons": [
+      {
+        "title": "Depot & Altersvorsorge",
+        "note": "Eine Kundin aus Mannheim vergleicht Abrechnung und Vorsorge. Beachte den Unterschied zwischen Handelstag und Wertstellung sowie das Bezugsjahr bei der Förderung. Themenbezug über GRIPS, Winter 2024/25 und Winter 2022/23.",
+        "q": [
+          [
+            "Kauf von 40 Aktien zu je 74,50 €. Provision 1 % des Kurswerts, keine weiteren Kosten. Wie hoch ist die Belastung?",
+            "3.009,80 €",
+            "2.950,20 €",
+            "2.980,00 €",
+            "Der Kurswert beträgt 2.980 €. Beim Kauf werden 29,80 € Provision addiert."
+          ],
+          [
+            "Laut Abrechnung gilt T+2. Der Handel ist an einem Donnerstag, Freitag und Montag sind Abwicklungstage, das Wochenende zählt nicht. Wann ist die Valuta?",
+            "Montag",
+            "Freitag",
+            "Samstag",
+            "Zähle zwei Abwicklungstage nach dem Handelstag. Der zweite ist Montag."
+          ],
+          [
+            "Bei der klassischen Riester-Berechnung für eine unmittelbar förderberechtigte Arbeitnehmerin ist welches Einkommen regelmäßig relevant?",
+            "Rentenversicherungspflichtiges Vorjahreseinkommen",
+            "Aktuelles Nettojahreseinkommen",
+            "Zu erwartendes Einkommen bei Renteneintritt",
+            "Die Berechnung des Mindesteigenbeitrags richtet sich im Standardfall nach dem beitragspflichtigen Einkommen des vorherigen Kalenderjahres."
+          ],
+          [
+            "Für ein älteres Beitragsjahr wird eine volle klassische Riester-Kinderzulage für ein 2007 geborenes, kindergeldberechtigtes Kind berechnet. Welcher Betrag gilt?",
+            "185 €",
+            "300 €",
+            "175 €",
+            "Für vor 2008 geborene Kinder gelten im klassischen Modell 185 €, für ab 2008 Geborene 300 €."
+          ],
+          [
+            "Modellrechnung mit 35.000 € Vorjahresbrutto, 4 % Sparziel, 175 € Grundzulage und 185 € Kinderzulage. Wie hoch ist der eigene Jahresbeitrag für die volle Förderung?",
+            "1.040 €",
+            "1.400 €",
+            "1.225 €",
+            "4 % von 35.000 € ergeben 1.400 €. Davon werden beide Zulagen von zusammen 360 € abgezogen."
+          ]
+        ]
+      },
+      {
+        "title": "Wohnung in Ulm",
+        "note": "Kaufpreis und Erwerbsnebenkosten ergeben den gesamten Kapitalbedarf. Prüfe anschließend Eigenkapital, Kreditrate und Tragfähigkeit getrennt.",
+        "q": [
+          [
+            "Wohnung in Ulm für 320.000 €. Die Bemessungsgrundlage entspricht dem Kaufpreis. Wie viel Grunderwerbsteuer fallen beim BW-Satz von 5 % an?",
+            "16.000 €",
+            "11.200 €",
+            "20.800 €",
+            "320.000 × 0,05 = 16.000 €. Die Steuersätze unterscheiden sich zwischen Bundesländern."
+          ],
+          [
+            "Kaufpreis 320.000 €, Steuer 16.000 €, Notar und Grundbuch zusammen 6.400 €, kein Makler. Die Familie setzt 82.400 € Eigenkapital ein. Wie hoch ist das Darlehen?",
+            "260.000 €",
+            "237.600 €",
+            "253.600 €",
+            "342.400 € Gesamtkosten minus 82.400 € Eigenkapital ergeben 260.000 €."
+          ],
+          [
+            "260.000 € Darlehen mit 3,5 % Sollzins und 2,5 % anfänglicher Tilgung. Welche anfängliche Monatsrate ergibt sich bei zwölf gleichen Monatsraten?",
+            "1.300 €",
+            "758,33 €",
+            "541,67 €",
+            "260.000 × 0,06 / 12 = 1.300 €. Die anderen Beträge zeigen nur Zins oder Tilgung zu Beginn."
+          ],
+          [
+            "Nach Ausgaben ohne neue Wohnkosten bleiben monatlich 1.850 €. Wie viel Puffer bleibt bei 1.300 € Kreditrate und 360 € laufenden Wohnkosten?",
+            "190 €",
+            "550 €",
+            "910 €",
+            "1.850 − 1.300 − 360 = 190 €. Auch künftige Instandhaltung und mögliche Zinsänderungen sind zu besprechen."
+          ],
+          [
+            "Bei Ende der Zinsbindung verbleiben 180.000 € Restschuld. Welche zusätzliche monatliche Zinslast bringt ein Zinsanstieg um zwei Prozentpunkte anfänglich?",
+            "300 €",
+            "150 €",
+            "3.600 €",
+            "180.000 × 0,02 / 12 = 300 €. Das ist der isolierte Zinseffekt bei gleicher Restschuld."
+          ]
+        ]
+      }
+    ]
+  }
+]

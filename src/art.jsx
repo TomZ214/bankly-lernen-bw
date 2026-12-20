@@ -1,0 +1,146 @@
+import React from 'react'
+
+export function Flame({ size = 25 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 34" aria-hidden="true">
+      <path
+        fill="#ff772a"
+        d="M13 1C13-1 24 6 24 16Q27 14 27 11C35 24 26 33 16 33S-2 23 7 11Q8 15 10 15C8 10 15 7 13 1"
+      />
+      <path fill="#ffca37" d="M17 14C17 19 9 21 10 26A6 6 0 0 0 23 25Q23 19 17 14" />
+    </svg>
+  )
+}
+export function Bolt({ size = 25 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 34" aria-hidden="true">
+      <path
+        fill="#ffbe13"
+        stroke="#ffb109"
+        strokeWidth="1.5"
+        d="M14 2Q14 1 17 1H25Q27 1 26 3L19 14H27Q29 14 27 16L11 32Q8 34 9 30L13 20H5Q3 20 4 18Z"
+      />
+      <path fill="#ffda38" d="M14 2H25L15 15H8Z" />
+    </svg>
+  )
+}
+export function Avatar() {
+  return (
+    <svg className="avatar" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="22" fill="#c6e8ff" />
+      <path d="M7 44Q9 33 22 33T37 44" fill="#2589c2" />
+      <path d="M18 29H26V36Q22 40 18 36Z" fill="#DF8458" />
+      <path d="M11 21C6 18 7 28 12 27Q14 34 22 34T32 27C37 27 38 18 33 21V13H11Z" fill="#ffb780" />
+      <path d="M11 24Q4 14 12 11C16 1 37 6 35 14Q35 20 32 23L30 15Q22 19 14 15Z" fill="#50312d" />
+      <g fill="#382834">
+        <circle cx="16.5" cy="23" r="1.4" />
+        <circle cx="27.5" cy="23" r="1.4" />
+      </g>
+      <path d="M19 28Q22 31 25 28" stroke="#843e30" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    </svg>
+  )
+}
+export function Scenery() {
+  return (
+    <svg className="scene" viewBox="0 0 410 190" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <path
+        fill="#fff"
+        opacity=".8"
+        d="M43 69q2-9 13-9c2-20 35-20 36-2q14-1 17 11M317 53q3-10 15-10c6-26 40-20 42-1q14-2 16 11"
+      />
+      <g fill="#91dfc6" opacity=".53">
+        <path d="M0 190L0 164H20V135H39V147H48V95H74V129H97V80H125V155H175V190M265 190V127H302V98H325V124H345V71H372V108H399V88H410V190" />
+        <path d="M79 151V91L75 86V82L79 81L81 23L83 81L87 82V86L83 91V151" />
+      </g>
+      <g stroke="#c5f6e5" strokeWidth="5" strokeDasharray="5 6" opacity=".75">
+        <path d="M56 103v31m10-31v31m39-46v55m11-55v55M353 79v57m11-57v57m16-21v24m10-24v24" />
+      </g>
+      <path fill="#97e2bc" d="M0 190Q53 139 117 151T222 180Q350 140 410 152V190" />
+      <path
+        fill="#5ed5a5"
+        opacity=".65"
+        d="M12 190Q16 176 38 179Q38 161 55 163Q64 137 84 150Q87 131 107 136L139 190M287 190L309 150Q326 129 347 157Q364 119 390 141Q393 124 410 126V190"
+      />
+      <path
+        fill="white"
+        d="M137 35q2 9 9 10-7 1-9 10-1-8-9-10 8-2 9-10M336 81q3 13 12 14-10 2-12 14-2-12-12-14 10-2 12-14M382 60q1 7 7 8-6 2-7 8-1-6-7-8 6-1 7-8"
+      />
+    </svg>
+  )
+}
+export function Target() {
+  return (
+    <svg className="bullseye" viewBox="0 0 96 85" aria-hidden="true">
+      <ellipse cx="43" cy="78" rx="31" ry="4" fill="#ebedf2" />
+      <g transform="rotate(-13 42 45)">
+        <ellipse cx="35" cy="45" rx="31" ry="33" fill="#e24f42" />
+        {[32, 25, 18, 11, 5].map((r, i) => (
+          <ellipse key={r} cx="41" cy="45" rx={r * 0.95} ry={r} fill={i % 2 ? '#fff9ee' : '#ff7162'} />
+        ))}
+      </g>
+      <path stroke="#37516b" strokeWidth="5" strokeLinecap="round" d="M41 45L78 15" />
+      <path fill="#0ab79a" d="M63 25L65 13L82 1L80 13L93 15L76 28Z" />
+      <path fill="#008672" d="M63 25L80 13L93 15L76 28Z" />
+    </svg>
+  )
+}
+export function Weights() {
+  return (
+    <svg className="weights" viewBox="0 0 120 108" aria-hidden="true">
+      <ellipse cx="58" cy="91" rx="38" ry="5" fill="#dfd5ff" />
+      <g transform="rotate(-32 60 53)">
+        <rect x="3" y="46" width="112" height="14" rx="6" fill="#6e53c8" />
+        <rect x="3" y="46" width="112" height="8" rx="4" fill="#a898ff" />
+        {[10, 26, 74, 90].map((x, i) => (
+          <g key={x}>
+            <rect x={x} y={i % 3 ? 21 : 30} width="19" height={i % 3 ? 64 : 46} rx="7" fill="#6144cb" />
+            <rect
+              x={x}
+              y={i % 3 ? 21 : 30}
+              width="16"
+              height={i % 3 ? 59 : 41}
+              rx="7"
+              fill={i % 3 ? '#8868f7' : '#9d82ff'}
+            />
+            <rect x={x + 3} y={i % 3 ? 26 : 35} width="10" height="6" rx="3" fill="#bbabff" />
+          </g>
+        ))}
+      </g>
+      <path
+        fill="#a68bff"
+        d="M20 6Q21 17 30 18Q21 19 20 30Q19 19 10 18Q19 17 20 6M105 64Q106 72 114 73Q106 74 105 82Q104 74 96 73Q104 72 105 64"
+      />
+    </svg>
+  )
+}
+export function Coins() {
+  return (
+    <svg className="coins" viewBox="0 0 162 106" aria-hidden="true">
+      <ellipse cx="79" cy="94" rx="75" ry="7" fill="#d9f6e7" />
+      <path
+        fill="#89dcab"
+        d="M30 90Q4 90 8 73Q21 69 26 79Q20 51 35 54T39 88M112 87Q126 46 145 54Q155 61 133 77Q153 66 158 76Q159 88 122 90"
+      />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g key={i} transform={'translate(59 ' + (78 - i * 10) + ')'}>
+          <rect x="-29" width="58" height="15" rx="6" fill="#f3a219" />
+          <path stroke="#ffdc54" strokeWidth="8" d="M-19 4v9M-10 4v9" />
+          <ellipse rx="29" ry="7" fill="#ffde4a" />
+          <ellipse rx="23" ry="5" fill="#ffbd1a" />
+        </g>
+      ))}
+      <g transform="rotate(13 103 65)">
+        <circle cx="100" cy="65" r="30" fill="#ed9811" />
+        <circle cx="104" cy="64" r="30" fill="#ffdf4a" />
+        <circle cx="104" cy="64" r="24" fill="#ffb917" />
+        <text x="93" y="77" fill="#fff3a7" fontSize="36" fontWeight="1000">
+          €
+        </text>
+      </g>
+      <path
+        fill="#ffcb23"
+        d="M113 1Q114 12 123 13Q114 14 113 25Q112 14 103 13Q112 12 113 1M14 35Q15 42 22 43Q15 44 14 51Q13 44 6 43Q13 42 14 35"
+      />
+    </svg>
+  )
+}

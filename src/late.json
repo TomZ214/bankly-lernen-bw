@@ -1,0 +1,1370 @@
+[
+  {
+    "lf": 6,
+    "title": "Marktmodelle",
+    "full": "Marktmodelle anwenden",
+    "lessons": [
+      {
+        "title": "Bedarf und Marktformen",
+        "note": "Aus einem Bedürfnis mit Kaufkraft wird Bedarf. Erst am Markt wird daraus Nachfrage. Die Zahl der Anbieter und Nachfrager bestimmt die Marktform.",
+        "q": [
+          [
+            "Nika möchte ein Rad und hat dafür 800 € gespart. Welchen Begriff trifft der mit Kaufkraft ausgestattete Wunsch?",
+            "Bedarf",
+            "Angebot",
+            "Gleichgewicht",
+            "Ein finanzierbarer Wunsch heißt Bedarf. Mit dem Kaufentschluss am Markt wird er zur Nachfrage."
+          ],
+          [
+            "Eine Bank will 200 Anträge mit möglichst wenig Personalzeit bearbeiten. Welches Prinzip wendet sie an?",
+            "Minimalprinzip",
+            "Maximalprinzip",
+            "Kostendeckungsprinzip",
+            "Das Ziel ist vorgegeben. Der Einsatz an Zeit soll so gering wie möglich sein."
+          ],
+          [
+            "Drei große Anbieter teilen sich den Markt für eine Banksoftware. Ihnen stehen viele Käufer gegenüber. Welche Marktform liegt vor?",
+            "Angebotsoligopol",
+            "Angebotsmonopol",
+            "Polypol",
+            "Wenige Anbieter stehen vielen Nachfragern gegenüber. Entscheidungen eines Anbieters können starke Reaktionen der anderen auslösen."
+          ],
+          [
+            "Was passt zum Modell eines vollkommenen Marktes?",
+            "Alle kennen sämtliche relevanten Preise.",
+            "Kunden bevorzugen ihre Hausbank.",
+            "Die Qualität unterscheidet sich je Anbieter.",
+            "Vollständige Markttransparenz und gleichartige Güter gehören zu den Modellannahmen. Persönliche Vorlieben entfallen."
+          ],
+          [
+            "Was kennzeichnet die soziale Marktwirtschaft?",
+            "Wettbewerb mit sozialer Absicherung",
+            "Zentrale Festlegung aller Produktionsmengen",
+            "Freier Wettbewerb ohne staatliche Regeln",
+            "Der Staat sichert den Wettbewerb und sorgt etwa mit Sozialversicherungen für sozialen Ausgleich."
+          ]
+        ]
+      },
+      {
+        "title": "Angebot und Nachfrage",
+        "note": "Im Gleichgewicht stimmen angebotene und nachgefragte Menge überein. Für die Preiselastizität teilst du die relative Mengenänderung durch die relative Preisänderung.",
+        "q": [
+          [
+            "Bei 4 € werden 80 Stück angeboten und 120 nachgefragt, bei 5 € je 100, bei 6 € sind es 120 und 80. Wo liegt der Gleichgewichtspreis?",
+            "5 €",
+            "4 €",
+            "6 €",
+            "Bei 5 € wechseln alle 100 angebotenen Stück den Besitzer. Es gibt keinen Überhang."
+          ],
+          [
+            "Die Nachfrage nach Wohnungen steigt, das Angebot bleibt kurzfristig starr. Was passiert im freien Marktmodell?",
+            "Die Mieten steigen.",
+            "Die Mieten sinken.",
+            "Die Mieten bleiben unverändert.",
+            "Bei den bisherigen Mieten suchen mehr Menschen Wohnungen, als verfügbar sind. Der Nachfrageüberhang treibt den Preis."
+          ],
+          [
+            "Produktionskosten sinken bei allen Anbietern. Die unveränderte Nachfragekurve verläuft fallend. Was ist zu erwarten?",
+            "Niedrigerer Preis, größere Menge",
+            "Höherer Preis, kleinere Menge",
+            "Niedrigerer Preis, kleinere Menge",
+            "Zu jedem Preis kann mehr angeboten werden. Die Angebotskurve verschiebt sich nach rechts."
+          ],
+          [
+            "Der Preis steigt um 5 %, die Nachfrage sinkt um 15 %. Wie groß ist der Betrag der Preiselastizität?",
+            "3",
+            "0,33",
+            "10",
+            "Der Betrag ist 15 % ÷ 5 % = 3. Die Nachfrage reagiert überproportional, also elastisch."
+          ],
+          [
+            "Ein verbindlicher Höchstpreis liegt unter dem Gleichgewichtspreis. Was entsteht bei normal verlaufenden Kurven?",
+            "Nachfrageüberhang",
+            "Angebotsüberhang",
+            "Neues Gleichgewicht ohne Knappheit",
+            "Zum niedrigeren Preis steigt die nachgefragte Menge und die angebotene Menge sinkt. Es entsteht Knappheit."
+          ]
+        ]
+      },
+      {
+        "title": "Wettbewerb und Eingriffe",
+        "note": "Unternehmen können zusammenarbeiten oder sich zusammenschließen. Die Wettbewerbspolitik prüft Absprachen, Zusammenschlüsse und den Missbrauch von Marktmacht.",
+        "q": [
+          [
+            "Konkurrierende Banken vereinbaren einheitliche Mindestentgelte. Wie heißt diese Absprache?",
+            "Preiskartell",
+            "Fusion",
+            "Holding",
+            "Die Unternehmen bleiben selbstständig und schalten den Preiswettbewerb durch die grundsätzlich verbotene Absprache aus."
+          ],
+          [
+            "Zwei Banken verschmelzen zu einem einzigen Rechtsträger. Was ist das?",
+            "Fusion",
+            "Arbeitsgemeinschaft",
+            "Interessengemeinschaft",
+            "Bei einer Verschmelzung geht mindestens ein Rechtsträger unter. Bei bloßer Zusammenarbeit bleiben beide bestehen."
+          ],
+          [
+            "Welche Maßnahme prüft vorab, ob ein anmeldepflichtiger Zusammenschluss wirksamen Wettbewerb erheblich behindern würde?",
+            "Fusionskontrolle",
+            "Missbrauchsaufsicht",
+            "Mindestreservepflicht",
+            "Die Fusionskontrolle greift vor dem Vollzug. Die Missbrauchsaufsicht betrifft das Verhalten marktmächtiger Unternehmen."
+          ],
+          [
+            "Rechtlich selbstständige Unternehmen stehen unter einheitlicher Leitung eines herrschenden Unternehmens. Wie heißt die Gruppe?",
+            "Konzern",
+            "Polypol",
+            "Preiskartell",
+            "Die einheitliche Leitung verbindet die Unternehmen wirtschaftlich. Eine Holding kann an der Spitze stehen."
+          ],
+          [
+            "Welche Maßnahme lässt den Marktpreis weiter durch Angebot und Nachfrage entstehen?",
+            "Zuschuss je produzierter Einheit",
+            "Bindender Mindestpreis",
+            "Staatlich fixierter Verkaufspreis",
+            "Ein Zuschuss verändert die Kosten. Anbieter und Nachfrager können weiterhin einen Marktpreis bilden."
+          ]
+        ]
+      },
+      {
+        "title": "Märkte im Bankalltag",
+        "note": "In Fällen helfen drei Fragen. Was ändert sich zuerst? Betrifft es die ganze Kurve oder eine Bewegung auf ihr? Welche Reaktion folgt bei sonst gleichen Bedingungen?",
+        "q": [
+          [
+            "Die Jahresgebühr einer Karte steigt, alles andere bleibt gleich. Was zeigt die übliche Nachfragekurve für diese Karte?",
+            "Eine Bewegung auf der Kurve zu einer kleineren Menge",
+            "Eine Verschiebung der gesamten Kurve nach rechts",
+            "Eine Verschiebung der gesamten Kurve nach links",
+            "Ändert sich nur der eigene Preis, bewegt sich der Punkt auf der bestehenden Nachfragekurve. Andere Einflussgrößen können die Kurve verschieben."
+          ],
+          [
+            "Zwei Karten sind aus Kundensicht austauschbar. Karte A wird teurer, Karte B behält ihren Preis. Was geschieht tendenziell mit der Nachfrage nach B?",
+            "Sie nimmt zu.",
+            "Sie nimmt ab.",
+            "Sie fällt auf null.",
+            "Bei Substitutionsgütern weichen Kunden bei einer Preiserhöhung auf die vergleichsweise günstigere Alternative aus."
+          ],
+          [
+            "Eine Bank senkt die Paketgebühr von 10 auf 9 € monatlich. Statt 1.000 verkaufen sich nun 1.200 Pakete. Wie verändert sich der Monatserlös?",
+            "Er steigt um 800 €.",
+            "Er steigt um 2.000 €.",
+            "Er fällt um 1.000 €.",
+            "Vorher waren es 10 × 1.000 = 10.000 €, danach 9 × 1.200 = 10.800 €. Für den Gewinn müssten noch die Kosten betrachtet werden."
+          ],
+          [
+            "Eine Filiale hat genau 3.000 € Budget und möchte damit möglichst viele Beratungstermine ermöglichen. Welches Prinzip ist das?",
+            "Maximalprinzip",
+            "Minimalprinzip",
+            "Vorsichtsprinzip",
+            "Bei gegebenen Mitteln soll die größtmögliche Leistung entstehen. Beim Minimalprinzip wäre die Zahl der Termine fest vorgegeben."
+          ],
+          [
+            "Eine Bank berücksichtigt bei der Standortwahl Kosten, Energieverbrauch und barrierefreien Zugang. Welche drei Dimensionen prüft sie?",
+            "Wirtschaft, Umwelt und Soziales",
+            "Preis, Menge und Umsatz",
+            "Zins, Tilgung und Laufzeit",
+            "Die Entscheidung verknüpft ökonomische, ökologische und soziale Gesichtspunkte der Nachhaltigkeit."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 7,
+    "title": "Buchführung und Bilanz",
+    "full": "Werteströme und Geschäftsprozesse erfassen und dokumentieren",
+    "lessons": [
+      {
+        "title": "Die Bankbilanz",
+        "note": "Aktiva zeigen, wofür die Bank Mittel einsetzt. Passiva zeigen deren Herkunft. In der Bankbilanz sind Kundenguthaben Schulden und Kundenkredite Forderungen.",
+        "q": [
+          [
+            "Wie heißt das ausführliche Verzeichnis aller Vermögensgegenstände und Schulden am Stichtag?",
+            "Inventar",
+            "Inventur",
+            "Hauptbuch",
+            "Die Inventur ist die Bestandsaufnahme. Das Ergebnis heißt Inventar und wird zur Bilanz verdichtet."
+          ],
+          [
+            "Wo stehen die 12.000 € Tagesgeld eines Kunden in der Bankbilanz?",
+            "Passiva, Verbindlichkeiten gegenüber Kunden",
+            "Aktiva, Forderungen an Kunden",
+            "Passiva, Eigenkapital",
+            "Die Bank schuldet dem Kunden die Rückzahlung seines Guthabens."
+          ],
+          [
+            "Die Bank hat 82 Mio. € Vermögen und 76 Mio. € Fremdkapital. Wie hoch ist das Eigenkapital?",
+            "6 Mio. €",
+            "158 Mio. €",
+            "76 Mio. €",
+            "Eigenkapital = Vermögen − Schulden. Hier sind das 82 − 76 = 6 Mio. €."
+          ],
+          [
+            "Eine Kundin zahlt 600 € bar auf ihr Girokonto im Haben ein. Wie ändert sich die Bankbilanz?",
+            "Bilanzverlängerung um 600 €",
+            "Aktivtausch über 600 €",
+            "Bilanzverkürzung um 600 €",
+            "Kassenbestand und Verbindlichkeiten gegenüber der Kundin steigen um jeweils 600 €. Die Bilanzsumme steigt nur einmal um diesen Betrag."
+          ],
+          [
+            "Ein Kunde überträgt Guthaben vom Girokonto aufs Tagesgeldkonto derselben Bank. Was liegt vor?",
+            "Passivtausch",
+            "Aktivtausch",
+            "Bilanzverlängerung",
+            "Die Bank schuldet denselben Gesamtbetrag. Nur die Zusammensetzung ihrer Verbindlichkeiten ändert sich."
+          ]
+        ]
+      },
+      {
+        "title": "Soll, Haben und Erfolg",
+        "note": "Aktive Bestandskonten wachsen im Soll, passive im Haben. Aufwand buchst du im Soll und Ertrag im Haben. Die GuV ermittelt daraus den Periodenerfolg.",
+        "q": [
+          [
+            "Eine Kundin hebt 100 € von ihrem Guthaben ab. Wie lautet die Buchung der Bank?",
+            "Verbindlichkeiten gegenüber Kunden an Kasse",
+            "Kasse an Verbindlichkeiten gegenüber Kunden",
+            "Zinsaufwand an Kasse",
+            "Die Schuld fällt im Soll, die Kasse im Haben. Der Vorgang verändert den Gewinn nicht."
+          ],
+          [
+            "Ein Kunde zahlt seinen Kredit mit Bargeld vollständig zurück. Wie wirkt die reine Tilgung?",
+            "Kasse steigt, Kundenforderung sinkt.",
+            "Kasse und Zinsertrag steigen.",
+            "Verbindlichkeiten und Kasse sinken.",
+            "Die Forderung wird zu Bargeld. Die Rückzahlung des Kapitals ist ein erfolgsneutraler Aktivtausch."
+          ],
+          [
+            "Die Bank schreibt einem Sparkonto 90 € Zinsen gut. Welcher Buchungssatz passt?",
+            "Zinsaufwand an Verbindlichkeiten gegenüber Kunden",
+            "Zinsertrag an Kasse",
+            "Verbindlichkeiten gegenüber Kunden an Zinsertrag",
+            "Die Bank trägt den Zinsaufwand. Mit der Gutschrift erhöht sich ihre Schuld gegenüber dem Sparer."
+          ],
+          [
+            "Die GuV zeigt 490.000 € Erträge und 455.000 € Aufwendungen. Was ergibt sich vor Ergebnisverwendung?",
+            "35.000 € Gewinn",
+            "35.000 € Verlust",
+            "945.000 € Gewinn",
+            "Erträge minus Aufwendungen ergeben 35.000 €. Ein Gewinn erhöht grundsätzlich das Eigenkapital."
+          ],
+          [
+            "Ein Gerät kostet 4.000 € netto plus 19 % Umsatzsteuer. Die Bank kann keine Vorsteuer abziehen. Wie hoch sind die Anschaffungskosten?",
+            "4.760 €",
+            "4.000 €",
+            "3.240 €",
+            "Die nicht abzugsfähige Umsatzsteuer zählt zu den Anschaffungskosten. 4.000 € × 1,19 = 4.760 €."
+          ]
+        ]
+      },
+      {
+        "title": "Bewertung und Risikovorsorge",
+        "note": "Eine Abschreibung verteilt Anschaffungskosten auf die Nutzungsdauer. Einzelwertberichtigungen erfassen erkennbare Ausfallrisiken. Für ungewisse Verbindlichkeiten bildest du Rückstellungen.",
+        "q": [
+          [
+            "Ein Server für 9.000 € wird ab Januar drei Jahre linear auf null abgeschrieben. Wie hoch ist der Buchwert nach zwei vollen Jahren?",
+            "3.000 €",
+            "6.000 €",
+            "4.500 €",
+            "Jährlich fallen 9.000 € ÷ 3 = 3.000 € Abschreibung an. Nach zwei Jahren verbleiben 3.000 €."
+          ],
+          [
+            "Von 50.000 € Kreditforderung sind insgesamt 32.000 € Rückfluss inklusive Sicherheiten zu erwarten. Wie hoch ist die erstmalige Einzelwertberichtigung?",
+            "18.000 €",
+            "32.000 €",
+            "50.000 €",
+            "Der erwartete Ausfall beträgt 50.000 € − 32.000 € = 18.000 €. Die Sicherheiten sind bereits berücksichtigt."
+          ],
+          [
+            "Wozu dient eine Pauschalwertberichtigung auf den verbleibenden Forderungsbestand?",
+            "Abdeckung noch nicht einzeln erkannter Ausfallrisiken",
+            "Ausweis des erwarteten Zinsertrags",
+            "Erfassung eines bekannten Totalausfalls",
+            "Die Pauschale berücksichtigt latente Risiken im Bestand. Konkret bekannte Ausfälle werden einzeln berücksichtigt."
+          ],
+          [
+            "Papiere der Liquiditätsreserve kosteten 20.000 €. Der Börsenwert fällt am Stichtag auf 18.500 €. Welcher Wert gilt nach strengem Niederstwertprinzip ohne zusätzliche Vorsorge?",
+            "18.500 €",
+            "20.000 €",
+            "19.250 €",
+            "Bei der Liquiditätsreserve ist der niedrigere Stichtagswert anzusetzen, auch wenn der Kursrückgang nur vorübergehend ist."
+          ],
+          [
+            "Ein Prozessverlust ist wahrscheinlich. Die Höhe der Verpflichtung ist ungewiss. Was gehört dafür in den Abschluss?",
+            "Rückstellung",
+            "Gewinnrücklage",
+            "Pauschalwertberichtigung",
+            "Eine Rückstellung berücksichtigt die erwartete Verpflichtung. Eine Gewinnrücklage gehört zum Eigenkapital."
+          ]
+        ]
+      },
+      {
+        "title": "Jahresabschluss und Kontrolle",
+        "note": "Das Grundbuch der Buchführung erfasst Vorgänge zeitlich, das Hauptbuch nach Konten. Der Anhang ergänzt Bilanz und GuV. Der Lagebericht beschreibt unter anderem die wirtschaftliche Lage und künftige Risiken.",
+        "q": [
+          [
+            "Ein Prüfer sucht sämtliche Geschäftsfälle eines Tages in zeitlicher Reihenfolge. Wo findet er sie?",
+            "Im Journal der Buchführung",
+            "In der Schlussbilanz",
+            "In der Gewinnrücklage",
+            "Das Journal wird auch Grundbuch genannt. Im Hauptbuch werden die Vorgänge sachlich nach Konten geordnet."
+          ],
+          [
+            "Welche Arbeitsweise stützt die Nachvollziehbarkeit der Buchführung?",
+            "Jede Buchung lässt sich einem Beleg zuordnen.",
+            "Fehlbuchungen werden spurlos überschrieben.",
+            "Bargeldbewegungen werden nur geschätzt.",
+            "Ein sachverständiger Dritter muss Geschäftsvorfälle nachprüfen können. Auch Korrekturen müssen nachvollziehbar bleiben."
+          ],
+          [
+            "Welche ergänzende Verordnung regelt die Gliederung der Jahresabschlüsse deutscher Kreditinstitute nach Handelsrecht?",
+            "RechKredV",
+            "GewO",
+            "BetrKV",
+            "Die Kreditinstituts-Rechnungslegungsverordnung enthält branchenspezifische Vorgaben und Formblätter für den Jahresabschluss von Banken."
+          ],
+          [
+            "Wo erläutert eine Bank im handelsrechtlichen Jahresabschluss ihre Bilanzierungs- und Bewertungsmethoden?",
+            "Im Anhang",
+            "Im Kassenbuch",
+            "Im Grundbuchauszug der Filiale",
+            "Der Anhang ergänzt Bilanz und GuV unter anderem um Erläuterungen zu den verwendeten Methoden. Der Lagebericht begleitet den Abschluss gesondert."
+          ],
+          [
+            "Welche Vorsorge ist als eigener Posten in der veröffentlichten Bankbilanz erkennbar?",
+            "Fonds für allgemeine Bankrisiken nach § 340g HGB",
+            "Stille Vorsorge nach § 340f HGB",
+            "Nicht realisierter Wertzuwachs eines Grundstücks",
+            "Der Fonds nach § 340g HGB ist offen ausgewiesen. Stille Vorsorge nach § 340f HGB entsteht durch niedrigere Wertansätze bei bestimmten Aktiva."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 8,
+    "title": "Wertpapiere und Anlageberatung",
+    "full": "Kunden über die Anlage in Finanzinstrumenten beraten",
+    "lessons": [
+      {
+        "title": "Anleihen und Rendite",
+        "note": "Anleihegläubiger verleihen Kapital. Der Kupon bezieht sich auf den Nennwert, die laufende Verzinsung auf den Kaufkurs. Zur Gesamtrendite gehören auch Kursgewinne oder Verluste.",
+        "q": [
+          [
+            "Eine Anleihe über 8.000 € nominal hat 3 % Jahreskupon. Wie hoch ist der Bruttozins für ein volles Jahr?",
+            "240 €",
+            "80 €",
+            "320 €",
+            "8.000 € × 0,03 = 240 €. Der aktuelle Börsenkurs ändert den festen Kupon nicht."
+          ],
+          [
+            "Ein Papier mit 10.000 € Nennwert notiert bei 97,50 %. Wie hoch ist der reine Kurswert?",
+            "9.750 €",
+            "10.250 €",
+            "975 €",
+            "Der Kurswert beträgt 10.000 € × 0,975. Stückzinsen und Kosten kämen in der Abrechnung gesondert hinzu."
+          ],
+          [
+            "Eine Anleihe zahlt 4 € im Jahr je 100 € nominal und kostet 80 €. Wie hoch ist die laufende Verzinsung?",
+            "5 %",
+            "4 %",
+            "3,2 %",
+            "4 € ÷ 80 € × 100 = 5 %. Eine spätere Rückzahlung zu einem anderen Kurs ist hier noch nicht enthalten."
+          ],
+          [
+            "Das Marktzinsniveau steigt. Was passiert typischerweise mit dem Kurs einer bestehenden Festzinsanleihe bei gleicher Bonität?",
+            "Er sinkt.",
+            "Er steigt.",
+            "Er bleibt am Nennwert fixiert.",
+            "Neue Papiere bieten höhere Zinsen. Der alte Kupon wird durch einen niedrigeren Kaufpreis wettbewerbsfähig."
+          ],
+          [
+            "Die Käuferin zahlt beim Erwerb zwischen zwei Zinsterminen Stückzinsen. Wofür?",
+            "Für den auf den Verkäufer entfallenden Zinsanteil",
+            "Für die Verwahrung bis zum nächsten Zinstermin",
+            "Für die Absicherung des Emittentenrisikos",
+            "Beim nächsten Zinstermin erhält die Käuferin den vollen Kupon. Sie vergütet dem Verkäufer den bereits aufgelaufenen Anteil."
+          ]
+        ]
+      },
+      {
+        "title": "Aktien und Kennzahlen",
+        "note": "Eine Aktie verbrieft eine Beteiligung am Unternehmen. KGV = Kurs ÷ Gewinn je Aktie. Dividendenrendite = Dividende je Aktie ÷ Kurs × 100. Beide Kennzahlen liefern nur einen Teil des Bildes.",
+        "q": [
+          [
+            "Welches Recht gehört typischerweise zu einer Stammaktie?",
+            "Stimmrecht in der Hauptversammlung",
+            "Fester jährlicher Zinsanspruch",
+            "Rückzahlung zum Nennwert bei Fälligkeit",
+            "Stammaktionäre sind Miteigentümer und stimmen über Beschlüsse ab. Die Dividende hängt vom Ausschüttungsbeschluss ab."
+          ],
+          [
+            "Ein Unternehmen meldet 3 € Gewinn je Aktie. Der Kurs liegt bei 54 €. Wie hoch ist das KGV?",
+            "18",
+            "5,56",
+            "51",
+            "54 € ÷ 3 € = 18. Der Kurs entspricht dem 18-Fachen des Jahresgewinns je Aktie."
+          ],
+          [
+            "Eine Aktie kostet 75 € und schüttet 2,25 € aus. Wie hoch ist die Bruttodividendenrendite?",
+            "3 %",
+            "2,25 %",
+            "3,33 %",
+            "2,25 € ÷ 75 € × 100 = 3 %. Kursveränderungen gehen hier nicht ein."
+          ],
+          [
+            "Bei einer Kapitalerhöhung gilt das Bezugsverhältnis 4 zu 1. Wie viele junge Aktien lassen sich mit den Rechten aus 120 alten Aktien beziehen?",
+            "30",
+            "24",
+            "480",
+            "Je vier alte Aktien berechtigen zum Bezug einer jungen Aktie. 120 ÷ 4 = 30."
+          ],
+          [
+            "Ein Kunde vergleicht den Kurs seiner Aktie mit dem üblichen DAX-Performanceindex. Was muss er berücksichtigen?",
+            "Der Index rechnet Dividenden als wiederangelegt ein.",
+            "Der Index ignoriert sämtliche Ausschüttungen.",
+            "Der Index misst nur Zinsen von Anleihen.",
+            "Für einen fairen Vergleich sollte auch bei der Einzelaktie die Wertentwicklung inklusive Ausschüttungen betrachtet werden."
+          ]
+        ]
+      },
+      {
+        "title": "Fonds und Derivate",
+        "note": "Fonds bündeln Vermögen und verteilen es je nach Strategie auf mehrere Anlagen. Bei Derivaten hängt der Wert von einem Basiswert ab. Ein Zertifikat trägt zusätzlich das Ausfallrisiko des Emittenten.",
+        "q": [
+          [
+            "Ein offener Fonds hat 12 Mio. € Nettofondsvermögen und 300.000 Anteile. Wie hoch ist der Wert pro Anteil?",
+            "40 €",
+            "36 €",
+            "400 €",
+            "12.000.000 € ÷ 300.000 = 40 €. Die Verbindlichkeiten sind im Nettofondsvermögen schon abgezogen."
+          ],
+          [
+            "Der Rücknahmepreis beträgt 80 €. Der Ausgabeaufschlag beträgt 5 % vom Rücknahmepreis. Wie hoch ist der Ausgabepreis?",
+            "84 €",
+            "85 €",
+            "76 €",
+            "Der Aufschlag beträgt 80 € × 5 % = 4 €. Zum Rücknahmepreis kommen 4 € hinzu."
+          ],
+          [
+            "Ein passiv verwalteter ETF soll einen Index abbilden. Was ist sein Ziel?",
+            "Die Indexentwicklung möglichst genau nachvollziehen",
+            "Durch Einzeltitelauswahl stets den Index schlagen",
+            "Den ursprünglichen Anlagebetrag garantieren",
+            "Ein solcher ETF folgt dem Index. Kosten und Abbildungsabweichungen können zu Unterschieden führen."
+          ],
+          [
+            "Wie verwendet ein thesaurierender Fonds seine laufenden Erträge?",
+            "Er legt sie im Fonds wieder an.",
+            "Er überweist sie vollständig aufs Girokonto.",
+            "Er wandelt sie in feste Zinsansprüche um.",
+            "Bei der Thesaurierung bleiben Erträge im Fonds und erhöhen bei sonst gleichen Bedingungen den Anteilswert."
+          ],
+          [
+            "Welches Recht hat der Käufer einer klassischen Verkaufsoption mit physischer Lieferung?",
+            "Den Basiswert zum vereinbarten Preis verkaufen",
+            "Den Basiswert zum vereinbarten Preis kaufen",
+            "Den Basiswert in jedem Fall liefern müssen",
+            "Ein Put gibt ein Verkaufsrecht und kann einen Bestand gegen Kursverluste absichern. Eine Kaufoption heißt Call."
+          ]
+        ]
+      },
+      {
+        "title": "Beratung und Börsenorder",
+        "note": "Für eine geeignete Empfehlung zählen Kenntnisse, Erfahrung, finanzielle Verhältnisse, Verlusttragfähigkeit und Anlageziele einschließlich Risiko- und Nachhaltigkeitspräferenzen. Ein Limit setzt eine Preisgrenze.",
+        "q": [
+          [
+            "Eine Kundin braucht ihr Geld sicher in drei Monaten für den Hauskauf. Was ist der wichtigste Einwand gegen einen reinen Aktienfonds?",
+            "Bei Verkauf kann der Kurs deutlich gefallen sein.",
+            "Ein Aktienfonds ist stets zehn Jahre gesperrt.",
+            "Der Fonds hat keine tägliche Kursbewegung.",
+            "Der kurze Anlagehorizont lässt wenig Zeit, einen Wertverlust auszugleichen. Die feste Zahlung verlangt hohe Planungssicherheit."
+          ],
+          [
+            "Was erläutert die Geeignetheitserklärung bei einer Anlageberatung für Privatkunden?",
+            "Warum die Empfehlung zum Kundenprofil passt",
+            "Warum die Rendite garantiert erreicht wird",
+            "Wie hoch die gesetzliche Rente später ausfällt",
+            "Die Erklärung stellt den Zusammenhang zwischen der Empfehlung und den Merkmalen, Zielen und Präferenzen des Kunden her."
+          ],
+          [
+            "Für eine Kauforder gilt ein Limit von 46 €. Welcher Ausführungskurs je Aktie ist zulässig?",
+            "45,90 €",
+            "46,10 €",
+            "47,00 €",
+            "Das Kauflimit ist der maximale Kurs. Gebühren werden gesondert betrachtet. Ein Limit garantiert keine Ausführung."
+          ],
+          [
+            "Eine Börsenauktion erlaubt zu 40 € einen Umsatz von 300 Stück, zu 41 € von 430 und zu 42 € von 380. Welcher Preis folgt dem Meistausführungsprinzip?",
+            "41 €",
+            "40 €",
+            "42 €",
+            "Bei 41 € können mit 430 Stück die meisten Wertpapiere umgesetzt werden."
+          ],
+          [
+            "Eine Bank kauft 25 Aktien zu je 38 € für einen Kunden. Die Provision beträgt 1 % des Kurswerts, weitere Kosten entfallen. Was wird belastet?",
+            "959,50 €",
+            "940,50 €",
+            "951,00 €",
+            "25 × 38 € = 950 €. Hinzu kommen 9,50 € Provision. Beim Verkauf würde die Provision den Erlös mindern."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 9,
+    "title": "Baufinanzierung",
+    "full": "Baufinanzierungen abschließen",
+    "lessons": [
+      {
+        "title": "Kosten und Kapitalbedarf",
+        "note": "Zum Kaufpreis kommen Grunderwerbsteuer, Notar, Grundbuch und gegebenenfalls Makler oder Modernisierung. Ziehe nur tatsächlich einsetzbares Eigenkapital ab. Eine Reserve bleibt verfügbar.",
+        "q": [
+          [
+            "Eine Wohnung in Ulm kostet 320.000 €. Wie hoch ist die Grunderwerbsteuer beim angenommenen Satz von 5 % in Baden-Württemberg, wenn der gesamte Kaufpreis steuerpflichtig ist?",
+            "16.000 €",
+            "11.200 €",
+            "19.200 €",
+            "320.000 € × 0,05 = 16.000 €. Der Steuersatz hängt vom Bundesland des Grundstücks ab."
+          ],
+          [
+            "Ein Haus kostet 400.000 €. Hinzu kommen 36.000 € Nebenkosten und 14.000 € Renovierung. Die Familie setzt 90.000 € Eigenkapital ein. Wie viel Kredit braucht sie?",
+            "360.000 €",
+            "310.000 €",
+            "346.000 €",
+            "400.000 € + 36.000 € + 14.000 € − 90.000 € = 360.000 €. Auch die geplante Renovierung gehört in die Rechnung."
+          ],
+          [
+            "Welches Dokument zeigt der Bank eingetragene Rechte Dritter an der Immobilie?",
+            "Aktueller Grundbuchauszug",
+            "Energieausweis",
+            "Gehaltsabrechnung",
+            "Der Grundbuchauszug weist unter anderem Dienstbarkeiten und Grundpfandrechte aus. Diese können die Sicherheit beeinflussen."
+          ],
+          [
+            "Vom Monatsnetto von 4.100 € gehen 2.150 € Lebenshaltung, 500 € laufende Hauskosten und 300 € Reserve ab. Welcher Betrag bleibt für Zins und Tilgung?",
+            "1.150 €",
+            "1.450 €",
+            "1.950 €",
+            "4.100 € − 2.150 € − 500 € − 300 € = 1.150 €. Laufende Hauskosten belasten den Haushalt auch nach dem Kauf."
+          ],
+          [
+            "Eine Familie plant einen energieeffizienten Neubau. Was ist bei der Prüfung einer KfW-Förderung frühzeitig zu klären?",
+            "Förderkriterien und zulässiger Zeitpunkt des Vorhabenbeginns",
+            "Die garantierte Förderung unabhängig vom Gebäudestandard",
+            "Die automatische Umwandlung der Grundschuld in einen Zuschuss",
+            "Programme haben eigene Voraussetzungen und Fristen. Ein vorzeitiger Beginn kann die Förderung ausschließen."
+          ]
+        ]
+      },
+      {
+        "title": "Grundbuch und Eigentum",
+        "note": "Abteilung I nennt Eigentümer, II enthält etwa Wegerechte, III Grundpfandrechte. Ein Grundstückskauf verpflichtet zur Übertragung. Das Eigentum wechselt durch Auflassung und Eintragung.",
+        "q": [
+          [
+            "Welche Form erfordert der Grundstückskaufvertrag grundsätzlich?",
+            "Notarielle Beurkundung",
+            "Schriftlicher Vertrag mit zwei Zeugen",
+            "Beglaubigung nur der Käuferunterschrift",
+            "Nach § 311b BGB muss der Vertrag grundsätzlich notariell beurkundet werden. Eine bloße Beglaubigung genügt nicht."
+          ],
+          [
+            "Was sichert die Auflassungsvormerkung für die Käuferin?",
+            "Den Anspruch auf Eigentumsübertragung",
+            "Den Anspruch der Bank auf Kreditrückzahlung",
+            "Die Freiheit von Baumängeln",
+            "Die Vormerkung schützt den Anspruch gegen spätere beeinträchtigende Verfügungen. Eigentümerin wird die Käuferin erst mit der Umschreibung."
+          ],
+          [
+            "Die Auflassung ist erklärt. Welcher Schritt vollendet den rechtsgeschäftlichen Eigentumserwerb am Grundstück?",
+            "Eintragung des Käufers als Eigentümer",
+            "Übergabe des Hausschlüssels",
+            "Zahlung der letzten Kaufpreisrate",
+            "Auflassung und Eigentümereintragung gehören zusammen (§§ 873, 925 BGB). Besitz und Eigentum können zu verschiedenen Zeitpunkten wechseln."
+          ],
+          [
+            "Wo sucht die Bank ein eingetragenes Wegerecht für den Nachbarn?",
+            "Abteilung II",
+            "Abteilung I",
+            "Abteilung III",
+            "Dienstbarkeiten wie Wegerechte stehen in Abteilung II. Abteilung III enthält etwa Grundschulden und Hypotheken."
+          ],
+          [
+            "Welche Aussage beschreibt ein Erbbaurecht?",
+            "Ein eigenes Bauwerk auf oder unter fremdem Grund ist zulässig.",
+            "Das Grundstück fällt mit Vertragsbeginn automatisch an den Erbbauberechtigten.",
+            "Es ist ein jederzeit widerruflicher Mietvertrag über eine Wohnung.",
+            "Das Erbbaurecht ist ein veräußerliches und vererbliches grundstücksgleiches Recht. Der Grundstückseigentümer kann ein anderer bleiben."
+          ]
+        ]
+      },
+      {
+        "title": "Sicherheiten und Bewertung",
+        "note": "Der Beleihungswert soll langfristig erzielbar sein. Für den Beleihungsauslauf setzt du das Darlehen einschließlich anzurechnender Vorlasten ins Verhältnis zum Beleihungswert.",
+        "q": [
+          [
+            "Eine vermietete Immobilie soll vor allem nach nachhaltig erzielbaren Mieten bewertet werden. Welches Verfahren passt?",
+            "Ertragswertverfahren",
+            "Sachwertverfahren",
+            "Kostenvergleichsrechnung",
+            "Das Ertragswertverfahren betrachtet die nachhaltig erzielbaren Reinerträge. Beim gespaltenen Verfahren werden Boden und Gebäude getrennt betrachtet."
+          ],
+          [
+            "In einer Wohnanlage liegen zahlreiche aktuelle Kaufpreise fast identischer Wohnungen vor. Welches Verfahren nutzt diese Daten direkt?",
+            "Vergleichswertverfahren",
+            "Sachwertverfahren",
+            "Ertragswertverfahren",
+            "Tatsächliche Kaufpreise vergleichbarer Objekte bilden die Grundlage. Unterschiede etwa bei Größe und Zustand sind anzupassen."
+          ],
+          [
+            "Die Bank finanziert 216.000 €. Der Beleihungswert liegt bei 270.000 €, der Kaufpreis bei 300.000 €. Vorlasten fehlen. Wie hoch ist der Beleihungsauslauf?",
+            "80 %",
+            "72 %",
+            "90 %",
+            "216.000 € ÷ 270.000 € × 100 = 80 %. Der Nenner ist der Beleihungswert."
+          ],
+          [
+            "Vor dem neuen Darlehen von 150.000 € steht eine mit 30.000 € anzurechnende Vorlast. Der Beleihungswert beträgt 240.000 €. Welcher Auslauf ergibt sich?",
+            "75 %",
+            "62,5 %",
+            "50 %",
+            "(150.000 € + 30.000 €) ÷ 240.000 € × 100 = 75 %. Die vorrangige Belastung mindert die verfügbare Sicherheit."
+          ],
+          [
+            "Wodurch wird eine nicht automatisch an die Forderung gebundene Grundschuld dem Darlehen als Sicherheit zugeordnet?",
+            "Durch die Sicherungszweckerklärung",
+            "Durch die Auflassung",
+            "Durch den Energieausweis",
+            "Die Sicherungsvereinbarung legt fest, welche Ansprüche die Grundschuld sichern soll. Nach Tilgung bleibt die Grundschuld zunächst bestehen."
+          ]
+        ]
+      },
+      {
+        "title": "Rate und Zinsbindung",
+        "note": "Anfängliche Jahresannuität = Darlehen × (Sollzinssatz + anfänglicher Tilgungssatz). Bei gleichbleibender Rate sinkt der Zinsanteil mit der Restschuld und der Tilgungsanteil steigt.",
+        "q": [
+          [
+            "Ein Darlehen über 300.000 € hat 3,5 % Sollzins und 2,5 % anfängliche Tilgung pro Jahr. Wie hoch ist die monatliche Annuität?",
+            "1.500 €",
+            "875 €",
+            "625 €",
+            "300.000 € × 6 % ÷ 12 = 1.500 €. Davon entfallen zu Beginn 875 € auf Zinsen und 625 € auf Tilgung."
+          ],
+          [
+            "Bei 200.000 € Darlehen, 4 % Jahreszins und 12.000 € Jahresrate erfolgt die erste Zahlung nach einem Jahr. Wie hoch ist dann die Restschuld?",
+            "196.000 €",
+            "188.000 €",
+            "192.000 €",
+            "8.000 € der Rate decken die Zinsen. Die übrigen 4.000 € tilgen das Darlehen."
+          ],
+          [
+            "Nach zehn Jahren endet die Sollzinsbindung, es bleiben 175.000 € Restschuld. Welches Risiko besteht?",
+            "Höhere Zinsen für die Anschlussfinanzierung",
+            "Automatischer Verlust des Eigentums",
+            "Wegfall sämtlicher Tilgungen der ersten zehn Jahre",
+            "Die Zinsbindung kann kürzer als die Gesamtlaufzeit sein. Ein höherer Anschlusszins kann die Rate deutlich erhöhen."
+          ],
+          [
+            "Welches Dokument erleichtert vor Abschluss den Vergleich von Immobiliar-Verbraucherdarlehen?",
+            "Europäisches Standardisiertes Merkblatt (ESIS)",
+            "Wertpapierabrechnung",
+            "Grundschuldbrief",
+            "Das ESIS-Merkblatt fasst die wesentlichen Konditionen wie Kosten, Raten und Zinsänderungsrisiken einheitlich zusammen."
+          ],
+          [
+            "Nach einem versicherten Brand ist das Dach eines Eigenheims zerstört. Welche Police ist für den Gebäudeschaden einschlägig?",
+            "Wohngebäudeversicherung mit Feuerschutz",
+            "Hausratversicherung",
+            "Risikolebensversicherung",
+            "Das Dach ist fester Bestandteil des Hauses. Die Hausratversicherung schützt vor allem bewegliche Einrichtungsgegenstände."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 10,
+    "title": "Gesamtwirtschaft",
+    "full": "Gesamtwirtschaftliche Einflüsse analysieren und beurteilen",
+    "lessons": [
+      {
+        "title": "Konjunktur und Ziele",
+        "note": "Das magische Viereck umfasst stabile Preise, hohe Beschäftigung, außenwirtschaftliches Gleichgewicht sowie stetiges und angemessenes Wachstum. Umwelt- und Verteilungsziele erweitern es.",
+        "q": [
+          [
+            "Welches Ziel gehört zu den Erweiterungen des magischen Vierecks?",
+            "Gerechte Vermögensverteilung",
+            "Hoher Beschäftigungsstand",
+            "Außenwirtschaftliches Gleichgewicht",
+            "Verteilungsgerechtigkeit und Umweltschutz ergänzen die vier Ziele des Stabilitätsgesetzes."
+          ],
+          [
+            "Wozu dient das reale Bruttoinlandsprodukt im Zeitvergleich?",
+            "Es zeigt die Wirtschaftsleistung bereinigt um Preisänderungen.",
+            "Es gibt das Vermögen aller Haushalte an.",
+            "Es misst ausschließlich Unternehmensgewinne.",
+            "Beim realen BIP sind Preiseffekte herausgerechnet. So lässt sich die Veränderung der produzierten Güter- und Dienstleistungsmenge beurteilen."
+          ],
+          [
+            "Ein Modell erfasst 20.000 Erwerbspersonen, darunter 800 Arbeitslose. Wie hoch ist die Arbeitslosenquote auf dieser Basis?",
+            "4 %",
+            "4,17 %",
+            "0,4 %",
+            "800 ÷ 20.000 × 100 = 4 %. Erwerbspersonen umfassen in diesem Modell auch die Arbeitslosen."
+          ],
+          [
+            "Auftragseingänge und Produktion sinken, Arbeitslosigkeit nimmt zu. Welche Phase passt am besten?",
+            "Abschwung",
+            "Aufschwung",
+            "Hochkonjunktur mit steigender Auslastung",
+            "Im Abschwung nimmt die gesamtwirtschaftliche Aktivität ab. Die Beschäftigung reagiert meist verzögert."
+          ],
+          [
+            "Welche fiskalpolitische Maßnahme stärkt die Nachfrage in einer Rezession unmittelbar?",
+            "Der Staat zieht öffentliche Bauaufträge vor.",
+            "Die Zentralbank erhöht den Einlagensatz.",
+            "Der Staat streicht Investitionsprojekte.",
+            "Vorgezogene Ausgaben schaffen Aufträge. Fiskalpolitik nutzt staatliche Einnahmen und Ausgaben, Geldpolitik die Instrumente der Zentralbank."
+          ]
+        ]
+      },
+      {
+        "title": "Geldpolitik und Banken",
+        "note": "Das Eurosystem strebt mittelfristig 2 % Inflation im Euroraum an. Leitzinsen beeinflussen die Finanzierungskosten, damit auch Kreditnachfrage, Investitionen und Preisentwicklung.",
+        "q": [
+          [
+            "Welche Folge ist bei steigenden Leitzinsen unter sonst gleichen Bedingungen typisch?",
+            "Neue Kredite werden teurer, die Nachfrage sinkt tendenziell.",
+            "Neue Kredite werden günstiger, die Nachfrage sinkt.",
+            "Alle bestehenden Festzinsen steigen sofort.",
+            "Die Übertragung auf Marktzinsen kann zeitverzögert sein. Höhere Finanzierungskosten bremsen häufig Investitionen und Konsum."
+          ],
+          [
+            "Eine Bank möchte überschüssige Liquidität über Nacht beim Eurosystem anlegen. Welches Instrument passt?",
+            "Einlagefazilität",
+            "Spitzenrefinanzierungsfazilität",
+            "Kundenkontokorrent",
+            "Die Einlagefazilität nimmt Geld über Nacht auf. Die Spitzenrefinanzierungsfazilität stellt Banken gegen Sicherheiten Übernachtkredite bereit."
+          ],
+          [
+            "Die relevante Reservebasis beträgt im Modell 80 Mio. €. Bei 1 % Reservesatz ohne Freibetrag ergibt sich welches Reservesoll?",
+            "800.000 €",
+            "80.000 €",
+            "8 Mio. €",
+            "80.000.000 € × 0,01 = 800.000 €. Die Mindestreserve ist im Durchschnitt der Erfüllungsperiode zu halten."
+          ],
+          [
+            "Was passiert bei einem Offenmarktkauf von Wertpapieren durch die Zentralbank von einer Geschäftsbank?",
+            "Die Zentralbankguthaben der Geschäftsbank steigen.",
+            "Die Zentralbankguthaben der Geschäftsbank sinken.",
+            "Die Kundeneinlagen werden automatisch aufgelöst.",
+            "Die Zentralbank schreibt den Kaufpreis auf dem Zentralbankkonto der Geschäftsbank gut. Diese tauscht Wertpapiere gegen Liquidität."
+          ],
+          [
+            "Eine Bank gewährt 50.000 € Kredit und schreibt ihn einem bislang ausgeglichenen Girokonto gut. Was entsteht zunächst?",
+            "Zusätzliches Giralgeld von 50.000 €",
+            "Zusätzliches Bargeld von 50.000 €",
+            "Weniger Giralgeld von 50.000 €",
+            "Mit dem Kredit entsteht eine Forderung der Bank und auf Kundenseite ein neues Sichtguthaben. Die bilanzielle Gutschrift erzeugt Giralgeld."
+          ]
+        ]
+      },
+      {
+        "title": "Kaufkraft und Wechselkurse",
+        "note": "Exakter Realzins = (1 + Nominalzins) ÷ (1 + Inflationsrate) − 1. Setze beide Raten als Dezimalzahlen ein. Beim Kurs in USD je EUR bedeutet ein steigender Kurs einen stärkeren Euro.",
+        "q": [
+          [
+            "Der Verbraucherpreisindex steigt von 120 auf 126. Wie hoch ist die Teuerungsrate?",
+            "5 %",
+            "6 %",
+            "4,76 %",
+            "Die Veränderung von 6 Punkten wird auf den Ausgangswert bezogen. 6 ÷ 120 × 100 = 5 %."
+          ],
+          [
+            "Ein Guthaben bringt 3 % Zinsen, die Preise steigen um 5 %. Wie hoch ist der exakte Realzins vor Steuern, gerundet auf zwei Nachkommastellen?",
+            "−1,90 %",
+            "−2,00 %",
+            "+1,94 %",
+            "(1,03 ÷ 1,05 − 1) × 100 ≈ −1,90 %. Die Differenz von −2 Prozentpunkten ist nur eine Näherung."
+          ],
+          [
+            "Eine Firma in Mannheim muss 11.000 USD zahlen. 1 € entspricht 1,10 USD. Wie viele Euro braucht sie ohne Gebühren?",
+            "10.000 €",
+            "12.100 €",
+            "11.100 €",
+            "11.000 USD ÷ 1,10 USD je EUR = 10.000 €. Die Einheit im Ergebnis ist Euro."
+          ],
+          [
+            "Der Kurs steigt von 1,05 auf 1,15 USD je EUR. Was bedeutet das für eine in USD fällige Lieferung ohne Kurssicherung?",
+            "Ein Importeur im Euroraum braucht weniger Euro.",
+            "Ein Importeur im Euroraum braucht mehr Euro.",
+            "Die Rechnung in USD wird automatisch höher.",
+            "Der Euro wertet auf. Für denselben Dollarbetrag müssen weniger Euro getauscht werden."
+          ],
+          [
+            "Welche Buchung gehört zur deutschen Leistungsbilanz?",
+            "Ausfuhr einer in Deutschland gefertigten Maschine in die USA",
+            "Kauf ausländischer Aktien durch eine deutsche Bank",
+            "Aufnahme eines Kredits bei einer ausländischen Bank",
+            "Der Warenexport gehört zur Leistungsbilanz. Aktienkäufe und Kreditaufnahmen sind finanzielle Transaktionen."
+          ]
+        ]
+      },
+      {
+        "title": "Wirtschaftspolitik im Alltag",
+        "note": "Achte auf Ursache und Wirkung. Ein Preisindex kann langsamer steigen, obwohl das Preisniveau weiterhin zunimmt. Wirtschaftspolitische Maßnahmen fördern manchmal ein Ziel und erschweren zugleich ein anderes.",
+        "q": [
+          [
+            "Die Inflationsrate sinkt von 6 % auf 2 %. Welche Aussage zum durchschnittlichen Preisniveau gegenüber dem Vorjahr trifft zu?",
+            "Es steigt weiter, aber langsamer.",
+            "Es sinkt um 4 %.",
+            "Es bleibt genau gleich.",
+            "Die zweite Inflationsrate ist positiv. Ein anhaltender Rückgang des Preisniveaus wäre Deflation."
+          ],
+          [
+            "Ein Betrieb in der Region Stuttgart findet trotz vieler Arbeitsloser keine Fachkräfte mit passender Qualifikation. Was ist die naheliegende Ursache?",
+            "Strukturelle Arbeitslosigkeit",
+            "Saisonale Arbeitslosigkeit",
+            "Rein konjunkturelle Arbeitslosigkeit",
+            "Ein dauerhaftes Missverhältnis zwischen benötigten und vorhandenen Qualifikationen ist ein strukturelles Problem. Weiterbildung kann helfen."
+          ],
+          [
+            "Eine stark ausgelastete Wirtschaft erhält zusätzliche staatliche Großaufträge. Welcher Zielkonflikt kann entstehen?",
+            "Beschäftigungsförderung und Preisstabilität",
+            "Preisstabilität und sinkende Inflation bei hoher Teuerung",
+            "Mehr Exporte und steigende Exportumsätze",
+            "Die Nachfrage steigt, doch die Produktion kann kurzfristig kaum folgen. Zusätzliche Beschäftigung kann mit Preisdruck einhergehen."
+          ],
+          [
+            "Ein Exporteur erwartet 12.000 USD. Beim Abschluss galten 1,20 USD je EUR, beim Zahlungseingang 1,00 USD je EUR. Welcher Effekt ergibt sich ohne Absicherung?",
+            "2.000 € Mehrerlös",
+            "2.000 € Mindererlös",
+            "Kein Währungseffekt",
+            "Ursprünglich entsprachen 12.000 USD einem Wert von 10.000 €. Nach der Euroabwertung erhält der Exporteur dafür 12.000 €."
+          ],
+          [
+            "Welche Entwicklung kann entstehen, wenn Verbraucher bei anhaltender Deflation mit weiter sinkenden Preisen rechnen?",
+            "Sie verschieben größere Anschaffungen.",
+            "Sie ziehen alle Käufe zwingend vor.",
+            "Ihre bestehenden Schulden verlieren automatisch an realem Gewicht.",
+            "Aufgeschobene Käufe können die Nachfrage weiter schwächen. Der reale Wert feststehender nominaler Schulden steigt bei fallendem Preisniveau."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 11,
+    "title": "Kosten und Banksteuerung",
+    "full": "Wertschöpfungsprozesse erfolgsorientiert steuern",
+    "lessons": [
+      {
+        "title": "Kosten und Erlöse",
+        "note": "Die Finanzbuchhaltung zeigt den Gesamterfolg. Die interne Kosten- und Erlösrechnung fragt nach dem Betriebserfolg. Im Wertbereich geht es vor allem um Zinsen, im Betriebsbereich um die erbrachten Dienstleistungen.",
+        "q": [
+          [
+            "Welche Position gehört bei einer Bank typischerweise zum Wertbereich?",
+            "Zinsaufwand für Termineinlagen",
+            "Miete für eine Filiale",
+            "Porto für Kontoauszüge",
+            "Zinsaufwand entsteht durch die Beschaffung finanzieller Mittel. Miete und Porto gehören zum Betriebsbereich."
+          ],
+          [
+            "Eine Bank spendet einmalig für einen gemeinnützigen Zweck ohne Werbegegenleistung. Wie ordnet die interne Rechnung den betriebsfremden Aufwand ein?",
+            "Neutraler Aufwand",
+            "Grundkosten",
+            "Zusatzerlös",
+            "Die Spende mindert den handelsrechtlichen Erfolg. Für die betriebliche Leistungserstellung ist sie kein Kostenbestandteil."
+          ],
+          [
+            "Was sind Zusatzkosten?",
+            "Kalkulatorische Kosten ohne entsprechenden Aufwand",
+            "Alle Kosten für zusätzliche Aufträge",
+            "Betriebliche Aufwendungen in gleicher Höhe wie die Kosten",
+            "Zusatzkosten haben in der Finanzbuchhaltung keinen entsprechenden Aufwand. Bei Grundkosten stimmen Aufwand und Kosten überein."
+          ],
+          [
+            "Das Betriebsergebnis soll mit 1,4 Mio. € Erlösen und 1,1 Mio. € Kosten ermittelt werden. Wie hoch ist es?",
+            "300.000 €",
+            "2.500.000 €",
+            "−300.000 €",
+            "Betriebsergebnis = betriebliche Erlöse − Kosten. 1,4 Mio. € − 1,1 Mio. € = 0,3 Mio. €."
+          ],
+          [
+            "Zwei Systeme liefern dieselbe Leistung. A kostet jährlich 10.000 € plus 2 € je Vorgang, B kostet 16.000 € plus 1 € je Vorgang. Welches ist bei 8.000 Vorgängen günstiger?",
+            "B um 2.000 €",
+            "A um 2.000 €",
+            "Beide sind gleich teuer.",
+            "A kostet 26.000 €, B kostet 24.000 €. Der variable Kostenvorteil von B übersteigt bei dieser Menge die höheren Fixkosten."
+          ]
+        ]
+      },
+      {
+        "title": "Marktzinsmethode",
+        "note": "Vergleiche jedes Geschäft mit einer laufzeitgleichen Alternative am Markt. Aktivmarge = Kundenzins − Marktzins. Passivmarge = Marktzins − Kundenzins. Der Konditionsbeitrag in Euro ergibt sich bei konstantem Volumen für ein Jahr aus Marge als Dezimalzahl × Volumen.",
+        "q": [
+          [
+            "Ein Kredit bringt 5,2 %, eine vergleichbare Marktanlage 3,6 %. Wie hoch ist die aktive Konditionsmarge?",
+            "1,6 Prozentpunkte",
+            "8,8 Prozentpunkte",
+            "−1,6 Prozentpunkte",
+            "Die Bank verdient im Kreditgeschäft 5,2 − 3,6 = 1,6 Prozentpunkte mehr als bei der alternativen Anlage."
+          ],
+          [
+            "Die Bank zahlt 2 % für Festgeld. Eine entsprechende Marktrefinanzierung kostet 2,7 %. Wie hoch ist die passive Konditionsmarge?",
+            "0,7 Prozentpunkte",
+            "−0,7 Prozentpunkte",
+            "4,7 Prozentpunkte",
+            "Die Kundeneinlage spart im Vergleich zur Mittelaufnahme am Markt 2,7 − 2,0 = 0,7 Prozentpunkte."
+          ],
+          [
+            "Ein Kredit von konstant 250.000 € erzielt 1,2 Prozentpunkte Konditionsmarge. Was ist der jährliche Konditionsbeitrag?",
+            "3.000 €",
+            "30.000 €",
+            "300 €",
+            "250.000 € × 0,012 = 3.000 €. Risikokosten und Bearbeitungskosten sind noch nicht abgezogen."
+          ],
+          [
+            "Welche Alternative passt zur Bewertung eines fünfjährigen Festdarlehens mit endfälliger Tilgung und fünfjähriger Zinsbindung?",
+            "Eine fünfjährige Anlage mit gleicher Zahlungsstruktur",
+            "Eine täglich fällige Einlage",
+            "Ein monatlich getilgtes Zehnjahresdarlehen",
+            "Vergleichbare Zahlungsströme und Zinsbindungen trennen den Kundenerfolg vom Erfolg aus unterschiedlichen Fristen."
+          ],
+          [
+            "Ein fünfjähriger Marktzins beträgt 3,4 %, ein einjähriger 2,6 %. Die Bank legt fünf Jahre an und refinanziert sich für ein Jahr. Welche anfängliche Strukturmarge ergibt sich?",
+            "0,8 Prozentpunkte",
+            "−0,8 Prozentpunkte",
+            "6,0 Prozentpunkte",
+            "3,4 − 2,6 = 0,8 Prozentpunkte stammen aus unterschiedlichen Fristen. Die spätere Refinanzierung kann teurer werden."
+          ]
+        ]
+      },
+      {
+        "title": "Stückkosten und Preisgrenzen",
+        "note": "Rechne Bearbeitungszeit × Kostensatz und addiere direkte Sachkosten. Beziehe in Preisgrenzen alle geforderten Kosten, Risiken und Gewinnziele ein. Ein positiver Deckungsbeitrag hilft, verbleibende Gemeinkosten zu tragen.",
+        "q": [
+          [
+            "Eine Kontoeröffnung dauert 20 Minuten. Die Personalstunde kostet 48 €, das Material 3 €. Was sind die direkten Standardstückkosten?",
+            "19 €",
+            "16 €",
+            "23 €",
+            "20 ÷ 60 × 48 € = 16 € Personalkosten. Mit 3 € Material ergibt das 19 €."
+          ],
+          [
+            "Ein Vorgang bringt 12 € Provision und kostet direkt 8,50 €. Was bleibt vor Gemeinkosten?",
+            "3,50 €",
+            "20,50 €",
+            "−3,50 €",
+            "Die Differenz aus Provision und direkt zurechenbaren Kosten beträgt 3,50 €. Daraus sind noch Gemeinkosten zu decken."
+          ],
+          [
+            "Ein Kredit bringt 1.500 € Konditionsbeitrag und 120 € Provision. Risikokosten betragen 400 €, direkte Betriebskosten 180 €. Was bleibt nach diesen Positionen?",
+            "1.040 €",
+            "920 €",
+            "1.220 €",
+            "1.500 € + 120 € − 400 € − 180 € = 1.040 €. Jede Position wird genau einmal einbezogen."
+          ],
+          [
+            "Für ein Darlehen gelten 3,1 % Marktzins, 0,5 % Risikokosten und 0,3 % Betriebskosten vom Volumen. Welcher Sollzins deckt genau diese Positionen?",
+            "3,9 %",
+            "2,3 %",
+            "3,6 %",
+            "Die Untergrenze ergibt sich aus 3,1 % + 0,5 % + 0,3 % = 3,9 %. Ein Gewinnzuschlag ist hier nicht gefordert."
+          ],
+          [
+            "Eine alternative Mittelaufnahme kostet 3 %. Für die Kundeneinlage fallen 0,2 % direkte Kosten vom Volumen an. Wie hoch darf der Kundenzins ohne weiteren Zuschlag maximal sein?",
+            "2,8 %",
+            "3,2 %",
+            "3,0 %",
+            "Die gesamten Kosten sollen 3 % nicht überschreiten. 3 % − 0,2 % = 2,8 % Zinsobergrenze."
+          ]
+        ]
+      },
+      {
+        "title": "Controlling und Entscheidungen",
+        "note": "Im Controlling vergleichst du Plan- und Istwerte. Die Gewinnschwelle erreichst du, wenn die gesamten Deckungsbeiträge die Fixkosten decken. Für den Gewinnvergleich müssen auch Erlöse bekannt sein.",
+        "q": [
+          [
+            "Die Kosten einer Filiale sollten 80.000 € betragen, tatsächlich waren es 84.000 €. Um wie viel Prozent wurde der Plan überschritten?",
+            "5 %",
+            "4 %",
+            "4,76 %",
+            "Die Abweichung beträgt 4.000 €. Im Verhältnis zum Planwert sind das 4.000 € ÷ 80.000 € × 100 = 5 %."
+          ],
+          [
+            "Welche Kosten bleiben bei unveränderter Kapazität kurzfristig auch dann bestehen, wenn keine Beratung stattfindet?",
+            "Vertraglich feste Monatsmiete",
+            "Porto je versandtem Brief",
+            "Material je ausgegebener Karte",
+            "Fixkosten fallen innerhalb eines bestimmten Beschäftigungsbereichs unabhängig von der Anzahl der Vorgänge an."
+          ],
+          [
+            "Ein Service kostet den Kunden 7 €, die variablen Stückkosten sind 3 €. Bei 2.400 € Fixkosten pro Monat liegt die Gewinnschwelle bei wie vielen Vorgängen?",
+            "600",
+            "800",
+            "343",
+            "Pro Vorgang bleiben 7 € − 3 € = 4 € Deckungsbeitrag. 2.400 € ÷ 4 € = 600 Vorgänge decken genau die Fixkosten."
+          ],
+          [
+            "Zwei gleich riskante Projekte laufen je ein Jahr. A hat 48.000 € Erlös und 38.000 € Kosten, B hat 56.000 € Erlös und 44.000 € Kosten. Welches Projekt erzielt den höheren Gewinn?",
+            "B um 2.000 €",
+            "A um 6.000 €",
+            "B um 8.000 €",
+            "A erzielt 10.000 €, B erzielt 12.000 € Gewinn. Ein Vergleich allein nach den Kosten hätte die Erlösunterschiede übersehen."
+          ],
+          [
+            "Ein Kunde liefert aus Konto, Depot und Kredit Beiträge von 90 €, 210 € und 400 €. Für seine Betreuung fallen zusätzlich 180 € direkt an. Was bleibt als Kundenbeitrag?",
+            "520 €",
+            "700 €",
+            "880 €",
+            "Die Produktbeiträge ergeben 700 €. Davon ziehst du einmalig die kundenbezogenen Betreuungskosten von 180 € ab."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 12,
+    "title": "Vorsorge und Absicherung",
+    "full": "Kunden über Produkte der Vorsorge und Absicherung informieren",
+    "lessons": [
+      {
+        "title": "Rente und Versorgungslücke",
+        "note": "Zur ersten Schicht gehören gesetzliche Rente und Basisrente. Die zweite umfasst geförderte Zusatzvorsorge wie betriebliche Altersversorgung und Riester. Die dritte enthält ungeförderte private Vorsorge. Vergleiche bei der Lückenrechnung Beträge auf gleicher Basis.",
+        "q": [
+          [
+            "Welches Paar gehört vollständig zur ersten Schicht des Altersvorsorgemodells?",
+            "Gesetzliche Rente und Basisrente",
+            "Riester-Rente und Direktversicherung",
+            "Basisrente und private Kapitallebensversicherung",
+            "Die erste Schicht dient der Basisversorgung. Die Basisrente wird auch Rürup-Rente genannt."
+          ],
+          [
+            "Ein Betrieb schließt für seine Beschäftigten eine Direktversicherung zur Altersvorsorge ab. Wo ist sie einzuordnen?",
+            "Zweite Schicht",
+            "Erste Schicht",
+            "Dritte Schicht",
+            "Die Direktversicherung ist ein Durchführungsweg der betrieblichen Altersversorgung. Diese gehört zur Zusatzvorsorge."
+          ],
+          [
+            "Welches Merkmal kennzeichnet die Basisrente in der Ansparphase?",
+            "Begünstigte Beiträge können innerhalb der gesetzlichen Grenzen als Sonderausgaben berücksichtigt werden.",
+            "Der Staat überweist automatisch Kinderzulagen auf den Vertrag.",
+            "Das gesamte angesparte Kapital lässt sich jederzeit frei auszahlen.",
+            "Die Basisrente wird vor allem steuerlich gefördert. Vorgesehen ist eine lebenslange Rentenzahlung."
+          ],
+          [
+            "Eine Kundin möchte monatlich 2.300 € netto im Alter zur Verfügung haben. Ihre erwarteten Nettorenten betragen 1.480 € und 320 €. Welche monatliche Lücke bleibt bei gleichem Preisstand?",
+            "500 €",
+            "820 €",
+            "1.140 €",
+            "2.300 € − 1.480 € − 320 € = 500 €. Für eine realistische Planung müssen alle Werte auf demselben Preisstand beruhen."
+          ],
+          [
+            "Welche Aussage beschreibt das Umlageverfahren der gesetzlichen Rentenversicherung?",
+            "Laufende Einnahmen finanzieren weitgehend die heutigen Renten.",
+            "Jede Person spart ihre Beiträge auf einem eigenen Depot an.",
+            "Ausschließlich Unternehmensgewinne finanzieren die Renten.",
+            "Beiträge der Versicherten und Arbeitgeber sowie Bundesmittel dienen vor allem der Finanzierung der laufenden Rentenzahlungen."
+          ]
+        ]
+      },
+      {
+        "title": "Förderung und Leistungen",
+        "note": "Bei einer Riester-Aufgabe ziehst du vom maßgeblichen Gesamtbeitrag die zustehenden Zulagen ab und prüfst Höchst- und Sockelbetrag. Bei Versicherungen trennst du garantierte Leistungen von möglichen Überschüssen.",
+        "q": [
+          [
+            "Im Riester-Modell gelten 4 % vom rentenversicherungspflichtigen Vorjahreseinkommen von 32.000 €, abzüglich 175 € Zulage. Höchst- und Sockelbetrag greifen nicht. Wie hoch ist der eigene Jahresbeitrag für die volle Zulage?",
+            "1.105 €",
+            "1.280 €",
+            "1.455 €",
+            "32.000 € × 4 % = 1.280 € Gesamtbeitrag. Nach Abzug der Zulage bleiben 1.105 €."
+          ],
+          [
+            "Für einen Förderfall sind 4 % von 60.000 € anzusetzen, höchstens aber 2.100 € einschließlich Zulagen. Die Zulagen betragen insgesamt 475 €. Welcher Eigenbeitrag ergibt sich bei voller Förderung?",
+            "1.625 €",
+            "1.925 €",
+            "2.100 €",
+            "4 % wären 2.400 €. Der Höchstbetrag begrenzt den Gesamtbeitrag auf 2.100 €. Davon ziehst du 475 € ab."
+          ],
+          [
+            "Ein Angebot nennt 300 € garantierte Monatsrente und 80 € mögliche Überschüsse. Welcher Betrag ist bei vertragsgemäßer Fortführung sicher zugesagt?",
+            "300 €",
+            "380 €",
+            "80 €",
+            "Die 80 € sind eine Prognose. Für den vertraglich garantierten Teil kannst du nur mit 300 € rechnen."
+          ],
+          [
+            "Welche Eigenschaft einer privaten lebenslangen Rentenversicherung sichert besonders das Langlebigkeitsrisiko ab?",
+            "Die Rente läuft auch bei sehr hohem Alter weiter.",
+            "Die Rentenzahlung endet immer nach zehn Jahren.",
+            "Der Rückkaufswert übersteigt jederzeit alle Einzahlungen.",
+            "Eine lebenslange Rente wird bis zum Tod gezahlt. Bei einem eigenen Auszahlungskonto kann das Kapital schon vorher verbraucht sein."
+          ],
+          [
+            "Was bedeutet ein widerrufliches Bezugsrecht in einer Lebensversicherung grundsätzlich?",
+            "Der Versicherungsnehmer kann die begünstigte Person vor Eintritt des Versicherungsfalls ändern.",
+            "Die begünstigte Person kann die Prämie selbst festlegen.",
+            "Die versicherte Person wird automatisch Versicherungsnehmer.",
+            "Das Bezugsrecht bestimmt, wer die Leistung erhält. Bei widerruflicher Einräumung bleibt eine Änderung grundsätzlich möglich."
+          ]
+        ]
+      },
+      {
+        "title": "Familie und Arbeitskraft",
+        "note": "Eine Risikolebensversicherung schützt Hinterbliebene. Berufsunfähigkeit bezieht sich typischerweise auf den zuletzt ausgeübten Beruf, gesetzliche Erwerbsminderung auf den allgemeinen Arbeitsmarkt. Bei der Unfallversicherung zählt die vereinbarte Unfallfolge.",
+        "q": [
+          [
+            "Eine Familie möchte die Restschuld ihres Hauses nur für den Todesfall der Hauptverdienerin während der Kreditlaufzeit absichern. Was passt unmittelbar?",
+            "Risikolebensversicherung",
+            "Private Rentenversicherung ohne Todesfallschutz",
+            "Wohngebäudeversicherung",
+            "Die Risikolebensversicherung zahlt die vereinbarte Summe beim versicherten Todesfall innerhalb der Laufzeit. Ein Sparanteil ist dafür nicht erforderlich."
+          ],
+          [
+            "Bei Tod eines gesetzlich Versicherten sind die Voraussetzungen für einen Rentenanspruch des Kindes erfüllt. Welche Leistung ist einschlägig?",
+            "Waisenrente",
+            "Altersrente",
+            "Erwerbsminderungsrente",
+            "Kinder können eine Halb- oder Vollwaisenrente erhalten. Die Leistung richtet sich an Hinterbliebene."
+          ],
+          [
+            "Eine Ärztin kann krankheitsbedingt ihren bisherigen Beruf dauerhaft nur noch sehr eingeschränkt ausüben. Andere Tätigkeiten sind möglich. Welche Police knüpft besonders an ihren bisherigen Beruf an?",
+            "Private Berufsunfähigkeitsversicherung",
+            "Private Unfallversicherung",
+            "Hausratversicherung",
+            "Die Berufsunfähigkeitsversicherung prüft die Einschränkung im versicherten Beruf nach den Vertragsbedingungen. Eine Krankheit kann dafür ausreichen."
+          ],
+          [
+            "Wie viele Stunden kann eine Person bei voller gesetzlicher Erwerbsminderung aus medizinischen Gründen im Regelfall täglich auf dem allgemeinen Arbeitsmarkt noch arbeiten?",
+            "Weniger als drei Stunden",
+            "Drei bis unter sechs Stunden",
+            "Mindestens sechs Stunden",
+            "Unter drei Stunden auf nicht absehbare Zeit sprechen für volle Erwerbsminderung. Zusätzlich sind die versicherungsrechtlichen Voraussetzungen zu prüfen."
+          ],
+          [
+            "Ein versicherter Unfall führt zu 30 % Invalidität. Die Grundsumme beträgt 100.000 €, es gibt weder Progression noch Selbstbehalt. Welche Kapitalleistung ergibt sich?",
+            "30.000 €",
+            "70.000 €",
+            "100.000 €",
+            "Ohne Progression wird hier linear gerechnet. 100.000 € × 0,30 = 30.000 €."
+          ]
+        ]
+      },
+      {
+        "title": "Versicherungsverträge",
+        "note": "Fragen des Versicherers zu bekannten Gefahrumständen sind vollständig und wahrheitsgemäß zu beantworten. Bei Zahlungsschwierigkeiten können vertragliche Anpassungen helfen. Prüfe dabei immer den verbleibenden Schutz.",
+        "q": [
+          [
+            "Eine Kundin kennt eine frühere Behandlung, nach der der Versicherer in Textform ausdrücklich fragt. Was ist vor Vertragsschluss richtig?",
+            "Die Behandlung zutreffend und vollständig angeben",
+            "Nur Behandlungen angeben, die der Kunde selbst für wichtig hält",
+            "Die Behandlung erst nach einem Leistungsfall melden",
+            "§ 19 VVG betrifft bekannte gefahrerhebliche Umstände, nach denen in Textform gefragt wurde. Bei Unsicherheit können Behandlungsunterlagen helfen."
+          ],
+          [
+            "Was kann eine Verletzung der vorvertraglichen Anzeigepflicht zur Folge haben?",
+            "Je nach Voraussetzungen Rücktritt, Kündigung oder Vertragsanpassung",
+            "Automatische Verdopplung der Versicherungssumme",
+            "Immer nur eine unverbindliche Erinnerung",
+            "Die Rechtsfolgen hängen unter anderem vom Verschulden und davon ab, ob der Versicherer den Vertrag zu anderen Bedingungen geschlossen hätte."
+          ],
+          [
+            "Welche reguläre Widerrufsfrist gilt für einen neuen Lebensversicherungsvertrag nach vollständigem Erhalt der vorgeschriebenen Unterlagen und ordnungsgemäßer Belehrung?",
+            "30 Tage",
+            "14 Tage",
+            "Drei Werktage",
+            "Für Lebensversicherungen sieht § 152 VVG die besondere Frist von 30 Tagen vor. Die Voraussetzungen für den Fristbeginn müssen erfüllt sein."
+          ],
+          [
+            "Die Kundin hat vorübergehend weniger Einkommen und möchte ihren Vorsorgevertrag möglichst erhalten. Welcher Schritt ist sinnvoll?",
+            "Stundung oder Beitragsfreistellung samt Leistungsfolgen prüfen",
+            "Beiträge kommentarlos nicht mehr überweisen",
+            "Ohne Rückkaufswertprüfung sofort kündigen",
+            "Der Versicherer kann erläutern, welche Anpassung zulässig ist. Eine Beitragsfreistellung kann die spätere Leistung oder Zusatzbausteine mindern."
+          ],
+          [
+            "Welches Ereignis erfüllt am ehesten den klassischen Unfallbegriff einer privaten Unfallversicherung?",
+            "Ein Fahrradsturz mit unfreiwilligem Armbruch",
+            "Eine über Jahre entstehende Fehlsichtigkeit",
+            "Planmäßige Erholung nach einer Nachtschicht",
+            "Beim Sturz wirkt ein plötzliches äußeres Ereignis unfreiwillig auf den Körper ein und schädigt die Gesundheit. Die konkrete Leistung hängt vom Tarif ab."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 13,
+    "title": "Firmenkundenfinanzierung",
+    "full": "Finanzierungen für Geschäfts- und Firmenkunden abschließen",
+    "lessons": [
+      {
+        "title": "Finanzierungsarten",
+        "note": "Ordne Finanzierung nach Herkunft und Zweck. Einbehaltene Gewinne kommen von innen, neue Bankdarlehen von außen. Laufende Mittel und langfristige Investitionen benötigen unterschiedliche Laufzeiten.",
+        "q": [
+          [
+            "Eine GmbH behält ihren Jahresgewinn ein und kauft damit Maschinen. Wie heißt diese Finanzierung?",
+            "Innenfinanzierung aus Gewinnen",
+            "Außenfinanzierung über Darlehen",
+            "Beteiligungsfinanzierung durch neue Gesellschafter",
+            "Der Betrieb erwirtschaftet die Mittel selbst und stärkt durch die Gewinnthesaurierung sein Eigenkapital."
+          ],
+          [
+            "Ein Betrieb muss saisonal Vorräte bezahlen und erwartet in sechs Wochen Verkaufserlöse. Welche Finanzierung ist flexibel wiederverwendbar?",
+            "Kontokorrentkredit",
+            "Langfristiges Festdarlehen",
+            "Gewährleistungsaval",
+            "Die Kreditlinie kann nach Bedarf in Anspruch genommen und durch eingehende Zahlungen wieder zurückgeführt werden."
+          ],
+          [
+            "Ein Maschinenbauer aus Heilbronn braucht eine neue Anlage für acht Jahre. Der Kredit soll mit laufender Tilgung aus den Erträgen zurückgezahlt werden. Welches Angebot passt?",
+            "Mehrjähriges Investitionsdarlehen",
+            "Täglich neu verhandelter Überziehungskredit",
+            "Anzahlungsaval",
+            "Eine auf die Nutzungsdauer abgestimmte Finanzierung verteilt die Rückzahlung auf die Jahre, in denen die Maschine Erträge liefert."
+          ],
+          [
+            "Ein Unternehmen verkauft laufend seine offenen Kundenforderungen an einen Finanzdienstleister. Wie heißt das?",
+            "Factoring",
+            "Leasing",
+            "Bürgschaft",
+            "Factoring macht gebundenes Kapital früh verfügbar. Beim echten Factoring übernimmt der Factor auch das vereinbarte Ausfallrisiko."
+          ],
+          [
+            "Ein Betrieb möchte Fahrzeuge gegen regelmäßige Raten nutzen, ohne sie sofort zu erwerben. Welche Vertragsform passt?",
+            "Leasing",
+            "Globalzession",
+            "Mietaval",
+            "Beim Leasing überlässt der Leasinggeber den Gegenstand gegen Entgelt zur Nutzung. Eigentum und Nutzungsrecht können auseinanderfallen."
+          ]
+        ]
+      },
+      {
+        "title": "Rating und Kennzahlen",
+        "note": "Im Rating zählen Abschlüsse und qualitative Faktoren wie die Führung. Setze Kennzahlen in Beziehung zu Branche und Vorjahren. Der Cashflow zeigt die Innenfinanzierungskraft, Gewinn allein sagt wenig über die Zahlungsfähigkeit.",
+        "q": [
+          [
+            "Welcher Aspekt ist im Firmenkundenrating ein qualitativer Faktor?",
+            "Erfahrung der Geschäftsführung",
+            "Eigenkapitalquote",
+            "Umsatzrendite",
+            "Das Management wird anhand nicht rein rechnerischer Merkmale beurteilt. Die beiden Quoten ergeben sich aus Finanzdaten."
+          ],
+          [
+            "Die Bilanzsumme einer GmbH beträgt 1,2 Mio. €, ihr Eigenkapital 360.000 €. Wie hoch ist die Eigenkapitalquote?",
+            "30 %",
+            "42,86 %",
+            "70 %",
+            "360.000 € ÷ 1.200.000 € × 100 = 30 %. Ein höherer Eigenkapitalanteil kann die Verlusttragfähigkeit stärken."
+          ],
+          [
+            "Ein Betrieb hat 240.000 € Eigenkapital, 360.000 € langfristiges Fremdkapital und 500.000 € Anlagevermögen. Wie hoch ist der Anlagendeckungsgrad II?",
+            "120 %",
+            "48 %",
+            "72 %",
+            "(240.000 € + 360.000 €) ÷ 500.000 € × 100 = 120 %. Das langfristige Kapital deckt das Anlagevermögen vollständig."
+          ],
+          [
+            "Der Jahresüberschuss beträgt 95.000 €, die Abschreibungen 20.000 €. Sonstige Korrekturen entfallen. Wie hoch ist der vereinfachte Cashflow?",
+            "115.000 €",
+            "75.000 €",
+            "95.000 €",
+            "Abschreibungen mindern den Gewinn ohne laufende Auszahlung. Für diese vereinfachte Rechnung addierst du sie zurück."
+          ],
+          [
+            "Durchschnittliche Forderungen betragen 80.000 €, jährliche Zielumsätze 960.000 €, beide auf gleicher Umsatzsteuerbasis. Wie lang ist das Debitorenziel bei 360 Tagen?",
+            "30 Tage",
+            "12 Tage",
+            "45 Tage",
+            "80.000 € ÷ 960.000 € × 360 Tage = 30 Tage. Längere Zahlungsziele binden tendenziell mehr Kapital."
+          ]
+        ]
+      },
+      {
+        "title": "Sicherheiten und Avale",
+        "note": "Ein Aval ist eine Haftungsübernahme der Bank. Die Sicherungsübereignung überträgt Eigentum an Sachen, die Zession überträgt Forderungen. Bei der Bürgschaft haftet eine weitere Person für die Hauptschuld.",
+        "q": [
+          [
+            "Ein Unternehmer soll die finanzierte Maschine weiter nutzen. Die Bank soll bis zur Freigabe Sicherungseigentümerin sein. Welche Sicherheit passt?",
+            "Sicherungsübereignung",
+            "Verpfändung durch Übergabe an die Bank",
+            "Globalzession",
+            "Der Unternehmer bleibt unmittelbarer Besitzer der Maschine. Die Bank erwirbt Sicherungseigentum und mittelbaren Besitz."
+          ],
+          [
+            "Wie heißt die Sicherungsabtretung aller gegenwärtigen und künftigen, hinreichend bestimmbaren Forderungen eines festgelegten Kundenkreises?",
+            "Globalzession",
+            "Grundschuld",
+            "Selbstschuldnerische Bürgschaft",
+            "Die Globalzession erfasst einen gesamten bestimmbaren Forderungsbestand. Vorabtretungen und Rechte von Lieferanten müssen geprüft werden."
+          ],
+          [
+            "Was bedeutet bei einer Bürgschaft der Verzicht auf die Einrede der Vorausklage?",
+            "Die Bank muss bei Fälligkeit grundsätzlich nicht zuerst gegen den Hauptschuldner vollstrecken.",
+            "Die Bank darf erst nach erfolgloser Verwertung aller Sicherheiten auf den Bürgen zugreifen.",
+            "Das Bestehen der Hauptforderung hat für den Bürgen keine Bedeutung mehr.",
+            "Die selbstschuldnerische Bürgschaft erleichtert den Zugriff auf den Bürgen. Ihre Abhängigkeit von der gesicherten Hauptforderung bleibt bestehen."
+          ],
+          [
+            "Ein Auftraggeber verlangt nach der Bauabnahme Sicherheit für mögliche Mängelansprüche. Welches Aval kommt in Betracht?",
+            "Gewährleistungsaval",
+            "Mietaval",
+            "Anzahlungsaval",
+            "Das Gewährleistungsaval sichert Mängelansprüche ab und kann einen vereinbarten Bareinbehalt ersetzen."
+          ],
+          [
+            "Ein Aval über 80.000 € kostet 1,5 % Provision pro Jahr. Wie hoch ist die Provision für 90 Tage bei einer 360-Tage-Basis, ohne weitere Entgelte?",
+            "300 €",
+            "1.200 €",
+            "900 €",
+            "80.000 € × 0,015 × 90 ÷ 360 = 300 €. Die Provision vergütet die Haftungsübernahme der Bank."
+          ]
+        ]
+      },
+      {
+        "title": "Kreditverlauf und Krisen",
+        "note": "Prüfe Vertretungsrechte, Kapitaldienstfähigkeit und Sicherheiten. Nach der Auszahlung bleiben Mittelverwendung, Rating und Sicherheitenwert wichtig. Im Insolvenzverfahren hängt der Rückfluss auch vom Rang der Forderung ab.",
+        "q": [
+          [
+            "Womit prüft die Bank bei einer GmbH zunächst, wer sie beim Darlehensabschluss vertreten darf?",
+            "Mit einem aktuellen Handelsregisterauszug",
+            "Mit einer betriebswirtschaftlichen Auswertung",
+            "Mit der letzten Umsatzsteuervoranmeldung",
+            "Der Registerauszug zeigt die vertretungsberechtigten Personen und ob Einzel- oder Gesamtvertretung gilt. Vollmachten sind gegebenenfalls gesondert zu prüfen."
+          ],
+          [
+            "Ein Tilgungsdarlehen von 120.000 € hat vier gleiche jährliche Tilgungsbeträge und 5 % Zins auf die jeweilige Anfangsschuld. Wie hoch ist die zweite Jahresrate?",
+            "34.500 €",
+            "36.000 €",
+            "30.000 €",
+            "Nach 30.000 € Tilgung bleiben 90.000 €. Im zweiten Jahr fallen darauf 4.500 € Zinsen an. Die zweite Rate beträgt 30.000 € + 4.500 €."
+          ],
+          [
+            "Ein Betrieb überzieht dauerhaft seine Linie und Lastschriften gehen zurück. Welche Reaktion passt zur Kreditüberwachung?",
+            "Aktuelle Liquiditätsplanung anfordern und Rating überprüfen",
+            "Die Linie ohne Unterlagen automatisch verdoppeln",
+            "Alle Sicherheiten ohne Prüfung sofort verwerten",
+            "Die Signale rechtfertigen eine aktuelle Risikoprüfung. Das Gespräch klärt Ursachen und mögliche Maßnahmen, bevor die Bank über weitere Schritte entscheidet."
+          ],
+          [
+            "Die Bank hat an einer Maschine ein wirksam bestelltes Sicherungseigentum. Was erlaubt ihr ein Absonderungsrecht in der Insolvenz grundsätzlich?",
+            "Vorrangige Befriedigung aus dem Verwertungserlös nach Kosten",
+            "Vollständige Auszahlung aus dem Privatvermögen aller Mitarbeiter",
+            "Bevorzugte Zahlung aus sämtlichen unbesicherten Forderungen",
+            "Die bevorzugte Befriedigung bezieht sich auf den belasteten Gegenstand. Ein verbleibender Ausfall kann als Insolvenzforderung berücksichtigt werden."
+          ],
+          [
+            "Für gleichrangige ungesicherte Forderungen von 500.000 € stehen 75.000 € zur Verteilung bereit. Welchen Betrag erhält die Bank auf ihre darin enthaltene Forderung von 40.000 €?",
+            "6.000 €",
+            "15.000 €",
+            "34.000 €",
+            "Die Quote beträgt 75.000 € ÷ 500.000 € = 15 %. Auf 40.000 € entfallen 6.000 €. Der Ausfall beträgt 34.000 €."
+          ]
+        ]
+      }
+    ]
+  }
+]

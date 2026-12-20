@@ -1,0 +1,1103 @@
+[
+  {
+    "lf": 1,
+    "title": "Beruf & Recht",
+    "full": "Die eigene Rolle im Betrieb und im Wirtschaftsleben mitgestalten",
+    "lessons": [
+      {
+        "title": "Rechte & Verträge",
+        "note": "Ab der Geburt ist ein Mensch rechtsfähig. Ob er selbstständig wirksam Verträge schließen kann, hängt von seiner Geschäftsfähigkeit ab. Bei Minderjährigen kommt es auch auf die Art des Geschäfts und die Zustimmung der gesetzlichen Vertretung an.",
+        "q": [
+          [
+            "Ein Neugeborenes erbt eine Geldforderung. Welche Eigenschaft macht das möglich?",
+            "Rechtsfähigkeit",
+            "Geschäftsfähigkeit",
+            "Deliktsfähigkeit",
+            "Die Rechtsfähigkeit beginnt mit Vollendung der Geburt. Sie ermöglicht es, Träger von Rechten und Pflichten zu sein (§ 1 BGB)."
+          ],
+          [
+            "Ein sechsjähriges Kind kauft allein ein Heft. Wie ist seine eigene Willenserklärung nach dem BGB einzuordnen?",
+            "Nichtig",
+            "Schwebend unwirksam",
+            "Bei sofortiger Zahlung wirksam",
+            "Wer noch keine sieben Jahre alt ist, ist geschäftsunfähig. Seine Willenserklärung ist nichtig (§§ 104, 105 BGB)."
+          ],
+          [
+            "Eine 16-Jährige bestellt ohne Einwilligung ein kostenpflichtiges Jahresabo auf Rechnung. Wie ist die Rechtslage zunächst?",
+            "Der Vertrag ist schwebend unwirksam.",
+            "Das Abo gilt, weil sie bereits 14 ist.",
+            "Der Vertrag ist endgültig nichtig.",
+            "Das Abo verpflichtet zu Zahlungen. Ohne vorherige Zustimmung hängt die Wirksamkeit von der Genehmigung der gesetzlichen Vertretung ab (§ 108 BGB)."
+          ],
+          [
+            "Eine Kundin leiht ein Tablet der Bank für eine Schulung aus. Welche Rolle hat sie während der Leihe?",
+            "Unmittelbare Besitzerin",
+            "Eigentümerin",
+            "Sicherungseigentümerin",
+            "Sie übt die tatsächliche Herrschaft über das Gerät aus. Das Eigentum bleibt bei der Bank."
+          ],
+          [
+            "Ein Verkäufer bietet verbindlich einen Laptop für 780 € an. Die Bank antwortet „Ja, für 750 €“. Was ist das rechtlich?",
+            "Ablehnung mit neuem Antrag",
+            "Unveränderte Annahme",
+            "Anfechtung des Vertrags",
+            "Eine Annahme mit Änderungen gilt als Ablehnung verbunden mit einem neuen Antrag (§ 150 Abs. 2 BGB)."
+          ]
+        ]
+      },
+      {
+        "title": "Kauf & Verbraucherschutz",
+        "note": "Ein Kaufvertrag verpflichtet zur Übergabe und Eigentumsübertragung einer mangelfreien Sache sowie zur Zahlung und Abnahme. Bei Mängeln hat die Nacherfüllung regelmäßig Vorrang. Für den Zahlungsverzug ist eine Mahnung oft, aber nicht immer nötig.",
+        "q": [
+          [
+            "Eine Verbraucherin erhält ein neues Notebook mit defektem Display. Was kann sie vom Verkäufer grundsätzlich zuerst verlangen?",
+            "Reparatur oder Ersatzlieferung",
+            "Sofortigen Rücktritt bei jedem Mangel",
+            "Einen Gutschein über den Kaufpreis",
+            "Die Käuferin hat bei der Nacherfüllung grundsätzlich die Wahl. Der Verkäufer kann die gewählte Art etwa bei unverhältnismäßigen Kosten verweigern."
+          ],
+          [
+            "Ein Kunde kauft im Laden eine mangelfreie Uhr. Am nächsten Tag gefällt sie ihm nicht mehr. Was gilt ohne Rückgabezusage?",
+            "Ein Umtausch wäre Kulanz.",
+            "Er kann immer 14 Tage widerrufen.",
+            "Er kann den Kaufpreis mindern.",
+            "Beim gewöhnlichen Kauf im Laden besteht wegen bloßen Nichtgefallens kein gesetzliches Rückgaberecht."
+          ],
+          [
+            "Eine Verbraucherin bestellt online bei einem Händler eine handelsübliche Tasche. Wie lang ist die reguläre Widerrufsfrist bei ordnungsgemäßer Belehrung?",
+            "14 Tage",
+            "7 Tage",
+            "30 Tage",
+            "Beim Fernabsatz beträgt die Frist regelmäßig 14 Tage. Bei einer einzelnen Warenlieferung ist der Erhalt der Ware für den Fristbeginn entscheidend."
+          ],
+          [
+            "Im Vertrag steht „zahlbar spätestens am 5. Mai“. Der Schuldner zahlt schuldhaft zu spät. Was gilt für den Verzug?",
+            "Eine Mahnung ist entbehrlich.",
+            "Drei Mahnungen sind nötig.",
+            "Erst ein Mahnbescheid löst Verzug aus.",
+            "Die Leistungszeit ist vertraglich nach dem Kalender bestimmt. Nach Ablauf des Termins kann ohne Mahnung Verzug eintreten (§ 286 BGB)."
+          ],
+          [
+            "Ein Verbraucher schuldet Verzugszinsen aus einem Kauf. Der angenommene Basiszinssatz beträgt 2 % pro Jahr. Wie hoch ist der gesetzliche Verzugszinssatz?",
+            "7 % pro Jahr",
+            "11 % pro Jahr",
+            "5 % pro Jahr",
+            "Bei Beteiligung eines Verbrauchers kommen fünf Prozentpunkte zum Basiszinssatz hinzu. Hier ergibt das 2 % + 5 Prozentpunkte = 7 % (§ 288 BGB)."
+          ]
+        ]
+      },
+      {
+        "title": "Ausbildung in der Bank",
+        "note": "Bank und Berufsschule teilen sich die Ausbildung. Die Ausbildungsordnung beschreibt die betrieblichen Vorgaben, der Rahmenlehrplan die schulischen Inhalte. Das BBiG regelt weitere Rechte und Pflichten, das JArbSchG schützt Jugendliche.",
+        "q": [
+          [
+            "Welches Dokument legt unter anderem die sachliche und zeitliche Gliederung der betrieblichen Ausbildung auf Bundesebene fest?",
+            "Ausbildungsrahmenplan",
+            "Stundenplan der Berufsschule",
+            "Betriebsvereinbarung zur Gleitzeit",
+            "Der Ausbildungsrahmenplan ist Teil der Ausbildungsordnung. Auf seiner Grundlage plant der Betrieb die konkrete Ausbildung."
+          ],
+          [
+            "Welche Probezeit darf eine Bank nach dem BBiG im Ausbildungsvertrag regulär vereinbaren?",
+            "Einen bis vier Monate",
+            "Zwei Wochen bis sechs Monate",
+            "Genau sechs Monate",
+            "§ 20 BBiG schreibt mindestens einen und höchstens vier Monate vor."
+          ],
+          [
+            "Eine Auszubildende soll während ihres verpflichtenden Berufsschulunterrichts am Schalter aushelfen. Was gilt?",
+            "Die Bank muss sie für den Unterricht freistellen.",
+            "Der Schalterdienst hat stets Vorrang.",
+            "Sie muss für den Unterricht Urlaub nehmen.",
+            "Die Freistellung für den Berufsschulunterricht ist eine gesetzliche Pflicht des Ausbildungsbetriebs (§ 15 BBiG)."
+          ],
+          [
+            "Ein 17-jähriger Azubi arbeitet an einem Tag 7,5 Stunden. Wie viel Ruhepause ist insgesamt mindestens einzuplanen?",
+            "60 Minuten",
+            "30 Minuten",
+            "45 Minuten",
+            "Bei mehr als sechs Stunden Arbeitszeit verlangt § 11 JArbSchG für Jugendliche insgesamt mindestens 60 Minuten Pause."
+          ],
+          [
+            "Der Betrieb möchte während der Probezeit ein Ausbildungsverhältnis kündigen. Welche Regel gilt?",
+            "Schriftlich ohne Kündigungsfrist",
+            "Mündlich mit zwei Wochen Frist",
+            "Nur aus wichtigem Grund",
+            "Während der Probezeit ist die Kündigung jederzeit ohne Frist möglich. Die Schriftform bleibt erforderlich (§ 22 BBiG)."
+          ]
+        ]
+      },
+      {
+        "title": "Arbeitswelt & Mitbestimmung",
+        "note": "Tarifverträge werden von Gewerkschaften mit Arbeitgebern oder Arbeitgeberverbänden geschlossen. Im Betrieb vertreten Betriebsrat und Jugend- und Auszubildendenvertretung unterschiedliche Interessen. Gesetzliche Schutzrechte bilden den Rahmen.",
+        "q": [
+          [
+            "Wer schließt eine Betriebsvereinbarung über Arbeitszeitmodelle in einer privaten Bank ab?",
+            "Arbeitgeber und Betriebsrat",
+            "Gewerkschaft und IHK",
+            "Betriebsrat und Berufsschule",
+            "Die Betriebsvereinbarung ist ein Instrument der betrieblichen Mitbestimmung. Tarifvorrang und gesetzliche Grenzen sind zu beachten."
+          ],
+          [
+            "Was gehört zur Aufgabe der Jugend- und Auszubildendenvertretung (JAV)?",
+            "Anregungen aus der Ausbildung beim Betriebsrat einbringen",
+            "Tariflöhne eigenständig aushandeln",
+            "Abschlussprüfungen abnehmen",
+            "Die JAV nimmt Anliegen der Jugendlichen und Auszubildenden auf und wirkt über den Betriebsrat auf Verbesserungen hin."
+          ],
+          [
+            "Wie viele Urlaubstage entsprechen dem gesetzlichen Mindesturlaub eines ganzjährig beschäftigten Erwachsenen bei einer Fünftagewoche?",
+            "20 Arbeitstage",
+            "24 Arbeitstage",
+            "30 Arbeitstage",
+            "24 Werktage bei sechs Werktagen pro Woche entsprechen vier Wochen. Bei fünf Arbeitstagen sind das 4 × 5 = 20 Tage. Tarifverträge können mehr vorsehen."
+          ],
+          [
+            "Welche Angaben enthält ein qualifiziertes Arbeitszeugnis zusätzlich zu Art und Dauer der Beschäftigung?",
+            "Leistung und Verhalten",
+            "Gehalt und Steuerklasse",
+            "Krankentage und Diagnosen",
+            "Das qualifizierte Zeugnis bewertet zusätzlich Leistung und Verhalten im Arbeitsverhältnis (§ 109 GewO)."
+          ],
+          [
+            "Eine Mitarbeiterin möchte nach der Geburt unbezahlte Freistellung zur Betreuung und eine staatliche Einkommensersatzleistung unterscheiden. Was passt?",
+            "Elternzeit und Elterngeld",
+            "Mutterschutz und Urlaubsgeld",
+            "Teilzeit und Kindergeld",
+            "Elternzeit betrifft das Arbeitsverhältnis. Elterngeld ist eine staatliche Leistung mit eigenen Voraussetzungen und Bezugszeiten."
+          ]
+        ]
+      },
+      {
+        "title": "Abrechnung & Zusammenarbeit",
+        "note": "Vom Bruttoentgelt gehen unter anderem Lohnsteuer und Arbeitnehmerbeiträge zur Sozialversicherung ab. Im Arbeitsalltag helfen konkrete Rückmeldungen, verständliche Sprache und ein bewusster Umgang mit Ressourcen.",
+        "q": [
+          [
+            "Auf einer Abrechnung stehen 1.450 € brutto, 294 € Sozialabgaben des Azubis und 21 € Steuern. Weitere Posten gibt es nicht. Wie hoch ist die Auszahlung?",
+            "1.135 €",
+            "1.156 €",
+            "1.177 €",
+            "Vom Bruttobetrag ziehst du beide Abzüge ab. 1.450 € − 294 € − 21 € = 1.135 €."
+          ],
+          [
+            "Welchen Zweig der gesetzlichen Sozialversicherung finanziert bei einer angestellten Bankkauffrau allein der Arbeitgeber?",
+            "Unfallversicherung",
+            "Rentenversicherung",
+            "Arbeitslosenversicherung",
+            "Die gesetzliche Unfallversicherung für abhängig Beschäftigte finanziert der Arbeitgeber. Bei den beiden anderen Zweigen tragen Beschäftigte in der Regel mit."
+          ],
+          [
+            "Was ist die auf der Abrechnung ausgewiesene Lohnsteuer?",
+            "Eine Erhebungsform der Einkommensteuer",
+            "Ein Beitrag zur Rentenversicherung",
+            "Eine vom Arbeitgeber geschuldete Gewerbesteuer",
+            "Der Arbeitgeber behält die Lohnsteuer für den Beschäftigten ein und führt sie an das Finanzamt ab."
+          ],
+          [
+            "Wie gibst du nach einem Beratungsgespräch konkretes und hilfreiches Feedback?",
+            "„Beim Preis hast du schnell gesprochen. Plane dort eine Pause ein.“",
+            "„Du bist einfach zu hektisch.“",
+            "„So würde ich das nie machen.“",
+            "Hilfreiches Feedback beschreibt beobachtbares Verhalten und bietet einen umsetzbaren nächsten Schritt."
+          ],
+          [
+            "Welche Maßnahme verbindet ökologische und soziale Ziele in der Filiale?",
+            "Barrierefreie digitale Auszüge mit Papieroption anbieten",
+            "Alle Papierauszüge ersatzlos streichen",
+            "Auszüge generell doppelt ausdrucken",
+            "Digitale Auszüge können Papier sparen. Barrierefreiheit und eine Alternative berücksichtigen unterschiedliche Zugangsmöglichkeiten."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 2,
+    "title": "Privatkonten & Zahlungsverkehr",
+    "full": "Konten für Privatkunden führen und den Zahlungsverkehr abwickeln",
+    "lessons": [
+      {
+        "title": "Bedarf & Kontomodelle",
+        "note": "Erst den Alltag der Kundschaft verstehen, dann Leistungen und Gesamtkosten vergleichen. Für ein Basiskonto gelten besondere Zugangsregeln. Pfändungsschutz setzt ein Einzelkonto voraus.",
+        "q": [
+          [
+            "Welche Frage eröffnet die Bedarfsermittlung am besten?",
+            "„Wie erledigen Sie bisher Ihre Bankgeschäfte?“",
+            "„Nehmen Sie das Premiumkonto?“",
+            "„Sie brauchen keine Filiale, richtig?“",
+            "Eine offene Frage lässt Raum für Gewohnheiten und Wünsche. Eine Produktempfehlung folgt erst danach."
+          ],
+          [
+            "Kontomodell A kostet 5 € im Monat plus 0,30 € je Buchung, Modell B pauschal 11 €. Bei wie vielen Buchungen sind beide gleich teuer?",
+            "20",
+            "18",
+            "22",
+            "Die Differenz der Grundpreise beträgt 6 €. Teile 6 € durch 0,30 € je Buchung."
+          ],
+          [
+            "Was gehört grundsätzlich zu den Diensten eines Basiskontos?",
+            "Überweisungen und Lastschriften",
+            "Ein garantierter Dispositionskredit",
+            "Ein kostenloses Wertpapierdepot",
+            "Ein Basiskonto ermöglicht grundlegende Zahlungsdienste. Es vermittelt keinen Anspruch auf Kredit oder kostenlose Kontoführung."
+          ],
+          [
+            "Eine Kundin möchte ihren Anteil am Gemeinschaftskonto durch ein P-Konto schützen. Was ist zu beachten?",
+            "Pfändungsschutz wird auf einem Einzelkonto eingerichtet.",
+            "Das Gemeinschaftskonto kann zum gemeinsamen P-Konto werden.",
+            "Beide Inhaber können beliebig viele P-Konten führen.",
+            "Jede natürliche Person darf nur ein Pfändungsschutzkonto führen. Ein Gemeinschaftskonto selbst kann kein P-Konto sein."
+          ],
+          [
+            "Was braucht die neue Bank, damit sie bei der gesetzlichen Kontowechselhilfe tätig wird?",
+            "Die entsprechende Ermächtigung der Kundin",
+            "Die PIN des bisherigen Onlinebankings",
+            "Die Übertragung aller Wertpapiere",
+            "Die Kundin legt mit ihrer Ermächtigung die gewünschten Schritte fest, etwa die Übermittlung von Informationen zu Daueraufträgen."
+          ]
+        ]
+      },
+      {
+        "title": "Kontoeröffnung & Vollmacht",
+        "note": "Bei der Eröffnung prüft die Bank die Identität, die Vertretungsbefugnis und gegebenenfalls den wirtschaftlich Berechtigten. Kontoinhaber und verfügungsberechtigte Person können verschieden sein.",
+        "q": [
+          [
+            "Ein Paar will, dass jeder allein laufende Rechnungen vom gemeinsamen Konto bezahlt. Welche Variante passt?",
+            "Oder-Konto",
+            "Und-Konto",
+            "Einzelkonto ohne Vollmacht",
+            "Beim Oder-Konto kann grundsätzlich jeder Inhaber allein über Guthaben verfügen. Für bestimmte Vertragsänderungen sind trotzdem beide nötig."
+          ],
+          [
+            "Eine 15-Jährige möchte ein gebührenpflichtiges Girokonto eröffnen. Die Eltern sind gemeinsam sorgeberechtigt. Wer vertritt sie grundsätzlich?",
+            "Beide Eltern gemeinsam",
+            "Nur der Elternteil mit höherem Einkommen",
+            "Die Ausbilderin",
+            "Der Vertrag begründet Pflichten. Gemeinsam sorgeberechtigte Eltern vertreten das Kind grundsätzlich gemeinsam, können sich aber bevollmächtigen."
+          ],
+          [
+            "Eine Tochter erhält Kontovollmacht für ihren Vater. Wer bleibt aus dem Kontovertrag Gläubiger des Guthabens?",
+            "Der Vater",
+            "Die Tochter",
+            "Beide zu gleichen Teilen",
+            "Die Vollmacht erlaubt Handlungen im festgelegten Umfang. Sie verschafft der Tochter keine eigene Inhaberstellung."
+          ],
+          [
+            "Ein Verwalter eröffnet im eigenen Namen ein offenes Treuhandkonto für fremdes Vermögen. Was ist neben seiner Identität zu klären?",
+            "Für wen er wirtschaftlich handelt",
+            "Nur seine private Steuerklasse",
+            "Nur der Wohnort des Filialleiters",
+            "Die Bank muss das Treuhandverhältnis und die wirtschaftlich Berechtigten nach dem Geldwäschegesetz klären."
+          ],
+          [
+            "Ein Kunde möchte das Konto unter einem erfundenen Namen eröffnen. Was gilt?",
+            "Die Bank darf das Konto so nicht eröffnen.",
+            "Ein Fantasiename genügt bei reiner Onlineführung.",
+            "Ein Kennwort ersetzt die Identifizierung.",
+            "§ 154 AO verlangt Kontenwahrheit. Auch bei einem zulässigen digitalen Identifizierungsverfahren muss die Identität verlässlich festgestellt werden."
+          ]
+        ]
+      },
+      {
+        "title": "Überweisung & Lastschrift",
+        "note": "Bei der Überweisung löst der Zahler den Auftrag aus. Bei der Lastschrift zieht der Zahlungsempfänger auf Grundlage eines Mandats ein. Auftragseingang, Geschäftstage und Zahlungsart bestimmen die Fristen.",
+        "q": [
+          [
+            "Eine Miete von 790 € soll jeden Monat zum gleichen Termin vom Mieter überwiesen werden. Welches Instrument passt?",
+            "Dauerauftrag",
+            "Einmallastschrift",
+            "Kartenvorautorisierung",
+            "Ein Dauerauftrag führt eine gleichbleibende Überweisung zu wiederkehrenden Terminen aus."
+          ],
+          [
+            "Wer stößt bei einer SEPA-Basislastschrift den Einzug an?",
+            "Der Zahlungsempfänger",
+            "Der Zahlungspflichtige mit einer Überweisung",
+            "Die Zentralbank",
+            "Der Gläubiger reicht den Einzug über seine Bank ein. Das Mandat ermächtigt ihn und weist die Bank des Zahlers an, die Lastschrift einzulösen."
+          ],
+          [
+            "Wie lange kann ein Verbraucher eine autorisierte SEPA-Basislastschrift grundsätzlich ohne Begründung erstatten lassen?",
+            "Acht Wochen ab Belastung",
+            "14 Tage ab Mandat",
+            "13 Monate ab Belastung",
+            "Die Achtwochenfrist betrifft autorisierte Basislastschriften. Eine berechtigte Forderung des Gläubigers kann weiterhin bestehen."
+          ],
+          [
+            "Eine nicht autorisierte Belastung fällt auf. Bei ordnungsgemäßer Kontoinformation gilt neben der unverzüglichen Meldung nach Entdeckung welche regelmäßige Ausschlussfrist?",
+            "13 Monate ab Belastung",
+            "Acht Wochen ab Belastung",
+            "Zehn Tage ab Rechnungszugang",
+            "§ 676b BGB sieht regelmäßig 13 Monate vor. Nach Feststellung ist die Bank trotzdem unverzüglich zu informieren."
+          ],
+          [
+            "Ein elektronischer Standardauftrag in Euro innerhalb des EWR geht Freitag vor Annahmeschluss ein. Montag ist der nächste Geschäftstag. Bis wann muss die Empfängerbank den Betrag grundsätzlich erhalten?",
+            "Bis Ende Montag",
+            "Bis Ende Dienstag",
+            "Schon vor Samstagmorgen",
+            "Bei einer elektronischen Standardüberweisung in Euro gilt regelmäßig ein Geschäftstag nach Zugang (§ 675s BGB). Echtzeitüberweisungen folgen anderen Regeln."
+          ]
+        ]
+      },
+      {
+        "title": "Karten & digitales Bezahlen",
+        "note": "Eine Debitkarte belastet das verbundene Konto zeitnah. Eine Chargekarte sammelt Umsätze bis zur Abrechnung. Starke Kundenauthentifizierung kombiniert unabhängige Merkmale aus Wissen, Besitz und Inhärenz.",
+        "q": [
+          [
+            "Welche Karte bündelt Einkäufe typischerweise in einer monatlichen Gesamtabrechnung ohne Teilzahlung?",
+            "Chargekarte",
+            "Debitkarte",
+            "Prepaidkarte",
+            "Die Chargekarte gewährt bis zur periodischen Gesamtabrechnung einen Zahlungsaufschub."
+          ],
+          [
+            "Welche Kombination nutzt zwei unterschiedliche Kategorien der starken Kundenauthentifizierung?",
+            "Registriertes Gerät und Fingerabdruck",
+            "PIN und Passwort",
+            "Fingerabdruck und Gesichtserkennung",
+            "Gerätebesitz und ein biometrisches Merkmal gehören zu unterschiedlichen Kategorien. Zwei Wissensmerkmale allein genügen dafür nicht."
+          ],
+          [
+            "Ein Anrufer verlangt die Freigabe einer angeblichen Stornierung. Die App zeigt stattdessen eine Zahlung an. Was ist richtig?",
+            "Freigabe ablehnen und die Bank über einen bekannten Kanal kontaktieren",
+            "Zahlung bestätigen und anschließend reklamieren",
+            "Die persönliche PIN zur Prüfung nennen",
+            "Der in der App angezeigte Vorgang zählt. Bei unbekannten Aufträgen sofort abbrechen und die Bank unabhängig kontaktieren."
+          ],
+          [
+            "Ein Kunde bemerkt den Verlust der Zahlungskarte. Welche Pflicht hat Vorrang?",
+            "Unverzüglich den Verlust melden und sperren lassen",
+            "Zunächst den nächsten Kontoauszug abwarten",
+            "Erst bei der nächsten Belastung reagieren",
+            "Die unverzügliche Verlustanzeige ermöglicht die Sperre und begrenzt das Risiko weiterer unautorisierter Zahlungen."
+          ],
+          [
+            "Eine Kundin möchte britische Pfund in Banknoten mitnehmen. Wie heißen ausländische Banknoten im Bankgeschäft?",
+            "Sorten",
+            "Devisenforderungen",
+            "Reiseschecks",
+            "Sorten sind ausländisches Bargeld. Fremdwährungsguthaben zählen dagegen zu den Devisen."
+          ]
+        ]
+      },
+      {
+        "title": "Kontoabschluss & Sicherheit",
+        "note": "Für die Zinsrechnung zählt die Wertstellung. Einlagensicherung wird grundsätzlich je Einleger und Institut berechnet. Bankgeheimnis und Datenschutz gelten neben den gesetzlichen Pflichten zur Geldwäscheprävention.",
+        "q": [
+          [
+            "Der Saldo liegt für 30 Zinstage bei −1.200 €. Der Sollzins beträgt 12 % jährlich, gerechnet mit 360 Tagen. Wie hoch sind die Zinsen?",
+            "12 €",
+            "14,40 €",
+            "36 €",
+            "1.200 € × 0,12 × 30 ÷ 360 = 12 €. Der negative Saldo verursacht eine Zinsbelastung."
+          ],
+          [
+            "Zum Quartalsbeginn stehen 620 € auf dem Konto. Es folgen 950 € Gutschriften, 810 € Belastungen und 15 € Entgelte. Wie lautet der Endsaldo?",
+            "745 € Guthaben",
+            "760 € Guthaben",
+            "775 € Guthaben",
+            "620 € + 950 € − 810 € − 15 € = 745 €. Die Entgelte mindern das Guthaben."
+          ],
+          [
+            "Eine Person hat 65.000 € Tagesgeld und 55.000 € Festgeld bei derselben Bank. Wie hoch ist der reguläre gesetzliche Schutz ohne Sonderfall?",
+            "100.000 €",
+            "120.000 €",
+            "65.000 €",
+            "Beide gedeckten Einlagen werden beim selben Institut zusammengerechnet. Die reguläre Obergrenze beträgt 100.000 € je Einleger und Institut."
+          ],
+          [
+            "Ein Ehemann verlangt ohne Vollmacht Auskunft zum Einzelkonto seiner Frau. Eine andere Rechtsgrundlage fehlt. Was darf die Bank mitteilen?",
+            "Keine Kontodaten",
+            "Nur den Saldo",
+            "Alle Umsätze seit der Hochzeit",
+            "Die Ehe allein schafft keine Auskunftsbefugnis für das Einzelkonto. Die Bank prüft die Berechtigung vor jeder Auskunft."
+          ],
+          [
+            "Es liegen konkrete Anhaltspunkte für Geldwäsche vor. Wie reagiert die Mitarbeiterin?",
+            "Unverzüglich den internen Meldeweg einhalten und Vertraulichkeit wahren",
+            "Den Kunden vor der Verdachtsmeldung warnen",
+            "Erst eine gerichtliche Verurteilung abwarten",
+            "Die Bank muss Meldepflichten gegenüber der FIU prüfen und erfüllen. Eine Information des Betroffenen über die Meldung ist grundsätzlich untersagt."
+          ]
+        ]
+      },
+      {
+        "title": "Nachlass & Kundenservice",
+        "note": "Mit dem Tod gehen Rechte und Pflichten grundsätzlich auf die Erben über. Die Bank klärt die Legitimation, die Reichweite vorhandener Vollmachten und steuerliche Pflichten. Bei Beschwerden hilft eine verständliche Zusammenfassung.",
+        "q": [
+          [
+            "Wie wirkt eine ausdrücklich transmortale Kontovollmacht beim Tod des Vollmachtgebers?",
+            "Sie gilt über den Tod hinaus fort.",
+            "Sie beginnt erst nach dem Tod.",
+            "Sie endet zwingend am Todestag.",
+            "Transmortal bedeutet zu Lebzeiten und über den Tod hinaus. Ein möglicher Widerruf durch die Berechtigten ist zu beachten."
+          ],
+          [
+            "Eine Erbin legt ein eindeutiges eröffnetes notarielles Testament samt Eröffnungsniederschrift vor. Was trifft zu?",
+            "Diese Unterlagen können als Erbnachweis genügen.",
+            "Ein Erbschein ist ausnahmslos nötig.",
+            "Die Sterbeurkunde genügt allein als Erbnachweis.",
+            "Ohne berechtigte Zweifel an der Erbfolge kann der Nachweis auch ohne Erbschein gelingen. Die Sterbeurkunde belegt lediglich den Tod."
+          ],
+          [
+            "Zwei Miterben wollen ein Nachlasskonto auflösen. Es gibt keine Vollmacht oder Sonderregelung. Wer verfügt über das Kontoguthaben?",
+            "Die Erben gemeinschaftlich",
+            "Der ältere Erbe allein",
+            "Jeder allein bis zur Hälfte",
+            "Die Miterben verfügen grundsätzlich gemeinschaftlich über einzelne Nachlassgegenstände (§ 2040 BGB)."
+          ],
+          [
+            "Wem meldet die Bank einen nach § 33 ErbStG anzeigepflichtigen Nachlass?",
+            "Dem zuständigen Erbschaftsteuerfinanzamt",
+            "Der SCHUFA",
+            "Der zuständigen Industrie- und Handelskammer",
+            "Die gesetzliche Anzeigepflicht erfasst insbesondere verwahrte Vermögenswerte und Forderungen des Verstorbenen gegenüber der Bank."
+          ],
+          [
+            "Eine Kundin sagt „Mein Konto ist viel teurer geworden“. Wie reagierst du zuerst?",
+            "„Schauen wir gemeinsam, welche Posten sich verändert haben.“",
+            "„Dann müssen Sie sofort das Modell wechseln.“",
+            "„Der Preis steht im Verzeichnis, damit ist alles gesagt.“",
+            "Den Einwand ernst nehmen, Kosten anhand der tatsächlichen Nutzung prüfen und danach passende Alternativen besprechen."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 3,
+    "title": "Firmenkonten & Ausland",
+    "full": "Konten für Geschäfts- und Firmenkunden führen und den Zahlungsverkehr abwickeln",
+    "lessons": [
+      {
+        "title": "Firma & Rechtsformen",
+        "note": "Die Firma ist der Name, unter dem ein Kaufmann seine Geschäfte betreibt. Bei der Kontoeröffnung zählen Rechtsform, Register und Vertretungsregelung. Wer haftet, muss nicht zugleich zur Vertretung berechtigt sein.",
+        "q": [
+          [
+            "Wo prüft die Bank die Registerdaten einer GmbH mit Sitz in Mannheim?",
+            "Handelsregister Abteilung B",
+            "Handelsregister Abteilung A",
+            "Vereinsregister",
+            "Kapitalgesellschaften wie GmbH und AG stehen in Abteilung B. Eingetragene Einzelkaufleute, OHG und KG stehen in Abteilung A."
+          ],
+          [
+            "Wer haftet bei einer OHG grundsätzlich für Gesellschaftsschulden?",
+            "Die Gesellschaft sowie ihre Gesellschafter persönlich als Gesamtschuldner",
+            "Nur die Gesellschaft mit ihrem Vermögen",
+            "Nur der geschäftsführende Gesellschafter",
+            "Gläubiger können grundsätzlich jeden Gesellschafter auf die gesamte Forderung in Anspruch nehmen. Der interne Ausgleich ist davon getrennt."
+          ],
+          [
+            "Wer ist bei einer typischen GmbH & Co. KG die persönlich haftende Gesellschafterin?",
+            "Die GmbH als Komplementärin",
+            "Die Bank als Kontoführerin",
+            "Die Gesamtheit der Kommanditisten",
+            "Die GmbH übernimmt die Rolle der Komplementärin. Für ihre eigenen Verbindlichkeiten haftet die GmbH grundsätzlich mit ihrem Gesellschaftsvermögen."
+          ],
+          [
+            "In welchem Register ist eine eGbR als solche eingetragen?",
+            "Gesellschaftsregister",
+            "Genossenschaftsregister",
+            "Partnerschaftsregister",
+            "Die eingetragene Gesellschaft bürgerlichen Rechts führt den Zusatz eGbR und ist im Gesellschaftsregister eingetragen."
+          ],
+          [
+            "Welche Rechtsform bezeichnet die Abkürzung SE?",
+            "Europäische Gesellschaft",
+            "Eingetragener Verein",
+            "Europäische Genossenschaft",
+            "Die Societas Europaea ist die europäische Aktiengesellschaft. Sie kann ein monistisches oder dualistisches Leitungssystem haben."
+          ]
+        ]
+      },
+      {
+        "title": "Vertretung & Prokura",
+        "note": "Registerauszug und Identitätsnachweis ergänzen sich. Für Gesamtvertretung sind die vorgesehenen Unterschriften nötig. Prokura wird ausdrücklich erteilt, während eine Handlungsvollmacht enger auf übliche Geschäfte zugeschnitten ist.",
+        "q": [
+          [
+            "Für eine GmbH lautet die Registerregel „zwei Geschäftsführer gemeinsam“. Nur einer erscheint zur Kontoeröffnung und hat keine Sondervollmacht. Was fehlt?",
+            "Die Mitwirkung eines zweiten Geschäftsführers",
+            "Die Zustimmung eines beliebigen Mitarbeiters",
+            "Die Unterschrift des Aufsichtsratsvorsitzenden",
+            "Die Bank muss die konkrete Vertretungsregel einhalten. Bei Gesamtvertretung reicht ein einzelner Geschäftsführer hier nicht aus."
+          ],
+          [
+            "Welches Organ vertritt eine Aktiengesellschaft im gewöhnlichen Geschäftsverkehr nach außen?",
+            "Der Vorstand",
+            "Die Hauptversammlung",
+            "Der Betriebsrat",
+            "Der Vorstand vertritt die AG gerichtlich und außergerichtlich. Die konkrete Zeichnungsregel ergibt sich aus der Vertretungsregelung."
+          ],
+          [
+            "Ein eingetragener Verein möchte ein Konto eröffnen. Wo sieht die Bank, wer ihn laut Register vertritt?",
+            "Im aktuellen Vereinsregisterauszug",
+            "In der letzten Beitragsabrechnung",
+            "Im Handelsregister Abteilung A",
+            "Beim e. V. übernimmt der Vorstand nach § 26 BGB die Vertretung. Namen und Vertretungsregel sind im Vereinsregister ersichtlich."
+          ],
+          [
+            "Ab wann wirkt eine wirksam und ausdrücklich erteilte Prokura grundsätzlich?",
+            "Mit ihrer Erteilung",
+            "Erst mit Handelsregistereintragung",
+            "Erst nach der ersten Unterschrift mit „ppa.“",
+            "Die Prokura ist zum Handelsregister anzumelden. Die Eintragung ist deklaratorisch, sie bestätigt die bereits erteilte Prokura."
+          ],
+          [
+            "Ein Mitarbeiter hat allgemeine Handlungsvollmacht. Für welches Geschäft braucht er gemäß § 54 HGB eine besondere Befugnis?",
+            "Aufnahme eines Darlehens",
+            "Einkauf von üblichem Büromaterial",
+            "Bezahlung laufender Lieferantenrechnungen",
+            "Eine allgemeine Handlungsvollmacht erfasst gewöhnliche Geschäfte. Die Aufnahme eines Darlehens erfordert eine besondere Ermächtigung."
+          ]
+        ]
+      },
+      {
+        "title": "Geschäftskonto & Einzug",
+        "note": "Umsatzvolumen, Bargeldbedarf, Kartenakzeptanz und Freigabewege prägen die Wahl des Geschäftskontos. Beim Lastschrifteinzug hängen die Rechte des Zahlers vom Verfahren und der Autorisierung ab.",
+        "q": [
+          [
+            "Eine GmbH hat vier natürliche Gesellschafter. Eine Person hält direkt 30 % der Kapitalanteile. Wie ist sie nach dem GwG grundsätzlich einzuordnen?",
+            "Als wirtschaftlich Berechtigte",
+            "Nur ab 50 % als wirtschaftlich Berechtigte",
+            "Automatisch als Geschäftsführerin",
+            "Mehr als 25 % der Kapitalanteile sind ein eigenständiges Kriterium. Auch Stimmrechte und anderweitige Kontrolle sind zu prüfen."
+          ],
+          [
+            "Ein Geschäftskonto kostet 12 € pro Monat und 0,15 € je Buchung. Im April fallen 240 Buchungen an. Wie hoch sind die Kosten ohne weitere Entgelte?",
+            "48 €",
+            "36 €",
+            "52 €",
+            "Die variablen Entgelte sind 240 × 0,15 € = 36 €. Dazu kommen 12 € Grundpreis."
+          ],
+          [
+            "Ein Betrieb möchte seine Löhne gesammelt einreichen. Zwei unterschiedliche Personen sollen jede Zahlung freigeben. Welcher Zugang erfüllt den Bedarf?",
+            "Dateieinreichung mit verteilter elektronischer Unterschrift",
+            "Ein gemeinsam genutztes Passwort",
+            "Einzelvollmacht für jede Person ohne zweite Freigabe",
+            "Eine verteilte elektronische Unterschrift etwa über EBICS kann ein Vieraugenprinzip technisch abbilden. Die individuellen Berechtigungen müssen dazu passen."
+          ],
+          [
+            "Bei welchem Zahlungspflichtigen ist eine SEPA-Firmenlastschrift im geschäftlichen Verkehr möglich?",
+            "Bei einer GmbH",
+            "Bei einer Verbraucherin für ihre Privatmiete",
+            "Bei einem Schüler für seinen privaten Musikunterricht",
+            "Die SEPA-Firmenlastschrift ist für Nichtverbraucher bestimmt. Auch ein passendes Mandat und die Teilnahme der Banken sind nötig."
+          ],
+          [
+            "Was unterscheidet eine autorisierte SEPA-Firmenlastschrift von einer Basislastschrift?",
+            "Kein voraussetzungsloses Erstattungsrecht nach Einlösung",
+            "Ein längeres Erstattungsrecht von zwölf Wochen",
+            "Der Verzicht auf ein Mandat",
+            "Beim Firmenverfahren prüft die Zahlstelle die Mandatsdaten vor Einlösung. Bei autorisierten Einzügen entfällt die bedingungslose Erstattung."
+          ]
+        ]
+      },
+      {
+        "title": "Devisen & Wechselkurse",
+        "note": "Bei der Mengennotierung steht der Gegenwert von 1 € in Fremdwährung im Kurs. Fremdwährungsbetrag geteilt durch Kurs ergibt Euro. Ein Termingeschäft fixiert den vereinbarten Wechselkurs für einen späteren Termin.",
+        "q": [
+          [
+            "Eine Firma aus Ulm zahlt 11.000 USD. Der Abrechnungskurs beträgt 1 € = 1,10 USD. Wie viele Euro belastet die Bank vor Entgelten?",
+            "10.000 €",
+            "12.100 €",
+            "9.900 €",
+            "Bei dieser Mengennotierung teilst du 11.000 USD durch 1,10 USD je Euro."
+          ],
+          [
+            "Ein Exporteur erhält 8.400 CHF bei 1 € = 0,96 CHF. Die Bank zieht 15 € Entgelt ab. Wie hoch ist die Gutschrift?",
+            "8.735 €",
+            "8.765 €",
+            "8.049 €",
+            "8.400 ÷ 0,96 = 8.750 €. Nach Abzug von 15 € bleiben 8.735 €."
+          ],
+          [
+            "Eine Rechnung über 12.000 USD wird erst im Herbst fällig. Der Euro fällt von 1,20 auf 1,00 USD je Euro. Wie verändert sich der Eurobedarf des Importeurs?",
+            "Er steigt um 2.000 €.",
+            "Er fällt um 2.000 €.",
+            "Er steigt um 2.400 €.",
+            "Anfangs wären 10.000 € nötig gewesen. Beim neuen Kurs kostet die Rechnung 12.000 €."
+          ],
+          [
+            "Ein Exporteur verkauft seinen erwarteten Eingang von 22.400 USD auf Termin. Vereinbart sind 1 € = 1,12 USD. Welcher Eurobetrag ist vor Entgelten vereinbart?",
+            "20.000 €",
+            "25.088 €",
+            "22.400 €",
+            "Der Terminkurs steht bereits fest. Die Abrechnung lautet 22.400 ÷ 1,12 = 20.000 €."
+          ],
+          [
+            "Welches Risiko bleibt für den Exporteur trotz eines Devisentermingeschäfts bestehen?",
+            "Der Abnehmer bezahlt die Rechnung nicht.",
+            "Der vereinbarte Terminkurs folgt automatisch dem Tageskurs.",
+            "Die Lieferwährung ändert sich täglich.",
+            "Das Geschäft sichert den Kurs. Fällt der erwartete Zahlungseingang aus, kann die Lieferpflicht aus dem Termingeschäft dennoch bestehen."
+          ]
+        ]
+      },
+      {
+        "title": "Dokumente & Außenhandel",
+        "note": "Beim Inkasso vermitteln Banken die Herausgabe von Dokumenten. Beim Dokumentenakkreditiv verpflichtet sich die eröffnende Bank zur Leistung gegen konforme Dokumente. Incoterms regeln unter anderem Kosten und Gefahrübergang.",
+        "q": [
+          [
+            "Was bedeutet „documents against payment“ beim Dokumenteninkasso?",
+            "Dokumente werden gegen Zahlung ausgehändigt.",
+            "Die Inkassobank garantiert die Zahlung.",
+            "Dokumente werden gegen bloße Empfangsbestätigung ausgehändigt.",
+            "D/P koppelt die Aushändigung an die Zahlung. Der Importeur kann die Aufnahme der Dokumente verweigern."
+          ],
+          [
+            "Was prüft die Bank bei einem Dokumentenakkreditiv vorrangig?",
+            "Übereinstimmung der Dokumente mit den Akkreditivbedingungen",
+            "Die tatsächliche Warenqualität im Container",
+            "Die Gewinnmarge des Importeurs",
+            "Das Akkreditiv ist ein eigenständiges dokumentäres Zahlungsversprechen. Entscheidend ist die konforme Vorlage."
+          ],
+          [
+            "Welches Dokument bestätigt, dass die Ware an Bord des bezeichneten Schiffs verladen wurde?",
+            "Bordkonnossement",
+            "Handelsrechnung",
+            "Devisenabrechnung",
+            "Das Bordkonnossement dokumentiert die Verladung. Eine Handelsrechnung beschreibt die berechneten Waren und Preise."
+          ],
+          [
+            "Wann geht bei FOB gemäß Incoterms 2020 das Risiko grundsätzlich auf den Käufer über?",
+            "An Bord des Schiffs im vereinbarten Verschiffungshafen",
+            "Bei Ankunft im Bestimmungshafen",
+            "Mit Eingang der Rechnung",
+            "Bei Free on Board liefert der Verkäufer an Bord des vom Käufer benannten Schiffs. Dort geht die Gefahr über."
+          ],
+          [
+            "Welche zusätzliche Aufgabe hat der Verkäufer bei CIF gegenüber FOB?",
+            "Fracht und Transportversicherung bis zum benannten Bestimmungshafen besorgen und bezahlen",
+            "Die Einfuhrabgaben im Käuferland übernehmen",
+            "Das Risiko bis zur Entladung tragen",
+            "Bei CIF trägt der Verkäufer die vereinbarten Fracht- und Versicherungskosten. Die Gefahr geht bereits an Bord im Verschiffungshafen über."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 4,
+    "title": "Sparen & Geldanlage",
+    "full": "Kunden über Anlagen auf Konten und staatlich gefördertes Sparen beraten",
+    "lessons": [
+      {
+        "title": "Sparziele & Anlageformen",
+        "note": "Vor dem Produktvergleich stehen Anlagezweck, Zeitraum, Risikobereitschaft und Liquiditätsbedarf. Sicherheit, Verfügbarkeit und Rendite stehen oft im Konflikt. Nachhaltigkeitswünsche können die Auswahl zusätzlich prägen.",
+        "q": [
+          [
+            "Eine Kundin möchte eine Reserve für Reparaturen jederzeit verfügbar halten und akzeptiert variable Zinsen. Welche Kontoart passt?",
+            "Tagesgeld",
+            "Festgeld mit drei Jahren Bindung",
+            "Sparbrief ohne vorzeitige Rückgabe",
+            "Die tägliche Verfügbarkeit spricht für Tagesgeld. Der Zinssatz kann sich während der Anlage ändern."
+          ],
+          [
+            "Die Kundin sagt „I need a fixed interest rate for exactly one year“. Welches Angebot erfüllt diesen Wunsch?",
+            "Zwölfmonatiges Festgeld mit festem Zinssatz",
+            "Tagesgeld mit variablem Zinssatz",
+            "Unverzinstes Girokonto",
+            "„Fixed interest rate“ bedeutet Festzins. Die Laufzeit muss ebenfalls zum genannten Anlagehorizont passen."
+          ],
+          [
+            "Ein abgezinster Sparbrief wird für 9.600 € erworben und am Ende zu 10.000 € zurückgezahlt. Wie hoch ist der gesamte Bruttoertrag?",
+            "400 €",
+            "960 €",
+            "9.600 €",
+            "Bei der Abzinsung liegt der Ausgabepreis unter dem Rückzahlungsbetrag. Die Differenz von 400 € ist hier der gesamte Zinsertrag."
+          ],
+          [
+            "Ein Kunde legt sein gesamtes Guthaben für fünf Jahre fest, obwohl in einem Jahr ein Umzug ansteht. Welches Anlageziel ist gefährdet?",
+            "Liquidität",
+            "Nominale Zinssicherheit",
+            "Planbarkeit der vereinbarten Zinsen",
+            "Bei fester Bindung kann das Geld zum Umzug fehlen. Ein Teilbetrag mit passender Fälligkeit kann diesen Bedarf abdecken."
+          ],
+          [
+            "Ein Anlagekonto bringt 2 % Zinsen, die Verbraucherpreise steigen um 3 %. Wie verändert sich die Kaufkraft vor Steuern ungefähr?",
+            "Sie sinkt um 1 %.",
+            "Sie steigt um 1 %.",
+            "Sie steigt um 5 %.",
+            "Die exakte Realrendite beträgt 1,02 ÷ 1,03 − 1 ≈ −0,97 %. Das Guthaben wächst langsamer als die Preise."
+          ]
+        ]
+      },
+      {
+        "title": "Sparkonto & Kündigung",
+        "note": "Spareinlagen dienen der Vermögensbildung und sind grundsätzlich nicht für den Zahlungsverkehr vorgesehen. Die Sparurkunde dokumentiert die Einlage. Kündigungsfristen und vorzeitige Verfügungen richten sich nach den Bedingungen.",
+        "q": [
+          [
+            "Welche Mindestkündigungsfrist sieht § 21 RechKredV grundsätzlich für Spareinlagen vor?",
+            "Drei Monate",
+            "14 Tage",
+            "Ein Jahr",
+            "Die bilanzielle Einordnung als Spareinlage setzt grundsätzlich eine Kündigungsfrist von mindestens drei Monaten voraus."
+          ],
+          [
+            "Ein Sparvertrag erlaubt 2.000 € ohne Kündigung je Kalendermonat. Im Mai wurden schon 750 € abgehoben. Wie viel bleibt im Mai innerhalb dieser Grenze?",
+            "1.250 €",
+            "2.000 €",
+            "2.750 €",
+            "Die Verfügungen desselben Monats sind zusammenzurechnen. 2.000 € − 750 € = 1.250 €."
+          ],
+          [
+            "Die Bank stimmt einer vorzeitigen Auszahlung zu. Für 1.600 € berechnet sie 0,5 % Vorschusszinsen jährlich für 90 Tage nach 30/360. Wie viel kostet das?",
+            "2 €",
+            "8 €",
+            "20 €",
+            "1.600 € × 0,005 × 90 ÷ 360 = 2 €. Der vorgegebene Satz gilt pro Jahr."
+          ],
+          [
+            "Ein bislang unbekannter Mann legt ein fremdes klassisches Sparbuch vor. Muss die Bank allein wegen der Vorlage an ihn zahlen?",
+            "Nein, sie kann die Berechtigung prüfen.",
+            "Ja, jeder Inhaber hat einen eigenen Zahlungsanspruch.",
+            "Ja, das Eigentum am Papier genügt immer.",
+            "Bei einem qualifizierten Legitimationspapier nach § 808 BGB kann der Schuldner unter Voraussetzungen an den Vorleger leisten. Die Vorlage allein gibt diesem keinen Zahlungsanspruch."
+          ],
+          [
+            "Eine Großmutter vereinbart, dass ihr Enkel bei ihrem Tod unmittelbar einen eigenen Anspruch auf das Sparguthaben erhält. Welche Konstruktion ist gemeint?",
+            "Vertrag zugunsten Dritter auf den Todesfall",
+            "Kontovollmacht für den Enkel",
+            "Verpfändung des Sparbuchs",
+            "Der Vertrag kann dem Begünstigten beim Tod einen eigenen Anspruch geben (§§ 328, 331 BGB). Eine Vollmacht allein begründet diesen Anspruch nicht."
+          ]
+        ]
+      },
+      {
+        "title": "Zinsen berechnen",
+        "note": "Einfache Zinsen ergeben sich aus Kapital × Jahreszinssatz als Dezimalzahl × Zeitanteil. Bei 30/360 haben volle Monate 30 Tage. Bei Zinseszins werden gutgeschriebene Zinsen selbst wieder verzinst.",
+        "q": [
+          [
+            "8.000 € liegen ein volles Jahr zu 2,75 % auf einem Konto. Wie hoch sind die Bruttozinsen?",
+            "220 €",
+            "275 €",
+            "22 €",
+            "8.000 € × 0,0275 = 220 €. Bei einem vollen Jahr ist der Zeitanteil 1."
+          ],
+          [
+            "15.000 € werden für vier volle Monate zu 2,4 % pro Jahr angelegt. Wie hoch ist der Bruttoertrag nach 30/360?",
+            "120 €",
+            "360 €",
+            "144 €",
+            "15.000 € × 0,024 × 4 ÷ 12 = 120 €. Vier Monate entsprechen einem Dritteljahr."
+          ],
+          [
+            "Wie viele Zinstage liegen nach 30/360 zwischen dem 12. Februar und dem 27. April?",
+            "75",
+            "74",
+            "76",
+            "Die Monatsdifferenz ist zwei. Dazu kommt die Tagesdifferenz 27 − 12. Das ergibt 2 × 30 + 15 = 75."
+          ],
+          [
+            "Ein Konto bringt für 6.000 € in 90 Tagen 45 € Zinsen. Wie hoch ist der Jahreszinssatz bei einem Zinsjahr von 360 Tagen?",
+            "3 %",
+            "0,75 %",
+            "1,5 %",
+            "Auf ein Jahr hochgerechnet sind es 45 € × 4 = 180 €. 180 € ÷ 6.000 € = 3 %."
+          ],
+          [
+            "5.000 € werden zwei Jahre zu 3 % pro Jahr angelegt. Die Zinsen bleiben nach jeder Jahresgutschrift liegen. Wie hoch ist das Endkapital vor Steuern?",
+            "5.304,50 €",
+            "5.300,00 €",
+            "5.150,00 €",
+            "Mit Zinseszins rechnest du 5.000 € × 1,03² = 5.304,50 €. Im zweiten Jahr werden auch die ersten 150 € verzinst."
+          ]
+        ]
+      },
+      {
+        "title": "Steuern auf Zinserträge",
+        "note": "Ein Freistellungsauftrag nutzt den Sparer-Pauschbetrag beim Steuerabzug. Die Bank berücksichtigt das noch verfügbare Volumen. Eine gültige Nichtveranlagungsbescheinigung kann bei geringem Gesamteinkommen den Steuerabzug vermeiden.",
+        "q": [
+          [
+            "Eine alleinstehende Kundin hat für das Steuerjahr 2025 bereits Freistellungsaufträge über 650 € verteilt. Welches weitere Volumen bleibt?",
+            "350 €",
+            "550 €",
+            "1.350 €",
+            "Für Einzelpersonen beträgt der Sparer-Pauschbetrag 2025 insgesamt 1.000 €. 1.000 € − 650 € = 350 €."
+          ],
+          [
+            "Eine Bank schreibt 780 € Zinsen gut. Noch 300 € sind freigestellt. Wie hoch ist die Kapitalertragsteuer bei 25 % ohne Zuschläge und Verlustverrechnung?",
+            "120 €",
+            "195 €",
+            "75 €",
+            "Steuerpflichtig bleiben 780 € − 300 € = 480 €. Davon sind 25 % genau 120 €."
+          ],
+          [
+            "Die Kapitalertragsteuer beträgt 80 €. Wie viel Solidaritätszuschlag fällt darauf bei 5,5 % an?",
+            "4,40 €",
+            "5,50 €",
+            "14,55 €",
+            "Der Zuschlag bezieht sich auf die Steuer. 80 € × 0,055 = 4,40 €."
+          ],
+          [
+            "Ein Kunde erhält 400 € Zinsen. Keine Freistellung, keine Kirchensteuer und keine Verluste. Wie viel bleibt bei 25 % Kapitalertragsteuer und 5,5 % Solidaritätszuschlag auf die Steuer?",
+            "294,50 €",
+            "300,00 €",
+            "278,00 €",
+            "Die Steuer beträgt 100 €, der Solidaritätszuschlag 5,50 €. 400 € − 105,50 € = 294,50 €."
+          ],
+          [
+            "Welche Stelle stellt eine Nichtveranlagungsbescheinigung für eine Privatperson aus?",
+            "Das zuständige Finanzamt",
+            "Die kontoführende Bank",
+            "Die Deutsche Bundesbank",
+            "Das Finanzamt prüft, ob voraussichtlich keine Einkommensteuer entsteht. Die Bescheinigung wird dem Kreditinstitut vorgelegt."
+          ]
+        ]
+      },
+      {
+        "title": "Bausparen & Förderung",
+        "note": "Die Bausparsumme setzt sich bei voller Inanspruchnahme aus Guthaben und Bauspardarlehen zusammen. Bei Sparzulage und Wohnungsbauprämie zählen unter anderem Anlageform, Einkommensgrenzen und Verwendung. Für dieselben Beiträge ist keine doppelte Förderung vorgesehen.",
+        "q": [
+          [
+            "Eine Bausparsumme von 50.000 € steht einem Guthaben von 21.000 € gegenüber. Wie hoch ist das Darlehen bei voller Inanspruchnahme?",
+            "29.000 €",
+            "21.000 €",
+            "71.000 €",
+            "Das Bauspardarlehen deckt die Differenz zwischen Bausparsumme und vorhandenem Guthaben."
+          ],
+          [
+            "Der monatliche Regelsparbeitrag beträgt 4 ‰ der Bausparsumme von 60.000 €. Wie viel ist monatlich vorgesehen?",
+            "240 €",
+            "24 €",
+            "2.400 €",
+            "Promille bedeutet Tausendstel. 60.000 € × 4 ÷ 1.000 = 240 €."
+          ],
+          [
+            "Für die Darlehensphase sind monatlich 6 ‰ der Bausparsumme von 40.000 € als Zins- und Tilgungsbeitrag vereinbart. Wie hoch ist die Rate?",
+            "240 €",
+            "200 €",
+            "2.400 €",
+            "Maßgeblich ist laut Tarif die Bausparsumme. 40.000 € × 0,006 = 240 €."
+          ],
+          [
+            "Eine alleinstehende Person zahlt 900 € prämienbegünstigt in einen Bausparvertrag ein. Es gelten 10 % Wohnungsbauprämie auf höchstens 700 €. Alle Bedingungen sind erfüllt. Wie hoch ist die Prämie?",
+            "70 €",
+            "90 €",
+            "63 €",
+            "Nur der Höchstbetrag von 700 € zählt. 10 % davon ergeben 70 €."
+          ],
+          [
+            "Ein Azubi erhält monatlich 30 € vermögenswirksame Leistungen für förderfähiges Bausparen. Wie viel ergeben 9 % Arbeitnehmer-Sparzulage für zwölf Monate vor Rundung, wenn alle Voraussetzungen erfüllt sind?",
+            "32,40 €",
+            "36,00 €",
+            "43,20 €",
+            "12 × 30 € = 360 € liegen unter dem begünstigten Höchstbetrag von 470 €. 360 € × 0,09 = 32,40 € vor Rundung."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 5,
+    "title": "Verbraucherdarlehen",
+    "full": "Allgemein-Verbraucherdarlehensverträge abschließen",
+    "lessons": [
+      {
+        "title": "Kreditarten & Leasing",
+        "note": "Ein Dispositionskredit ist eine vereinbarte Überziehungsmöglichkeit. Ein Ratenkredit hat einen Rückzahlungsplan. Beim Leasing steht die Nutzung des Gegenstands für die Vertragszeit im Vordergrund. Für den Vergleich zählen Gesamtkosten und Eigentumsverhältnisse.",
+        "q": [
+          [
+            "Eine Kundin hat eine Kreditlinie von 1.500 €. Die Bank lässt einen Saldo von −1.800 € zu. Wie heißt der Teil von 300 € oberhalb der Linie?",
+            "Geduldete Überziehung",
+            "Vereinbarter Dispositionskredit",
+            "Bereitstellungszins",
+            "Die Bank duldet hier 300 € über die vereinbarte Grenze hinaus. Daraus folgt kein allgemeiner Anspruch auf weitere Überziehungen."
+          ],
+          [
+            "Von einem Disporahmen über 2.000 € nutzt ein Kunde 600 € für 20 Zinstage. Der Sollzins beträgt 12 % pro Jahr bei 360 Tagen. Wie hoch sind die Zinsen?",
+            "4 €",
+            "13,33 €",
+            "6 €",
+            "Verzinst wird der tatsächlich in Anspruch genommene Betrag. 600 € × 0,12 × 20 ÷ 360 = 4 €."
+          ],
+          [
+            "Ein Kunde benötigt für eine Anschaffung einen festen Betrag, den er über 36 Monate planmäßig zurückzahlen will. Welche Kreditform passt zu dieser Struktur?",
+            "Ratenkredit",
+            "Geduldete Überziehung",
+            "Unbefristeter Dispositionsrahmen",
+            "Ein Ratenkredit sieht feste Zahlungstermine und eine vereinbarte Laufzeit vor. Die Bank prüft, ob die Raten tragbar sind."
+          ],
+          [
+            "Wer bleibt während eines typischen Kfz-Leasingvertrags zivilrechtlicher Eigentümer des Fahrzeugs?",
+            "Der Leasinggeber",
+            "Der Leasingnehmer",
+            "Der Fahrzeughalter kraft Zulassung",
+            "Der Leasingnehmer erhält ein zeitlich begrenztes Nutzungsrecht. Ein Eigentumsübergang am Ende ist gesondert zu prüfen."
+          ],
+          [
+            "Ein Leasingangebot umfasst 1.800 € Sonderzahlung und 36 Monatsraten zu je 250 €. Wie viel wird ohne weitere Kosten bis zur Rückgabe gezahlt?",
+            "10.800 €",
+            "9.000 €",
+            "11.050 €",
+            "1.800 € + 36 × 250 € = 10.800 €. Für einen Vergleich mit einem Kauf sind auch Rückgabe und verbleibender Fahrzeugwert wichtig."
+          ]
+        ]
+      },
+      {
+        "title": "Bonität & Haushaltsrechnung",
+        "note": "Kreditfähigkeit betrifft den rechtswirksamen Vertragsschluss. Kreditwürdigkeit bezeichnet die erwartete Fähigkeit und Bereitschaft zur Rückzahlung. Einkommen, Kosten, bisheriges Zahlungsverhalten und bestehende Verpflichtungen fließen in die Beurteilung ein.",
+        "q": [
+          [
+            "Die Bank prüft, ob eine antragstellende Person den Vertrag rechtswirksam selbst abschließen kann. Was prüft sie?",
+            "Kreditfähigkeit",
+            "Kapitaldienstfähigkeit",
+            "Werthaltigkeit einer Sicherheit",
+            "Kreditfähigkeit betrifft die rechtlichen Voraussetzungen. Die wirtschaftliche Tragfähigkeit ist eine getrennte Frage."
+          ],
+          [
+            "Eine Kundin hat 2.450 € netto, 890 € Warmmiete, 740 € sonstige Lebenshaltung und 160 € bestehende Raten pro Monat. Wie hoch ist der Überschuss?",
+            "660 €",
+            "820 €",
+            "500 €",
+            "2.450 € − 890 € − 740 € − 160 € = 660 €. Davon sollte noch Raum für unvorhergesehene Ausgaben bleiben."
+          ],
+          [
+            "Ein Haushalt hat monatlich 530 € frei. Die Bank setzt einen Puffer von 180 € an. Die geplante Rate beträgt 390 €. Wie ist die Lage?",
+            "Die Rate übersteigt den verfügbaren Betrag um 40 €.",
+            "Nach Puffer und Rate bleiben 140 €.",
+            "Die Rate entspricht genau dem verfügbaren Betrag.",
+            "Nach dem Puffer bleiben 350 €. Die Rate von 390 € liegt 40 € darüber."
+          ],
+          [
+            "Was beschreibt ein Bonitätsscore in der Kreditprüfung am ehesten?",
+            "Eine statistische Einschätzung des Zahlungsrisikos",
+            "Eine Garantie für künftige Zahlungen",
+            "Den aktuellen Kontostand",
+            "Ein Score beruht auf statistischen Zusammenhängen. Für die individuelle Prüfung sind weitere Informationen wie Einkommen und Verpflichtungen erforderlich."
+          ],
+          [
+            "In der Selbstauskunft fehlt eine laufende Rate, die auf den eingereichten Kontoauszügen auftaucht. Wie reagierst du fachgerecht?",
+            "Die Abweichung klären und die Haushaltsrechnung aktualisieren",
+            "Nur den Score beachten",
+            "Den Posten ohne Rückfrage als Einkommen eintragen",
+            "Die Beurteilung nach § 505a BGB braucht belastbare Angaben. Ungeklärte Verpflichtungen können den verfügbaren Betrag verändern."
+          ]
+        ]
+      },
+      {
+        "title": "Vertrag & Kreditkosten",
+        "note": "Vor Vertragsabschluss erhält der Verbraucher rechtzeitig standardisierte Informationen. Der Sollzins betrifft die Verzinsung, der effektive Jahreszins berücksichtigt auch einzubeziehende Kosten und den Zahlungszeitpunkt. Für den Gesamtbetrag werden alle vereinbarten Zahlungen des Kreditnehmers erfasst.",
+        "q": [
+          [
+            "Welche Unterlage erleichtert vor Abschluss eines üblichen Ratenkredits den Vergleich verschiedener Bankangebote?",
+            "Europäische Standardinformationen für Verbraucherkredite",
+            "Jährliche Steuerbescheinigung",
+            "Auszug aus dem Vereinsregister",
+            "Die standardisierten Angaben informieren unter anderem über Kreditbetrag, Laufzeit, Kosten und Rechte des Verbrauchers."
+          ],
+          [
+            "Zwei Kredite haben dieselbe Auszahlung, Laufzeit und Tilgungsstruktur. Welche Kennzahl eignet sich besonders für den jährlichen Preisvergleich?",
+            "Effektiver Jahreszins",
+            "Höhe der ersten Tilgung",
+            "Nennbetrag des Darlehens",
+            "Der effektive Jahreszins macht den jährlichen Preis einschließlich einzubeziehender Kosten vergleichbar."
+          ],
+          [
+            "9.000 € werden ausgezahlt. Vereinbart sind 36 Raten zu je 275 €, weitere Zahlungen entfallen. Wie hoch sind die gesamten Kreditkosten?",
+            "900 €",
+            "9.900 €",
+            "750 €",
+            "Die Summe der Raten beträgt 36 × 275 € = 9.900 €. Abzüglich der Auszahlung bleiben 900 € Kosten."
+          ],
+          [
+            "Ein Ratenkredit startet mit 12.000 € Restschuld und 6 % Sollzins pro Jahr. Bei monatlicher Verrechnung mit 1/12 beträgt die erste Rate 350 €. Wie hoch ist der Tilgungsanteil?",
+            "290 €",
+            "60 €",
+            "350 €",
+            "Die ersten Monatszinsen sind 12.000 € × 0,06 ÷ 12 = 60 €. Die übrigen 290 € verringern die Restschuld."
+          ],
+          [
+            "Wie lang ist die reguläre Widerrufsfrist bei einem gewöhnlichen Allgemein-Verbraucherdarlehen?",
+            "14 Tage",
+            "Acht Wochen",
+            "Ein Monat",
+            "Die reguläre Frist beträgt 14 Tage. Für den Beginn kommt es insbesondere auf Vertragsschluss, Vertragsunterlagen und Pflichtangaben an (§§ 355, 356b, 495 BGB)."
+          ]
+        ]
+      },
+      {
+        "title": "Sicherheiten & Absicherung",
+        "note": "Sicherheiten können den Verlust bei Kreditausfall begrenzen. Zu unterscheiden sind persönliche Haftung und Rechte an Sachen oder Forderungen. Die Bank prüft den realisierbaren Wert und die rechtlichen Grenzen.",
+        "q": [
+          [
+            "Ein Auto wird der Bank zur Sicherheit übereignet. Der Kreditnehmer nutzt es weiter. Welche Zuordnung trifft zu?",
+            "Die Bank hat Sicherungseigentum, der Kreditnehmer unmittelbaren Besitz.",
+            "Die Bank wird unmittelbare Besitzerin, der Kunde bleibt Eigentümer.",
+            "Die Bank erhält nur ein Nutzungsrecht.",
+            "Bei der Sicherungsübereignung wird das Eigentum übertragen, während der Kreditnehmer das Fahrzeug aufgrund der Vereinbarung weiter besitzt."
+          ],
+          [
+            "Was bedeutet „selbstschuldnerisch“ bei einer Bürgschaft insbesondere?",
+            "Der Bürge verzichtet auf die Einrede der Vorausklage.",
+            "Der Bürge ist von jeder Haftung befreit.",
+            "Die Bürgschaft besteht unabhängig von jeder Hauptforderung.",
+            "Bei Fälligkeit muss die Bank dann grundsätzlich nicht erst erfolglos gegen den Hauptschuldner vollstrecken (§ 773 BGB)."
+          ],
+          [
+            "Welche Grenze ist bei der Sicherungsabtretung von Arbeitslohn besonders zu beachten?",
+            "Der unpfändbare Teil ist grundsätzlich nicht abtretbar.",
+            "Der Arbeitgeber haftet immer für den gesamten Kredit.",
+            "Der gesamte Nettolohn darf stets verwertet werden.",
+            "§ 400 BGB schließt die Abtretung unpfändbarer Forderungen grundsätzlich aus. Weitere Abtretungsbeschränkungen sind zu prüfen."
+          ],
+          [
+            "Die Bank prüft ihr AGB-Pfandrecht an Kundenguthaben. Welcher Umstand spricht typischerweise gegen die Erfassung?",
+            "Ein erkennbar für einen bestimmten Zweck gebundenes Guthaben",
+            "Das Guthaben lautet auf Euro.",
+            "Das Konto wird online geführt.",
+            "Übliche AGB-Pfandrechte enthalten Ausnahmen für besondere Zweckbindungen. Entscheidend sind die vereinbarten Bedingungen und der konkrete Sachverhalt."
+          ],
+          [
+            "Welche Angabe ist für die Beurteilung einer angebotenen Restschuldversicherung besonders wichtig?",
+            "Versicherte Risiken, Ausschlüsse, Wartezeiten und Kosten",
+            "Nur die Höhe der Darlehensrate",
+            "Nur die Zahl der Filialen des Versicherers",
+            "Versicherungsschutz hängt von konkreten Bedingungen ab. Eine Police deckt nicht zwangsläufig alle Ursachen eines Zahlungsausfalls."
+          ]
+        ]
+      },
+      {
+        "title": "Verzug & Kreditüberwachung",
+        "note": "Bei Zahlungsschwierigkeiten werden Ursachen, Restschuld und tragbare Lösungen geprüft. Für eine Gesamtfälligstellung wegen Zahlungsverzugs gelten bei Teilzahlungsdarlehen mehrere Voraussetzungen. Ein gerichtlicher Mahnbescheid allein ist noch kein Vollstreckungstitel.",
+        "q": [
+          [
+            "Ein bisher pünktlicher Kreditnehmer zahlt wiederholt verspätet. Welcher Schritt ist zuerst sinnvoll?",
+            "Kontakt aufnehmen und die Ursache der Rückstände klären",
+            "Sofort ohne weitere Prüfung sämtliche Sicherheiten verwerten",
+            "Alle Raten dauerhaft aussetzen",
+            "Frühe Klärung ermöglicht eine aktualisierte Haushaltsrechnung und die Prüfung tragfähiger Lösungen wie einer befristeten Stundung."
+          ],
+          [
+            "Welche Folge kann eine vereinbarte Stundung haben, wenn die Restschuld weiter verzinst wird?",
+            "Die gesamten Zinskosten können steigen.",
+            "Die Restschuld erlischt automatisch.",
+            "Die Zinsen werden zwingend vollständig erlassen.",
+            "Die Fälligkeit wird hinausgeschoben. Bleibt das Kapital länger offen, können zusätzliche Zinsen entstehen."
+          ],
+          [
+            "Ein Allgemein-Verbraucherdarlehen über nominal 15.000 € läuft 48 Monate und wird in Teilzahlungen getilgt. Wie hoch ist allein die prozentuale Rückstandsschwelle nach § 498 BGB?",
+            "750 €",
+            "1.500 €",
+            "300 €",
+            "Bei mehr als drei Jahren Laufzeit gelten 5 % des Nennbetrags, hier 750 €. Weitere Voraussetzungen sind Verzug mit mindestens zwei aufeinanderfolgenden Teilzahlungen ganz oder teilweise und eine erfolglose qualifizierte Zweiwochenfrist."
+          ],
+          [
+            "Welches Dokument ist im gerichtlichen Mahnverfahren ein Vollstreckungstitel?",
+            "Vollstreckungsbescheid",
+            "Außergerichtliche Zahlungserinnerung",
+            "Mahnbescheid",
+            "Erst der Vollstreckungsbescheid kann hier die Grundlage der Zwangsvollstreckung bilden. Gegen den Mahnbescheid kann der Schuldner Widerspruch erheben."
+          ],
+          [
+            "Welcher Schritt ist vor dem Antrag auf Eröffnung eines Verbraucherinsolvenzverfahrens regelmäßig nachzuweisen?",
+            "Ein gescheiterter außergerichtlicher Einigungsversuch auf Grundlage eines Plans",
+            "Die vollständige Tilgung aller Verbindlichkeiten",
+            "Eine neue Kreditaufnahme bei einem anderen Institut",
+            "§ 305 InsO verlangt eine Bescheinigung einer geeigneten Person oder Stelle über den erfolglosen Einigungsversuch innerhalb der letzten sechs Monate."
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "bankly",
+  "version": "1.0.0",
+  "description": "Lern-App für Bankkaufleute in Baden-Württemberg zur Vorbereitung auf GAP 1 und GAP 2",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node test.js",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "playwright-core": "^1.66.1"
+  },
+  "private": true
+}

@@ -1,0 +1,382 @@
+import React, { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  Map,
+  BookOpen,
+  Dumbbell,
+  ClipboardCheck,
+  ChartNoAxesColumn,
+  Settings,
+  CircleHelp,
+  ChevronDown,
+  GraduationCap,
+  ArrowRight,
+  Pencil,
+  Check,
+  Star,
+  LockKeyhole,
+  Trophy,
+  List,
+  ChevronRight,
+  Menu,
+  X,
+  Play,
+} from 'lucide-react'
+import { Flame, Bolt, Avatar, Scenery, Target, Weights, Coins } from './art'
+import { questions, paths, findField, label, sample, day, streak, sum, restore, key, score } from './model'
+import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
+import { Session } from './session'
+import './style.css'
+
+const tabs = [
+  ['Lernpfad', Map],
+  ['Lernfelder', BookOpen],
+  ['Üben', Dumbbell],
+  ['Prüfung', ClipboardCheck],
+  ['Statistik', ChartNoAxesColumn],
+  ['Einstellungen', Settings],
+  ['Hilfe & Quellen', CircleHelp],
+]
+function Sidebar({ page, go, menu, setMenu }) {
+  return (
+    <>
+      {menu && <button className="backdrop" aria-label="Menü schließen" onClick={() => setMenu(false)} />}
+      <aside className={menu ? 'open' : ''}>
+        <button className="brand" onClick={() => go(0)}>
+          <img src="/mark.svg" alt="" />
+          Bankly
+        </button>
+        <nav>
+          {tabs.map(([title, Icon], i) => (
+            <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
+              <Icon />
+              {title}
+            </button>
+          ))}
+        </nav>
+      </aside>
+      <div className="mobileNav">
+        {tabs.slice(0, 5).map(([title, Icon], i) => (
+          <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
+            <Icon />
+            {title}
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+function Top({ data, go, setMenu }) {
+  return (
+    <header>
+      <div className="top">
+        <button className="hamburger" aria-label="Menü" onClick={() => setMenu(true)}>
+          <Menu />
+        </button>
+        <button className="brand compact" onClick={() => go(0)}>
+          <img src="/mark.svg" alt="" />
+          Bankly
+        </button>
+        <button className="course" onClick={() => go(6)}>
+          <GraduationCap size={24} />
+          Bankkaufleute
+          <span />
+          <i /> Baden-Württemberg
+        </button>
+        <button
+          className="metrics"
+          onClick={() => go(4)}
+          aria-label={'Statistik, ' + streak(data.days) + ' Tage in Folge, ' + sum(data.days) + ' XP'}
+        >
+          <Flame />
+          {streak(data.days)}
+          <Bolt />
+          {sum(data.days)} XP
+        </button>
+        <button className="profile" aria-label="Profil und Einstellungen" onClick={() => go(5)}>
+          <Avatar />
+          <ChevronDown size={17} />
+        </button>
+      </div>
+    </header>
+  )
+}
+function Right({ data, setModal, quick, go }) {
+  const xp = data.days[day()] || 0,
+    today = (new Date().getDay() + 6) % 7,
+    chain = streak(data.days)
+  return (
+    <section className="rail">
+      <article className="box">
+        <div className="between">
+          <h3>Tagesziel</h3>
+          <button className="iconbtn" aria-label="Tagesziel anpassen" onClick={() => setModal('goal')}>
+            <Pencil size={18} />
+          </button>
+        </div>
+        <div className="target">
+          <Target />
+          <div>
+            <b>
+              {xp} <span>/ {data.goal} XP</span>
+            </b>
+            <progress value={xp} max={data.goal} />
+          </div>
+        </div>
+      </article>
+      <article className="box week">
+        <div className="between">
+          <h3>Deine Woche</h3>
+          <button className="iconbtn" onClick={() => go(4)} aria-label="Zur Statistik">
+            <ChevronRight size={22} />
+          </button>
+        </div>
+        <div className="calendar">
+          {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d, i) => (
+            <div key={i} className={i === today ? 'today' : ''}>
+              {d}
+              <span className={day(i - today) in data.days ? 'activeDay' : ''}>
+                {day(i - today) in data.days ? <Check size={17} strokeWidth={4} /> : null}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="chain">
+          <Flame size={21} />
+          {chain === 0 ? 'Starte heute deine Serie!' : chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge'}
+        </div>
+      </article>
+      <article className="quick box">
+        <Weights />
+        <h3>Schnellübung</h3>
+        <p>5 Fragen aus GAP {data.gap}</p>
+        <button onClick={quick}>
+          Jetzt üben <ArrowRight size={18} />
+        </button>
+      </article>
+    </section>
+  )
+}
+function MapPath({ f, data, go, show, lesson, setModal }) {
+  const total = f.lessons.length,
+    count = score(f, data)
+  const next = paths[data.gap]
+    .map(findField)
+    .find((field) => field !== f && score(field, data) < field.lessons.length)
+  const current = f.lessons.findIndex((l) => !data.done[l.id])
+  const coords = [42, 26, 34, 52, 65, 58, 42, 26]
+  const spaced = 128
+  return (
+    <>
+      <div className="hero">
+        <Scenery />
+        <img className="fox" src="/fox.webp" alt="" />
+        <button className="fieldselect" onClick={() => setModal('fields')}>
+          {label(f.lf)} <ChevronDown size={16} strokeWidth={3} />
+        </button>
+        <h2>{f.lf === 2 ? 'Konten & Zahlungsverkehr' : f.title}</h2>
+        <div className="amount">
+          <progress value={count} max={total} />
+          <span>
+            {count} von {total} Lektionen
+          </span>
+        </div>
+      </div>
+      <div className={'path current' + current} style={{ height: total * spaced + 165 }}>
+        <svg
+          className="trail"
+          preserveAspectRatio="none"
+          viewBox={'0 0 100 ' + spaced * total}
+          style={{ height: spaced * total }}
+          aria-hidden="true"
+        >
+          <path
+            d={
+              'M ' +
+              coords[0] +
+              ' 0 ' +
+              f.lessons
+                .map((l, i) => {
+                  const y = i * spaced,
+                    x = coords[i],
+                    x2 = coords[i + 1]
+                  return (
+                    'C ' +
+                    (x + (coords[i + 1] - (coords[i - 1] ?? x)) / 5) +
+                    ' ' +
+                    (y + 48) +
+                    ' ' +
+                    (x2 - ((coords[i + 2] ?? x2) - coords[i]) / 5) +
+                    ' ' +
+                    (y + spaced - 48) +
+                    ' ' +
+                    x2 +
+                    ' ' +
+                    (y + spaced)
+                  )
+                })
+                .join(' ')
+            }
+            fill="none"
+            stroke="#dce4ea"
+            strokeLinecap="round"
+            strokeWidth="7"
+            strokeDasharray="9 16"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <img src="/bank.webp" className="bank" alt="" />
+        {total >= 4 && <Coins />}
+        {f.lessons.map((l, i) => {
+          const done = data.done[l.id],
+            now = i === current
+          return (
+            <button
+              key={l.id}
+              style={{ top: i * spaced + 79, '--pos': coords[i] + '%' }}
+              className={
+                'step ' + (now ? 'now' : done ? 'done' : 'later') + (i >= 3 && i <= 5 ? ' left' : '')
+              }
+              onClick={() => lesson(l)}
+              aria-label={
+                'Lektion ' +
+                (i + 1) +
+                ' ' +
+                l.title +
+                (done ? ', geschafft' : now ? ', starten' : ', Vorschau')
+              }
+            >
+              <span className="disc">
+                {now ? (
+                  <Star size={36} fill="white" strokeWidth={2.6} />
+                ) : done ? (
+                  <Check size={34} strokeWidth={4} />
+                ) : (
+                  <LockKeyhole size={27} strokeWidth={2.8} />
+                )}
+              </span>
+              <span className="caption">
+                <span>
+                  <small>Lektion {i + 1}</small>
+                  <strong>{l.title}</strong>
+                </span>
+                {now && (
+                  <span className="play">
+                    <Play size={16} fill="white" />
+                  </span>
+                )}
+              </span>
+            </button>
+          )
+        })}
+        <button
+          className={'step final ' + (count === total ? 'won' : '')}
+          onClick={() => (count === total ? (next ? show(next) : go(4)) : setModal('trophy'))}
+          style={{ top: total * spaced + 79, '--pos': coords[total] + '%' }}
+          aria-label="Lernfeldziel"
+        >
+          <span className="disc">
+            <Trophy size={30} />
+          </span>
+          <span className="caption">
+            {count === total ? (next ? 'Weiterlernen →' : 'Zur Statistik') : 'Lernfeldziel'}
+          </span>
+        </button>
+      </div>
+      <button className="secondary wide" onClick={() => go(1)}>
+        <List size={20} />
+        Alle Lernfelder
+      </button>
+    </>
+  )
+}
+function App() {
+  const [data, setData] = useState(restore),
+    [page, setPage] = useState(0),
+    [session, start] = useState(null),
+    [menu, setMenu] = useState(false),
+    [modal, setModal] = useState(null),
+    [warning, warn] = useState(false)
+  const [, setDate] = useState(day())
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(data))
+    } catch {
+      warn(true)
+    }
+  }, [data])
+  useEffect(() => {
+    const tick = setInterval(() => setDate(day()), 30000)
+    const close = (e) => {
+      if (e.key === 'Escape') setMenu(false)
+    }
+    window.addEventListener('keydown', close)
+    return () => {
+      clearInterval(tick)
+      window.removeEventListener('keydown', close)
+    }
+  }, [])
+  const update = (values) => setData((d) => ({ ...d, ...values }))
+  const go = (i) => {
+    setPage(i)
+    setMenu(false)
+    setModal(null)
+    start(null)
+    window.scrollTo(0, 0)
+  }
+  const f = findField(data.view[data.gap])
+  const show = (field) => {
+    update({ gap: field.gap, view: { ...data.view, [field.gap]: field.lf } })
+    go(0)
+  }
+  const begin = (cfg) => {
+    setModal(null)
+    start(cfg)
+    window.scrollTo(0, 0)
+  }
+  const lesson = (l) => setModal(l)
+  const quick = () =>
+    begin({
+      title: 'Schnellübung · GAP ' + data.gap,
+      qs: sample(
+        questions.filter((q) => findField(q.lf).gap === data.gap),
+        5,
+      ),
+    })
+  const ctx = { go, data, f, show, lesson, quick, update, begin, modal, setModal }
+  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help][page]
+  if (session) return <Session {...ctx} session={session} exit={() => go(page)} />
+  return (
+    <>
+      <Sidebar {...{ page, go, menu, setMenu }} />
+      <div className="shell">
+        <Top {...{ data, go, setMenu }} />
+        {warning && (
+          <div role="alert">
+            Speichern im Browser nicht möglich. Dein Fortschritt gilt nur für diese Sitzung.
+          </div>
+        )}
+        <div className="layout">
+          <main>
+            <div className="heading between">
+              <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
+              {[0, 2, 3].includes(page) && (
+                <div className="switch">
+                  {[1, 2].map((n) => (
+                    <button key={n} onClick={() => update({ gap: n })} aria-pressed={data.gap === n}>
+                      GAP {n}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <Page key={page + '-' + data.gap} {...ctx} />
+          </main>
+          <Right {...ctx} />
+        </div>
+      </div>
+      {modal && <Modal {...ctx} />}
+    </>
+  )
+}
+createRoot(document.getElementById('root')).render(<App />)
