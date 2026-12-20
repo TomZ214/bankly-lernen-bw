@@ -1,0 +1,387 @@
+.season-banner {
+  display: block;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 82% 32%, var(--season), transparent 65%),
+    linear-gradient(112deg, #101d3c, #273461);
+}
+.season-intro {
+  padding: 24px 26px 20px;
+  position: relative;
+  background: linear-gradient(90deg, #1122448c, transparent 70%);
+}
+.season-intro h2 {
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+  color: white;
+}
+.season-art,
+.season-art > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.season-art .crest {
+  position: absolute;
+  width: 27%;
+  max-width: 145px;
+  right: 6%;
+  top: 32%;
+  transform: translateY(-50%) rotate(5deg);
+  filter: drop-shadow(0 6px 6px #0f173967);
+}
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #ffe69a;
+  color: #482908;
+  font-size: 14px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+.season-score {
+  padding: 14px 26px 16px;
+  position: relative;
+  background: #0b1738b8;
+  border-top: 1px solid #ffffff24;
+}
+.season-score progress {
+  margin: 8px 0 7px;
+  background: #ffffff30;
+  height: 11px;
+}
+.season-score .between {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.season-score .points,
+.season-score span {
+  color: #d5e0fc;
+  font-size: 13px;
+  font-weight: 700;
+}
+.season-choice {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 14px;
+  min-width: 0;
+}
+.season-choice select {
+  font-size: 14px;
+  min-width: 0;
+  padding: 8px 29px 8px 12px;
+  appearance: none;
+  background: var(--card);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  font-weight: 800;
+}
+.season-choice > svg {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+}
+.reward-box h3 + p {
+  margin-top: 5px;
+  font-size: 15px;
+}
+.prizes li {
+  flex-wrap: wrap;
+  row-gap: 7px;
+}
+.try-prize {
+  flex: 1;
+  min-width: 0;
+  gap: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 12px;
+}
+.prize-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.prize-label strong {
+  display: block;
+  margin: 2px 0;
+}
+.prize-label > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--teal);
+  font-size: 13px;
+}
+.try-prize:hover .prize-label > span {
+  text-decoration: underline;
+}
+.prizes .up-next {
+  background: color-mix(in srgb, var(--season) 8%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--season) 34%, var(--line));
+  border-radius: 16px;
+  padding: 12px;
+  margin: 6px -9px;
+}
+.prizes .up-next + li {
+  border-top: 0;
+}
+.mission {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 7px 8px;
+  flex-basis: 100%;
+  font-size: 14px;
+}
+.mission b {
+  color: var(--teal);
+  white-space: nowrap;
+}
+.mission progress {
+  grid-column: span 2;
+  height: 8px;
+  background: var(--line);
+}
+.space-fox,
+.special-prize {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 100%;
+  background: radial-gradient(at 70% 80%, var(--badge), #142046 77%);
+  color: #ffdc76;
+  box-shadow:
+    0 2px 0 #161c49,
+    inset 0 0 0 2px #bce7ff;
+}
+.space-fox {
+  border: 3px solid #7595c3;
+  overflow: hidden;
+}
+.space-fox img {
+  position: absolute;
+  width: 94%;
+  top: 12%;
+  left: 0;
+  transform: rotate(-12deg);
+}
+.space-fox::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fcffff80 16%, transparent 35% 68%, #c2fffb66 80%);
+}
+.space-fox svg {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  top: 9%;
+  right: 5%;
+  fill: #fff6a6;
+  transform: rotate(15deg);
+}
+.special-prize.burst {
+  background: linear-gradient(145deg, #ffe496, #ffa423);
+  box-shadow:
+    inset 0 0 0 2px #ffcb47,
+    0 2px #dc7722;
+  color: #772e58;
+}
+.special-prize svg {
+  width: 55%;
+  height: 55%;
+}
+.unlocked-prize > .space-fox,
+.unlocked-prize > .special-prize {
+  width: 42px;
+  flex-shrink: 0;
+}
+.showcase {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  background: var(--soft);
+  min-height: 180px;
+  margin: 18px 0;
+}
+.showcase .identity {
+  width: 96px;
+  height: 96px;
+}
+.showcase .honor {
+  font-size: 19px;
+}
+.pass dialog .hero {
+  margin: 18px 0;
+}
+.pass dialog .hero h2 {
+  font-size: clamp(18px, 5vw, 24px);
+}
+.star-path .trail path {
+  stroke: var(--track);
+  stroke-dasharray: 3 13;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--track) 35%, transparent));
+}
+.track-stars svg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: var(--track);
+  filter: drop-shadow(0 0 3px #ffd068);
+}
+.star-shower {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.star-shower svg {
+  position: absolute;
+  fill: currentColor;
+  opacity: 0;
+}
+.star-shower.sample-shower {
+  position: absolute;
+}
+.star-shower.sample-shower svg {
+  opacity: 0.78;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-shower svg {
+    animation: star-rise 1.65s both ease-out;
+  }
+  .star-shower.sample-shower svg {
+    animation: sample-stars 2.8s both ease-out;
+  }
+  @keyframes star-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(25vh) rotate(-30deg) scale(0.5);
+    }
+    24% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-14vh) rotate(165deg);
+    }
+  }
+  @keyframes sample-stars {
+    0% {
+      opacity: 0;
+      transform: translateY(100px) rotate(-35deg);
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.8;
+      transform: rotate(100deg);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .season-intro {
+    padding: 19px 18px 16px;
+  }
+  .season-score {
+    padding: 12px 18px;
+  }
+  .season-intro h2 {
+    font-size: clamp(21px, 6.6vw, 29px);
+  }
+  .season-intro small,
+  .level-chip,
+  .season-score .points,
+  .season-score span {
+    font-size: 12px;
+  }
+  .season-score strong {
+    font-size: 14px;
+  }
+  .season-tabs button {
+    font-size: 13px;
+  }
+  .try-prize {
+    gap: 9px;
+  }
+  .mission {
+    font-size: 13px;
+  }
+  .season-art .crest {
+    width: 28%;
+    right: 5%;
+  }
+  .prizes .up-next {
+    padding: 10px 7px;
+    margin: 4px -7px;
+  }
+  .prizes li {
+    gap: 7px;
+  }
+}
+.case-reward {
+  margin: 0 0 3px;
+  padding: 14px 16px;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--violet-wash);
+  color: var(--violet);
+}
+.case-reward:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.case-reward span {
+  flex: 1;
+}
+.case-reward strong,
+.case-reward small {
+  display: block;
+}
+.case-reward strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+.case-record {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 14px;
+  display: grid;
+  gap: 6px;
+  margin: 15px 0;
+}
+.case-record .between {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.case-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--success);
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.case-line svg {
+  flex-shrink: 0;
+}

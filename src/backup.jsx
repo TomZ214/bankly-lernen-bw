@@ -15,9 +15,9 @@ const ids = (list, pool) =>
   new Set(list).size === list.length &&
   list.every((id) => pool.some((item) => item.id === id))
 
-function decode(raw) {
+export function decode(raw) {
   const { version, profile } = JSON.parse(raw)
-  const p = { worn: {}, hints: true, introduced: false, arcade: {}, clips: {}, ...profile }
+  const p = { cases: {}, worn: {}, hints: true, introduced: false, arcade: {}, clips: {}, ...profile }
   if (
     ![1, 2].includes(version) ||
     typeof p.hints !== 'boolean' ||
@@ -25,9 +25,10 @@ function decode(raw) {
     !record(
       p.worn,
       (kind, id) =>
-        ['avatar', 'title', 'scene'].includes(kind) &&
-        (id === null || (typeof id === 'string' && /^\d{4}-(0[1-9]|1[0-2])-[0-5]$/.test(id))),
+        ['avatar', 'title', 'scene', 'trail', 'celebration'].includes(kind) &&
+        (id === null || (typeof id === 'string' && /^\d{4}-(0[1-9]|1[0-2])-[0-8]$/.test(id))),
     ) ||
+    !record(p.cases, (k, v) => /^\d{4}-(0[1-9]|1[0-2])$/.test(k) && v === true) ||
     !record(p.clips, (k, v) => ['zins', 'rate'].includes(k) && v === true) ||
     !record(
       p.arcade,

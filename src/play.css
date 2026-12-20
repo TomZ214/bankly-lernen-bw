@@ -170,18 +170,6 @@
   color: white;
   isolation: isolate;
 }
-.season-banner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-conic-gradient(from 28deg at 84% 42%, #ffffff10 0deg 12deg, transparent 12deg 24deg);
-  mask-image: radial-gradient(ellipse at 82% 39%, black, transparent 68%);
-}
-.season-banner .crest {
-  width: 145px;
-  margin-right: 2%;
-}
 .season-banner small {
   color: #ffdc81;
   font-size: 15px;
@@ -190,16 +178,6 @@
 .season-banner h2 {
   font-size: clamp(28px, 3vw, 39px);
   margin: 7px 0;
-}
-.season-banner progress,
-.points {
-  grid-column: span 2;
-}
-.season-banner progress {
-  margin: 22px 0 10px;
-  width: 100%;
-  height: 13px;
-  background: #ffffff2e;
 }
 .points {
   font-weight: 750;
@@ -217,9 +195,6 @@
   padding: 14px 0;
   border-top: 1px solid var(--line);
   min-height: 86px;
-}
-.prizes li > div:nth-child(2) {
-  flex: 1;
 }
 .prizes small,
 .unlocked-prize small {
@@ -671,14 +646,8 @@
     padding: 20px;
     grid-template-columns: minmax(0, 1fr) 26%;
   }
-  .season-banner .crest {
-    width: 100%;
-  }
   .season-banner h2 {
     font-size: 24px;
-  }
-  .season-banner progress {
-    margin: 15px 0 8px;
   }
   .points {
     font-size: 13px;
@@ -781,19 +750,6 @@
   }
 }
 
-.worn-items {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--copy);
-  padding: 4px 2px;
-}
-.worn-items button {
-  margin-left: auto;
-  color: var(--teal);
-}
 .fresh strong,
 .fresh small {
   display: block;
@@ -813,9 +769,6 @@
   .filters button {
     padding-inline: 10px;
     font-size: 14px;
-  }
-  .worn-items button {
-    margin: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -66,7 +66,7 @@ export function Welcome({ data, update, go, field }) {
           ' Punkte bis „' +
           s.next.title +
           '“.'
-        : 'Alle sechs Extras dieser Saison gehören dir.',
+        : 'Alle sechs Stufen geschafft! Schau dir auch die Missionen an.',
       8,
       'Zum Pass',
     ]

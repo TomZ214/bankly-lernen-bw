@@ -1,0 +1,85 @@
+.account-loading {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 20vh 0;
+}
+.account,
+.cloud-section,
+.account form,
+.account label {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.account label {
+  gap: 4px;
+  font-size: 14px;
+}
+.account input {
+  width: 100%;
+  font-size: 16px;
+  background: var(--canvas);
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.account input:focus {
+  outline: 2px solid var(--teal);
+}
+.account.box p,
+.account.box button.wide {
+  margin: 0;
+}
+.account small {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--copy);
+}
+.account .between {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.account-link {
+  font-size: 14px;
+  color: var(--teal);
+  font-weight: 850;
+  gap: 6px;
+  min-height: 36px;
+}
+.account-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pale);
+  color: var(--ink);
+}
+.cloud-section {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.login-tabs,
+.season-tabs {
+  background: var(--soft);
+  border-radius: 14px;
+  display: flex;
+  padding: 4px;
+  gap: 2px;
+}
+.login-tabs button,
+.season-tabs button {
+  font-size: 14px;
+  font-weight: 850;
+  min-height: 39px;
+  border-radius: 11px;
+  flex: 1;
+  gap: 5px;
+  color: var(--copy);
+}
+.login-tabs button[aria-pressed='true'],
+.season-tabs button[aria-pressed='true'] {
+  color: var(--teal);
+  background: var(--card);
+  box-shadow: 0 2px 6px #0f24451a;
+}

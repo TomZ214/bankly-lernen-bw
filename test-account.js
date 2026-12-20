@@ -1,0 +1,240 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import { handle } from './netlify/lib/backup.mjs'
+import { monthlyCase } from './src/month-case.js'
+import { season, equipment } from './src/season.js'
+
+// The browser uses the real SDK against isolated fixtures. No emails or production accounts.
+const user = {
+  id: 'bankly-fixture',
+  email: 'demo@example.invalid',
+  confirmed_at: '2025-01-05T00:00:00Z',
+  app_metadata: {},
+  user_metadata: {},
+}
+const payload = Buffer.from(
+  JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600 }),
+).toString('base64url')
+const session = {
+  access_token: 'test.' + payload + '.fixture',
+  refresh_token: 'fixture',
+  expires_in: 3600,
+  token_type: 'bearer',
+}
+let file,
+  version = 0
+const store = {
+  async getWithMetadata(id) {
+    assert.equal(id, user.id)
+    return file || null
+  },
+  async setJSON(id, data, options) {
+    assert.equal(id, user.id)
+    if (options.onlyIfNew ? !!file : options.onlyIfMatch !== file?.etag) return { modified: false }
+    file = { data, etag: String(++version) }
+    return { modified: true, etag: file.etag }
+  },
+}
+const url = process.env.LOCAL_APP_URL || 'http://127.0.0.1:3000'
+const origin = new URL(url).origin
+assert(['localhost', '127.0.0.1'].includes(new URL(origin).hostname))
+const endpoint = origin + '/.netlify/functions/lernstand'
+const api = (method, headers, identity = user, body) =>
+  handle(
+    new Request(endpoint, { method, headers, body }),
+    async () => identity,
+    () => store,
+  )
+const headers = { origin, 'X-Bankly-Account': user.id, 'Content-Type': 'application/json' }
+assert.equal((await api('GET', headers, null)).status, 401)
+assert.equal((await api('GET', headers, { id: 'different' })).status, 403)
+assert.equal((await api('PUT', { ...headers, origin: 'https://example.invalid' })).status, 403)
+assert.equal((await api('PUT', headers, user, '{}')).status, 400)
+assert.equal((await api('DELETE', headers)).status, 428)
+assert.equal((await api('GET', headers)).headers.get('Cache-Control'), 'private, no-store')
+const days = { '2024-02-01': 50, '2024-02-03': 30, '2024-02-04': 20, '2024-02-06': 25, '2024-02-29': 20 }
+assert(season(days, '2024-02').missions.every((r) => r.open))
+assert(!season(days, '2024-03').missions.some((r) => r.open))
+assert(!equipment({ days, worn: { avatar: '2024-02-7' } }).avatar)
+// Four case types, 17 input variations per type. Recompute the answers from the visible statement.
+for (let i = 0; i < 204; i++) {
+  const month = new Date(Date.UTC(2025, i, 1)).toISOString().slice(0, 7)
+  const { rows, steps } = monthlyCase(month)
+  const [a, b, c] = rows.map(([, value]) => parseFloat(value.replaceAll('.', '').replace(',', '.')))
+  const interest = (a * 3) / 1000
+  const due = (a * 98) / 100,
+    cost = Math.floor((due + 1) / 2) / 100
+  const free = a - b - c,
+    first = (a * 15) / 1000,
+    second = ((a + first) * 16) / 1000
+  const expected = [
+    [interest, c - interest, a - c + interest],
+    [due, cost, a - due - cost],
+    [free, free / 4, (free * 3) / 4],
+    [first, second, a + first + second],
+  ][i % 4]
+  assert.deepEqual(
+    steps.map((step) => step[1]),
+    expected.map((n) => Number(n.toFixed(2))),
+  )
+}
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+try {
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } })
+  page.setDefaultTimeout(7500)
+  const errors = []
+  page.on('pageerror', (err) => errors.push(err))
+  let enabled = false,
+    changed = false
+  await page.route('**/.netlify/identity/**', async (route) => {
+    const req = route.request()
+    const path = new URL(req.url()).pathname.split('/').at(-1)
+    if (path === 'authorize' && new URL(req.url()).searchParams.get('provider') === 'google')
+      return route.fulfill({
+        status: 302,
+        headers: { location: origin + '/#' + new URLSearchParams(session).toString() },
+      })
+    if (path === 'settings')
+      return route.fulfill(
+        enabled
+          ? { json: { external: { google: true, email: true }, disable_signup: false } }
+          : { status: 503, json: {} },
+      )
+    if (path === 'signup') return route.fulfill({ json: { ...user, confirmed_at: undefined } })
+    if (path === 'user') {
+      if (req.method() === 'PUT') changed = true
+      return route.fulfill({ json: user })
+    }
+    if (path === 'token' || path === 'verify') return route.fulfill({ json: session })
+    if (['recover', 'logout'].includes(path)) return route.fulfill({ json: {} })
+    errors.push('Unexpected route ' + path)
+    return route.abort()
+  })
+  await page.route('**/.netlify/functions/lernstand', async (route) => {
+    const req = route.request()
+    const res = await api(req.method(), req.headers(), user, req.postData() || undefined)
+    await route.fulfill({ status: res.status, json: await res.json() })
+  })
+  const hit = (s) => page.locator(s).first().click()
+  const text = (name) => page.getByText(name, { exact: true }).filter({ visible: true }).first().click()
+  const wait = (s) => page.locator(s).first().waitFor()
+  const open = () => hit('.profile')
+  const fill = () => page.locator('input[name=password]').fill('fixture-only-123')
+  const guestKey = 'bankly.de.v1',
+    accountKey = guestKey + ':account:' + user.id
+  const read = (k) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), k)
+  await page.goto(url)
+  await open()
+  await page.getByText('Erneut versuchen').waitFor()
+  enabled = true
+  await text('Erneut versuchen')
+  await page.getByText('Mit Google fortfahren').waitFor()
+  await text('Registrieren')
+  await page.locator('input[name=email]').fill(user.email)
+  await fill()
+  await hit('.account form .primary')
+  await page.getByText(/Schau in dein Postfach/).waitFor()
+  await text('Passwort vergessen?')
+  await hit('.account form .primary')
+  await page.getByText(/Falls ein Konto/).waitFor()
+  await page.evaluate(
+    ({ days, key }) =>
+      localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)), days })),
+    { days, key: guestKey },
+  )
+  await page.reload()
+  await hit('.metrics')
+  await text('Missionen')
+  await hit('.try-prize')
+  await wait('dialog .showcase')
+  await hit('dialog .secondary')
+  await text('Sammlung')
+  assert.equal(await page.locator('.wear').count(), 6)
+  for (const i of [3, 4, 5]) await page.locator('.wear').nth(i).click()
+  await page.reload()
+  await wait('.profile .space-fox')
+  await wait('.star-path .track-stars svg')
+  await open()
+  await page.locator('input[name=email]').fill(user.email)
+  await fill()
+  await hit('.account form .primary')
+  await wait('.cloud-section .primary')
+  assert.deepEqual((await read(accountKey)).days, {})
+  assert.equal(file, undefined)
+  await hit('.account .secondary')
+  await hit('dialog .primary')
+  assert.deepEqual((await read(accountKey)).days, days)
+  await hit('.cloud-section .primary')
+  await page.getByText(/Im Konto gesichert/).waitFor()
+  assert.deepEqual(file.data.backup.profile.days, days)
+  assert.equal(file.data.backup.profile.worn.celebration, '2024-02-8')
+  assert(!JSON.stringify(file.data).includes(user.email))
+  const revision = file.etag
+  assert.equal((await api('PUT', headers, user, JSON.stringify(file.data.backup))).status, 409)
+  file.etag = String(++version)
+  assert.equal((await api('DELETE', { ...headers, 'X-Bankly-Revision': revision })).status, 409)
+  await hit('.cloud-section .primary')
+  await hit('dialog .primary')
+  await page.getByText(/anderen Gerät wurde/).waitFor()
+  await text('Übersicht neu laden')
+  await wait('.cloud-section .primary')
+  await text('Abmelden')
+  await wait('.login-tabs')
+  assert.deepEqual((await read(guestKey)).days, days)
+  await page.evaluate((k) => localStorage.removeItem(k), accountKey)
+  await page.goto('about:blank')
+  await page.goto(url + '/#confirmation_token=fixture')
+  await wait('.cloud-section .secondary')
+  assert.equal(new URL(page.url()).hash, '')
+  assert.deepEqual((await read(accountKey)).days, {})
+  await hit('.cloud-section .secondary')
+  await hit('dialog .primary')
+  assert.deepEqual((await read(accountKey)).days, days)
+  await text('Online-Sicherung löschen')
+  await hit('dialog .primary')
+  await page.getByText(/Sicherung im Konto gelöscht/).waitFor()
+  assert(!file.data.backup)
+  assert.deepEqual((await read(accountKey)).days, days)
+  await text('Abmelden')
+  await wait('.login-tabs')
+  await page.goto('about:blank')
+  await page.goto(url + '/#recovery_token=fixture')
+  await fill()
+  await hit('.account form .primary')
+  await wait('.cloud-section .primary')
+  assert(changed)
+  await hit('.metrics')
+  await page.locator('.season-choice select').selectOption('2024-02')
+  for (let round = 0; round < 2; round++) {
+    await hit('.case-reward')
+    await page.locator('dialog input').fill('0')
+    await hit('dialog .primary')
+    await wait('dialog .bad')
+    for (const [, value] of monthlyCase('2024-02').steps) {
+      await page.locator('dialog input').fill(String(value).replace('.', ','))
+      await hit('dialog .primary')
+    }
+    await text('Zurück zum Pass')
+  }
+  const result = await read(accountKey)
+  assert.equal(result.cases['2024-02'], true)
+  assert.equal(
+    Object.values(result.days).reduce((a, b) => a + b),
+    160,
+  )
+  await open()
+  await text('Abmelden')
+  await text('Mit Google fortfahren')
+  await wait('.cloud-section .primary')
+  assert.equal(new URL(page.url()).hash, '')
+  assert.deepEqual((await read(accountKey)).days, result.days)
+  assert.deepEqual(errors, [])
+  console.log(
+    'SDK mit Testantworten, Anmeldung, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
+  )
+} finally {
+  await browser.close()
+}

@@ -19,10 +19,12 @@ export function season(days, month) {
   const [year, m] = month.split('-').map(Number)
   const [name, color, shade, fox] = editions[m - 1]
   const label = fmt.format(new Date(year, m - 1, 1))
+  const daily = []
   let xp = 0,
     bonus = 0
   for (const [date, value] of Object.entries(days)) {
     if (!date.startsWith(month + '-')) continue
+    daily.push(value)
     xp += value
     const prev = new Date(date + 'T00:00:00Z')
     prev.setUTCDate(prev.getUTCDate() - 1)
@@ -59,13 +61,70 @@ export function season(days, month) {
     open: points >= targets[i],
   }))
   const level = prizes.filter((r) => r.open).length
-  return { name, color, label, xp, bonus, points, prizes, level, next: prizes[level] }
+  const missions = [
+    [
+      'avatar',
+      'Fino im All',
+      'Profilbild',
+      'space',
+      'Verdiene 50 XP an einem Tag.',
+      Math.max(0, ...daily),
+      50,
+      'XP',
+    ],
+    [
+      'trail',
+      'Sternenspur',
+      'Lernpfad',
+      'trail',
+      'Lerne an drei verschiedenen Tagen.',
+      daily.length,
+      3,
+      'Tage',
+    ],
+    [
+      'celebration',
+      'Sternenregen',
+      'Erfolgseffekt',
+      'burst',
+      'Erreiche an fünf Tagen jeweils 20 XP.',
+      daily.filter((v) => v >= 20).length,
+      5,
+      'Tage',
+    ],
+  ].map(([kind, title, type, style, task, amount, goal, unit], i) => ({
+    id: month + '-' + (6 + i),
+    kind,
+    title,
+    type,
+    style,
+    color,
+    month,
+    task,
+    amount: Math.min(goal, amount),
+    goal,
+    unit,
+    open: amount >= goal,
+  }))
+  return {
+    name,
+    color,
+    label,
+    xp,
+    bonus,
+    points,
+    prizes,
+    missions,
+    rewards: [...prizes, ...missions],
+    level,
+    next: prizes[level],
+  }
 }
 export function equipment(data) {
   const worn = {}
   for (const [kind, id] of Object.entries(data.worn)) {
-    if (typeof id !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])-[0-5]$/.test(id)) continue
-    const reward = season(data.days, id.slice(0, 7)).prizes[Number(id.at(-1))]
+    if (typeof id !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])-[0-8]$/.test(id)) continue
+    const reward = season(data.days, id.slice(0, 7)).rewards[Number(id.at(-1))]
     if (reward.open && reward.kind === kind) worn[kind] = reward
   }
   return worn

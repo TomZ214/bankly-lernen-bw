@@ -41,6 +41,7 @@ export const defaults = {
   theme: 'system',
   vault: {},
   worn: {},
+  cases: {},
   hints: true,
   introduced: false,
   arcade: {},
@@ -59,9 +60,9 @@ export const defaults = {
   total: 0,
 }
 export const key = 'bankly.de.v1'
-export function restore() {
+export function restore(storageKey = key) {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(key)) }
+    return { ...defaults, ...JSON.parse(localStorage.getItem(storageKey)) }
   } catch {
     return defaults
   }

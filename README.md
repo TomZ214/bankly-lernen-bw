@@ -1,6 +1,6 @@
 # Bankly
 
-Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüfung der Bankkaufleute in Baden-Württemberg. Die Anwendung läuft ohne Konto und speichert den Lernstand ausschließlich im lokalen Browser-Speicher der jeweiligen Webadresse.
+Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüfung der Bankkaufleute in Baden-Württemberg. Die Anwendung funktioniert als Gast. Ein optionales Konto ermöglicht die Übertragung des Lernstands auf andere Geräte.
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Zwei animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe
 - Fino mit optionaler Einführung und abschaltbaren Lerntipps
-- Kostenloser monatlicher Saisonpass mit sechs dauerhaften Extras pro Saison
+- Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
 - 62 durchsuchbare Karteikarten mit Wiederholung unsicherer Begriffe
 - Kurztests, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
@@ -22,6 +22,14 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 Unter „Lernfelder“ zeigt „Neu“ die 20 zusätzlichen Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 
 Die XP oben öffnen den Saisonpass. Die Saisonpunkte ergeben sich aus den im jeweiligen Kalendermonat verdienten XP und fünf Bonuspunkten für jeden Lerntag, auf den am Vortag ebenfalls eine Lernaktivität entfiel. Die erste Stufe ist mit 20 Punkten erreicht. Weitere Stufen folgen bei 60, 120, 200, 300 und 450 Punkten. Ein Monatswechsel oder eine Pause löscht keine verdienten Extras. Frühere Monate lassen sich auf der Passseite auswählen. Die lokale Sicherung enthält den XP-Verlauf und die angelegten Extras. Auch Sicherungen aus Version 1 können geladen werden.
+
+Die Missionen belohnen 50 XP an einem Tag, drei Lerntage und fünf Tage mit je mindestens 20 XP. Die Vorschau zeigt gesperrte und verdiente Extras. Für die Sternenspur und den Sternenregen gibt es eigene Plätze, die sich mit Profilbild, Titel und Lernpfadmotiv kombinieren lassen. Ab der zweiten Stufe öffnet sich Finos Monatsfall. Vier Falltypen wechseln sich mit unterschiedlichen Beträgen ab. Jede Monatsakte bringt einmalig 15 XP. Abgeschlossene Fälle sind in der Sicherung enthalten.
+
+## Konto und Lernstand
+
+Unter „Einstellungen“ stehen nach Aktivierung von Netlify Identity E-Mail und die freigeschalteten Anbieter zur Verfügung. Beim ersten Anmelden startet ein separates lokales Kontoprofil. Mit „Gastfortschritt übernehmen“ lässt sich der bisherige Stand in dieses Profil kopieren. Der Gaststand bleibt erhalten. Das lokale Kontoprofil bleibt auch nach dem Abmelden im Browser gespeichert. Für gemeinsam genutzte Geräte ist vor dem Abmelden ein lokaler Reset des Kontoprofils sinnvoll.
+
+„Im Konto sichern“ überträgt auf Wunsch die gleiche Lernstandsdatei wie der lokale Export an eine Netlify Function. Enthalten sind Ergebnisse, bearbeitete Themen, XP-Verlauf, Einstellungen und gegebenenfalls das Prüfungsdatum. Auf einem anderen Gerät nach dem Anmelden „Vom Konto laden“ wählen. Es erfolgt kein automatischer Abgleich. Bei abweichenden Versionen schützt eine Schreibbedingung vor dem Überschreiben des neueren Stands. „Online-Sicherung löschen“ ersetzt den Inhalt durch einen leeren Versionsmarker. Lokale Daten, Dateien und Konto bleiben davon unberührt.
 
 ## Auf dem Handy
 
@@ -49,7 +57,13 @@ In einem zweiten Terminal im Projektordner `npm test` ausführen. Die Tests verw
 
 ## Bereitstellung
 
-Die Netlify-Konfiguration steht in `netlify.toml`. Der Build erzeugt statische Dateien in `dist`. Bei einem manuellen Upload nur diesen Ordner veröffentlichen. Die lokale Netlify-Projektverknüpfung bleibt aus Git ausgeschlossen. Für die App sind keine API-Schlüssel erforderlich.
+Die Netlify-Konfiguration steht in `netlify.toml`. Der Build erzeugt statische Dateien in `dist`. Die geschützte Sicherung benötigt zusätzlich die moderne Function in `netlify/functions` und Netlify Blobs. Bei einem manuellen Deploy nach dem Build `netlify deploy --prod --dir dist --functions netlify/functions --no-build` verwenden. Die Projektverknüpfung bleibt aus Git ausgeschlossen. Es werden keine Schlüssel im Frontend benötigt.
+
+Im Identity-Dashboard die Registrierung öffnen, E-Mail-Bestätigung aktiv lassen und Google bei den externen Anbietern einschalten. Das SDK liest die aktivierten Optionen. Bei rein statischem Hosting bleibt der Gastmodus verfügbar. Die Kontotests verwenden lokal simulierte Antworten und erstellen keine echten Konten. `LOCAL_APP_URL` kann für diese Tests auf einen anderen lokalen Port zeigen.
+
+## Ausblick
+
+Apple-Anmeldung und die Löschung des gesamten Kontos in der App sind vor einer iOS-Freigabe zu prüfen. Aktuell gibt es weder Werbung noch Bezahlfunktionen. Bei einer späteren Aufteilung in eine kostenlose und eine werbefreie kostenpflichtige Version müssen Berechtigungen serverseitig geprüft werden. Der lokal änderbare Lernstand eignet sich dafür nicht. Jugendschutz, Einwilligungen und Store-Vorgaben vor der Einführung prüfen.
 
 ## Inhalte pflegen
 

@@ -31,6 +31,7 @@ import {
   score,
   pct,
 } from './model'
+import { Account } from './account'
 import { Games } from './games.jsx'
 import { FilmList } from './films'
 import { PassLink, Profile } from './pass'
@@ -407,9 +408,10 @@ export function Stats({ data, show, go }) {
     </div>
   )
 }
-export function SettingsPage({ data, update, setModal, go }) {
+export function SettingsPage({ account, data, update, setModal, go }) {
   return (
     <div className="stack">
+      <Account {...{ account, data, update }} />
       <article className="box">
         <h3>Darstellung</h3>
         <div className="goals themes" role="group" aria-label="Farbschema">
@@ -529,10 +531,11 @@ export function Help() {
       <article className="box">
         <h3>Fino und dein Saisonpass</h3>
         <p>
-          Tippe oben auf die XP, um deine Sammlung zu öffnen. Jeder Monat bringt sechs Extras. Deine XP zählen
-          als Saisonpunkte, und jeder weitere Lerntag in Folge bringt fünf Zusatzpunkte. Der Bonus erhöht nur
-          deinen Saisonstand. In den Einstellungen kannst du Finos Tipps ausblenden oder die Einführung
-          wiederholen.
+          Tippe oben auf die XP, um deine Sammlung zu öffnen. Jeder Monat bringt sechs Stufen und drei
+          Missionen. Deine XP zählen als Saisonpunkte, und jeder weitere Lerntag in Folge bringt fünf
+          Zusatzpunkte. Der Bonus erhöht nur deinen Saisonstand. Ab Stufe 2 öffnet sich Finos Monatsfall. Für
+          die erste vollständige Lösung pro Fall bekommst du 15 XP. In den Einstellungen kannst du Finos Tipps
+          ausblenden oder die Einführung wiederholen.
         </p>
       </article>
       <article className="box">
@@ -729,8 +732,9 @@ export function Modal(ctx) {
       <>
         <h2 id="dialogtitle">Lernstand löschen?</h2>
         <p>
-          Alle Lektionsergebnisse, XP, deine Serie und Einstellungen werden auf diesem Gerät gelöscht. Das
-          lässt sich nicht rückgängig machen.
+          Du löschst die Ergebnisse, XP, Serie und Einstellungen des aktuellen Profils in diesem Browser.
+          Andere Profile und eine vorhandene Online-Sicherung bleiben erhalten. Das Löschen lässt sich nicht
+          rückgängig machen.
         </p>
         <button className="secondary wide" onClick={close}>
           Abbrechen

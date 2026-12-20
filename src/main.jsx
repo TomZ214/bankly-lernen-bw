@@ -31,13 +31,17 @@ import { School } from './school'
 import './style.css'
 import './theme.css'
 import './extras.css'
-import { Profile, PassLink, Pass } from './pass'
+import { Profile, PassLink, Pass, PriorDays } from './pass'
 import { equipment } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
 import { Welcome } from './fino'
 import './play.css'
 import { Vault, VaultTeaser } from './vault'
+
+import { useAccount } from './account'
+import './account.css'
+import './season.css'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -182,7 +186,7 @@ function Right({ data, setModal, quick, go, begin, page }) {
   )
 }
 function MapPath({ f, data, go, show, lesson, setModal, update }) {
-  const { scene } = equipment(data)
+  const { scene, trail } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
   const next = paths[data.gap]
@@ -219,7 +223,10 @@ function MapPath({ f, data, go, show, lesson, setModal, update }) {
         </div>
       </div>
       <Welcome {...{ data, update, go, field: f }} key={f.lf} />
-      <div className={'path current' + current} style={{ height: total * spaced + 165 }}>
+      <div
+        className={'path current' + current + (trail ? ' star-path' : '')}
+        style={{ height: total * spaced + 165, '--track': trail?.color }}
+      >
         <svg
           className="trail"
           preserveAspectRatio="none"
@@ -262,6 +269,18 @@ function MapPath({ f, data, go, show, lesson, setModal, update }) {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
+        {trail && (
+          <div className="trail track-stars" aria-hidden="true">
+            {f.lessons.map((l, i) => (
+              <Star
+                fill="#ffda54"
+                key={l.id}
+                size={21}
+                style={{ top: i * spaced + spaced / 2, left: (coords[i] + coords[i + 1]) / 2 + '%' }}
+              />
+            ))}
+          </div>
+        )}
         <img src="/bank.webp" className="bank" alt="" />
         {total >= 4 && <Coins />}
         {f.lessons.map((l, i) => {
@@ -325,10 +344,12 @@ function MapPath({ f, data, go, show, lesson, setModal, update }) {
     </>
   )
 }
-function App() {
-  const [data, setData] = useState(restore),
-    [page, setPage] = useState(0),
+function App({ account }) {
+  const storageKey = account.user ? key + ':account:' + account.user.id : key
+  const [{ data, prior }, setProfile] = useState(() => ({ data: restore(storageKey), prior: {} })),
+    [page, setPage] = useState(account.open ? 5 : 0),
     [session, start] = useState(null),
+    [passPanel, setPanel] = useState(0),
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
@@ -346,11 +367,11 @@ function App() {
   }, [data.theme])
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(data))
+      localStorage.setItem(storageKey, JSON.stringify(data))
     } catch {
       warn(true)
     }
-  }, [data])
+  }, [data, storageKey])
   useEffect(() => {
     const tick = setInterval(() => setDate(day()), 30000)
     const close = (e) => {
@@ -362,8 +383,10 @@ function App() {
       window.removeEventListener('keydown', close)
     }
   }, [])
-  const update = (values) => setData((d) => ({ ...d, ...values }))
-  const go = (i) => {
+  const update = (values) =>
+    setProfile((p) => ({ data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
+  const go = (i, panel = 0) => {
+    if (i === 8) setPanel(panel)
     setPage(i)
     setMenu(false)
     setModal(null)
@@ -378,7 +401,7 @@ function App() {
   const begin = (cfg) => {
     if (!data.introduced) update({ introduced: true })
     setModal(null)
-    start(cfg)
+    start((prev) => ({ ...cfg, seq: (prev?.seq || 0) + 1 }))
     window.scrollTo(0, 0)
   }
   const lesson = (l) => setModal(l)
@@ -390,12 +413,16 @@ function App() {
         5,
       ),
     })
-  const ctx = { go, data, f, show, lesson, quick, update, begin, modal, setModal }
+  const ctx = { account, passPanel, go, data, f, show, lesson, quick, update, begin, modal, setModal }
   const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School, Pass][page]
-  if (session?.game) return <Game {...ctx} session={session} exit={() => go(page)} />
-  if (session?.film) return <Film {...ctx} session={session} exit={() => go(page)} />
-  if (session?.vault) return <Vault {...ctx} exit={() => go(page)} />
-  if (session) return <Session {...ctx} session={session} exit={() => go(page)} />
+  if (session) {
+    const Activity = session.game ? Game : session.film ? Film : session.vault ? Vault : Session
+    return (
+      <PriorDays.Provider value={prior}>
+        <Activity key={session.seq} {...ctx} session={session} exit={() => go(page)} />
+      </PriorDays.Provider>
+    )
+  }
   return (
     <>
       <Sidebar {...{ page, go, menu, setMenu }} />
@@ -420,13 +447,33 @@ function App() {
                 </div>
               )}
             </div>
-            <Page key={Page === SettingsPage ? 'settings' : data.gap} {...ctx} />
+            <PriorDays.Provider value={prior}>
+              <Page
+                key={Page === Pass ? 'pass-' + passPanel : Page === SettingsPage ? 'settings' : data.gap}
+                {...ctx}
+              />
+            </PriorDays.Provider>
           </main>
           <Right {...ctx} page={page} />
         </div>
       </div>
-      {modal && <Modal {...ctx} />}
+      {modal && (
+        <PriorDays.Provider value={prior}>
+          <Modal {...ctx} />
+        </PriorDays.Provider>
+      )}
     </>
   )
 }
-createRoot(document.getElementById('root')).render(<App />)
+function Bankly() {
+  const account = useAccount()
+  if (!account.ready)
+    return (
+      <div className="account-loading" role="status">
+        <img src="/mark.svg" width="48" alt="" />
+        Bankly lädt …
+      </div>
+    )
+  return <App key={account.user?.id || 'guest'} account={account} />
+}
+createRoot(document.getElementById('root')).render(<Bankly />)

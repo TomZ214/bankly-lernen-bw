@@ -47,7 +47,7 @@ function Review({ qs, answers }) {
   )
 }
 export const clock = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
-export function Session({ data, update, session, exit, go, show }) {
+export function Session({ data, update, session, exit, go, show, begin }) {
   const { title, qs, lesson, minutes } = session
   const [shuffled] = useState(() => qs.map((q) => sample(q.options)))
   const [idx, at] = useState(0),
@@ -102,6 +102,7 @@ export function Session({ data, update, session, exit, go, show }) {
     if (minutes && time === 0 && !result) finish()
   }, [time])
   function advance() {
+    if (minutes && Date.now() >= end) return tick(0)
     if (!answer || result) return
     if (!minutes && !checked) {
       check(true)
@@ -113,6 +114,7 @@ export function Session({ data, update, session, exit, go, show }) {
     window.scrollTo(0, 0)
   }
   const select = (opt) => {
+    if (minutes && Date.now() >= end) return tick(0)
     if (!checked) save([...answers.slice(0, idx), opt])
   }
   useEffect(() => {
@@ -183,7 +185,15 @@ export function Session({ data, update, session, exit, go, show }) {
               <ArrowRight size={19} />
             </button>
             {!session.school && correct < qs.length && (
-              <button className="secondary" onClick={() => go(2)}>
+              <button
+                className="secondary"
+                onClick={() =>
+                  begin({
+                    title: 'Fehler wiederholen',
+                    qs: sample(qs.filter((item, i) => answers[i] !== item.answer)),
+                  })
+                }
+              >
                 <RotateCcw size={18} />
                 Fehler üben
               </button>
