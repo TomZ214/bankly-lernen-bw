@@ -16,3 +16,7 @@ Technische Checkliste für das Entwicklungsteam. Die Prüfung umfasst die Projek
 - [ ] **Release prüfen.** Lizenztexte nach Paketänderungen aktualisieren und auch im iOS-Paket zugänglich machen. Das öffentliche Repository enthält derzeit keine eigene Open-Source-Lizenz für Projektcode, Aufgaben und Illustrationen.
 - [ ] **Datenschutz und Nutzung klären.** Der Lernstand liegt im Browser. Hosting, externe Links und spätere SDKs bei den Datenschutzangaben berücksichtigen. Datenschutzerklärung, Supportkontakt und gegebenenfalls Anbieterangaben ergänzen.
 - [ ] **iOS-Version testen.** In den [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) insbesondere 4.1, 4.2, 5.1 und 5.2 prüfen. Eine reine Webansicht kann für die Zulassung zu wenig bieten. Den konkreten Mehrwert und die Bedienung auf echten Geräten testen.
+
+## Lernvideos und Saisonpass
+
+Die Clip-Skripte, animierten Rechenbeispiele, Spielgrafiken und saisonalen Wappen wurden für Bankly erstellt. Die [Produktionshinweise](media/README.md) nennen die verwendete Sprachsynthese mit Modellkarte. Vor einer Store-Veröffentlichung auch den Namen „Fino“ im Kontext der App und die Nutzungsbedingungen der verwendeten Werkzeuge prüfen.

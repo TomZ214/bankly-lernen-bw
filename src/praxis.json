@@ -1,0 +1,887 @@
+[
+  {
+    "lf": 1,
+    "lessons": [
+      {
+        "title": "Datenschutz am Bankschalter",
+        "note": "Für jeden Verarbeitungszweck braucht die Bank eine Rechtsgrundlage. Prüfe, welche Daten sie dafür wirklich benötigt. Einwilligung, Vertragserfüllung und gesetzliche Pflichten können unterschiedliche Verarbeitungen derselben Daten rechtfertigen.",
+        "q": [
+          [
+            "Bei einer Kontoeröffnung erhebt die Bank eine Angabe, die sie nach dem Geldwäschegesetz zwingend erfassen muss. Worauf kann sie diese Verarbeitung nach Art. 6 DSGVO stützen?",
+            "Erfüllung einer rechtlichen Verpflichtung",
+            "Freiwillige Zustimmung zum Erhalt von Werbeangeboten",
+            "Ein berechtigtes Interesse, das sie erst gegen das Kundeninteresse abwägen muss",
+            "Art. 6 Abs. 1 Buchst. c DSGVO erfasst die Erfüllung gesetzlicher Pflichten. Die Bank dokumentiert, welche Vorschrift die Datenerhebung verlangt."
+          ],
+          [
+            "Für eine Terminbestätigung braucht die Filiale nur den Namen und einen Kontaktweg. Das Formular verlangt zusätzlich Arbeitgeber und Gehalt, obwohl beides dafür entbehrlich ist. Welcher Grundsatz ist direkt betroffen?",
+            "Datenminimierung",
+            "Speicherbegrenzung",
+            "Richtigkeit",
+            "Nach Art. 5 Abs. 1 Buchst. c DSGVO ist der Umfang auf das Erforderliche zu beschränken. Die Speicherbegrenzung betrifft die Dauer, die Richtigkeit die Datenqualität."
+          ],
+          [
+            "Eine Kundin widerruft ihre Einwilligung in einen Werbeversand. Nur diese Einwilligung trug den Versand. Welche Folge hat der Widerruf?",
+            "Weitere Werbung auf dieser Grundlage endet. Die zuvor rechtmäßige Verarbeitung bleibt rechtmäßig.",
+            "Alle früher versandten Werbemails werden durch den Widerruf rückwirkend unzulässig.",
+            "Die Bank darf bis zum Ende der laufenden Kampagne weiterwerben.",
+            "Nach Art. 7 Abs. 3 DSGVO wirkt der Widerruf für die Zukunft. Die Bank muss ihre Verteiler entsprechend aktualisieren."
+          ],
+          [
+            "Ein ehemaliger Kunde fordert die Löschung aller Unterlagen. Für einzelne Buchungsbelege läuft noch eine gesetzliche Aufbewahrungsfrist. Wie behandelt die Bank diese Belege?",
+            "Sie bewahrt die erforderlichen Belege für die verbleibende Frist auf und prüft dann erneut die Löschung.",
+            "Sie löscht die Belege sofort, sobald das letzte Konto geschlossen ist.",
+            "Sie darf während der Frist sämtliche früheren Kundendaten beliebig für neue Zwecke nutzen.",
+            "Art. 17 Abs. 3 Buchst. b DSGVO erlaubt die erforderliche Aufbewahrung zur Erfüllung einer Rechtspflicht. Eine anderweitige Nutzung braucht eine eigene Grundlage."
+          ],
+          [
+            "Eine Bank erhält einen Auskunftsantrag nach Art. 15 DSGVO. Weder Identität noch Umfang sind unklar. Welche zeitliche Vorgabe gilt ohne zulässige Verlängerung?",
+            "Unverzüglich, spätestens innerhalb eines Monats ab Eingang",
+            "Innerhalb von 30 Bankarbeitstagen ab Prüfung durch die Fachabteilung",
+            "Erst nach drei Monaten, auch bei einfachen Anträgen",
+            "Art. 12 Abs. 3 DSGVO setzt grundsätzlich eine Monatsfrist ab Antragseingang. Bei zulässiger Verlängerung muss die Bank schon innerhalb des ersten Monats über die Gründe informieren."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 2,
+    "lessons": [
+      {
+        "title": "Kassensturz in der Filiale",
+        "note": "Der Sollbestand ergibt sich aus dem Anfangsbestand und den gebuchten Bargeldbewegungen. Zähle für den Istbestand jede Stückelung gesondert. Eine positive Differenz aus Ist minus Soll ist ein Überschuss. Prüfe bei Abweichungen auch interne Geldtransporte.",
+        "q": [
+          [
+            "Eine Schalterkasse startet mit 8.650 €. Kunden zahlen 3.875 € ein und heben 6.240 € ab. Aus dem Tresor erhält die Kasse 1.500 €. Welchen Sollbestand weist allein die Schalterkasse aus?",
+            "7.785 €",
+            "6.285 €",
+            "4.785 €",
+            "8.650 + 3.875 − 6.240 + 1.500 = 7.785 €. Die interne Zuführung erhöht den Bestand am Schalter und senkt den Tresorbestand im selben Umfang."
+          ],
+          [
+            "Die Kasse enthält 48 Scheine zu 100 €, 37 zu 50 €, 43 zu 20 €, 19 zu 10 €, neun zu 5 € und Münzen für 28,60 €. Das Kassenbuch weist 7.785 € aus. Welche Abweichung ergibt sich?",
+            "11,40 € Fehlbetrag",
+            "11,40 € Überschuss",
+            "39,00 € Fehlbetrag",
+            "Die Scheine ergeben 4.800 + 1.850 + 860 + 190 + 45 = 7.745 €. Mit den Münzen sind es 7.773,60 €. Ist minus Soll ergibt −11,40 €."
+          ],
+          [
+            "Eine Kundin erhält tatsächlich 650 € bar. Im Kassenbuch werden irrtümlich nur 560 € Auszahlung erfasst. Welche Differenz ergibt sich vor der Korrektur bei ansonsten fehlerfreier Kasse?",
+            "Der Istbestand liegt 90 € unter dem Sollbestand.",
+            "Der Istbestand liegt 90 € über dem Sollbestand.",
+            "Die Differenz beträgt 180 €, weil zwei Ziffern vertauscht wurden.",
+            "Die tatsächlich ausgezahlten 650 € mindern den Istbestand. Die Buchung mindert den Sollbestand nur um 560 €. Es fehlen rechnerisch 90 €."
+          ],
+          [
+            "Für eine Auszahlung von 1.850 € stehen höchstens zwölf 100-€-Scheine und acht 50-€-Scheine bereit. 20-€- und 10-€-Scheine sind ausreichend vorhanden. Wie viele Scheine braucht die Kasse mindestens?",
+            "33 Scheine",
+            "32 Scheine",
+            "34 Scheine",
+            "Zwölf Hunderter und acht Fünfziger decken 1.600 €. Für 250 € braucht man zwölf Zwanziger und einen Zehner. Mit nur 32 Scheinen wären höchstens 1.840 € erreichbar."
+          ],
+          [
+            "Vor Kassenschluss liegen 12.480 € am Schalter. Für den nächsten Morgen sind 3.200 € Wechselgeld und eine vorbestellte Auszahlung von 4.500 € vorgesehen. Das interne Übernachtungslimit beträgt 8.000 €. Wie viel kann höchstens in den Tresor, wenn morgens keine Zuführung möglich ist?",
+            "4.780 €",
+            "4.480 €",
+            "9.280 €",
+            "Am Schalter müssen 3.200 + 4.500 = 7.700 € bleiben. Dieser Betrag liegt unter dem Limit. Höchstens 12.480 − 7.700 = 4.780 € können abgegeben werden."
+          ]
+        ]
+      },
+      {
+        "title": "Karteneinsatz im Ausland",
+        "note": "Bei der dynamischen Währungsumrechnung bietet der Händler oder Automatenbetreiber einen Eurobetrag an. Vergleiche ihn mit der Abrechnung in Landeswährung zum angegebenen Kartenkurs. Berücksichtige die jeweils geltenden Entgelte und achte darauf, wer sie erhebt.",
+        "q": [
+          [
+            "Eine Kundin bezahlt in Zürich 405 CHF in Landeswährung. Für die Abrechnung gilt 1 € = 0,90 CHF. Die Bank erhebt 1,5 % auf den umgerechneten Eurobetrag. Wie hoch ist die Belastung?",
+            "456,75 €",
+            "450,00 €",
+            "369,97 €",
+            "405 CHF / 0,90 = 450 €. Das Entgelt beträgt 450 × 0,015 = 6,75 €. Die Belastung liegt bei 456,75 €."
+          ],
+          [
+            "Ein Terminal bietet für 240 GBP alternativ eine sofortige Umrechnung auf 292 € an. Bei Zahlung in GBP gilt 1 € = 0,84 GBP zuzüglich 1,75 % Auslandseinsatzentgelt. Für die Eurozahlung fallen keine weiteren Kosten an. Wie groß ist der Vorteil der günstigeren Variante? Erst am Ende runden.",
+            "Die GBP-Zahlung spart 1,29 €.",
+            "Die Eurozahlung spart 1,29 €.",
+            "Die GBP-Zahlung spart 6,29 €.",
+            "240 / 0,84 × 1,0175 = 290,71 € gerundet. Der angebotene Eurobetrag liegt 1,29 € darüber."
+          ],
+          [
+            "Ein Automat zahlt 300 USD aus und berechnet 6 USD Betreiberentgelt. Für die zusammen abgerechneten 306 USD gilt 1 € = 1,20 USD. Die Bank verlangt 2 % des umgerechneten Gesamtbetrags, mindestens 6 €. Wie viel wird belastet?",
+            "261,00 €",
+            "260,10 €",
+            "256,00 €",
+            "306 / 1,20 = 255 €. Die rechnerischen 5,10 € liegen unter dem Mindestentgelt. Daher kommen 6 € hinzu."
+          ],
+          [
+            "Eine Kartenreservierung für ein Hotel beträgt 500 €. Vor der Reservierung waren noch 1.250 € verfügbar. Die Schlussbelastung über 420 € ersetzt die Reservierung vollständig. Wie hoch ist der verfügbare Rahmen danach, wenn es keine anderen Umsätze gibt?",
+            "830 €",
+            "330 €",
+            "750 €",
+            "Die Reservierung wird aufgehoben. Vom ursprünglichen Verfügungsrahmen gehen nur die endgültig abgerechneten 420 € ab."
+          ],
+          [
+            "Ein Händler erstattet 600 USD vollständig. Beim Kauf galt 1 € = 1,20 USD, bei der Erstattung 1 € = 1,25 USD. Die Bank verwendet jeweils den Tageskurs, Gebühren entfallen. Welche Abweichung bleibt auf dem Eurokonto?",
+            "20 € geringere Gutschrift als ursprüngliche Belastung",
+            "20 € höhere Gutschrift als ursprüngliche Belastung",
+            "Gutschrift und Belastung sind identisch.",
+            "Der Kauf belastete das Konto mit 600 / 1,20 = 500 €. Die Erstattung bringt 600 / 1,25 = 480 €. Die Währungsumrechnung verursacht 20 € Differenz."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 3,
+    "lessons": [
+      {
+        "title": "Liquiditätsplan einer GmbH",
+        "note": "Stelle die verfügbaren Zahlungsmittel für jeden Stichtag auf. Ein Auftrag, eine Rechnung und ein Geldeingang können in unterschiedlichen Perioden liegen. Prüfe bei einer Kreditlinie den höchsten Zwischenbedarf und die gewünschte freie Reserve.",
+        "q": [
+          [
+            "Ein Betrieb startet den Montag mit 9.000 € Guthaben. Am Montag werden 13.500 € Löhne fällig, am Dienstag 4.800 € Miete. Am Mittwoch gehen 15.000 € von einem Kunden ein. Welche Mindestkreditlinie deckt alle Zahlungen taggenau ohne Reserve?",
+            "9.300 €",
+            "4.500 €",
+            "5.700 €",
+            "Montag endet bei −4.500 €, Dienstag bei −9.300 € und Mittwoch bei +5.700 €. Entscheidend ist der tiefste Zwischenstand."
+          ],
+          [
+            "Eine GmbH stellt im April Rechnungen über 80.000 € aus. 30 % gehen im April ein, der Rest im Mai. Im April werden zudem 19.000 € aus März bezahlt. Welchen Einzahlungsbetrag aus diesen Forderungen enthält der Aprilplan?",
+            "43.000 €",
+            "80.000 €",
+            "99.000 €",
+            "Aus Aprilrechnungen fließen 80.000 × 0,30 = 24.000 € zu. Zusammen mit 19.000 € aus März sind es 43.000 €."
+          ],
+          [
+            "Im Juni stehen 45.000 € Einzahlungen, 32.000 € zahlungswirksame Betriebsausgaben, 4.000 € Abschreibungen, 3.000 € Darlehenstilgung und 800 € separat zu zahlende Zinsen im Plan. Um wie viel steigen die liquiden Mittel?",
+            "9.200 €",
+            "5.200 €",
+            "12.200 €",
+            "45.000 − 32.000 − 3.000 − 800 = 9.200 €. Abschreibungen mindern den Erfolg, lösen im Juni aber keine eigene Auszahlung aus. Die Tilgung bindet Geld."
+          ],
+          [
+            "Ein Unternehmen rechnet mit einem maximalen Sollsaldo von 51.000 €. Mindestens 15 % der gesamten Linie sollen dann noch ungenutzt sein. Welche Kreditlinie braucht es mindestens?",
+            "60.000 €",
+            "58.650 €",
+            "66.000 €",
+            "51.000 € entsprechen höchstens 85 % der Linie. 51.000 / 0,85 = 60.000 €. Ein Aufschlag von 15 % auf den Sollsaldo hätte eine andere Bezugsgröße."
+          ],
+          [
+            "Vor dem erwarteten Geldeingang am Freitag steht das Geschäftskonto bei −26.000 €. Die Linie beträgt 40.000 €. Ein Zahlungseingang von 18.000 € verschiebt sich auf Montag. Am Freitag sind 17.500 € fällig. Welche Lücke muss die Firma für Freitag schließen?",
+            "3.500 €",
+            "18.000 €",
+            "14.000 €",
+            "Von der Linie sind 40.000 − 26.000 = 14.000 € frei. Die fälligen 17.500 € übersteigen diesen Betrag um 3.500 €."
+          ]
+        ]
+      },
+      {
+        "title": "Auslandsüberweisung mit Entgelten",
+        "note": "Bei internationalen Zahlungen bestimmen Währung, Kurs, Entgeltmodell und beteiligte Banken den Endbetrag. In diesen Drittstaatenfällen sind die genannten Modelle zugelassen. Bei SHA trägt der Auftraggeber die Entgelte seiner Bank, bei OUR übernimmt er vereinbarungsgemäß auch die übrigen Kosten. Bei BEN gehen alle Entgelte zulasten des Empfängers.",
+        "q": [
+          [
+            "Bei einem Transfer über 8.000 € in einen Drittstaat behält die Empfängerbank 12 € ein. Die auftraggebende GmbH zahlt ihrer eigenen Bank 18 € zusätzlich. Weitere Entgelte gibt es nicht. Welche Entgeltweisung entspricht dieser Aufteilung?",
+            "SHA",
+            "OUR",
+            "BEN",
+            "Jede Seite trägt die Entgelte ihrer Bank. Das Konto der GmbH wird mit 8.018 € belastet, der Empfänger bekommt 7.988 €."
+          ],
+          [
+            "Ein Importeur beauftragt 12.000 USD mit OUR. Die Hausbank berechnet 0,15 % des Eurogegenwerts, mindestens 20 €. Alle Fremdspesen sind mit 35 € abgegolten. Wie hoch ist die Gesamtbelastung bei 1 € = 1,20 USD?",
+            "10.055 €",
+            "10.050 €",
+            "10.020 €",
+            "12.000 / 1,20 = 10.000 €. Die rechnerischen 15 € liegen unter dem Mindestbetrag von 20 €. Dazu kommen 35 € Fremdspesen."
+          ],
+          [
+            "Ein Exporteur erwartet bei BEN eine Zahlung über 15.000 USD. Vom Auftrag werden nacheinander 18 USD, 22 USD und 10 USD abgezogen. Den Rest rechnet die Bank zu 1 € = 1,15 USD um. Welche Eurogutschrift ergibt sich?",
+            "13.000,00 €",
+            "13.043,48 €",
+            "12.993,48 €",
+            "Die USD-Entgelte sind vor der Umrechnung abzuziehen. 15.000 − 18 − 22 − 10 = 14.950 USD. 14.950 / 1,15 = 13.000 €."
+          ],
+          [
+            "Eine Firma schuldet ihrem ausländischen Lieferanten genau 9.500 USD netto. Bei SHA werden im Fall feste 30 USD vom Überweisungsbetrag abgezogen. Die eigene Bank berechnet separat 25 €. Welchen USD-Betrag muss die Firma anweisen?",
+            "9.530 USD",
+            "9.500 USD",
+            "9.555 USD",
+            "9.530 USD abzüglich 30 USD ergeben die erforderlichen 9.500 USD. Die separat belasteten 25 € beeinflussen den USD-Auftragsbetrag nicht."
+          ],
+          [
+            "Ein Lieferant im Drittstaat bietet für eine Rechnung wahlweise 11.400 € ohne Aufpreis oder 12.540 USD an. Die Bank verkauft die USD zum Kurs 1 € = 1,10 USD und verlangt nur bei USD zusätzlich 28 €. Welche Variante kostet die Firma weniger?",
+            "Die Eurovariante um 28 €",
+            "Die USD-Variante um 28 €",
+            "Beide sind einschließlich aller Entgelte gleich teuer.",
+            "12.540 / 1,10 = 11.400 €. Der reine Gegenwert entspricht der Eurorechnung. Das Zusatzentgelt macht die USD-Variante um 28 € teurer."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 4,
+    "lessons": [
+      {
+        "title": "Festgeld mit gestaffelter Fälligkeit",
+        "note": "Bei einer Festgeldleiter werden Teilbeträge zu verschiedenen Terminen fällig. Stelle zuerst sicher, dass jede geplante Ausgabe aus rechtzeitig verfügbaren Beträgen gedeckt ist. Vergleiche anschließend Zinserträge für denselben Zeitraum und beachte das Wiederanlagerisiko.",
+        "q": [
+          [
+            "Eine Kundin verteilt 36.000 € zu gleichen Teilen auf ein-, zwei- und dreijähriges Festgeld. Nach einem Jahr legt sie die erste Tranche für drei weitere Jahre an. Nach wie vielen Jahren ab der ersten Einzahlung wird genau diese Tranche wieder fällig?",
+            "Nach vier Jahren",
+            "Nach drei Jahren",
+            "Nach fünf Jahren",
+            "Die erste Anlage endet nach Jahr eins. Drei weitere Anlagejahre führen zur Fälligkeit nach insgesamt vier Jahren."
+          ],
+          [
+            "Eine Kundin legt 10.000 € zu 2,1 %, 15.000 € zu 2,4 % und 25.000 € zu 3,0 % an. Jede Tranche läuft mindestens ein Jahr. Welche gewichtete Bruttoverzinsung ergibt sich im ersten Jahr?",
+            "2,64 %",
+            "2,50 %",
+            "2,70 %",
+            "210 + 360 + 750 = 1.320 € Jahreszins. 1.320 / 50.000 × 100 = 2,64 %. Die Teilbeträge haben verschiedene Gewichte."
+          ],
+          [
+            "Von 48.000 € müssen 8.000 € sofort verfügbar bleiben. Nach sechs Monaten werden 12.000 € benötigt, nach weiteren sechs Monaten nochmals 9.000 €. Es gibt passende Laufzeiten und keine vorzeitige Verfügung. Wie viel darf die Kundin heute höchstens für zwei Jahre gebunden werden, wenn Zinsen als Reserve bleiben?",
+            "19.000 €",
+            "28.000 €",
+            "27.000 €",
+            "Sichere 8.000 € täglich verfügbar, 12.000 € für sechs Monate und 9.000 € für zwölf Monate. Von 48.000 € verbleiben 19.000 € für die lange Laufzeit."
+          ],
+          [
+            "Ein Festgeld über 20.000 € läuft sechs Monate zu 3 % p. a. Anschließend wird nur das Kapital für weitere sechs Monate zu 2 % p. a. angelegt. Wie hoch ist der gesamte Bruttoertrag bei zwei gleich langen Zinshalbjahren?",
+            "500 €",
+            "503 €",
+            "1.000 €",
+            "Im ersten Halbjahr fallen 20.000 × 0,03 / 2 = 300 € an, im zweiten 200 €. Die Zinsen der ersten Anlage bleiben außerhalb der Wiederanlage."
+          ],
+          [
+            "Ein Kunde vergleicht zwölf Monate zu 2,6 % p. a. mit zwei aufeinanderfolgenden Halbjahresanlagen. Das erste Halbjahr bringt 3,2 % p. a. Zinsen werden jeweils entnommen. Welchen Jahreszins benötigt er im zweiten Halbjahr für denselben Gesamtertrag?",
+            "2,0 % p. a.",
+            "2,3 % p. a.",
+            "2,6 % p. a.",
+            "Im ersten Halbjahr erzielt er 1,6 % des Kapitals. Für das ganze Jahr fehlen 1,0 % des Kapitals. Auf zwölf Monate hochgerechnet entspricht das 2,0 % p. a."
+          ]
+        ]
+      },
+      {
+        "title": "Sparraten und Zinszeitpunkte",
+        "note": "Bei einem Sparplan verzinst sich jede Einzahlung erst ab ihrer jeweiligen Wertstellung. Zeichne einen Zeitstrahl und zähle für jede Rate die verbleibenden Zinsperioden. Vorschüssige Raten fließen am Periodenanfang, nachschüssige am Periodenende.",
+        "q": [
+          [
+            "Eine Kundin zahlt am ersten Tag jedes Monats 200 € ein, insgesamt zwölfmal. Das Sparguthaben bringt 3 % p. a. zum Jahresende. Rechne in vollen Monaten ohne unterjährige Zinsgutschrift. Wie hoch ist der Jahreszins?",
+            "39 €",
+            "33 €",
+            "72 €",
+            "Die Einzahlungen verzinsen sich für 12 + 11 + … + 1 = 78 Monate zusammen. 200 × 0,03 × 78 / 12 = 39 €."
+          ],
+          [
+            "Zwölf Sparraten zu 300 € werden vom Monatsende auf den jeweiligen Monatsanfang vorgezogen. Der Zinssatz beträgt 2 % p. a. Die Bank rechnet mit vollen Monaten und schreibt am Jahresende gut. Wie viel zusätzlichen Bruttozins bringt die Änderung im ersten Jahr?",
+            "6 €",
+            "0,50 €",
+            "12 €",
+            "Jede der zwölf Raten erhält einen zusätzlichen Zinsmonat. 12 × 300 × 0,02 / 12 = 6 €."
+          ],
+          [
+            "Ein Kunde zahlt jeweils am Jahresende 1.000 € ein. Der Zinssatz liegt bei 4 % p. a., die Zinsen bleiben auf dem Konto. Wie viel liegt unmittelbar nach der dritten Einzahlung auf dem Konto?",
+            "3.121,60 €",
+            "3.120,00 €",
+            "3.246,46 €",
+            "Die erste Rate erhält zwei Jahresverzinsungen, die zweite eine und die dritte noch keine. 1.000 × 1,04² + 1.000 × 1,04 + 1.000 = 3.121,60 €."
+          ],
+          [
+            "Ein Sparziel von 6.180 € soll mit zwei gleichen Einzahlungen jeweils am Jahresende erreicht werden. Die Bank zahlt 6 % p. a. Wie hoch muss jede Rate sein, wenn unmittelbar nach der zweiten Rate abgerechnet wird?",
+            "3.000 €",
+            "2.915,09 €",
+            "3.090 €",
+            "Nur die erste Rate wird ein Jahr verzinst. Mit R als Rate gilt R × 1,06 + R = 6.180 €. Die Rate ist 6.180 / 2,06 = 3.000 €."
+          ],
+          [
+            "Ein Prämiensparvertrag gewährt im vierten Jahr zusätzlich 8 % auf die Sparleistungen genau dieses Jahres. Von Januar bis Juni fließen monatlich 100 €, danach sechs Monate lang je 150 €. Das Startguthaben beträgt 4.000 €. Wie hoch ist allein die Prämie?",
+            "120 €",
+            "440 €",
+            "144 €",
+            "Die Sparleistungen des vierten Jahres sind 6 × 100 + 6 × 150 = 1.500 €. 8 % davon sind 120 €. Das Startguthaben zählt hier nicht zur Prämienbasis."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 5,
+    "lessons": [
+      {
+        "title": "Raten und Tilgungspläne",
+        "note": "Besteht die Rate aus einem gleichbleibenden Tilgungsbetrag und sinkenden Zinsen, fällt die Gesamtbelastung im Zeitverlauf. Bei gleichbleibender Annuität sinkt bei festem Zinssatz der Zinsanteil zugunsten der Tilgung. Berechne die Zinsen stets auf die Schuld zu Periodenbeginn.",
+        "q": [
+          [
+            "Ein Darlehen über 9.600 € wird durch 24 gleich hohe monatliche Tilgungsbeträge zurückgezahlt. Hinzu kommen monatlich 0,5 % Zinsen auf die jeweilige Anfangsschuld. Wie hoch ist die dritte Gesamtzahlung?",
+            "444 €",
+            "448 €",
+            "442 €",
+            "Je Monat werden 9.600 / 24 = 400 € getilgt. Zu Beginn des dritten Monats sind noch 8.800 € offen. 44 € Zinsen erhöhen die Zahlung auf 444 €."
+          ],
+          [
+            "Bei einem Darlehen werden zu jedem Monatsende 250 € getilgt. Die Bank berechnet monatlich 0,6 % auf die jeweilige Restschuld vor der Zahlung. Um welchen Betrag sinkt die Gesamtzahlung von Monat zu Monat?",
+            "1,50 €",
+            "15,00 €",
+            "0,60 €",
+            "Die Anfangsschuld sinkt monatlich um 250 €. Dadurch fallen im Folgemonat 250 × 0,006 = 1,50 € weniger Zinsen an. Die Tilgung bleibt gleich."
+          ],
+          [
+            "Für einen Kredit über 6.000 € werden vier gleiche vierteljährliche Tilgungsbeträge zuzüglich 1,5 % Zinsen auf die jeweilige Anfangsschuld vereinbart. Wie hoch sind die gesamten Zinsen?",
+            "225 €",
+            "360 €",
+            "180 €",
+            "Die vier Anfangsschulden sind 6.000 €, 4.500 €, 3.000 € und 1.500 €. 15.000 × 0,015 = 225 €. Die erste Tilgung erfolgt erst am Quartalsende."
+          ],
+          [
+            "Die Restschuld eines Annuitätenkredits beträgt zu Monatsbeginn 4.800 €. Am Monatsende werden 324 € gezahlt. Bei 0,5 % Monatszins bleibt die Rate im Folgemonat gleich. Wie hoch ist dessen Tilgungsanteil?",
+            "301,50 €",
+            "300,00 €",
+            "298,50 €",
+            "Im ersten Monat betragen die Zinsen 24 €, die Tilgung 300 €. Auf die verbleibenden 4.500 € fallen 22,50 € Zinsen an. Von der zweiten Rate dienen 301,50 € der Tilgung."
+          ],
+          [
+            "Vor der letzten Monatsrate beträgt die Restschuld 186 €. Die reguläre Rate wären 220 €. Es fallen noch 0,5 % Monatszins an, weitere Kosten gibt es keine. Welche Schlusszahlung gleicht den Kredit exakt aus?",
+            "186,93 €",
+            "187,10 €",
+            "220,00 €",
+            "Der Restzins beträgt 186 × 0,005 = 0,93 €. Für den vollständigen Ausgleich reichen 186,93 €."
+          ]
+        ]
+      },
+      {
+        "title": "Umschuldung im Kostenvergleich",
+        "note": "Vergleiche bei einer Umschuldung die ab heute ausstehenden Zahlungen und alle zusätzlichen Kosten. Bereits geleistete Zahlungen verändern die heutige Entscheidung nicht mehr. Prüfe getrennt, wie sich Monatsrate, Laufzeit und Summe der künftigen Zahlungen entwickeln.",
+        "q": [
+          [
+            "Zwei Kredite haben offene Kapitalbeträge von 4.800 € und 3.200 €. Für die Ablösung kommen insgesamt 34 € aufgelaufene Zinsen und 46 € vereinbarte zulässige Ablösekosten hinzu. Die Kundin setzt 500 € eigene Mittel ein. Welche neue Auszahlung braucht sie?",
+            "7.580 €",
+            "7.500 €",
+            "8.080 €",
+            "Für die Ablösung sind 4.800 + 3.200 + 34 + 46 = 8.080 € erforderlich. Nach dem eigenen Beitrag verbleiben 7.580 €."
+          ],
+          [
+            "Ein alter Kredit erfordert noch 30 Zahlungen zu 280 €. Bei Umschuldung wären 24 Zahlungen zu 339 € und zusätzlich sofort 90 € aus eigenen Mitteln fällig. Wie viel spart der Kunde nominal, wenn weitere Kosten entfallen?",
+            "174 €",
+            "264 €",
+            "354 €",
+            "Alt bleiben 8.400 € zu zahlen. Neu sind es 24 × 339 + 90 = 8.226 €. Die sofortige Zahlung mindert die Ersparnis."
+          ],
+          [
+            "Ein Haushalt zahlt bisher noch 20 Monate je 355 €. Die vorgeschlagene Umschuldung kostet 30 Monate je 250 €. Es gibt keine Sonderzahlungen. Was ändert sich bei der nominalen Betrachtung?",
+            "Monatlich 105 € weniger, insgesamt 400 € mehr",
+            "Monatlich 105 € weniger, insgesamt 400 € weniger",
+            "Monatlich 105 € weniger, insgesamt 1.050 € mehr",
+            "Die Monatsrate sinkt um 355 − 250 = 105 €. 30 × 250 = 7.500 € liegen 400 € über den bisherigen 20 × 355 = 7.100 €."
+          ],
+          [
+            "Die bisherigen Restzahlungen summieren sich auf 10.560 €. Die neue Finanzierung erfordert 32 gleich hohe Monatsraten und einmalig 160 € aus Eigenmitteln. Wie hoch darf die neue Rate sein, damit die Summe der künftigen Zahlungen gerade gleich bleibt?",
+            "325 €",
+            "330 €",
+            "335 €",
+            "Für die neuen Raten bleiben 10.560 − 160 = 10.400 €. Verteilt auf 32 Termine ergeben sich 325 € je Monat."
+          ],
+          [
+            "Ein Kreditnehmer vergleicht zwei Varianten ab heute. Eine früher bereits bezahlte Prämie von 420 € wird bei Fortführung und bei Ablösung gleichermaßen einbehalten. Wie fließt der Betrag in den Vergleich der noch anstehenden Zahlungen ein?",
+            "Er bleibt bei beiden Varianten außen vor.",
+            "Er wird nur der neuen Finanzierung zugeschlagen.",
+            "Er wird von den ausstehenden Altraten abgezogen.",
+            "Die Prämie ist in beiden Varianten endgültig bezahlt. Ein Anspruch auf anteilige Erstattung bei Ablösung würde den Vergleich dagegen verändern."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 6,
+    "lessons": [
+      {
+        "title": "Zahlungsbereitschaft und Marktrenten",
+        "note": "Die Konsumentenrente ist die Differenz zwischen Zahlungsbereitschaft und Kaufpreis. Die Produzentenrente ergibt sich aus dem erzielten Preis abzüglich der Mindestforderung für die jeweilige Einheit. Addiere nur tatsächlich gehandelte Einheiten. Bei linearen Kurven entstehen im Standardmodell Dreiecksflächen.",
+        "q": [
+          [
+            "Drei Kundinnen würden für eine Dienstleistung höchstens 85 €, 62 € und 48 € zahlen. Jede kauft höchstens einmal. Zum einheitlichen Preis von 55 € kann jede Interessentin bedient werden. Wie hoch ist die gesamte Konsumentenrente?",
+            "37 €",
+            "30 €",
+            "110 €",
+            "Die dritte Kundin kauft nicht. Die beiden Käuferinnen erzielen 85 − 55 = 30 € und 62 − 55 = 7 € Konsumentenrente. Die 110 € sind der Umsatz."
+          ],
+          [
+            "Drei Anbieter können je einen Auftrag zu Mindestpreisen von 28 €, 35 € und 44 € ausführen. Zum Marktpreis von 40 € reicht die Nachfrage für alle verkaufsbereiten Anbieter. Wie hoch ist ihre gemeinsame Produzentenrente?",
+            "17 €",
+            "13 €",
+            "23 €",
+            "Die ersten beiden Anbieter verkaufen. Ihre Überschüsse betragen 40 − 28 = 12 € und 40 − 35 = 5 €. Der dritte Anbieter nimmt den Auftrag nicht an."
+          ],
+          [
+            "Die lineare Nachfragekurve schneidet die Preisachse bei 50 €. Im Gleichgewicht werden 120 Einheiten zu je 30 € gehandelt. Welche Konsumentenrente zeigt das Marktdiagramm?",
+            "1.200 €",
+            "2.400 €",
+            "3.600 €",
+            "Das Dreieck zwischen Nachfragekurve und Preislinie hat die Basis 120 und die Höhe 50 − 30 = 20 €. Die Fläche beträgt 120 × 20 / 2 = 1.200 €."
+          ],
+          [
+            "Ein Unternehmen bietet laut linearer Angebotskurve bei 8 € null Einheiten und bei 20 € genau 150 Einheiten an. Alle 150 werden zu 20 € verkauft. Wie hoch ist die Produzentenrente?",
+            "900 €",
+            "1.800 €",
+            "1.500 €",
+            "Die Fläche über der Angebotskurve bis zum Marktpreis beträgt 150 × (20 − 8) / 2 = 900 €. Fixkosten wären für die Gewinnermittlung gesondert zu beachten."
+          ],
+          [
+            "Ein Käufer würde höchstens 140 € zahlen, die Anbieterin verlangt mindestens 95 €. Beide einigen sich zunächst auf 120 € und später für dasselbe Geschäft auf 110 €. Welche Wirkung hat allein die Preisänderung auf die gemeinsame Marktrente?",
+            "Sie bleibt bei 45 €.",
+            "Sie fällt von 45 € auf 35 €.",
+            "Sie steigt von 45 € auf 55 €.",
+            "Bei 120 € teilen sich 20 € und 25 € auf die beiden Parteien auf. Bei 110 € sind es 30 € und 15 €. Der Preis verschiebt die Verteilung des Überschusses."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 7,
+    "lessons": [
+      {
+        "title": "Periodengerechte Abgrenzung",
+        "note": "Ordne Aufwand und Ertrag dem wirtschaftlich richtigen Jahr zu. Bei Zahlungen im Voraus für eine bestimmte Zeit nach dem Stichtag entstehen aktive oder passive Rechnungsabgrenzungsposten. Bei noch ausstehenden Zahlungen für bereits erbrachte Leistungen kommen Forderungen oder Verbindlichkeiten in Betracht.",
+        "q": [
+          [
+            "Die Filiale zahlt am 1. Oktober 12.000 € Versicherungsbeitrag für zwölf Monate ab diesem Tag. Das Geschäftsjahr endet am 31. Dezember. Welcher Betrag gehört bei gleichmäßiger Verteilung in die aktive Rechnungsabgrenzung?",
+            "9.000 €",
+            "3.000 €",
+            "12.000 €",
+            "Drei Monate entfallen auf das laufende Jahr. Neun Monate liegen nach dem Stichtag. 12.000 × 9 / 12 = 9.000 € werden aktiv abgegrenzt."
+          ],
+          [
+            "Eine Bank erhält am 1. Dezember 1.800 € Miete für einen Stellplatz für sechs Monate ab diesem Tag im Voraus. Wie ist der auf das Folgejahr entfallende Betrag am 31. Dezember einzuordnen?",
+            "1.500 € passive Rechnungsabgrenzung",
+            "1.500 € aktive Rechnungsabgrenzung",
+            "300 € passive Rechnungsabgrenzung",
+            "Die Bank hat das Entgelt bereits erhalten. Fünf der sechs Monate liegen im Folgejahr. Die erhaltenen 1.500 € für diese Monate bilden einen passiven Posten."
+          ],
+          [
+            "Eine Bank hat am 31. Dezember einen vertraglich sicheren Anspruch auf 720 € Kreditzinsen für das abgelaufene Jahr. Die Zahlung erfolgt erst im Januar. Bisher wurde nichts gebucht. Was ist im alten Jahr zu erfassen?",
+            "Eine Forderung und Zinsertrag von 720 €",
+            "Ein aktiver Rechnungsabgrenzungsposten und Zinsertrag von 720 €",
+            "Erst im Januar entstehen Forderung und Zinsertrag.",
+            "Die Zinsen wurden bereits verdient. Die Bank erfasst den Ertrag und den offenen Anspruch im alten Jahr. Für einen aktiven Rechnungsabgrenzungsposten wäre eine Vorauszahlung der Bank erforderlich."
+          ],
+          [
+            "Für eine im Dezember vollständig erbrachte Reinigung schuldet eine Filiale laut Rechnung 2.400 €. Die Zahlung ist erst im Januar fällig. Wie wirkt die bisher ungebuchte Rechnung auf den Dezemberabschluss ohne Umsatzsteuerbetrachtung?",
+            "Aufwand und Verbindlichkeiten steigen um 2.400 €.",
+            "Aufwand und aktive Rechnungsabgrenzung steigen um 2.400 €.",
+            "Nur die Zahlungsmittel sinken um 2.400 €.",
+            "Leistung und Aufwand gehören in den Dezember. Die feststehende Zahlungsverpflichtung ist als Verbindlichkeit zu erfassen. Der Zahlungsmittelabfluss folgt im Januar."
+          ],
+          [
+            "Die Bank hat 4.800 € im Voraus bezahlte Wartung vollständig als Aufwand gebucht. Davon betreffen 3.600 € das nächste Jahr. Wie verändert die Korrektur zum Jahresende den Gewinn vor Steuern gegenüber dem unbereinigten Stand?",
+            "Er steigt um 3.600 €.",
+            "Er sinkt um 3.600 €.",
+            "Er steigt um 1.200 €.",
+            "Die Bank bucht 3.600 € aus dem Aufwand in die aktive Rechnungsabgrenzung um. Der laufende Aufwand fällt damit von 4.800 € auf 1.200 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 8,
+    "lessons": [
+      {
+        "title": "Nullkuponanleihen und Rendite",
+        "note": "Eine Nullkuponanleihe zahlt während der Laufzeit keine Kupons. Im vereinfachten Modell erfolgt am Ende eine feste Rückzahlung. Die jährliche Rendite mit Zinseszins erhältst du aus der n-ten Wurzel des Quotienten aus Rückzahlung und Kapitaleinsatz abzüglich eins. Beachte Emittentenrisiko und Laufzeit.",
+        "q": [
+          [
+            "Eine Nullkuponanleihe über 15.000 € Nennwert wird zum Kurs von 82 % erworben. Die Kaufspesen betragen 0,5 % des Kurswerts. Wie viel Kapital setzt die Kundin insgesamt ein?",
+            "12.361,50 €",
+            "12.375,00 €",
+            "12.300,00 €",
+            "Der Kurswert beträgt 15.000 × 0,82 = 12.300 €. Die Kaufspesen beziehen sich auf diesen Betrag und ergeben 61,50 €."
+          ],
+          [
+            "Eine Nullkuponanleihe wird heute für 9.000 € gekauft und nach genau zwei Jahren zu 9.922,50 € zurückgezahlt. Welche jährliche Rendite mit Zinseszins ergibt sich ohne zusätzliche Kosten und Steuern?",
+            "5,00 %",
+            "5,125 %",
+            "10,25 %",
+            "9.922,50 / 9.000 = 1,1025. Die Quadratwurzel daraus beträgt 1,05. Das entspricht jährlich 5 %. Die einfache Halbierung des Gesamtzuwachses vernachlässigt den Zinseszinseffekt."
+          ],
+          [
+            "Eine in drei Jahren fällige Nullkuponanleihe verspricht eine Rückzahlung von 11.248,64 €. Welchem heutigen Preis entspricht das bei einer geforderten Rendite von 4 % jährlich mit Zinseszins, ohne Nebenkosten?",
+            "10.000,00 €",
+            "9.898,80 €",
+            "10.043,43 €",
+            "Diskontiere die Rückzahlung über drei Jahre. 11.248,64 / 1,04³ = 10.000 €. Eine lineare Abzinsung führt zu einem anderen Ergebnis."
+          ],
+          [
+            "Zwei Nullkuponanleihen desselben Emittenten haben noch zwei bzw. acht Jahre Laufzeit. Der Marktzins steigt für beide von 2 % auf 3 % p. a. Welche Anleihe verliert im üblichen Barwertmodell prozentual mehr, wenn alle übrigen Faktoren gleich bleiben?",
+            "Die Anleihe mit acht Jahren Restlaufzeit",
+            "Die Anleihe mit zwei Jahren Restlaufzeit",
+            "Beide verlieren genau einen Prozentpunkt ihres Werts.",
+            "Das Kursverhältnis nach und vor dem Anstieg ist (1,02 / 1,03) hoch Restlaufzeit. Über acht Jahre wirkt die stärkere Abzinsung auf mehr Perioden."
+          ],
+          [
+            "Ein Anleger hat eine Nullkuponanleihe für 7.800 € inklusive aller Kaufkosten erworben. Er verkauft sie vorzeitig für 8.420 € Kurswert. Es fallen 20 € Verkaufskosten an. Wie hoch ist der tatsächlich erzielte Gesamtertrag vor Steuern in Prozent des Kapitaleinsatzes? Runde auf zwei Stellen.",
+            "7,69 %",
+            "7,95 %",
+            "7,14 %",
+            "Der Nettoverkaufserlös beträgt 8.400 €. Der Wertzuwachs ist 600 €. Die Rendite über die gesamte Haltedauer beträgt 600 / 7.800 × 100 = 7,69 %."
+          ]
+        ]
+      },
+      {
+        "title": "Kapitalmaßnahmen im Depot",
+        "note": "Bei einem Aktiensplit ändert sich die Stückzahl, bei einem Rückkauf mit Einziehung die Zahl der insgesamt ausstehenden Aktien. Unterscheide Stückkurs, Gesamtwert, Gewinn je Aktie und Beteiligungsquote. Unterstelle in den folgenden Modellfällen keine zusätzlichen Marktreaktionen.",
+        "q": [
+          [
+            "Eine Kundin hält 45 Aktien zu je 160 €. Für jede alte Aktie erhält sie bei einem Split vier neue anstelle der alten. Welche Position ergibt sich bei gleichbleibendem Depotwert?",
+            "180 Aktien zu je 40 €",
+            "225 Aktien zu je 32 €",
+            "180 Aktien zu je 160 €",
+            "Die ursprünglichen 45 Aktien werden durch 45 × 4 = 180 Aktien ersetzt. Der theoretische Stückkurs sinkt auf 160 / 4 = 40 €. Der Gesamtwert bleibt bei 7.200 €."
+          ],
+          [
+            "Ein Unternehmen fasst jeweils fünf alte Aktien zu einer neuen Aktie zusammen. Eine Anlegerin hält 350 alte Aktien zu je 8 €. Welcher neue Kurs hält den Wert ihrer Position bei gleicher Beteiligung unverändert?",
+            "40 € bei 70 Aktien",
+            "1,60 € bei 1.750 Aktien",
+            "32 € bei 70 Aktien",
+            "350 / 5 = 70 neue Aktien. Der bisherige Positionswert beträgt 2.800 €. 2.800 / 70 = 40 € pro neuer Aktie."
+          ],
+          [
+            "Eine AG hat 2.000.000 ausstehende Stammaktien. Eine Aktionärin hält 18.000 davon. Die AG kauft 200.000 Aktien ausschließlich von anderen Aktionären zurück und zieht sie ein. Wie hoch ist der Anteil der Aktionärin danach?",
+            "1,00 %",
+            "0,90 %",
+            "1,10 %",
+            "Nach Einziehung verbleiben 1.800.000 Stück. Die Aktionärin hält weiterhin 18.000 Stück. Ihr Anteil steigt von 0,90 % auf 1,00 %."
+          ],
+          [
+            "Eine AG erzielt nach dem Einzug eigener Aktien im gesamten Folgejahr unverändert 4,5 Mio. € Gewinn für die Stammaktionäre. Das ganze Jahr sind 900.000 statt zuvor 1 Mio. Stammaktien im Umlauf. Um wie viel steigt der Gewinn je Aktie?",
+            "0,50 €",
+            "0,45 €",
+            "0,55 €",
+            "Vorher ergaben sich 4.500.000 / 1.000.000 = 4,50 € je Aktie, danach 4.500.000 / 900.000 = 5,00 €. Der Anstieg beträgt 0,50 €."
+          ],
+          [
+            "Bei einer Kapitalerhöhung aus Gesellschaftsmitteln erhält ein Depot für je vier alte Aktien eine zusätzliche Aktie. Es enthält vorher 160 Aktien zum Kurs von 75 €. Welcher theoretische Kurs ergibt sich beim unveränderten Gesamtwert?",
+            "60,00 €",
+            "56,25 €",
+            "93,75 €",
+            "Zu 160 Aktien kommen 40 hinzu. Die 12.000 € Gesamtwert verteilen sich auf 200 Aktien. Der theoretische Kurs beträgt 60 €."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 9,
+    "lessons": [
+      {
+        "title": "Baufortschritt und Abrufkosten",
+        "note": "Während der Bauphase zahlt die Bank oft in Teilbeträgen aus. Für ausgezahltes Kapital fallen Sollzinsen an. Auf noch nicht abgerufene Beträge können nach Ablauf einer vertraglichen Freistellung Bereitstellungszinsen anfallen. Teile den Zeitstrahl bei jedem Abruf und Fristwechsel.",
+        "q": [
+          [
+            "Eine Baufinanzierung über 360.000 € wird ab Januar bereitgestellt. Die ersten drei vollen Monate sind bereitstellungszinsfrei. Bis Ende März wurden 140.000 € abgerufen, im April und Mai erfolgt kein weiterer Abruf. Wie hoch sind die Bereitstellungszinsen bis Ende Mai bei 0,2 % pro Monat?",
+            "880 €",
+            "1.440 €",
+            "2.200 €",
+            "Im April und Mai bleiben jeweils 220.000 € ungenutzt. 220.000 × 0,002 × 2 = 880 €. Die Freistellung endet nach März."
+          ],
+          [
+            "Von einer Zusage über 400.000 € sind zu Monatsbeginn 250.000 € ausgezahlt. Für den ganzen Monat gelten 3,6 % Sollzins p. a. und 0,15 % Bereitstellungszins pro Monat auf den Rest. Wie hoch ist die Zinsbelastung insgesamt bei zwölf gleichen Monaten?",
+            "975 €",
+            "1.200 €",
+            "750 €",
+            "Die ausgezahlten 250.000 € kosten 250.000 × 0,036 / 12 = 750 €. Auf die übrigen 150.000 € entfallen 225 €. Zusammen sind es 975 €."
+          ],
+          [
+            "Zu Beginn des Juni sind noch 180.000 € einer Bauzusage ungenutzt. Am 1. Juli werden weitere 60.000 € abgerufen, am 1. August nochmals 80.000 €. Wie viel Bereitstellungszins entsteht von Juni bis August bei 0,25 % monatlich ab Juni?",
+            "850 €",
+            "1.350 €",
+            "750 €",
+            "Unverbraucht bleiben im Juni 180.000 €, im Juli 120.000 € und im August 40.000 €. 340.000 × 0,0025 = 850 €."
+          ],
+          [
+            "Ein vertraglich zulässiger Abruf über 90.000 € wird um einen vollen Monat vorgezogen. Der Sollzins beträgt 4,2 % p. a. und der dadurch entfallende Bereitstellungszins 0,20 % im Monat. Welchen Unterschied macht das bei zwölf gleichen Monaten ohne Guthabenzins?",
+            "135 € Mehrkosten",
+            "180 € Mehrkosten",
+            "135 € Ersparnis",
+            "Der frühere Abruf kostet 90.000 × 0,042 / 12 = 315 € Sollzinsen. Es entfallen 180 € Bereitstellungszinsen. 315 − 180 = 135 € zusätzliche Kosten."
+          ],
+          [
+            "Ein Bauvertrag verlangt 30 % der Bausumme von 500.000 € für den erreichten Bauabschnitt. Der Haushalt hat noch 55.000 € freies Eigenkapital und setzt es vollständig ein. Die Bank kann aktuell maximal weitere 85.000 € auszahlen. Welche Finanzierungslücke verbleibt für diese Rechnung?",
+            "10.000 €",
+            "65.000 €",
+            "95.000 €",
+            "Die aktuelle Rate beträgt 150.000 €. Nach dem Einsatz von 55.000 € fehlen 95.000 €. Der zulässige Abruf deckt davon 85.000 €."
+          ]
+        ]
+      },
+      {
+        "title": "Anschlussfinanzierung und Zinsrisiko",
+        "note": "Für eine Anschlussfinanzierung ist die Restschuld zum Ende der bisherigen Zinsbindung maßgeblich. Vergleiche Angebote bei gleicher Tilgung oder gleicher Monatsrate. Bei einem Forward-Darlehen kann ein Aufschlag für die Vorlaufzeit vereinbart sein. Der zukünftige Marktzins bleibt ungewiss.",
+        "q": [
+          [
+            "Zum Ende der Sollzinsbindung bleiben 210.000 € Restschuld. Der Haushalt zahlt zum Übergang 18.000 € aus einer fälligen Anlage ein. Die Anschlussfinanzierung hat 4 % Sollzins und 2,5 % Anfangstilgung p. a. Wie hoch ist die anfängliche Monatsrate?",
+            "1.040 €",
+            "1.137,50 €",
+            "640 €",
+            "Der neue Kredit beträgt 192.000 €. Die Jahresannuität ist 192.000 × 0,065 = 12.480 €. Geteilt durch zwölf sind das 1.040 €."
+          ],
+          [
+            "Die Restschuld beim Zinswechsel beträgt 180.000 €. Die Monatsrate darf 1.050 € betragen. Welcher anfängliche jährliche Tilgungssatz bleibt bei 4,5 % Sollzins p. a. rechnerisch möglich?",
+            "2,5 %",
+            "3,0 %",
+            "7,0 %",
+            "Die Jahresrate von 12.600 € entspricht 7 % des Darlehens. Davon entfallen anfangs 4,5 Prozentpunkte auf Zinsen. Für die Tilgung verbleiben 2,5 %."
+          ],
+          [
+            "Eine Bank nennt für ein Forward-Darlehen einen Basiszins von 3,30 % p. a. und einen Aufschlag von 0,02 Prozentpunkten je berechnetem Vorlaufmonat. Von 27 Monaten sind neun aufschlagsfrei. Welcher Sollzins wird vereinbart?",
+            "3,66 % p. a.",
+            "3,84 % p. a.",
+            "3,48 % p. a.",
+            "Für 27 − 9 = 18 Monate fallen 18 × 0,02 = 0,36 Prozentpunkte an. Addiert zum Basiszins ergibt das 3,66 %."
+          ],
+          [
+            "Ein verbindlicher Forward-Vertrag garantiert 3,8 % p. a. auf 240.000 € Restschuld. Zum Abruftermin werden für vergleichbare neue Verträge 3,2 % angeboten. Wie hoch ist die anfängliche monatliche Mehrbelastung bei identischem anfänglichem Tilgungssatz?",
+            "120 €",
+            "144 €",
+            "1.440 €",
+            "Der Unterschied beträgt 0,6 Prozentpunkte. Auf 240.000 € sind das jährlich 1.440 € oder monatlich 120 €. Die feste Vereinbarung schützt bei steigenden Zinsen und bindet auch bei fallenden Zinsen."
+          ],
+          [
+            "Bei 200.000 € Restschuld soll die neue Anfangstilgung mindestens 2 % p. a. betragen. Für die gesamte Rate stehen höchstens 1.100 € im Monat zur Verfügung. Bis zu welchem Sollzins ist die Vorgabe anfänglich erfüllbar?",
+            "4,6 % p. a.",
+            "5,5 % p. a.",
+            "6,6 % p. a.",
+            "12 × 1.100 € entsprechen 6,6 % der Restschuld pro Jahr. Nach Abzug von 2 Prozentpunkten Anfangstilgung bleiben 4,6 % für den Sollzins."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 10,
+    "lessons": [
+      {
+        "title": "Wertschöpfung und Inlandsprodukt",
+        "note": "Die Bruttowertschöpfung folgt aus Produktionswert minus Vorleistungen. Für das Bruttoinlandsprodukt zu Marktpreisen addierst du zu den Bruttowertschöpfungen die Gütersteuern und ziehst die Gütersubventionen ab. Der Übergang vom Inland zum Nationaleinkommen berücksichtigt die grenzüberschreitenden Primäreinkommen.",
+        "q": [
+          [
+            "Eine Möbelfabrik produziert im Jahr Waren im Wert von 4,8 Mio. €. Materialien und fremde Dienstleistungen kosten 1,9 Mio. €, Löhne 1,2 Mio. € und Abschreibungen 0,3 Mio. €. Wie hoch ist die Bruttowertschöpfung?",
+            "2,9 Mio. €",
+            "1,7 Mio. €",
+            "2,6 Mio. €",
+            "Vom Produktionswert gehen für die Bruttowertschöpfung nur die Vorleistungen ab. 4,8 − 1,9 = 2,9 Mio. €. Löhne sind Teil der Wertschöpfung, Abschreibungen werden erst beim Übergang zur Nettogröße abgezogen."
+          ],
+          [
+            "Ein Forstbetrieb verkauft Holz für 60.000 € an ein Sägewerk. Dieses verkauft Bretter für 95.000 € an eine Tischlerei. Die fertigen Möbel werden für 170.000 € an Haushalte verkauft. Andere Vorleistungen und Gütersteuern fehlen. Wie hoch ist der gesamte Beitrag dieser Kette zum BIP?",
+            "170.000 €",
+            "325.000 €",
+            "110.000 €",
+            "Die Beiträge sind 60.000 €, 35.000 € und 75.000 €. Die Addition der drei Umsätze würde das Holz und die Bretter mehrfach zählen."
+          ],
+          [
+            "Die Bruttowertschöpfung aller Wirtschaftsbereiche beträgt 920 Mrd. €. Es gibt Gütersteuern von 105 Mrd. € und Gütersubventionen von 18 Mrd. €. Wie hoch ist das BIP zu Marktpreisen?",
+            "1.007 Mrd. €",
+            "1.043 Mrd. €",
+            "833 Mrd. €",
+            "Die Nettogütersteuern betragen 105 − 18 = 87 Mrd. €. Daher liegt das BIP zu Marktpreisen bei 920 + 87 = 1.007 Mrd. €."
+          ],
+          [
+            "Eine Volkswirtschaft hat ein BIP von 780 Mrd. €. Inländer erhalten aus dem Ausland 42 Mrd. € Primäreinkommen, an das Ausland fließen 57 Mrd. €. Wie hoch ist das Bruttonationaleinkommen?",
+            "765 Mrd. €",
+            "795 Mrd. €",
+            "879 Mrd. €",
+            "Der Saldo der Primäreinkommen mit dem Ausland ist 42 − 57 = −15 Mrd. €. Addiere diesen Saldo zum BIP. Das Bruttonationaleinkommen beträgt 765 Mrd. €."
+          ],
+          [
+            "Das BIP beträgt 650 Mrd. €, das Bruttonationaleinkommen 670 Mrd. € und der gesamtwirtschaftliche Abschreibungsbetrag 80 Mrd. €. Welches Nettoinlandsprodukt ergibt sich?",
+            "570 Mrd. €",
+            "590 Mrd. €",
+            "630 Mrd. €",
+            "Ausgangspunkt für die Inlandsgröße ist das BIP. 650 − 80 = 570 Mrd. €. Die Differenz von 670 − 80 ergäbe dagegen das Nettonationaleinkommen."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 11,
+    "lessons": [
+      {
+        "title": "Kennzahlen im Filialvergleich",
+        "note": "Die Cost-Income-Ratio setzt im hier verwendeten Schema Verwaltungsaufwand ins Verhältnis zu operativen Erträgen vor Risikovorsorge. Ein niedrigerer Wert steht für weniger Aufwand je Ertragseinheit. Eine fundierte Beurteilung braucht außerdem absolute Ergebnisse, Risiken und die jeweilige Bezugsgröße.",
+        "q": [
+          [
+            "Eine Niederlassung erzielt 2,4 Mio. € Zinsüberschuss und 0,8 Mio. € Provisionsüberschuss. Die einzigen Verwaltungsaufwendungen sind 1,5 Mio. € Personal- und 0,58 Mio. € Sachaufwand. Wie hoch ist die Cost-Income-Ratio?",
+            "65 %",
+            "35 %",
+            "86,67 %",
+            "2,08 Mio. € Aufwand stehen 3,2 Mio. € Erträgen gegenüber. 2,08 / 3,2 × 100 = 65 %. Der Anteil von 35 % verbleibt vor weiteren Ergebniskomponenten."
+          ],
+          [
+            "Die Cost-Income-Ratio soll höchstens 60 % betragen. Bei 3,6 Mio. € konstantem Betriebsertrag liegen die aktuellen Verwaltungskosten bei 2,34 Mio. €. Wie viel müsste der Aufwand mindestens sinken?",
+            "180.000 €",
+            "140.400 €",
+            "216.000 €",
+            "Zulässig wären höchstens 3,6 Mio. × 0,60 = 2,16 Mio. €. Die Differenz zum bisherigen Aufwand beträgt 180.000 €."
+          ],
+          [
+            "Filiale A erzielt 2 Mio. € Ertrag bei 1,2 Mio. € Aufwand, Filiale B 4 Mio. € Ertrag bei 2,6 Mio. € Aufwand. Welche Aussage zu Cost-Income-Ratio und absolutem Überschuss vor Risikovorsorge trifft zu?",
+            "A hat die günstigere Quote, B den höheren Überschuss.",
+            "B hat die günstigere Quote und den höheren Überschuss.",
+            "A hat die günstigere Quote und den höheren Überschuss.",
+            "A kommt auf 60 % und 0,8 Mio. € Überschuss. B kommt auf 65 % und 1,4 Mio. € Überschuss. Die Größenunterschiede erklären das abweichende Bild."
+          ],
+          [
+            "Eine Bank weist 4,2 Mio. € Jahresüberschuss nach Steuern aus. Das Eigenkapital lag am Jahresanfang bei 48 Mio. € und am Ende bei 57 Mio. €. Welche Eigenkapitalrendite nach Steuern ergibt sich mit dem einfachen Mittel der beiden Kapitalstände?",
+            "8,00 %",
+            "7,37 %",
+            "8,75 %",
+            "Durchschnittlich waren (48 + 57) / 2 = 52,5 Mio. € Eigenkapital eingesetzt. 4,2 / 52,5 × 100 = 8 %."
+          ],
+          [
+            "Eine Bank steigert ihre operativen Erträge von 5 auf 5,5 Mio. €. Der Verwaltungsaufwand steigt von 3 auf 3,19 Mio. €. Wie verändert sich die Cost-Income-Ratio in Prozentpunkten?",
+            "Sie sinkt um 2 Prozentpunkte.",
+            "Sie steigt um 2 Prozentpunkte.",
+            "Sie sinkt um 3,33 Prozentpunkte.",
+            "Bisher waren es 3 / 5 × 100 = 60 %, danach 3,19 / 5,5 × 100 = 58 %. Der Rückgang beträgt 2 Prozentpunkte oder relativ rund 3,33 %."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 12,
+    "lessons": [
+      {
+        "title": "Rentenfaktor und Kapitalverzehr",
+        "note": "Bei privater Altersvorsorge kann ein Rentenfaktor die monatliche Rente je 10.000 € Vertragskapital angeben. Unterscheide zugesagte Mindestleistungen und unverbindliche Hochrechnungen. Ein Auszahlplan mit Kapitalverzehr hat im Gegensatz zu einer lebenslangen Rente einen begrenzten finanzierten Zeitraum.",
+        "q": [
+          [
+            "Ein Vertrag garantiert bei Rentenbeginn monatlich 27 € je 10.000 € verrentetem Kapital. Das tatsächlich verrentete Kapital beträgt 160.000 €. Welche monatliche Bruttorente ergibt sich ohne Überschüsse?",
+            "432 €",
+            "360 €",
+            "4.320 €",
+            "160.000 € entsprechen 16 Einheiten zu 10.000 €. Jede Einheit liefert monatlich 27 €. 16 × 27 = 432 €."
+          ],
+          [
+            "Eine Kundin möchte ab Rentenbeginn 525 € monatliche Bruttorente erreichen. Der garantierte Faktor beträgt 25 € Monatsrente je 10.000 € Kapital. Wie hoch muss das verrentete Kapital dafür sein?",
+            "210.000 €",
+            "175.000 €",
+            "252.000 €",
+            "525 / 25 = 21 Kapitaleinheiten. Multipliziert mit 10.000 € ergibt das 210.000 €."
+          ],
+          [
+            "Für 180.000 € feststehendes Verrentungskapital nennt das Angebot einen garantierten Rentenfaktor von 23 € und einen unverbindlich prognostizierten von 29 € pro Monat und 10.000 €. Welcher monatliche Betrag der Prognose ist durch den garantierten Faktor allein nicht gedeckt?",
+            "108 €",
+            "414 €",
+            "522 €",
+            "Die garantierte Rente beträgt 18 × 23 = 414 €, die Prognose 18 × 29 = 522 €. Die Differenz von 108 € ist anhand dieser Zusage nicht garantiert."
+          ],
+          [
+            "Aus 126.000 € sollen monatlich 600 € entnommen werden. Im Modell entfallen Zinsen, Kosten und Steuern. Für welchen Zeitraum reicht das Kapital exakt?",
+            "17 Jahre und 6 Monate",
+            "17 Jahre und 10 Monate",
+            "21 Jahre",
+            "126.000 / 600 = 210 Monate. Nach 17 Jahren sind 204 Zahlungen erfolgt. Sechs weitere Monatszahlungen bleiben übrig."
+          ],
+          [
+            "Eine lebenslange Rente bietet 450 € monatlich statt einer einmaligen Auszahlung von 108.000 €. Nach wie vielen vollen Jahren erreicht die Summe der Rentenzahlungen genau diesen Betrag, wenn Zeitwert, Steuern und weitere Leistungen ausgeblendet werden?",
+            "20 Jahre",
+            "18 Jahre",
+            "24 Jahre",
+            "108.000 / 450 = 240 Monate oder 20 Jahre. Diese Vergleichsrechnung erfasst weder die Lebensdauer noch die Verzinsung einer alternativ angelegten Einmalzahlung."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 13,
+    "lessons": [
+      {
+        "title": "Factoring und Forderungsausfall",
+        "note": "Beim Factoring verkauft ein Unternehmen Forderungen. Unterscheide den sofort ausgezahlten Vorschuss, den später abgerechneten Einbehalt und die endgültigen Kosten. Beim echten Factoring trägt der Factor im vereinbarten Rahmen das Ausfallrisiko des Schuldners. Einwendungen gegen die Forderung sind gesondert zu prüfen.",
+        "q": [
+          [
+            "Ein Betrieb verkauft unstrittige Forderungen über 240.000 €. Der Factor zahlt 85 % vorab aus und behält vom Vorschuss sofort 1,2 % des Forderungsnennwerts als Gebühr ein. Zinsen folgen später. Welcher Betrag fließt sofort zu?",
+            "201.120 €",
+            "201.552 €",
+            "204.000 €",
+            "Der Vorschuss beträgt 240.000 × 0,85 = 204.000 €. Die Gebühr von 2.880 € bezieht sich auf den Nennwert. Sofort verfügbar sind 201.120 €."
+          ],
+          [
+            "Auf einen ausgezahlten Factoringvorschuss von 150.000 € fallen für 48 Tage 6 % Zinsen p. a. an. Der Forderungsnennwert beträgt 180.000 €. Wie hoch sind die Zinsen bei 360 Tagen im Jahr?",
+            "1.200 €",
+            "1.440 €",
+            "1.500 €",
+            "Der Zins wird auf den finanzierten Vorschuss gerechnet. 150.000 × 0,06 × 48 / 360 = 1.200 €."
+          ],
+          [
+            "Ein Factor hat auf 120.000 € Rechnungswert 96.000 € vorgeschossen. Der Kunde zahlt nach einer anerkannten Gutschrift noch 117.000 €. Bei der Schlussabrechnung zieht der Factor erstmals 1.200 € Gebühren und 800 € Zinsen ab. Welche Restzahlung erhält der Verkäufer?",
+            "19.000 €",
+            "22.000 €",
+            "21.000 €",
+            "Vom Eingang bleiben nach Verrechnung des Vorschusses 21.000 €. Nach 2.000 € Gesamtkosten fließen dem Verkäufer noch 19.000 € zu."
+          ],
+          [
+            "Beim echten Factoring deckt der Vertrag die Zahlungsunfähigkeit des Abnehmers für wirksame, unbestrittene Forderungen innerhalb des genehmigten Limits vollständig. Welcher Fall ist dadurch abgesichert?",
+            "Der Abnehmer wird nach mangelfreier Lieferung insolvent und bezahlt die anerkannte Rechnung nicht.",
+            "Der Verkäufer hat die berechneten Waren nie geliefert und der Abnehmer verweigert zu Recht die Zahlung.",
+            "Der Verkäufer storniert die Rechnung wegen einer Falschlieferung.",
+            "Das übernommene Delkredererisiko betrifft die Zahlungsfähigkeit des Schuldners. Für den rechtlichen Bestand der verkauften Forderung steht grundsätzlich der Verkäufer ein."
+          ],
+          [
+            "Ein Unternehmen zahlt jährlich 24.000 € Factoringgebühren und 9.000 € Finanzierungszinsen. Es spart 14.000 € Verwaltungskosten, 8.000 € bisherige Kreditzinsen und erwartungsgemäß 6.000 € Forderungsausfälle. Welche jährliche Mehrbelastung bleibt nach diesem Modell?",
+            "5.000 €",
+            "11.000 €",
+            "13.000 €",
+            "Die Kosten von 33.000 € treffen auf Einsparungen von 28.000 €. Damit verbleiben 5.000 € Mehrkosten. Weitere mögliche Vorteile wie schnellere Verfügbarkeit von Geld sind hier nicht bewertet."
+          ]
+        ]
+      },
+      {
+        "title": "Investitionsrechnung für Maschinen",
+        "note": "Die statische Amortisationsdauer setzt den anfänglichen Kapitaleinsatz ins Verhältnis zum jährlichen Rückfluss. Bei einem Kostenvergleich trennst du fixe und mengenabhängige Kosten. Beurteile zusätzlich, ob die erwarteten Zahlungsüberschüsse den Kapitaldienst und den vereinbarten Sicherheitspuffer tragen.",
+        "q": [
+          [
+            "Eine Maschine kostet netto 125.000 €. Hinzu kommen 8.000 € für Einbau und 2.000 € für Transport. Eine alte Maschine wird gleichzeitig für 15.000 € verkauft, der Erlös steht sofort zur Verfügung. Wie hoch ist der verbleibende anfängliche Nettozahlungsbedarf ohne Umsatzsteuer?",
+            "120.000 €",
+            "135.000 €",
+            "110.000 €",
+            "Die Auszahlungen betragen zusammen 135.000 €. Der Erlös aus dem Verkauf der alten Maschine vermindert den Bedarf um 15.000 €. Die Anschaffungskosten der neuen Maschine bleiben davon getrennt."
+          ],
+          [
+            "Ein Betrieb investiert 144.000 € in eine Maschine. Jährlich spart er zahlungswirksam 42.000 € Personalkosten, zahlt aber 6.000 € zusätzlich für Wartung und Energie. Nach wie vielen Jahren ist die Ausgabe statisch amortisiert, wenn die Rückflüsse konstant bleiben?",
+            "4 Jahre",
+            "3,43 Jahre",
+            "3 Jahre",
+            "Der jährliche Nettozufluss beträgt 42.000 − 6.000 = 36.000 €. 144.000 / 36.000 = 4 Jahre. Die statische Rechnung lässt den Zeitwert des Geldes außen vor."
+          ],
+          [
+            "Maschine A verursacht jährlich 24.000 € Fixkosten und 8 € variable Kosten je Stück. Maschine B kostet 42.000 € fix und 5 € je Stück. Bei welcher Jahresmenge sind beide Maschinen gleich teuer?",
+            "6.000 Stück",
+            "3.600 Stück",
+            "9.000 Stück",
+            "B hat 18.000 € höhere Fixkosten, spart aber je Stück 3 €. 18.000 / 3 = 6.000 Stück. Beide Gesamtkosten betragen dort 72.000 €."
+          ],
+          [
+            "Zwei Anlagen sind für 9.000 Stück im Jahr geeignet. Anlage A verursacht 24.000 € Fixkosten plus 8 € je Stück, Anlage B 42.000 € plus 5 € je Stück. Welchen jährlichen Kostenvorteil hat die günstigere Anlage bei dieser Menge?",
+            "B spart 9.000 €.",
+            "A spart 9.000 €.",
+            "B spart 27.000 €.",
+            "A kostet 24.000 + 9.000 × 8 = 96.000 €. B kostet 42.000 + 9.000 × 5 = 87.000 €. Der variable Vorteil von B wird teilweise durch höhere Fixkosten aufgezehrt."
+          ],
+          [
+            "Eine Maschine liefert jährlich 54.000 € frei verfügbare Zahlungsüberschüsse vor Kapitaldienst. Die Bank fordert einen Quotienten aus diesem Überschuss und jährlichem Kapitaldienst von mindestens 1,20. Der geplante Kapitaldienst liegt bei 48.000 €. Um wie viel muss er mindestens sinken?",
+            "3.000 €",
+            "3.600 €",
+            "6.000 €",
+            "Der maximal tragbare Kapitaldienst beträgt 54.000 / 1,20 = 45.000 €. Die geplanten 48.000 € übersteigen ihn um 3.000 €."
+          ]
+        ]
+      }
+    ]
+  }
+]

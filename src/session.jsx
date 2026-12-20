@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Check, X, Clock3, ArrowRight, Trophy, Lightbulb, RotateCcw } from 'lucide-react'
 import { sample, day, pct, label, findField } from './model'
+import { Fino } from './fino'
+import { Earned } from './pass'
 import { Bolt } from './art'
 
 export function Dialog({ children, close }) {
@@ -117,7 +119,10 @@ export function Session({ data, update, session, exit, go, show }) {
     const keydown = (e) => {
       if (quit || result) return
       if (['1', '2', '3'].includes(e.key)) select(shuffled[idx][Number(e.key) - 1])
-      if (e.key === 'Escape') ask(true)
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        ask(true)
+      }
       if (e.key === 'Enter' && e.target === document.body) advance()
     }
     window.addEventListener('keydown', keydown)
@@ -154,6 +159,20 @@ export function Session({ data, update, session, exit, go, show }) {
           <b className="xp">
             <Bolt />+{xp} XP
           </b>
+          <Earned {...{ data, xp, go }} />
+          <Fino data={data}>
+            {correct === qs.length
+              ? lesson
+                ? 'Alle fünf richtig. Wie würdest du die wichtigste Regel in einem Satz zusammenfassen?'
+                : 'Alle Antworten richtig. Versuch jetzt, eine davon ohne die Auswahlmöglichkeiten zu erklären.'
+              : session.school
+                ? 'Schau dir unten das Ergebnis je Thema an. Du kannst gezielt die offenen Fragen wiederholen.'
+                : correct === 0
+                  ? 'Lies dir den ersten Lösungsweg durch und probiere es danach noch einmal.'
+                  : 'Schau dir „' +
+                    qs.find((q, i) => answers[i] !== q.answer).title +
+                    '“ noch mal an. Unten findest du die Erklärung.'}
+          </Fino>
           {lesson && !pass && <p>Ab 4 richtigen Antworten schließt du die Lektion ab.</p>}
           {correct < qs.length && (
             <p>Deine offenen Fragen findest du unter {session.school ? '„Klassenarbeit“.' : '„Üben“.'}</p>

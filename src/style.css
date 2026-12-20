@@ -160,15 +160,15 @@ nav svg {
   height: 23px;
   stroke-width: 2.25;
 }
-nav button:nth-child(7) {
+nav button:nth-child(8) {
   margin-top: auto;
 }
-nav button:nth-child(n + 7) {
+nav button:nth-child(n + 8) {
   font-size: 15px;
   gap: 13px;
   padding: 12px 17px;
 }
-nav button:nth-child(n + 7) svg {
+nav button:nth-child(n + 8) svg {
   width: 21px;
 }
 nav button:hover,
@@ -1356,7 +1356,7 @@ body:has(dialog[open]) {
     width: 34px;
     height: 34px;
   }
-  .profile svg:last-child {
+  .profile > svg:last-child {
     display: none;
   }
   .compact {

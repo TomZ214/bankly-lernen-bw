@@ -16,10 +16,24 @@ const ids = (list, pool) =>
   list.every((id) => pool.some((item) => item.id === id))
 
 function decode(raw) {
-  const { version, profile: p } = JSON.parse(raw)
+  const { version, profile } = JSON.parse(raw)
+  const p = { worn: {}, hints: true, introduced: false, arcade: {}, clips: {}, ...profile }
   if (
-    version !== 1 ||
-    !p ||
+    ![1, 2].includes(version) ||
+    typeof p.hints !== 'boolean' ||
+    typeof p.introduced !== 'boolean' ||
+    !record(
+      p.worn,
+      (kind, id) =>
+        ['avatar', 'title', 'scene'].includes(kind) &&
+        (id === null || (typeof id === 'string' && /^\d{4}-(0[1-9]|1[0-2])-[0-5]$/.test(id))),
+    ) ||
+    !record(p.clips, (k, v) => ['zins', 'rate'].includes(k) && v === true) ||
+    !record(
+      p.arcade,
+      (k, v) => /^(check|order)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
+    ) ||
+    !profile ||
     ![1, 2].includes(p.gap) ||
     ![1, 2].every((n) => paths[n].includes(p.view?.[n])) ||
     !['system', 'dark', 'light'].includes(p.theme) ||
@@ -58,7 +72,7 @@ export function Backup({ data, update }) {
   function download() {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(
-      new Blob([JSON.stringify({ version: 1, profile: data })], { type: 'application/json' }),
+      new Blob([JSON.stringify({ version: 2, profile: data })], { type: 'application/json' }),
     )
     link.download = 'Bankly-' + day() + '.json'
     document.body.append(link)

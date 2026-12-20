@@ -31,6 +31,10 @@ import {
   score,
   pct,
 } from './model'
+import { Games } from './games.jsx'
+import { FilmList } from './films'
+import { PassLink, Profile } from './pass'
+import { CompanionSettings } from './fino'
 import { Backup } from './backup'
 import { guides } from './guides'
 import { cards } from './cards'
@@ -117,6 +121,14 @@ export function Pages(ctx) {
   const [query, search] = useState(''),
     [filter, change] = useState(0)
   const term = query.trim().toLowerCase()
+  const fresh =
+    filter === 3
+      ? lessons.filter(
+          (l) =>
+            l.recent &&
+            [l.title, l.note, label(l.lf), findField(l.lf).title].join(' ').toLowerCase().includes(term),
+        )
+      : []
   const hits = fields.filter(
     (f) =>
       (!filter || f.gap === filter) &&
@@ -142,13 +154,31 @@ export function Pages(ctx) {
         />
       </label>
       <div className="filters">
-        {['Alle', 'GAP 1', 'GAP 2'].map((t, i) => (
+        {['Alle', 'GAP 1', 'GAP 2', 'Neu'].map((t, i) => (
           <button key={t} aria-pressed={filter === i} onClick={() => change(i)}>
             {t}
           </button>
         ))}
       </div>
-      {!foundCards.length && hits.length === 0 && <p>Kein Treffer. Versuche ein anderes Thema.</p>}
+      {fresh.length > 0 && (
+        <article className="box fresh">
+          <h3>{fresh.length === 1 ? 'Ein neues Thema' : fresh.length + ' neue Themen'}</h3>
+          {fresh.map((l) => (
+            <button key={l.id} className="line" onClick={() => ctx.lesson(l)}>
+              <div>
+                <small>
+                  {label(l.lf)} · GAP {findField(l.lf).gap}
+                </small>
+                <strong>{l.title}</strong>
+              </div>
+              {ctx.data.done[l.id] ? <Check /> : <ChevronRight />}
+            </button>
+          ))}
+        </article>
+      )}
+      {!fresh.length && !foundCards.length && hits.length === 0 && (
+        <p>Kein Treffer. Versuche ein anderes Thema.</p>
+      )}
       {hits.map((f) => (
         <Field key={f.lf} {...ctx} f={f} details />
       ))}
@@ -193,7 +223,9 @@ export function Practice({ data, begin, setModal }) {
   ]
   return (
     <div className="stack">
+      <Games {...{ data, begin }} />
       <VaultTeaser data={data} begin={begin} />
+      <FilmList {...{ data, begin }} />
       <AdvancedPicker data={data} setModal={setModal} />
       <article className="box">
         <h3>Ein Thema üben</h3>
@@ -273,6 +305,7 @@ export function Practice({ data, begin, setModal }) {
 export function Stats({ data, show, go }) {
   return (
     <div className="stack">
+      <PassLink {...{ go, data }} />
       <div className="figures">
         {[
           [sum(data.days), 'XP gesamt'],
@@ -374,7 +407,7 @@ export function Stats({ data, show, go }) {
     </div>
   )
 }
-export function SettingsPage({ data, update, setModal }) {
+export function SettingsPage({ data, update, setModal, go }) {
   return (
     <div className="stack">
       <article className="box">
@@ -397,8 +430,13 @@ export function SettingsPage({ data, update, setModal }) {
             : 'Mit „System“ wechselt die App automatisch zwischen Hell und Dunkel.'}
         </p>
       </article>
+      <CompanionSettings {...{ data, update, go }} />
       <article className="box">
         <h3>Dein Lernprofil</h3>
+        <button className="profile-link" onClick={() => go(8)}>
+          <Profile data={data} />
+          Zum Saisonpass <ChevronRight size={17} />
+        </button>
         <p>Bankkaufleute · Baden-Württemberg</p>
         <label className="input">
           Dein nächster Prüfungstermin
@@ -489,7 +527,36 @@ export function Help() {
         </p>
       </article>
       <article className="box">
-        <h3>Tresor-Challenge & Profi-Fälle</h3>
+        <h3>Fino und dein Saisonpass</h3>
+        <p>
+          Tippe oben auf die XP, um deine Sammlung zu öffnen. Jeder Monat bringt sechs Extras. Deine XP zählen
+          als Saisonpunkte, und jeder weitere Lerntag in Folge bringt fünf Zusatzpunkte. Der Bonus erhöht nur
+          deinen Saisonstand. In den Einstellungen kannst du Finos Tipps ausblenden oder die Einführung
+          wiederholen.
+        </p>
+      </article>
+      <article className="box">
+        <h3>Spiele und Lernvideos</h3>
+        <p>
+          Unter „Üben“ findest du für beide Prüfungsteile das Ablauf-Puzzle und den Beleg-Detektiv. Pro
+          richtig gelöstem Fall bekommst du 5 XP. Für die richtige Zeile mit falschem Betrag gibt es 2 XP.
+          Nach drei Fällen werden die Punkte gutgeschrieben. Die Rechenaufgabe zu jedem Video bringt einmalig
+          10 XP.
+        </p>
+        <p>
+          Die Filme nutzen eigene Animationen und eine lokal erzeugte KI-Stimme mit dem deutschen Sprachmodell{' '}
+          <a
+            href="https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Thorsten (Piper)
+          </a>
+          .
+        </p>
+      </article>
+      <article className="box">
+        <h3>Tresor-Challenge &amp; Profi-Fälle</h3>
         <p>
           Unter „Üben“ öffnest du den Tresor mit zwölf passenden Paaren. Es gibt 12 XP fürs Öffnen und bis zu
           12 weitere XP, je einen weniger pro Fehlversuch. Die Profi-Fälle bringen je 15 XP beim ersten Lösen.
@@ -632,7 +699,7 @@ export function Modal(ctx) {
     )
   }
   if (m.cards) return <Cards deck={m} close={close} />
-  if (m.challenge) return <Advanced lf={m.challenge} data={data} update={update} close={close} />
+  if (m.challenge) return <Advanced go={go} lf={m.challenge} data={data} update={update} close={close} />
   if (m.item) return <CaseDialog modal={m} close={close} />
   let content
   if (m === 'fields')

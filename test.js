@@ -4,12 +4,12 @@ import fs from 'node:fs'
 import { decks } from './src/vault-data.js'
 import { challenges } from './src/challenge.js'
 const fields = ['early', 'late', 'bw'].flatMap((n) => JSON.parse(fs.readFileSync('src/' + n + '.json')))
-for (const name of ['extra1', 'extra2', 'extraBW']) {
+for (const name of ['extra1', 'extra2', 'extraBW', 'praxis']) {
   for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + name + '.json'))) {
     fields.find((f) => f.lf === lf).lessons.push(...lessons)
   }
 }
-assert.equal(fields.flatMap((f) => f.lessons).length, 100)
+assert.equal(fields.flatMap((f) => f.lessons).length, 120)
 const prompts = new Map()
 assert.deepEqual(
   fields.slice(0, 13).map((f) => f.lf),
@@ -27,7 +27,7 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 500)
+assert.equal(prompts.size, 600)
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
@@ -103,7 +103,19 @@ try {
   await p.evaluate(() => {
     const key = 'bankly.de.v1',
       old = JSON.parse(localStorage.getItem(key))
-    for (const prop of ['theme', 'vault', 'subjects', 'solved', 'study']) delete old[prop]
+    for (const prop of [
+      'theme',
+      'vault',
+      'subjects',
+      'solved',
+      'study',
+      'worn',
+      'hints',
+      'introduced',
+      'arcade',
+      'clips',
+    ])
+      delete old[prop]
     localStorage.setItem(key, JSON.stringify(old))
   })
   await p.reload()

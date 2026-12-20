@@ -1,0 +1,843 @@
+/* Fino */
+.speech,
+.fino-comment > div {
+  position: relative;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  padding: 16px 21px;
+  text-align: left;
+  box-shadow: 0 3px var(--line);
+}
+.speech {
+  margin: 19px 0 6px;
+  padding-right: 42px;
+}
+.speech::before,
+.fino-comment > div::before {
+  content: '';
+  position: absolute;
+  background: var(--card);
+  height: 16px;
+  width: 16px;
+  border: solid var(--line);
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+  right: 18%;
+  top: -10px;
+}
+.speech strong,
+.fino-comment b {
+  display: block;
+  color: var(--teal);
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+.speech p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.close-tip {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.close-tip:hover {
+  background: var(--soft);
+}
+.tour-actions {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -18px;
+}
+.tour-actions span {
+  display: flex;
+  gap: 6px;
+}
+.tour-actions i {
+  border-radius: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--line);
+}
+.tour-actions i.on {
+  width: 18px;
+  background: var(--strong);
+}
+.tour-actions button,
+.tip-link,
+.reopen-fino,
+.profile-link {
+  font-size: 14px;
+  color: var(--teal);
+  min-height: 32px;
+}
+.tip-link {
+  margin-top: 6px;
+}
+.reopen-fino {
+  display: flex;
+  margin: 8px 8px -20px auto;
+}
+.fino-comment {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 510px;
+  margin: 12px auto;
+  font-size: 15px;
+}
+.fino-comment img {
+  width: 78px;
+  flex-shrink: 0;
+}
+.fino-comment > div::before {
+  top: calc(50% - 9px);
+  left: -10px;
+  transform: rotate(-45deg);
+}
+.companion label {
+  margin: 16px 0 0;
+}
+.companion .secondary {
+  margin-top: 0 !important;
+}
+/* Season */
+.crest {
+  width: 68px;
+  filter: drop-shadow(0 3px 1px #45218126);
+}
+.pass-small,
+.unlocked-prize {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--gold-wash);
+  color: var(--gold);
+  border-radius: 20px;
+  gap: 14px;
+  padding: 17px 18px;
+  font-size: 16px;
+}
+.pass-small:hover,
+.game-card:hover,
+.film-grid button:hover {
+  transform: translateY(-2px);
+}
+.pass-small .crest {
+  width: clamp(54px, 21%, 72px);
+}
+.pass-small > span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.pass-small small {
+  font-size: 12px;
+}
+.pass-small progress {
+  background: #a4742224;
+  height: 8px;
+  margin: 6px 0;
+  width: 100%;
+}
+.pass-small progress::-webkit-progress-value,
+.season-banner progress::-webkit-progress-value {
+  background: #ffb118;
+}
+.pass-small progress::-moz-progress-bar,
+.season-banner progress::-moz-progress-bar {
+  background: #ffb118;
+}
+.season-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 28px 30px;
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 87% 45%, var(--season), transparent 64%),
+    linear-gradient(108deg, #112344, #273261 88%);
+  color: white;
+  isolation: isolate;
+}
+.season-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from 28deg at 84% 42%, #ffffff10 0deg 12deg, transparent 12deg 24deg);
+  mask-image: radial-gradient(ellipse at 82% 39%, black, transparent 68%);
+}
+.season-banner .crest {
+  width: 145px;
+  margin-right: 2%;
+}
+.season-banner small {
+  color: #ffdc81;
+  font-size: 15px;
+  font-weight: 850;
+}
+.season-banner h2 {
+  font-size: clamp(28px, 3vw, 39px);
+  margin: 7px 0;
+}
+.season-banner progress,
+.points {
+  grid-column: span 2;
+}
+.season-banner progress {
+  margin: 22px 0 10px;
+  width: 100%;
+  height: 13px;
+  background: #ffffff2e;
+}
+.points {
+  font-weight: 750;
+  font-size: 15px;
+}
+.prizes {
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.prizes li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  min-height: 86px;
+}
+.prizes li > div:nth-child(2) {
+  flex: 1;
+}
+.prizes small,
+.unlocked-prize small {
+  color: var(--copy);
+  display: block;
+  font-size: 13px;
+}
+.prizes li > svg {
+  margin: 0 14px;
+  color: var(--muted);
+}
+.prizes strong {
+  font-size: 17px;
+}
+.prizes .obtained small {
+  color: var(--teal);
+}
+.prize-art,
+.identity {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.prize-art .crest,
+.identity .crest,
+.unlocked-prize .crest {
+  width: 100%;
+}
+.identity {
+  width: 41px;
+  height: 41px;
+}
+.profile-link {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  gap: 11px;
+}
+.honor {
+  font-size: 14px;
+  color: var(--teal);
+}
+.honor.master {
+  color: var(--gold);
+}
+.framed {
+  display: block;
+  background: color-mix(in srgb, var(--badge) 30%, white);
+  border: 3px solid var(--badge);
+  border-radius: 50%;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.framed img {
+  height: 113%;
+  width: 115%;
+  object-fit: cover;
+}
+.sky {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.14;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--badge) 42%, white);
+}
+.sky.night {
+  background: linear-gradient(40deg, var(--badge), #17203e);
+}
+.sky i {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: 14px;
+  height: 14px;
+  background: #fff2b0;
+  border-radius: 99px;
+}
+.sky b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--badge);
+  clip-path: polygon(0 80%, 20% 43%, 30% 54%, 68% 28%, 100% 65%, 100% 100%, 0 100%);
+}
+.ribbon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--badge);
+  color: white;
+  box-shadow:
+    0 3px color-mix(in srgb, var(--badge) 70%, black),
+    inset 0 0 0 3px #ffffff49;
+}
+.ribbon svg {
+  width: 21px;
+}
+.wear {
+  font-size: 14px;
+  color: var(--teal);
+  border: 1.5px solid var(--line);
+  padding: 10px 15px;
+  border-radius: 12px;
+}
+.wear[aria-pressed='true'] {
+  background: var(--pale);
+  border-color: transparent;
+}
+.unlocked-prize {
+  margin: 18px auto;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+.unlocked-prize > .framed,
+.unlocked-prize > .sky,
+.unlocked-prize > .crest {
+  width: 44px;
+  flex-shrink: 0;
+}
+.unlocked-prize small {
+  color: inherit;
+}
+.hero.prize-scene.day {
+  background: linear-gradient(113deg, #ffffffed, transparent), color-mix(in srgb, var(--badge) 58%, white);
+}
+.hero.prize-scene.day h2,
+.hero.prize-scene.day .learn-link,
+.hero.prize-scene.day .amount {
+  color: #20304f;
+}
+.hero.prize-scene .scene {
+  opacity: 0.6;
+}
+.hero.prize-scene .scene g path,
+.hero.prize-scene .scene > path:nth-last-child(2) {
+  fill: var(--badge);
+}
+.hero.prize-scene.night,
+[data-theme='dark'] .hero.prize-scene.day {
+  background:
+    radial-gradient(circle at 85% 22%, #fff5b3 0 19px, transparent 20px),
+    linear-gradient(115deg, #101d39 29%, var(--badge));
+}
+.hero.prize-scene.night :is(h2, .amount, .learn-link),
+[data-theme='dark'] .hero.prize-scene.day :is(h2, .amount, .learn-link) {
+  color: white;
+}
+/* Games and clips */
+.game-grid,
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 22px;
+  padding: 20px 24px;
+  color: var(--gold);
+  background: var(--gold-wash);
+  gap: 7px;
+}
+.game-card.order {
+  color: var(--violet);
+  background: var(--violet-wash);
+}
+.game-art {
+  width: 95px;
+  flex-shrink: 0;
+}
+.game-card strong {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.game-card span {
+  font-size: 15px;
+  flex: 1;
+  font-weight: 700;
+}
+.game-card b {
+  margin: 7px 0 6px;
+  color: white;
+  background: #ad590a;
+  box-shadow: 0 3px #84400c;
+  padding: 9px 16px;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.game-card.order b {
+  background: #7244cf;
+  box-shadow: 0 3px #542e9d;
+}
+.game-card small {
+  font-size: 13px;
+}
+.videos {
+  margin: 8px 0;
+}
+.film-grid {
+  margin-top: 14px;
+}
+.film-grid button {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 4px;
+  text-align: left;
+}
+.film-grid small {
+  color: var(--copy);
+}
+.film-grid strong,
+.poster span,
+.receipt strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.poster {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  display: block;
+  margin-bottom: 6px;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #13243d;
+}
+.poster img {
+  width: 100%;
+  display: block;
+}
+.poster span {
+  position: absolute;
+  bottom: 7px;
+  left: 10px;
+  font-size: 12px;
+  color: white;
+}
+.session.arcade,
+.session.film {
+  padding-top: 32px;
+}
+.arcade .sessionbar,
+.film .sessionbar {
+  margin-bottom: 20px;
+}
+.film video {
+  border-radius: 16px;
+  background: #14243b;
+  width: 100%;
+  aspect-ratio: 4/3;
+  max-height: 62svh;
+  display: block;
+  margin: 16px 0 12px;
+}
+.film video::cue {
+  font-size: 90%;
+}
+.film-notes {
+  margin: 4px 0 18px;
+}
+.film-notes summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+}
+.film p,
+.judgement p {
+  margin: 8px 0;
+}
+.film .box small {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  color: var(--copy);
+}
+.game-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--violet-wash);
+  color: var(--violet);
+  border-radius: 20px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+.check .game-title {
+  background: var(--gold-wash);
+  color: var(--gold);
+}
+.game-title .game-art {
+  width: 80px;
+}
+.game-title h2 {
+  margin: 2px 0 0;
+}
+.receipt,
+.puzzle {
+  margin-top: 20px;
+}
+.receipt {
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.receipt strong {
+  padding: 4px 10px 13px;
+}
+.puzzle .between {
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.puzzle .between button {
+  height: 34px;
+  width: 34px;
+  color: var(--violet);
+}
+.puzzle .between button:disabled {
+  color: var(--line);
+}
+.entry,
+.piece {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 14px 12px;
+  gap: 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+.entry b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.entry:nth-child(even) {
+  background: var(--soft);
+}
+.entry[aria-pressed='true'] {
+  border-color: #eaaa25;
+  background: var(--gold-wash);
+  color: var(--gold);
+}
+.piece {
+  border-color: var(--line);
+  box-shadow: 0 3px var(--line);
+  margin: 12px 0;
+  justify-content: flex-start;
+}
+.piece b {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--muted);
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.piece[aria-pressed='true'] {
+  background: var(--violet-wash);
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.piece[aria-pressed='true'] b {
+  border: none;
+  background: #7147c9;
+  color: white;
+}
+.arcade .correct {
+  border-color: #04b892;
+  background: var(--pale);
+  color: var(--success);
+}
+.arcade .missed {
+  border-color: var(--danger);
+  background: var(--mist);
+  color: var(--danger);
+}
+.judgement {
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--soft);
+  margin-top: 18px;
+}
+.judgement ol {
+  padding-left: 22px;
+}
+@media (min-width: 881px) and (max-width: 1320px) {
+  .profile .honor {
+    display: none;
+  }
+  .pass-small {
+    padding: 14px 12px;
+    gap: 9px;
+  }
+}
+@media (max-width: 660px) {
+  .profile .honor {
+    display: none;
+  }
+  .identity {
+    width: 34px;
+    height: 34px;
+  }
+  .game-grid,
+  .film-grid {
+    gap: 12px;
+  }
+  .game-card {
+    padding: 14px 12px;
+    border-radius: 17px;
+  }
+  .game-card .game-art {
+    width: 73px;
+  }
+  .game-card strong {
+    font-size: 17px;
+  }
+  .game-card span {
+    font-size: 14px;
+  }
+  .game-card small {
+    font-size: 11px;
+  }
+  .game-card b {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+  .season-banner {
+    padding: 20px;
+    grid-template-columns: minmax(0, 1fr) 26%;
+  }
+  .season-banner .crest {
+    width: 100%;
+  }
+  .season-banner h2 {
+    font-size: 24px;
+  }
+  .season-banner progress {
+    margin: 15px 0 8px;
+  }
+  .points {
+    font-size: 13px;
+  }
+  .stack .prizes {
+    margin-top: 10px;
+  }
+  .prizes li {
+    gap: 10px;
+  }
+  .prizes strong {
+    font-size: 15px;
+    display: block;
+  }
+  .prizes small {
+    font-size: 12px;
+  }
+  .prize-art {
+    width: 39px;
+    height: 39px;
+  }
+  .wear {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .prizes li > svg {
+    margin: 0 8px;
+  }
+  .stack.pass .box {
+    padding: 16px;
+  }
+  .speech {
+    padding: 12px 34px 12px 14px;
+    border-radius: 15px;
+    margin-top: 15px;
+    font-size: 15px;
+  }
+  .speech p {
+    font-size: 14px;
+  }
+  .fino-comment img {
+    width: 58px;
+  }
+  .fino-comment > div {
+    padding: 13px 15px;
+    font-size: 14px;
+  }
+  .game-title {
+    padding: 12px;
+    gap: 10px;
+  }
+  .game-title .game-art {
+    width: 61px;
+  }
+  .game-title h2 {
+    font-size: 20px;
+  }
+  .piece,
+  .entry {
+    padding: 12px 10px;
+    font-size: 15px;
+    gap: 9px;
+  }
+  .receipt {
+    padding: 9px;
+  }
+  .receipt strong {
+    font-size: 14px;
+  }
+  .film-grid small {
+    font-size: 12px;
+  }
+  .film-grid strong {
+    font-size: 15px;
+  }
+  .poster span {
+    bottom: 3px;
+    left: 5px;
+    gap: 4px;
+  }
+  .poster span svg {
+    width: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .game-card {
+    padding: 11px;
+  }
+  .game-card strong {
+    font-size: 16px;
+  }
+  .game-card small {
+    font-size: 10px;
+  }
+  .profile {
+    margin-left: 7px;
+  }
+  .prizes li {
+    gap: 7px;
+  }
+}
+
+.worn-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--copy);
+  padding: 4px 2px;
+}
+.worn-items button {
+  margin-left: auto;
+  color: var(--teal);
+}
+.fresh strong,
+.fresh small {
+  display: block;
+}
+.fresh small {
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.fresh button {
+  justify-content: space-between;
+}
+@media (max-width: 440px) {
+  .filters {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filters button {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .worn-items button {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unlocked-prize,
+  .speech {
+    animation: appear 0.24s ease-out;
+  }
+  .wear,
+  .hero,
+  progress::-webkit-progress-value {
+    transition:
+      background 0.3s ease,
+      width 0.28s ease;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

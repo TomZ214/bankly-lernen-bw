@@ -4,12 +4,15 @@ import bw from './bw.json'
 import extra1 from './extra1.json'
 import extra2 from './extra2.json'
 import extraBW from './extraBW.json'
-const extra = [...extra1, ...extra2, ...extraBW]
+import praxis from './praxis.json'
+const extra = [...extra1, ...extra2, ...extraBW, ...praxis]
+const recent = new Set(praxis.flatMap((f) => f.lessons))
 // Append new material so saved lesson and question IDs remain stable.
 export const fields = [...early, ...late, ...bw].map((f) => ({
   ...f,
   gap: f.lf <= 5 || f.lf === 'A' ? 1 : 2,
-  lessons: [...f.lessons, ...(extra.find((x) => x.lf === f.lf)?.lessons ?? [])].map((l, i) => ({
+  lessons: [...f.lessons, ...extra.filter((x) => x.lf === f.lf).flatMap((x) => x.lessons)].map((l, i) => ({
+    recent: recent.has(l),
     advanced: Math.max(0, i - f.lessons.length + 1),
     ...l,
     id: f.lf + '-' + i,
@@ -37,6 +40,11 @@ export const defaults = {
   gap: 1,
   theme: 'system',
   vault: {},
+  worn: {},
+  hints: true,
+  introduced: false,
+  arcade: {},
+  clips: {},
   solved: {},
   subjects: [],
   study: false,

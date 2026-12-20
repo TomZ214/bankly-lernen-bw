@@ -2,6 +2,7 @@ import React, { useEffect, useState, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Map,
+  Award,
   BookOpen,
   Dumbbell,
   ClipboardCheck,
@@ -22,7 +23,7 @@ import {
   X,
   Play,
 } from 'lucide-react'
-import { Flame, Bolt, Avatar, Scenery, Target, Weights, Coins } from './art'
+import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
 import { questions, paths, findField, label, sample, day, streak, sum, restore, key, score } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
@@ -30,6 +31,12 @@ import { School } from './school'
 import './style.css'
 import './theme.css'
 import './extras.css'
+import { Profile, PassLink, Pass } from './pass'
+import { equipment } from './season'
+import { Game } from './games.jsx'
+import { Film } from './films'
+import { Welcome } from './fino'
+import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
 const tabs = [
@@ -41,6 +48,7 @@ const tabs = [
   ['Einstellungen', Settings],
   ['Hilfe & Quellen', CircleHelp],
   ['Klassenarbeit', GraduationCap],
+  ['Saisonpass', Award],
 ]
 function Sidebar({ page, go, menu, setMenu }) {
   return (
@@ -52,7 +60,7 @@ function Sidebar({ page, go, menu, setMenu }) {
           Bankly
         </button>
         <nav>
-          {[0, 1, 7, 2, 3, 4, 5, 6].map((i) => {
+          {[0, 1, 7, 2, 3, 8, 4, 5, 6].map((i) => {
             const [title, Icon] = tabs[i]
             return (
               <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
@@ -96,8 +104,9 @@ function Top({ data, go, setMenu }) {
         </button>
         <button
           className="metrics"
-          onClick={() => go(4)}
-          aria-label={'Statistik, ' + streak(data.days) + ' Tage in Folge, ' + sum(data.days) + ' XP'}
+          title="Saisonpass öffnen"
+          onClick={() => go(8)}
+          aria-label={'Saisonpass, ' + streak(data.days) + ' Tage in Folge, ' + sum(data.days) + ' XP'}
         >
           <Flame />
           {streak(data.days)}
@@ -105,7 +114,7 @@ function Top({ data, go, setMenu }) {
           {sum(data.days)} XP
         </button>
         <button className="profile" aria-label="Profil und Einstellungen" onClick={() => go(5)}>
-          <Avatar />
+          <Profile data={data} />
           <ChevronDown size={17} />
         </button>
       </div>
@@ -135,6 +144,7 @@ function Right({ data, setModal, quick, go, begin, page }) {
           </div>
         </div>
       </article>
+      {page !== 8 && page !== 4 && <PassLink data={data} go={go} />}
       <article className="box week">
         <div className="between">
           <h3>Deine Woche</h3>
@@ -171,7 +181,8 @@ function Right({ data, setModal, quick, go, begin, page }) {
     </section>
   )
 }
-function MapPath({ f, data, go, show, lesson, setModal }) {
+function MapPath({ f, data, go, show, lesson, setModal, update }) {
+  const { scene } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
   const next = paths[data.gap]
@@ -182,7 +193,10 @@ function MapPath({ f, data, go, show, lesson, setModal }) {
   const spaced = 128
   return (
     <>
-      <div className="hero">
+      <div
+        className={'hero ' + (scene ? 'prize-scene ' + scene.style : '')}
+        style={scene ? { '--badge': scene.color } : undefined}
+      >
         <Scenery />
         <img className="fox" src="/fox.webp" alt="" />
         <div className="fieldtools">
@@ -204,6 +218,7 @@ function MapPath({ f, data, go, show, lesson, setModal }) {
           </span>
         </div>
       </div>
+      <Welcome {...{ data, update, go, field: f }} key={f.lf} />
       <div className={'path current' + current} style={{ height: total * spaced + 165 }}>
         <svg
           className="trail"
@@ -361,6 +376,7 @@ function App() {
     go(0)
   }
   const begin = (cfg) => {
+    if (!data.introduced) update({ introduced: true })
     setModal(null)
     start(cfg)
     window.scrollTo(0, 0)
@@ -375,7 +391,9 @@ function App() {
       ),
     })
   const ctx = { go, data, f, show, lesson, quick, update, begin, modal, setModal }
-  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School][page]
+  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School, Pass][page]
+  if (session?.game) return <Game {...ctx} session={session} exit={() => go(page)} />
+  if (session?.film) return <Film {...ctx} session={session} exit={() => go(page)} />
   if (session?.vault) return <Vault {...ctx} exit={() => go(page)} />
   if (session) return <Session {...ctx} session={session} exit={() => go(page)} />
   return (

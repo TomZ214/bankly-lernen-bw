@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { fields, label, lessons, sample } from './model'
+import { FilmList } from './films'
 import { guides } from './guides'
 
 const normal = (text) =>
@@ -127,6 +128,7 @@ function Study({ data, selection, setModal, begin, edit }) {
             </button>
           ))}
       </article>
+      <FilmList {...{ data, begin }} topics={selection.map((l) => l.id)} />
       <article className="box">
         <h3>Wissen testen</h3>
         <div className="goals school-count" role="group" aria-label="Anzahl der Fragen">

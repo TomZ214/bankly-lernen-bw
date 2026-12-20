@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { ArrowRight, CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { day, label, paths } from './model'
 import { challenges } from './challenge'
+import { Earned } from './pass'
 import { Dialog } from './session'
 
 export function AdvancedPicker({ data, setModal }) {
@@ -42,7 +43,7 @@ export function parseInput(value, unit) {
   if (!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(t)) return null
   return Number(t.replace(/\.(?=\d{3}(?:\.|,|$))/g, '').replace(',', '.'))
 }
-export function Advanced({ lf, data, update, close }) {
+export function Advanced({ lf, data, update, close, go }) {
   const [value, setValue] = useState(''),
     [status, setStatus] = useState(null)
   const task = challenges[lf],
@@ -111,6 +112,7 @@ export function Advanced({ lf, data, update, close }) {
           </button>
         )}
       </form>
+      {status === 'success' && <Earned {...{ data, xp: 15, go }} />}
       {finished ? (
         <button className="primary wide" onClick={close}>
           Fertig

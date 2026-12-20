@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useState } from 'react'
 import { ArrowRight, RotateCcw, Check, X, Sparkles, Trophy } from 'lucide-react'
+import { Earned } from './pass'
 import { day } from './model'
 import { makeVault } from './vault-data'
 import { Dialog } from './session'
@@ -94,7 +95,7 @@ export function VaultTeaser({ begin, data, compact = false }) {
   )
 }
 
-export function Vault({ data, update, exit }) {
+export function Vault({ data, update, exit, go }) {
   const gap = data.gap
   const [rounds, setRounds] = useState(() => makeVault(gap))
   const [index, at] = useState(0),
@@ -110,7 +111,10 @@ export function Vault({ data, update, exit }) {
   const progress = index * 4 + hits.length
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && !quit && !result) ask(true)
+      if (e.key === 'Escape' && !quit && !result) {
+        e.preventDefault()
+        ask(true)
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -176,6 +180,7 @@ export function Vault({ data, update, exit }) {
           <b className="xp">
             <Sparkles size={20} />+{result.xp} XP
           </b>
+          <Earned {...{ data, xp: result.xp, go }} />
           <div className="actions">
             <button className="primary" onClick={exit}>
               Fertig <ArrowRight size={18} />
