@@ -8,23 +8,40 @@
     <meta name="apple-mobile-web-app-title" content="Bankly" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="preload" href="/mark.svg" as="image" />
+    <link rel="preload" href="/fox.webp" as="image" />
     <link rel="manifest" href="/app.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/fox-32.png" />
     <script>
       // Honor the device theme before the app and its styles load.
-      let mode
+      let mode, startAnimation
       try {
-        mode = JSON.parse(localStorage.getItem('bankly.de.v1'))?.theme
+        const saved = JSON.parse(localStorage.getItem('bankly.de.v1'))
+        mode = saved?.theme
+        startAnimation = saved?.startAnimation
       } catch {}
       const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
       document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       if (dark) document.querySelector('meta[name="theme-color"]').content = '#0f1929'
+      if (
+        !location.hash &&
+        startAnimation !== false &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
+        document.documentElement.classList.add('starting')
+        document.querySelector('meta[name="theme-color"]').content = '#081424'
+      }
     </script>
     <style>
       html[data-theme='dark'] {
         color-scheme: dark;
         background: #0f1929;
+      }
+      html.starting,
+      html.starting body {
+        background: #081424;
+        color: #f6fbff;
       }
     </style>
     <title>Bankly – Berufsschule und GAP für Bankkaufleute</title>

@@ -43,6 +43,7 @@ export const defaults = {
   worn: {},
   cases: {},
   hints: true,
+  startAnimation: true,
   introduced: false,
   arcade: {},
   clips: {},

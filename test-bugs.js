@@ -17,6 +17,7 @@ try {
   await page.clock.install({ time: new Date('2026-03-08T10:00Z') })
   await page.clock.pauseAt(new Date('2026-03-08T10:01Z'))
   await page.goto(url)
+  await page.locator('.skip-launch').click()
   await click('Prüfung')
   await click('Kurztest starten')
   const options = page.locator('.choice')

@@ -183,7 +183,7 @@ try {
   }
   await hit('.profile')
   const old = await state()
-  for (const k of ['hints', 'worn', 'introduced', 'arcade', 'clips']) delete old[k]
+  for (const k of ['hints', 'startAnimation', 'worn', 'introduced', 'arcade', 'clips']) delete old[k]
   await p
     .locator('input[type=file]')
     .setInputFiles({
@@ -195,6 +195,7 @@ try {
   await p.getByText('Lernstand übernommen.').waitFor()
   assert.deepEqual((await state()).days, old.days)
   assert.deepEqual((await state()).worn, {})
+  assert.equal((await state()).startAnimation, true)
   assert.deepEqual(errors, [])
   console.log(
     'Fino, beide Filme mit Untertiteln, Spielrunden, Belohnungen, alte Backups und 13 Bildschirmbreiten OK',

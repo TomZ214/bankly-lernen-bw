@@ -11,11 +11,17 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Zwei animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe
-- Fino mit optionaler Einführung und abschaltbaren Lerntipps
+- Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
 - 62 durchsuchbare Karteikarten mit Wiederholung unsicherer Begriffe
 - Kurztests, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
+
+## Start und Begrüßung
+
+Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp auf den Bildschirm oder die Escape-Taste überspringt die Animation. Unter „Einstellungen“ im Abschnitt „Fino“ kannst du sie erneut ansehen oder abschalten. Wenn das Gerät reduzierte Bewegung vorgibt, entfallen der animierte Start und die Seitenübergänge.
+
+Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.
 
 ## Neue Themen, XP und Saisonpass
 

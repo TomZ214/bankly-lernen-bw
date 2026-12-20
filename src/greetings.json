@@ -1,0 +1,7 @@
+{
+  "hello": ["Hi, ich bin Fino!", "Willkommen bei Bankly."],
+  "back": ["Willkommen zurück!", "Bereit für eine kleine Runde?"],
+  "series": ["Die Serie läuft!", "Schön, dass du wieder da bist."],
+  "goal": ["Tagesziel geschafft!", "Das hast du gut gemacht."],
+  "again": ["Schön, dich zu sehen!", "Wo machen wir weiter?"]
+}

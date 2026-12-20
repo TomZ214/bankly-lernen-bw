@@ -1,13 +1,64 @@
-import React, { useState } from 'react'
-import { ArrowRight, ChevronRight, X, MessageCircle } from 'lucide-react'
+import React, { useRef, useState, useLayoutEffect } from 'react'
+import { ArrowRight, ChevronRight, X, MessageCircle, Volume2, Play, Square } from 'lucide-react'
 import { day, streak } from './model'
 import { season } from './season'
 
+import greetings from './greetings.json'
+
+function greetingFor(data) {
+  const today = day()
+  if (data.days[today] >= data.goal) return 'goal'
+  if (streak(data.days) >= 2) return 'series'
+  if (today in data.days) return 'again'
+  return 'back'
+}
+
+function FinoVoice({ line }) {
+  const audio = useRef(null)
+  const [sound, setSound] = useState('idle')
+  const playing = sound === 'playing'
+  useLayoutEffect(() => {
+    const voice = audio.current
+    return () => voice.pause()
+  }, [])
+  async function speak() {
+    const voice = audio.current
+    if (playing) {
+      voice.pause()
+      setSound('idle')
+      return
+    }
+    setSound('playing')
+    try {
+      voice.currentTime = 0
+      await voice.play()
+    } catch (error) {
+      if (error.name !== 'AbortError') setSound('error')
+    }
+  }
+  return (
+    <>
+      <button
+        className="fino-voice"
+        onClick={speak}
+        aria-pressed={playing}
+        aria-label={greetings[line][0] + ' ' + (playing ? 'Finos Stimme stoppen' : 'Fino anhören')}
+      >
+        {greetings[line][0]}
+        <span>{playing ? <Square size={12} fill="currentColor" /> : <Volume2 size={17} />}</span>
+      </button>
+      <audio ref={audio} preload="none" src={'/fino/' + line + '.mp3'} onEnded={() => setSound('idle')} />
+      {sound === 'error' && (
+        <small role="status" className="voice-error">
+          Die Stimme ist momentan nicht verfügbar.
+        </small>
+      )}
+    </>
+  )
+}
+
 const tour = [
-  [
-    'Hi, ich bin Fino!',
-    'Ich begleite dich durch die Bankausbildung. Tippe auf den Stern, um mit fünf Fragen zu starten.',
-  ],
+  [greetings.hello[0], 'Tippe auf den Stern, um mit fünf Fragen zu starten.'],
   [
     'Was steht bei dir an?',
     'Stell unter „Klassenarbeit“ deine Schulthemen zusammen. Am Handy heißt der Bereich „Schule“. Spiele und Videos findest du unter „Üben“.',
@@ -31,7 +82,9 @@ export function Fino({ data, children }) {
   )
 }
 
-export function Welcome({ data, update, go, field }) {
+export function Welcome({ data, update, go, field, justOpened }) {
+  const [greeting] = useState(() => (data.introduced ? greetingFor(data) : 'hello'))
+  const [showGreeting, setShowGreeting] = useState(justOpened)
   const [step, advance] = useState(0)
   const [hidden, hide] = useState(false)
   const s = season(data.days, day().slice(0, 7))
@@ -40,6 +93,7 @@ export function Welcome({ data, update, go, field }) {
   const chain = streak(data.days)
   const skip = () => {
     update({ introduced: true })
+    setShowGreeting(false)
     hide(true)
   }
   let hint
@@ -93,6 +147,13 @@ export function Welcome({ data, update, go, field }) {
       </button>
     )
   const [title, copy, to, link] = intro ? tour[step] : hint
+  const welcome = intro ? step === 0 : showGreeting && justOpened
+  let message = copy
+  if (welcome) {
+    if (intro && data.total) message = 'Ich zeige dir, was du mit deinen XP machen kannst.'
+    if (!intro && !link && at > 0) message = title + '.'
+    message = greetings[greeting][1] + ' ' + message
+  }
   return (
     <div className="speech">
       <button
@@ -103,12 +164,8 @@ export function Welcome({ data, update, go, field }) {
         <X size={18} />
       </button>
       <div aria-live="polite">
-        <strong>{title}</strong>
-        <p>
-          {intro && step === 0 && data.total
-            ? 'Schön, dass du weiterlernst! Ich habe Tipps zu deinem Lernfeld und zeige dir, was du mit deinen XP machen kannst.'
-            : copy}
-        </p>
+        {welcome ? <FinoVoice line={greeting} /> : <strong>{title}</strong>}
+        <p>{message}</p>
       </div>
       {intro ? (
         <div className="tour-actions">
@@ -139,26 +196,44 @@ export function Welcome({ data, update, go, field }) {
   )
 }
 
-export function CompanionSettings({ data, update, go }) {
+export function CompanionSettings({ data, update, go, setLaunching }) {
   return (
     <article className="box companion">
       <h3 className="withicon">
         <MessageCircle size={22} />
-        Finos Lerntipps
+        Fino
       </h3>
       <label className="topic-option">
         <input type="checkbox" checked={data.hints} onChange={(e) => update({ hints: e.target.checked })} />
         Sprechblasen anzeigen
       </label>
-      <button
-        className="secondary"
-        onClick={() => {
-          update({ introduced: false, hints: true })
-          go(0)
-        }}
-      >
-        Einführung wiederholen
-      </button>
+      <label className="topic-option">
+        <input
+          type="checkbox"
+          checked={data.startAnimation}
+          onChange={(e) => update({ startAnimation: e.target.checked })}
+        />
+        Startanimation anzeigen
+      </label>
+      <p>
+        Tippe im Lernpfad auf den Lautsprecher, um Finos KI-Stimme zu hören. Bei reduzierter Bewegung
+        überspringt Bankly die Startanimation.
+      </p>
+      <div className="companion-actions">
+        <button className="secondary" onClick={() => setLaunching(true)}>
+          <Play size={17} />
+          Startanimation ansehen
+        </button>
+        <button
+          className="secondary"
+          onClick={() => {
+            update({ introduced: false, hints: true })
+            go(0)
+          }}
+        >
+          Einführung wiederholen
+        </button>
+      </div>
     </article>
   )
 }

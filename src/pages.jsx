@@ -408,7 +408,7 @@ export function Stats({ data, show, go }) {
     </div>
   )
 }
-export function SettingsPage({ account, data, update, setModal, go }) {
+export function SettingsPage({ account, data, update, setModal, go, setLaunching }) {
   return (
     <div className="stack">
       <Account {...{ account, data, update }} />
@@ -432,7 +432,7 @@ export function SettingsPage({ account, data, update, setModal, go }) {
             : 'Mit „System“ wechselt die App automatisch zwischen Hell und Dunkel.'}
         </p>
       </article>
-      <CompanionSettings {...{ data, update, go }} />
+      <CompanionSettings {...{ data, update, go, setLaunching }} />
       <article className="box">
         <h3>Dein Lernprofil</h3>
         <button className="profile-link" onClick={() => go(8)}>

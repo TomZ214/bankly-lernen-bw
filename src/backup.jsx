@@ -17,10 +17,20 @@ const ids = (list, pool) =>
 
 export function decode(raw) {
   const { version, profile } = JSON.parse(raw)
-  const p = { cases: {}, worn: {}, hints: true, introduced: false, arcade: {}, clips: {}, ...profile }
+  const p = {
+    startAnimation: true,
+    cases: {},
+    worn: {},
+    hints: true,
+    introduced: false,
+    arcade: {},
+    clips: {},
+    ...profile,
+  }
   if (
     ![1, 2].includes(version) ||
     typeof p.hints !== 'boolean' ||
+    typeof p.startAnimation !== 'boolean' ||
     typeof p.introduced !== 'boolean' ||
     !record(
       p.worn,

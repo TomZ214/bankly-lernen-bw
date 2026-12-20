@@ -36,6 +36,7 @@ import { equipment } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
 import { Welcome } from './fino'
+import { BrandLaunch, shouldLaunch } from './launch'
 import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
@@ -185,7 +186,7 @@ function Right({ data, setModal, quick, go, begin, page }) {
     </section>
   )
 }
-function MapPath({ f, data, go, show, lesson, setModal, update }) {
+function MapPath({ f, data, go, show, lesson, setModal, update, justOpened }) {
   const { scene, trail } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
@@ -222,7 +223,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update }) {
           </span>
         </div>
       </div>
-      <Welcome {...{ data, update, go, field: f }} key={f.lf} />
+      <Welcome {...{ data, update, go, justOpened, field: f }} key={f.lf} />
       <div
         className={'path current' + current + (trail ? ' star-path' : '')}
         style={{ height: total * spaced + 165, '--track': trail?.color }}
@@ -353,18 +354,26 @@ function App({ account }) {
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
+  const [justOpened, setJustOpened] = useState(!account.open)
+  const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
+  const closeLaunch = React.useCallback(() => setLaunching(false), [])
   const [, setDate] = useState(day())
   useLayoutEffect(() => {
+    document.documentElement.classList.remove('starting')
     const device = window.matchMedia('(prefers-color-scheme: dark)')
     const sync = () => {
       const current = data.theme === 'system' ? (device.matches ? 'dark' : 'light') : data.theme
       document.documentElement.dataset.theme = current
-      document.querySelector('meta[name="theme-color"]').content = current === 'dark' ? '#0f1929' : '#ffffff'
+      document.querySelector('meta[name="theme-color"]').content = launching
+        ? '#081424'
+        : current === 'dark'
+          ? '#0f1929'
+          : '#ffffff'
     }
     sync()
     device.addEventListener('change', sync)
     return () => device.removeEventListener('change', sync)
-  }, [data.theme])
+  }, [data.theme, launching])
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(data))
@@ -386,6 +395,7 @@ function App({ account }) {
   const update = (values) =>
     setProfile((p) => ({ data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
   const go = (i, panel = 0) => {
+    setJustOpened(false)
     if (i === 8) setPanel(panel)
     setPage(i)
     setMenu(false)
@@ -399,6 +409,7 @@ function App({ account }) {
     go(0)
   }
   const begin = (cfg) => {
+    setJustOpened(false)
     if (!data.introduced) update({ introduced: true })
     setModal(null)
     start((prev) => ({ ...cfg, seq: (prev?.seq || 0) + 1 }))
@@ -413,7 +424,22 @@ function App({ account }) {
         5,
       ),
     })
-  const ctx = { account, passPanel, go, data, f, show, lesson, quick, update, begin, modal, setModal }
+  const ctx = {
+    account,
+    justOpened,
+    setLaunching,
+    passPanel,
+    go,
+    data,
+    f,
+    show,
+    lesson,
+    quick,
+    update,
+    begin,
+    modal,
+    setModal,
+  }
   const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School, Pass][page]
   if (session) {
     const Activity = session.game ? Game : session.film ? Film : session.vault ? Vault : Session
@@ -425,6 +451,7 @@ function App({ account }) {
   }
   return (
     <>
+      {launching && <BrandLaunch close={closeLaunch} />}
       <Sidebar {...{ page, go, menu, setMenu }} />
       <div className="shell">
         <Top {...{ data, go, setMenu }} />
@@ -434,13 +461,20 @@ function App({ account }) {
           </div>
         )}
         <div className="layout">
-          <main>
+          <main key={page} className="page-enter">
             <div className="heading between">
               <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
               {[0, 2, 3].includes(page) && (
                 <div className="switch">
                   {[1, 2].map((n) => (
-                    <button key={n} onClick={() => update({ gap: n })} aria-pressed={data.gap === n}>
+                    <button
+                      key={n}
+                      onClick={() => {
+                        setJustOpened(false)
+                        update({ gap: n })
+                      }}
+                      aria-pressed={data.gap === n}
+                    >
                       GAP {n}
                     </button>
                   ))}

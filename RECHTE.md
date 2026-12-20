@@ -19,4 +19,4 @@ Technische Checkliste für das Entwicklungsteam. Die Prüfung umfasst die Projek
 
 ## Lernvideos und Saisonpass
 
-Die Clip-Skripte, animierten Rechenbeispiele, Spielgrafiken und saisonalen Wappen wurden für Bankly erstellt. Die [Produktionshinweise](media/README.md) nennen die verwendete Sprachsynthese mit Modellkarte. Vor einer Store-Veröffentlichung auch den Namen „Fino“ im Kontext der App und die Nutzungsbedingungen der verwendeten Werkzeuge prüfen.
+Die Startanimation, Finos Begrüßungen, die Clip-Skripte, animierten Rechenbeispiele, Spielgrafiken und saisonalen Wappen wurden für Bankly erstellt. Die [Produktionshinweise](media/README.md) nennen die verwendete Sprachsynthese mit Modellkarte. Vor einer Store-Veröffentlichung auch den Namen „Fino“ im Kontext der App und die Nutzungsbedingungen der verwendeten Werkzeuge prüfen.

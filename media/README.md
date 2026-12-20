@@ -16,3 +16,11 @@ node media/render.mjs /tmp/bankly-cues
 ```
 
 Der zweite Aufruf nutzt `CHROMIUM` oder unter Linux `/usr/bin/chromium`. Nach Änderungen Sprechtempo, Zahlen, Laufzeiten, Aufgaben, Textumbruch und Untertitel im Browser überprüfen. Für die Anzeige der Laufzeiten ist `src/films.jsx` maßgeblich.
+
+## Finos Begrüßung
+
+Die fünf Begrüßungen in `src/greetings.json` liefern sowohl den angezeigten Text als auch die Vorlage für die Tonaufnahmen. Der folgende Aufruf erzeugt mit demselben lokalen Sprachmodell und FFmpeg die MP3-Dateien in `public/fino`. Die Tonhöhe ist für Fino leicht angehoben.
+
+```sh
+python3 media/greetings.py /pfad/zu/de_DE-thorsten-medium.onnx
+```

@@ -1,0 +1,384 @@
+dialog.bankly-launch {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  margin: 0;
+  box-shadow: none;
+  background: #081424;
+  color: #f6fbff;
+  overflow: hidden;
+}
+dialog.bankly-launch::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.skip-launch,
+.skip-launch:active {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  outline: none;
+  isolation: isolate;
+}
+.skip-launch:focus-visible .brand-skip {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.brand-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(190vw, 1080px);
+  aspect-ratio: 1.35;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0c655950, #0d3a4536 60%, transparent);
+}
+.brand-skip {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+  color: #adbed1;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  padding-left: 1.06em;
+  position: relative;
+  font-size: clamp(34px, min(17vw, 23vh), 98px);
+  font-weight: 1000;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #f8feff;
+  text-shadow: 0 0.038em 0.14em #02111d66;
+}
+.brand-carriage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+.brand-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.89em;
+  height: 0.89em;
+}
+.brand-emblem img {
+  width: 100%;
+  display: block;
+  filter: brightness(1.34) drop-shadow(0 0.04em 0.18em #00e9ae42);
+}
+.brand-wave,
+.brand-emblem i,
+.brand-glint {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.brand-wave {
+  inset: -25%;
+  border: 1.5px solid #6effda;
+  border-radius: 50%;
+}
+.brand-wave.echo {
+  border-color: #00bcac;
+}
+.brand-emblem i {
+  height: 0.15em;
+  width: 0.052em;
+  min-width: 2px;
+  border-radius: 20px;
+  background: #51fad2;
+  rotate: var(--angle);
+}
+.brand-emblem i:nth-of-type(even) {
+  background: #fbcd68;
+  width: 0.08em;
+  height: 0.08em;
+}
+.brand-glint {
+  fill: #fff6c1;
+  filter: drop-shadow(0 0 0.06em #ffd6716b);
+}
+.brand-glint:last-child {
+  fill: #6cffe2;
+}
+.brand-glyph {
+  display: block;
+  transform-origin: 50% 75%;
+}
+.companion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.companion-actions .secondary {
+  flex: 1 1 230px;
+}
+.companion p {
+  margin-bottom: 14px;
+}
+.speech .fino-voice {
+  display: inline-flex;
+  gap: 8px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: inherit;
+  font-weight: 900;
+  color: var(--teal);
+  margin-bottom: 3px;
+  border-radius: 8px;
+}
+.fino-voice span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  background: var(--pale);
+  border-radius: 50%;
+}
+.fino-voice:is(:hover, [aria-pressed='true']) span {
+  color: white;
+  background: #00836d;
+}
+.speech .voice-error {
+  color: var(--danger);
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter,
+  main.session {
+    animation: page-in 0.21s cubic-bezier(0.18, 0.75, 0.32, 1);
+  }
+  .mobileNav button[aria-current] svg,
+  nav button[aria-current] svg {
+    animation: icon-in 0.27s ease-out;
+  }
+  .fino-voice[aria-pressed='true'] span {
+    animation: voice-ring 0.86s ease-out infinite;
+  }
+  /* Bank icon moves from centre into the wordmark and back. */
+  .bankly-launch {
+    animation: brand-fade 420ms 2200ms ease-in-out forwards;
+  }
+  .brand-glow {
+    animation: brand-light 2440ms ease-out both;
+  }
+  .brand-carriage {
+    animation: brand-slide 2320ms both;
+  }
+  .brand-emblem img {
+    animation: brand-pop 2320ms both;
+  }
+  .brand-emblem i {
+    animation: brand-ray 440ms 48ms ease-out both;
+  }
+  .brand-wave {
+    animation:
+      brand-ripple 620ms 100ms ease-out,
+      brand-ripple 460ms 2140ms ease-out;
+  }
+  .brand-wave.echo {
+    animation-delay: 190ms, 2200ms;
+  }
+  .brand-glint {
+    animation: brand-glint 660ms ease-in-out both;
+  }
+  .brand-glyph {
+    animation:
+      letter-rise 390ms var(--in) backwards,
+      letter-fall 285ms var(--out) forwards;
+  }
+  .brand-skip {
+    animation: skip-in 0.5s 0.65s backwards;
+  }
+  @keyframes brand-slide {
+    0%,
+    12% {
+      transform: translateX(calc(50% - 0.445em));
+      animation-timing-function: cubic-bezier(0.47, 0, 0.18, 1);
+    }
+    29%,
+    84% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
+    }
+    96%,
+    100% {
+      transform: translateX(calc(50% - 0.445em));
+    }
+  }
+  @keyframes brand-pop {
+    0% {
+      transform: scale(0.06) rotate(-12deg);
+      opacity: 0;
+    }
+    4% {
+      opacity: 1;
+    }
+    10% {
+      transform: scale(1.31) rotate(4deg);
+    }
+    15% {
+      transform: scale(1.09) rotate(-2deg);
+    }
+    20% {
+      transform: scale(1.15);
+    }
+    29%,
+    85% {
+      transform: none;
+    }
+    94% {
+      transform: scale(1.17) rotate(-4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.04) rotate(9deg);
+      opacity: 0;
+    }
+  }
+  @keyframes letter-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(0.36em) scale(0.43) rotate(8deg);
+      color: #65ffdc;
+    }
+    34% {
+      opacity: 1;
+    }
+    55% {
+      transform: translateY(-0.1em) scale(1.07) rotate(-3deg);
+    }
+    79% {
+      transform: translateY(0.025em) scale(0.985);
+    }
+    100% {
+      transform: none;
+      color: #f8feff;
+    }
+  }
+  @keyframes letter-fall {
+    0% {
+      transform: none;
+      opacity: 1;
+    }
+    33% {
+      transform: translateY(-0.095em) scale(1.035);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0.42em) scale(0.38) rotate(-8deg);
+      opacity: 0;
+      color: #57f8cd;
+    }
+  }
+  @keyframes brand-ray {
+    0% {
+      transform: translateY(-0.52em) scale(0.3);
+      opacity: 0;
+    }
+    28% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(calc(-1 * var(--length))) scale(0.65);
+      opacity: 0;
+    }
+  }
+  @keyframes brand-ripple {
+    from {
+      opacity: 0.57;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.15);
+    }
+  }
+  @keyframes brand-glint {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.1) rotate(-20deg);
+    }
+    36% {
+      opacity: 1;
+      transform: scale(1.12) rotate(9deg);
+    }
+    64% {
+      opacity: 0.9;
+      transform: scale(0.82) rotate(24deg);
+    }
+  }
+  @keyframes brand-light {
+    from {
+      opacity: 0.25;
+      transform: scale(0.65);
+    }
+    17%,
+    77% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0.45;
+      transform: scale(1.16);
+    }
+  }
+  @keyframes brand-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes skip-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0.4;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes icon-in {
+    0% {
+      transform: scale(0.88);
+    }
+    52% {
+      transform: scale(1.11);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes voice-ring {
+    from {
+      box-shadow: 0 0 0 0 #00b48d61;
+    }
+    to {
+      box-shadow: 0 0 0 8px #00b48d00;
+    }
+  }
+}
