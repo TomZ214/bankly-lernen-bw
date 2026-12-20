@@ -43,7 +43,7 @@ export function decode(raw) {
     !record(p.clips, (k, v) => Object.hasOwn(films, k) && v === true) ||
     !record(
       p.arcade,
-      (k, v) => /^(check|order)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
+      (k, v) => /^(check|order|inbox)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
     ) ||
     !profile ||
     ![1, 2].includes(p.gap) ||

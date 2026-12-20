@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Trophy, Undo2 } from 'lucide-react'
+import { Inbox, InboxCard } from './office'
 import { gameRounds } from './games'
 import { day } from './model'
 import { Dialog } from './session'
@@ -82,11 +83,17 @@ export function Games({ begin, data }) {
           </button>
         )
       })}
+      <InboxCard begin={begin} data={data} />
     </div>
   )
 }
 
-export function Game({ session, data, update, exit, go }) {
+export function Game(props) {
+  if (props.session.game === 'inbox') return <Inbox {...props} />
+  return <Puzzle {...props} />
+}
+
+function Puzzle({ session, data, update, exit, go }) {
   const { game } = session,
     detect = game === 'check',
     gap = data.gap

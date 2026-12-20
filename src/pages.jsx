@@ -543,9 +543,9 @@ export function Help() {
         <p>
           Unter „Üben“ findest du für beide Prüfungsteile das Ablauf-Puzzle und den Beleg-Detektiv. Pro
           richtig gelöstem Fall bekommst du 5 XP. Für die richtige Zeile mit falschem Betrag gibt es 2 XP.
-          Nach drei Fällen werden die Punkte gutgeschrieben. Die Aufgabe zu jedem Video bringt beim ersten
-          selbstständigen Lösen 10 XP. Mit „Lösung anzeigen“ kannst du den Rechenweg ohne XP ansehen und
-          anschließend weiterüben.
+          Nach drei Fällen werden die Punkte gutgeschrieben. In Finos Postfach ordnest du fünf Briefe zu und
+          erhältst je Treffer 3 XP. Die Aufgabe zu jedem Video bringt beim ersten selbstständigen Lösen 10 XP.
+          Mit „Lösung anzeigen“ kannst du den Rechenweg ohne XP ansehen und anschließend weiterüben.
         </p>
         <p>
           Die Filme nutzen eigene Animationen und eine lokal erzeugte KI-Stimme mit dem deutschen Sprachmodell{' '}

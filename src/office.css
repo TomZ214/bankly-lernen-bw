@@ -1,0 +1,179 @@
+.game-card.inbox {
+  background: var(--pale);
+  color: var(--teal);
+}
+.game-card.inbox b {
+  background: #007d6c;
+  box-shadow: 0 3px #045e51;
+}
+.game-card.inbox:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.office .sessionbar {
+  margin-bottom: 20px;
+}
+.office-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+.office-heading b {
+  border-radius: 11px;
+  background: var(--gold-wash);
+  color: var(--gold);
+  padding: 4px 11px;
+}
+.office h1 {
+  font-size: clamp(23px, 5vw, 31px);
+  line-height: 1.2;
+}
+.post-help {
+  margin: 8px 0 24px;
+  font-size: 15px;
+}
+.post-stack {
+  position: relative;
+  isolation: isolate;
+  margin: 0 6px 26px;
+}
+.post-stack::before,
+.post-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: rotate(-3deg);
+  border-radius: 20px;
+  background: var(--line);
+  z-index: -1;
+}
+.post-stack::after {
+  background: var(--pale);
+  transform: rotate(2deg);
+}
+.letter {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-height: 164px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 4px var(--line);
+  padding: clamp(16px, 5vw, 26px);
+  font-size: clamp(17px, 3vw, 21px);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.letter small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-weight: 900;
+  font-size: 14px;
+}
+.letter.dragging {
+  position: relative;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.76;
+  rotate: -3deg;
+  cursor: grabbing;
+}
+.post-bins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.post-bins button {
+  border: 2px solid var(--line);
+  box-shadow: 0 3px var(--line);
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  font-weight: 850;
+  font-size: clamp(14px, 2.4vw, 16px);
+  min-height: 100px;
+}
+.post-bins svg {
+  color: #448adb;
+  width: 34px;
+  height: 34px;
+}
+.post-bins button:nth-child(2) svg {
+  color: #a67bed;
+}
+.post-bins button:nth-child(3) svg {
+  color: #f2a328;
+}
+.post-bins .hovered,
+.post-bins .hit {
+  background: var(--pale);
+  color: var(--success);
+  border-color: var(--strong);
+}
+.post-bins .miss {
+  background: var(--mist);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.post-bins button:is(.hit, .miss) svg {
+  color: inherit;
+}
+.office-review {
+  width: 100%;
+  text-align: left;
+}
+.office-review summary {
+  padding: 10px 0;
+  font-weight: 850;
+  cursor: pointer;
+}
+.office-review details {
+  border-top: 1px solid var(--line);
+}
+.office-review p {
+  padding: 0 0 12px;
+}
+.office .judgement {
+  scroll-margin-bottom: 15px;
+}
+@media (max-width: 510px) {
+  .post-bins {
+    grid-template-columns: 1fr;
+  }
+  .post-bins button {
+    min-height: 52px;
+    flex-direction: row;
+    justify-content: start;
+    padding: 9px 16px;
+  }
+  .post-bins svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post-stack {
+    animation: mail-in 0.32s ease-out;
+  }
+  .post-bins .hit svg {
+    animation: icon-in 0.4s ease-out;
+  }
+  @keyframes mail-in {
+    from {
+      transform: translateY(-13px) rotate(-2deg);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
