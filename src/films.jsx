@@ -217,6 +217,20 @@ export function Film({ session, data, update, exit, go }) {
         return 'Die Scheine allein liegen 30 € unter dem Sollbestand. Zähle auch die Münzen zum Istbestand.'
       if (n === 188.5) return 'Prüfe die 200 € aus dem Tresor. Am Schalter erhöhen sie den Sollbestand.'
     }
+    if (key === 'bezug') {
+      if (n === 71.5)
+        return 'Dein Mischkurs stimmt. Ziehe ihn vom Kurs der alten Aktie vor Abtrennung des Rechts ab.'
+      if (n === 22.5)
+        return 'Du hast den Bezugspreis vom alten Kurs abgezogen. Diese Differenz verteilt sich auf vier alte und eine neue Aktie.'
+      if (n === 18)
+        return 'Das ist der Wert aller vier benötigten Rechte. Gesucht ist der Wert eines einzelnen Rechts.'
+      if (n === 5.62 || n === 5.63 || n === 89.38 || n === 89.37)
+        return 'Prüfe den Teiler. Vier alte Aktien und eine neue sind zusammen fünf Aktien.'
+      if (n === 357.5)
+        return 'Die Wertsumme stimmt. Teile sie durch fünf und vergleiche den Mischkurs mit 76 €.'
+      if (n === 6)
+        return '6 € passen zum Video. Hier gilt ein anderes Bezugsverhältnis und auch die Preise haben sich geändert.'
+    }
     return f.hint
   }
   const check = (e) => {

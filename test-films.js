@@ -23,6 +23,7 @@ const solutions = {
   wert: 1500 - 500 - 150,
   freistellung: (1400 - 600) / 4,
   fonds: 60 * 80 + 60 * 4 * 0.75,
+  bezug: (76 - 53.5) / (4 + 1),
   kasse: 2000 + 820 - 690 + 200 - (2300 + 18.5),
 }
 const lessonIds = new Set()
@@ -169,6 +170,15 @@ try {
       await check('-11.50', /Kassendifferenz stimmt/)
       assert.equal((await state()).clips.kasse, undefined)
     }
+    if (key === 'bezug') {
+      await check('71,50 €', /Mischkurs stimmt/)
+      await check('22,50', /vier alte und eine neue Aktie/)
+      await check('5.63', /Prüfe den Teiler/)
+      await check('18', /aller vier benötigten Rechte/)
+      await check('357,50', /Wertsumme stimmt/)
+      await check('6', /passen zum Video/)
+      assert.equal((await state()).clips.bezug, undefined)
+    }
     await check(amount, /Richtig!.*\+10 XP/)
     if (key === 'rate') await snap('film-right', '.film form')
     assert((await feedback.textContent()).includes(f.why))
@@ -204,7 +214,7 @@ try {
   await page.setViewportSize({ width: 320, height: 780 })
   await text('Schule')
   const school = page.getByLabel('Schulthema suchen')
-  for (const topic of ['Bedarf & Kontomodelle', 'Import aus den USA']) {
+  for (const topic of ['Bedarf & Kontomodelle', 'Import aus den USA', 'Bezugsrechte und Depotabrechnung']) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
   }
@@ -212,8 +222,12 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['import', 'konto'],
+    ['bezug', 'import', 'konto'],
   )
+  await play('bezug')
+  await check('4,50', /Richtig!.*Wiederholung.*Ohne XP/)
+  await text('Fertig')
+  assert.deepEqual((await state()).days, data.days)
   await play('import')
   await loc('.film video').waitFor()
   await fit()

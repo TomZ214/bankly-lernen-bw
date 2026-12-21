@@ -307,5 +307,21 @@
       ["Wie viel fehlt?", "Fehlbetrag ohne Vorzeichen", "2.555 € + 15 €", "= 2.570 €", "Es fehlen 15 Euro. Zähle nach und prüfe auch den Beleg für die 300 Euro.", "Es fehlen fünfzehn Euro. Zähle nach und prüfe auch den Beleg für die dreihundert Euro."],
       ["Dein Kassenabschluss", "Neue Schicht", "Auch die Münzen zählen", "Wie viel fehlt?", "Jetzt du. Wie viel fehlt in der nächsten Schicht? Rechne auf den Cent genau."]
     ]
+  },
+  "bezug": {
+    "chapter": "GAP 2    /    BEZUGSRECHTE",
+    "symbol": "€",
+    "kind": "rights",
+    "revealAt": [3.1, 3.2, 4.9, 4.5, 2.45, 5.2, 2.35],
+    "graph": [68, 44],
+    "scenes": [
+      ["24 € geschenkt?", "Kapitalerhöhung in Stuttgart", "68 € Kurs, 44 € Bezugspreis", "Was ist ein Recht wert?", "Die Aktie steht bei 68 €. Eine neue kostet nur 44 €. Sind 24 € geschenkt?", "Die Aktie steht bei achtundsechzig Euro. Eine neue kostet nur vierundvierzig Euro. Sind vierundzwanzig Euro geschenkt?"],
+      ["Drei Rechte für eine Aktie", "Bezugsverhältnis", "3 alte Aktien", "1 neue Aktie", "Jede alte Aktie liefert ein Bezugsrecht. Drei Rechte erlauben den Bezug einer neuen Aktie."],
+      ["Was ist im Topf?", "Wert der alten Aktien plus Zufluss", "3 × 68 € + 44 €", "= 248 €", "Drei alte Aktien sind 204 € wert. Für die neue fließen der Firma 44 € zu.", "Drei alte Aktien sind zweihundertvier Euro wert. Für die neue fließen der Firma vierundvierzig Euro zu."],
+      ["Warum durch vier?", "Gleiches Dividendenrecht", "248 € ÷ 4 Aktien", "62 € Mischkurs", "Alle vier Aktien sind gleichberechtigt. Ohne weitere Kurseinflüsse ergibt sich ein Mischkurs von 62 €.", "Alle vier Aktien sind gleichberechtigt. Ohne weitere Kurseinflüsse ergibt sich ein Mischkurs von zweiundsechzig Euro."],
+      ["Ein Recht abtrennen", "Alter Kurs minus Mischkurs", "68 € − 62 €", "6 € je Recht", "Der Kurs sinkt rechnerisch um 6 €. Genau so viel ist ein Bezugsrecht wert.", "Der Kurs sinkt rechnerisch um sechs Euro. Genau so viel ist ein Bezugsrecht wert."],
+      ["Die Gegenprobe", "Bezugspreis plus Wert der Rechte", "44 € + 3 × 6 €", "= 62 €", "Die drei Rechte sind zusammen 18 € wert. Mit dem Bezugspreis sind es wieder 62 €.", "Die drei Rechte sind zusammen achtzehn Euro wert. Mit dem Bezugspreis sind es wieder zweiundsechzig Euro."],
+      ["Jetzt gilt vier zu eins", "Dein Depotfall", "4 alte Aktien + 1 neue", "Wert eines Rechts?", "Jetzt gilt vier zu eins. Durch wie viele Aktien teilst du diesmal?"]
+    ]
   }
 }

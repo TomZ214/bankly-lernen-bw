@@ -15,6 +15,7 @@ function draw({ t, marks, name, chapter }) {
       ? {
           tax: '#7eedc4',
           cash: '#71f3d0',
+          rights: '#8eeaff',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -68,6 +69,7 @@ function draw({ t, marks, name, chapter }) {
       ? {
           tax: '#154458',
           cash: '#164359',
+          rights: '#323663',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -114,9 +116,10 @@ function draw({ t, marks, name, chapter }) {
     animate(0.26, () => fit(label, 565, 348, 34, dim, 'left', 560, 760))
     animate(0.7, () => fit(formula, 565, 432, 47, '#ffffff', 'left', 566))
     const wait =
-      kind === 'cash'
+      chapter.revealAt?.[phase] ??
+      (kind === 'cash'
         ? [2.35, 6.4, 3.6, 4.8, 2.35, 2.1, 2.35][phase]
-        : Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43)
+        : Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43))
     animate(wait, () => {
       rect(565, 497, 565, 118, 26, '#ffffff12')
       fit(outcome, 594, 560, 54, accent, 'left', 507, 970)
@@ -135,6 +138,79 @@ function draw({ t, marks, name, chapter }) {
       arc(mid, 465, 157, 25, amber, 0.765, 0.765 + a * 0.225)
       animate(0.1, () => text('?', mid, 447, 159, '#fff'))
       animate(0.5, () => text('Dein Fall', mid, 551, 31, dim))
+    } else if (kind === 'rights') {
+      const [old, issue] = graph
+      const prices = [old, old, old, issue]
+      const mixed = (3 * old + issue) / prices.length
+      const right = old - mixed
+      function certificate(x, y, caption, value, color) {
+        rect(x - 98, y - 96, 196, 192, 20, color)
+        rect(x - 89, y - 87, 178, 174, 14, navy)
+        fit(caption, x, y - 46, 29, color, 'center', 162)
+        text(value, x, y + 9, 47)
+        rect(x - 56, y + 49, 82, 6, 3, pen)
+        rect(x - 56, y + 62, 58, 6, 3, pen)
+        arc(x + 46, y + 55, 10, 7, color)
+      }
+      if (phase === 0) {
+        animate(0.1, () => certificate(166, 446, 'Altkurs', euro(old), accent))
+        animate(2.3, () => certificate(395, 446, 'Bezugspreis', euro(issue), amber))
+        animate(4.8, () => text('Differenz ≠ Gewinn', mid, 613, 37, amber))
+      } else if (phase === 1 || phase === 5) {
+        const proof = phase === 5
+        for (let i = 0; i < 3; i++) {
+          const x = left + 148 * i
+          animate(0.25 * i, () => {
+            rect(x, 310, 136, 97, 15, proof ? amber : accent)
+            text(proof ? 'Recht' : 'Altaktie', x + 68, 339, 27, navy)
+            text(proof ? euro(right) : String(i + 1), x + 68, 377, 35, navy)
+          })
+          if (!proof)
+            animate(1.05 + 0.32 * i, () => {
+              rect(x + 7, 419, 122, 50, 12, amber)
+              text('1 Recht', x + 68, 445, 27, navy)
+            })
+        }
+        animate(2.4, () => {
+          const y = proof ? 433 : 493
+          g.strokeStyle = dim
+          g.lineWidth = 4
+          g.beginPath()
+          g.moveTo(132, y)
+          g.lineTo(mid, y + 36)
+          g.lineTo(428, y)
+          g.moveTo(mid, y)
+          g.lineTo(mid, y + 49)
+          g.stroke()
+        })
+        if (proof) {
+          animate(2.7, () => text('Rechte im Wert von ' + euro(3 * right), mid, 519, 32, amber))
+          animate(3.55, () => text('+ ' + euro(issue) + ' Bezugspreis', mid, 581, 33, accent))
+          animate(wait, () => text('= ' + euro(mixed), mid, 649, 46))
+        } else animate(3.1, () => certificateLabel('1 neue Aktie', accent))
+      } else if (phase === 2 || phase === 3) {
+        const blend = phase === 3 ? reveal(1.05, 2.1) : 0
+        text(phase === 2 ? 'Vor der Verteilung' : 'Vier gleiche Anteile', mid, 303, 34, dim)
+        prices.forEach((value, i) => {
+          const x = left + i * 111
+          const amount = value + (mixed - value) * blend
+          const h = amount * 3.55 * (phase === 2 ? reveal(i === 3 ? 3.1 : 0.36 * i) : 1)
+          const color = i === 3 && blend < 1 ? amber : accent
+          if (h > 0) rect(x, 625 - h, 97, h, 12, color)
+          if (h > 55 && (blend === 0 || blend === 1))
+            fit(euro(Math.round(amount)), x + 48, 654 - h, 30, navy, 'center', 91)
+          text(phase === 2 ? (i === 3 ? 'neu' : 'alt') : String(i + 1), x + 48, 661, 29, dim)
+        })
+      } else {
+        const a = reveal(0.7, 1.3)
+        certificate(168, 441, 'Aktie', euro(Math.round(old - a * right)), accent)
+        animate(1.8, () => certificate(395, 441, 'Recht', euro(right), amber))
+        animate(2.75, () => certificateLabel(euro(mixed) + ' + ' + euro(right) + ' = ' + euro(old), accent))
+      }
+      function certificateLabel(caption, color) {
+        rect(left, 568, 432, 86, 17, soft)
+        text(caption, mid, 613, 37, color)
+      }
     } else if (kind === 'cash') {
       const [start, deposit, payout, transfer, notes, coins] = graph
       const subtotal = start + deposit - payout,

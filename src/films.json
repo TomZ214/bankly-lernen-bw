@@ -306,5 +306,19 @@
     "hint": "Berechne zuerst den Sollbestand einschließlich der 200 € aus dem Tresor. Vergleiche ihn mit dem Wert aller gezählten Scheine und Münzen.",
     "why": "Sollbestand am Schalter: 2.000 € + 820 € − 690 € + 200 € = 2.330 €. Gezählt hast du 2.300 € + 18,50 € = 2.318,50 €. Ist minus Soll ergibt −11,50 €. Es fehlen also 11,50 €.",
     "transcript": "Am Schalter in Ulm sind morgens 2.500 € in der Kasse. Nach 750 € Einzahlung und 980 € Auszahlung bleiben rechnerisch 2.270 €. Die 300 € aus dem Tresor erhöhen den Sollbestand am Schalter auf 2.570 €. Du zählst 2.520 € in Scheinen und 35 € in Münzen, also 2.555 €. Die Differenz aus Ist und Soll beträgt −15 €. Es fehlen 15 €. Zähle nach und prüfe auch den Beleg für die Übergabe aus dem Tresor."
+  },
+  "bezug": {
+    "title": "Was ist ein Bezugsrecht wert?",
+    "duration": "0:48",
+    "topic": "Kapitalerhöhung und Mischkurs",
+    "lf": 8,
+    "lessons": [
+      "8-4"
+    ],
+    "question": "Eine AG gibt für je vier alte Aktien eine neue zu 53,50 € aus. Vor Abtrennung der Rechte liegt der Kurs bei 76 €. Jede Altaktie liefert ein Recht. Alle Aktien haben dieselbe Dividendenberechtigung. Wie viel ist ein einzelnes Bezugsrecht ohne Kosten und weitere Kurseinflüsse rechnerisch wert?",
+    "answer": 4.5,
+    "hint": "Addiere zum Wert von vier alten Aktien den Bezugspreis für eine neue. Teile diese Summe durch die Anzahl aller Aktien im Beispiel. Wie weit liegt der Mischkurs unter dem alten Kurs?",
+    "why": "Vier alte Aktien und eine neue ergeben (4 × 76 € + 53,50 €) ÷ 5 = 71,50 € Mischkurs. Ein Recht ist 76 € − 71,50 € = 4,50 € wert. Die Probe stimmt ebenfalls. 53,50 € + 4 × 4,50 € = 71,50 €.",
+    "transcript": "Die Stuttgarter AG gibt für je drei alte Aktien zu 68 € eine neue zu 44 € aus. Jede Altaktie liefert ein Bezugsrecht. Bei gleicher Dividendenberechtigung und ohne weitere Kurseinflüsse verteilen sich 3 × 68 € + 44 € = 248 € auf vier Aktien. Der Mischkurs beträgt 62 €. Der rechnerische Wert eines Rechts ist 68 € − 62 € = 6 €. Zum Bezug einer Aktie brauchst du drei Rechte im Wert von 18 € und zahlst 44 €. Wer die Rechte schon besitzt, muss die 18 € nicht zusätzlich überweisen."
   }
 }
