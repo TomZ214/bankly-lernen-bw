@@ -1,5 +1,6 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { cases } from './src/counter.js'
 import { mailboxes, mailRound } from './src/inbox.js'
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000'
@@ -67,7 +68,57 @@ try {
     Object.values((await state()).days).reduce((a, b) => a + b, 0),
     84,
   )
+  // Two passes per story cover both responses at each fork and both endings.
+  for (const gap of [1, 2]) {
+    await text('GAP ' + gap)
+    await p.setViewportSize({ width: gap === 1 ? 375 : 1080, height: 790 })
+    await p.emulateMedia({ colorScheme: gap === 1 ? 'dark' : 'light' })
+    await loc('.game-card.counter').click()
+    const plans = [
+      [true, true, true],
+      [false, true, false],
+      [false, false, false],
+      [true, false, true],
+    ]
+    for (const [n, plan] of plans.entries()) {
+      const story = cases[gap][n % cases[gap].length]
+      await loc('.office h1').waitFor()
+      assert.equal(await loc('.office h1').innerText(), story.title)
+      for (const [i, ok] of plan.entries()) {
+        const [message, best, wrong, why] = story.items[i][i > 0 && !plan[i - 1] ? 1 : 0]
+        assert.equal(await loc('.client-line').textContent(), message)
+        await fit()
+        if (n === 0 && i === 0) await shot('counter' + gap)
+        if (i > 0) {
+          await text('Gesprächsverlauf')
+          assert.equal(await loc('.talk-log div').count(), i)
+          await text('Gesprächsverlauf')
+        }
+        await loc('.reply')
+          .filter({ hasText: ok ? best : wrong })
+          .click()
+        await loc('.judgement').waitFor()
+        assert.equal(await loc('.my-line').textContent(), ok ? best : wrong)
+        assert.equal(await loc('.judgement .good').count(), ok ? 1 : 0)
+        const feedback = await loc('.judgement p').textContent()
+        assert(feedback.includes(why))
+        if (!ok) assert(feedback.includes(best))
+        if (i === 2) assert.equal(await loc('.client-line').last().textContent(), story.endings[ok ? 0 : 1])
+        await fit()
+        await text(i === 2 ? 'Auswertung' : 'Weiter')
+      }
+      await loc('.office-review').waitFor()
+      assert.equal(await loc('.office-review details').count(), 3)
+      assert.deepEqual((await state()).arcade['counter-' + gap], { best: 15, count: n + 1 })
+      assert.equal(await loc('.office .xp').innerText(), '+' + 5 * plan.filter(Boolean).length + ' XP')
+      await text(n === plans.length - 1 ? 'Fertig' : 'Neue Runde')
+    }
+  }
   const data = await state()
+  assert.equal(
+    Object.values(data.days).reduce((a, b) => a + b, 0),
+    144,
+  )
   await loc('.profile').first().click()
   await loc('input[type=file]').setInputFiles({
     name: 'spiel.json',
@@ -78,7 +129,9 @@ try {
   await p.getByText('Lernstand übernommen.').waitFor()
   assert.deepEqual((await state()).arcade, data.arcade)
   assert.deepEqual(errors, [])
-  console.log('Finos Postfach: beide GAP, sechs Themen, Ziehen, Tippen, Abbruch, XP und Import OK')
+  console.log(
+    'Finos Postfach und Am Schalter: beide GAP, sechs Themen, vier Dialoge, Verzweigungen, Ziehen, Tippen, Abbruch, XP und Import OK',
+  )
 } finally {
   await b.close()
 }

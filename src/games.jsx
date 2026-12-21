@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Trophy, Undo2 } from 'lucide-react'
+import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { gameRounds } from './games'
 import { day } from './model'
@@ -84,11 +85,13 @@ export function Games({ begin, data }) {
         )
       })}
       <InboxCard begin={begin} data={data} />
+      <CounterCard begin={begin} data={data} />
     </div>
   )
 }
 
 export function Game(props) {
+  if (props.session.game === 'counter') return <Counter {...props} />
   if (props.session.game === 'inbox') return <Inbox {...props} />
   return <Puzzle {...props} />
 }

@@ -11,6 +11,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
+- Am Schalter mit vier verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Immobilienfinanzierung und Anleihen
 - 18 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall

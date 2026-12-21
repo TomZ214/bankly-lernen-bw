@@ -177,3 +177,104 @@
     }
   }
 }
+
+.game-card.counter {
+  background: var(--mist);
+  color: var(--danger);
+}
+.game-card.counter b {
+  background: #b33836;
+  box-shadow: 0 3px #8f2827;
+}
+.talk,
+.replies {
+  display: grid;
+  gap: 12px;
+}
+.talk {
+  margin-top: 16px;
+}
+.talk-log {
+  color: var(--copy);
+  font-size: 14px;
+}
+.talk-log summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.talk-log div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.talk-log p + p {
+  margin-top: 5px;
+}
+.client-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--copy);
+  font-weight: 850;
+}
+.client-name span,
+.reply span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--danger);
+  background: var(--mist);
+}
+.talk .client-line,
+.talk .my-line {
+  padding: 15px 18px;
+  margin: 0;
+  border-radius: 4px 20px 20px;
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(16px, 3vw, 19px);
+  max-width: 93%;
+  justify-self: start;
+}
+.talk .my-line {
+  background: var(--violet-wash);
+  color: var(--violet);
+  justify-self: end;
+  border-radius: 20px 4px 20px 20px;
+}
+.replies {
+  margin-top: 10px;
+}
+.reply {
+  text-align: left;
+  justify-content: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 750;
+  border: 2px solid var(--line);
+  border-radius: 17px;
+  line-height: 1.45;
+  box-shadow: 0 3px var(--line);
+}
+.reply span {
+  background: var(--violet-wash);
+  color: var(--violet);
+  border-radius: 11px;
+  font-weight: 900;
+}
+.reply:is(:hover, :focus-visible) {
+  border-color: var(--violet);
+  background: var(--violet-wash);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talk .client-line,
+  .talk .my-line {
+    animation: icon-in 0.25s ease-out;
+  }
+}
