@@ -426,3 +426,24 @@
 .backup-actions .secondary {
   margin: 0;
 }
+
+.card-modes {
+  display: flex;
+  gap: 12px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.card-modes button {
+  flex: 1 1 184px;
+}
+.calculation .wide + .wide {
+  margin-top: 12px;
+}
+.calculation .num-input:has([aria-invalid='true']) span {
+  border-color: var(--danger);
+}
+.calculation .bad {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mist);
+}

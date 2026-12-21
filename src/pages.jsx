@@ -38,10 +38,10 @@ import { PassLink, Profile } from './pass'
 import { CompanionSettings } from './fino'
 import { Backup } from './backup'
 import { guides } from './guides'
-import { cards } from './cards'
+import { cards, concepts } from './cards'
 import { VaultTeaser } from './vault'
 import { challenges } from './challenge'
-import { AdvancedPicker, Advanced } from './advanced'
+import { AdvancedPicker, Advanced, parseInput } from './advanced'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 export { Exam } from './exam'
@@ -139,7 +139,11 @@ export function Pages(ctx) {
     ? fields
         .filter((f) => (!filter || f.gap === filter) && cards[f.lf])
         .flatMap((f) =>
-          cards[f.lf].filter((pair) => pair.join(' ').toLowerCase().includes(term)).map((pair) => [f, pair]),
+          cards[f.lf]
+            .filter(([title, answer, task]) =>
+              [title, answer, task?.prompt].join(' ').toLowerCase().includes(term),
+            )
+            .map((pair) => [f, pair]),
         )
     : []
   return (
@@ -192,7 +196,7 @@ export function Pages(ctx) {
               key={pair[0]}
               onClick={() => ctx.setModal({ cards: [pair], title: label(f.lf) })}
             >
-              <Layers />
+              {pair[2] ? <Calculator /> : <Layers />}
               {pair[0]}
               <ChevronRight />
             </button>
@@ -209,6 +213,7 @@ export function Practice({ data, begin, setModal, videoView }) {
   const [field, select] = useState(null)
   const f = field || findField(data.view[data.gap])
   const pick = paths[data.gap].map(findField)
+  const mathCards = pick.flatMap((m) => cards[m.lf] || []).filter((pair) => pair[2])
   const modes = [
     [
       RotateCcw,
@@ -263,24 +268,32 @@ export function Practice({ data, begin, setModal, videoView }) {
           Karteikarten
         </h3>
         <p>
-          Erkläre die Begriffe erst selbst und decke dann die Antwort auf. Unsichere Karten kommen noch einmal
-          dran.
+          Erkläre einen Begriff oder berechne einen Eurobetrag. Mit „Noch mal“ landet die Karte am Ende der
+          Runde. Die Karten sind zum Selbsttesten und geben keine XP.
         </p>
-        <button
-          className="secondary"
-          onClick={() =>
-            setModal({
-              cards: sample(
-                pick.flatMap((m) => cards[m.lf] || []),
-                8,
-              ),
-              title: 'GAP ' + data.gap,
-            })
-          }
-        >
-          8 Karten starten
-          <ArrowRight size={18} />
-        </button>
+        <div className="card-modes">
+          <button
+            className="primary"
+            onClick={() => setModal({ cards: sample(mathCards), title: 'Rechenkarten · GAP ' + data.gap })}
+          >
+            <Calculator size={18} />
+            {mathCards.length} Rechenkarten
+          </button>
+          <button
+            className="secondary"
+            onClick={() =>
+              setModal({
+                cards: sample(
+                  pick.flatMap((m) => concepts[m.lf] || []),
+                  8,
+                ),
+                title: 'GAP ' + data.gap,
+              })
+            }
+          >
+            <Layers size={18} />8 Begriffskarten
+          </button>
+        </div>
       </article>
       {modes.map(([Icon, title, sub, qs, n]) => (
         <article key={title} className="box">
@@ -638,40 +651,106 @@ export function Help() {
     </div>
   )
 }
+function CalculationInput({ task, flip }) {
+  const [value, setValue] = useState('')
+  const [message, setMessage] = useState('')
+  const hint = React.useRef(null)
+  React.useLayoutEffect(() => {
+    if (message) hint.current.scrollIntoView({ block: 'center' })
+  }, [message])
+  function check(e) {
+    e.preventDefault()
+    const n = parseInput(value.trim().replace(/Euro$/i, '€'), '€')
+    if (n === null) return setMessage('Gib einen Eurobetrag ein, zum Beispiel 15,50.')
+    if (n === task.answer) return flip('correct')
+    setMessage((n < task.answer ? 'Zu niedrig. ' : 'Zu hoch. ') + task.hint)
+  }
+  return (
+    <form className="calculation" onSubmit={check}>
+      <label className="num-input">
+        Dein Ergebnis
+        <span>
+          <input
+            inputMode="decimal"
+            aria-label="Dein Ergebnis in Euro"
+            autoComplete="off"
+            placeholder="0,00"
+            aria-invalid={!!message}
+            aria-describedby="card-hint"
+            value={value}
+            onChange={(e) => {
+              setMessage('')
+              setValue(e.target.value)
+            }}
+          />
+          {!/€|Euro/i.test(value) && '€'}
+        </span>
+      </label>
+      <div id="card-hint" ref={hint} role="status">
+        {message && <p className="bad">{message}</p>}
+      </div>
+      <button type="submit" className="primary wide">
+        Ergebnis prüfen
+      </button>
+      <button type="button" className="secondary wide" onClick={() => flip('solution')}>
+        Rechenweg anzeigen
+      </button>
+    </form>
+  )
+}
+
 function Cards({ deck, close }) {
   const [queue, next] = useState(deck.cards)
-  const [back, flip] = useState(false)
+  const [back, flip] = useState(null)
+  const [title, answer, task] = queue[0] || []
+  const heading = React.useRef(null)
+  const result = React.useRef(null)
+  React.useLayoutEffect(() => {
+    if (!back) heading.current.closest('dialog').scrollTop = 0
+    else if (task) result.current.scrollIntoView({ block: 'center' })
+  }, [queue, back, task])
   const proceed = (again) => {
     next(again ? [...queue.slice(1), queue[0]] : queue.slice(1))
-    flip(false)
+    flip(null)
   }
   return (
     <Dialog close={close}>
       <small className="eyebrow">
         {deck.title} · {queue.length} offen
       </small>
-      <h2 id="dialogtitle">{queue.length ? queue[0][0] : 'Alle Karten geschafft!'}</h2>
+      <h2 id="dialogtitle" ref={heading} aria-live="polite">
+        {title || 'Alle Karten geschafft!'}
+      </h2>
+      {task && <p>{task.prompt}</p>}
       {!queue.length ? (
         <button className="primary wide" onClick={close}>
           Fertig
         </button>
       ) : back ? (
         <>
-          <div className="tip">
-            <p>{queue[0][1]}</p>
+          <div className="tip" ref={result} role="status">
+            {task && (
+              <strong>
+                {back === 'correct' ? 'Richtig!' : 'Rechenweg'} ·{' '}
+                {task.answer.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
+              </strong>
+            )}
+            <p>{answer}</p>
           </div>
           <div className="actions">
             <button className="secondary" onClick={() => proceed(true)}>
               Noch mal
             </button>
             <button className="primary" onClick={() => proceed(false)}>
-              Gewusst
+              {back === 'solution' ? 'Verstanden' : back === 'correct' ? 'Weiter' : 'Gewusst'}
               <Check size={18} />
             </button>
           </div>
         </>
+      ) : task ? (
+        <CalculationInput task={task} flip={flip} />
       ) : (
-        <button className="primary wide" onClick={() => flip(true)}>
+        <button className="primary wide" onClick={() => flip('concept')}>
           Antwort zeigen
         </button>
       )}

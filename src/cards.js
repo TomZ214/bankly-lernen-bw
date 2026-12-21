@@ -1,5 +1,7 @@
+import { calculations } from './calculations.js'
+
 // Zuordnung nach Lernfeldnummer im Bildungsplan für Baden-Württemberg
-export const cards = {
+export const concepts = {
   1: [
     [
       'Besitz oder Eigentum?',
@@ -275,3 +277,17 @@ export const cards = {
     ],
   ],
 }
+
+// School notes and concept cards use [title, answer]. Only the calculation cards
+// need a third entry for the numeric check and its hint.
+export const cards = Object.fromEntries(
+  Object.entries(concepts).map(([lf, deck]) => [
+    lf,
+    [
+      ...deck,
+      ...calculations
+        .filter((task) => task.lf === Number(lf))
+        .map((task) => [task.title, task.solution, task]),
+    ],
+  ]),
+)
