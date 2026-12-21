@@ -119,6 +119,8 @@ try {
     localStorage.setItem(key, JSON.stringify(old))
   })
   await p.reload()
+  assert.match(await p.locator('.activity-pick.learn').textContent(), /Kontoeröffnung/)
+  await text('Lernpfad')
   assert.match(await p.locator('.step.now').textContent(), /Kontoeröffnung/)
   await text('Üben')
   await text('1 Frage starten')
@@ -263,7 +265,8 @@ try {
     await p.setViewportSize({ width, height: 860 })
     await text(width <= 1130 ? 'Schule' : 'Klassenarbeit')
     await fit()
-    for (const name of ['Lernfelder', 'Üben', 'Prüfung', 'Statistik', 'Lernpfad']) {
+    for (const name of ['Lernfelder', 'Üben', 'Prüfung', 'Start', 'Statistik', 'Lernpfad']) {
+      if (name === 'Statistik' && width <= 1130) await click('.hamburger')
       await text(name)
       await fit()
     }

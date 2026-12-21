@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
+  House,
   Map,
   Award,
   BookOpen,
@@ -18,7 +19,6 @@ import {
   LockKeyhole,
   Trophy,
   List,
-  ChevronRight,
   Menu,
   X,
   Play,
@@ -44,6 +44,7 @@ import { Vault, VaultTeaser } from './vault'
 import { useAccount } from './account'
 import './account.css'
 import './season.css'
+import { Home, Week, GapSwitch } from './home'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -55,18 +56,21 @@ const tabs = [
   ['Hilfe & Quellen', CircleHelp],
   ['Klassenarbeit', GraduationCap],
   ['Saisonpass', Award],
+  ['Start', House],
 ]
+const HOME = 9
+const currentHour = () => day() + '-' + new Date().getHours()
 function Sidebar({ page, go, menu, setMenu }) {
   return (
     <>
       {menu && <button className="backdrop" aria-label="Menü schließen" onClick={() => setMenu(false)} />}
       <aside className={menu ? 'open' : ''}>
-        <button className="brand" onClick={() => go(0)}>
+        <button className="brand" onClick={() => go(HOME)}>
           <img src="/mark.svg" alt="" />
           Bankly
         </button>
         <nav>
-          {[0, 1, 7, 2, 3, 8, 4, 5, 6].map((i) => {
+          {[HOME, 0, 1, 7, 2, 3, 8, 4, 5, 6].map((i) => {
             const [title, Icon] = tabs[i]
             return (
               <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
@@ -78,7 +82,7 @@ function Sidebar({ page, go, menu, setMenu }) {
         </nav>
       </aside>
       <div className="mobileNav">
-        {[0, 1, 7, 2, 3, 4].map((i) => {
+        {[HOME, 0, 1, 7, 2, 3].map((i) => {
           const [title, Icon] = tabs[i]
           return (
             <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
@@ -98,7 +102,7 @@ function Top({ data, go, setMenu }) {
         <button className="hamburger" aria-label="Menü" onClick={() => setMenu(true)}>
           <Menu />
         </button>
-        <button className="brand compact" onClick={() => go(0)}>
+        <button className="brand compact" onClick={() => go(HOME)}>
           <img src="/mark.svg" alt="" />
           Bankly
         </button>
@@ -128,9 +132,7 @@ function Top({ data, go, setMenu }) {
   )
 }
 function Right({ data, setModal, quick, go, begin, page }) {
-  const xp = data.days[day()] || 0,
-    today = (new Date().getDay() + 6) % 7,
-    chain = streak(data.days)
+  const xp = data.days[day()] || 0
   return (
     <section className="rail">
       <article className="box">
@@ -151,28 +153,7 @@ function Right({ data, setModal, quick, go, begin, page }) {
         </div>
       </article>
       {page !== 8 && page !== 4 && <PassLink data={data} go={go} />}
-      <article className="box week">
-        <div className="between">
-          <h3>Deine Woche</h3>
-          <button className="iconbtn" onClick={() => go(4)} aria-label="Zur Statistik">
-            <ChevronRight size={22} />
-          </button>
-        </div>
-        <div className="calendar">
-          {['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d, i) => (
-            <div key={i} className={i === today ? 'today' : ''}>
-              {d}
-              <span className={day(i - today) in data.days ? 'activeDay' : ''}>
-                {day(i - today) in data.days ? <Check size={17} strokeWidth={4} /> : null}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="chain">
-          <Flame size={21} />
-          {chain === 0 ? 'Starte heute deine Serie!' : chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge'}
-        </div>
-      </article>
+      <Week data={data} go={go} />
       {page !== 7 && (
         <article className="quick box">
           <Weights />
@@ -403,7 +384,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
 function App({ account }) {
   const storageKey = account.user ? key + ':account:' + account.user.id : key
   const [{ data, prior }, setProfile] = useState(() => ({ data: restore(storageKey), prior: {} })),
-    [page, setPage] = useState(account.open ? 5 : 0),
+    [page, setPage] = useState(account.open ? 5 : HOME),
     [session, start] = useState(null),
     [passPanel, setPanel] = useState(0),
     [menu, setMenu] = useState(false),
@@ -414,7 +395,7 @@ function App({ account }) {
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
   const closeLaunch = React.useCallback(() => setLaunching(false), [])
-  const [, setDate] = useState(day())
+  const [, setDate] = useState(currentHour)
   useLayoutEffect(() => {
     document.documentElement.classList.remove('starting')
     const device = window.matchMedia('(prefers-color-scheme: dark)')
@@ -439,7 +420,7 @@ function App({ account }) {
     }
   }, [data, storageKey])
   useEffect(() => {
-    const tick = setInterval(() => setDate(day()), 30000)
+    const tick = setInterval(() => setDate(currentHour()), 30000)
     const close = (e) => {
       if (e.key === 'Escape') setMenu(false)
     }
@@ -499,7 +480,8 @@ function App({ account }) {
     modal,
     setModal,
   }
-  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School, Pass][page]
+  const Page = [MapPath, Pages, Practice, Exam, Stats, SettingsPage, Help, School, Pass, Home][page]
+  const onHome = page === HOME
   if (session) {
     const Activity = session.game ? Game : session.film ? Film : session.vault ? Vault : Session
     return (
@@ -531,33 +513,28 @@ function App({ account }) {
         )}
         <div className="layout">
           <main key={page} className="page-enter">
-            <div className="heading between">
-              <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
-              {[0, 2, 3].includes(page) && (
-                <div className="switch">
-                  {[1, 2].map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => {
-                        setJustOpened(false)
-                        update({ gap: n })
-                      }}
-                      aria-pressed={data.gap === n}
-                    >
-                      GAP {n}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            {!onHome && (
+              <div className="heading between">
+                <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
+                {[0, 2, 3].includes(page) && (
+                  <GapSwitch
+                    gap={data.gap}
+                    change={(gap) => {
+                      setJustOpened(false)
+                      update({ gap })
+                    }}
+                  />
+                )}
+              </div>
+            )}
             <PriorDays.Provider value={prior}>
               <Page
-                key={Page === Pass ? 'pass-' + passPanel : Page === SettingsPage ? 'settings' : data.gap}
+                key={Page === Pass ? 'pass-' + passPanel : onHome || Page === SettingsPage ? page : data.gap}
                 {...ctx}
               />
             </PriorDays.Provider>
           </main>
-          <Right {...ctx} page={page} />
+          {!onHome && <Right {...ctx} page={page} />}
         </div>
       </div>
       {modal && (

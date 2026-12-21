@@ -21,6 +21,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 ## Start und Begrüßung
 
+Die Startseite zeigt das Tagesziel, die aktuelle Woche und den Saisonpass mit der nächsten Belohnung. „Heute für dich“ schlägt für den gewählten Prüfungsteil eine offene Lektion und ein Lernvideo vor. Offene Fehler im Prüfungsteil haben Vorrang vor dem täglich wechselnden Spiel. Freigeschaltete Szenen und die Sternenspur erscheinen nach dem Ausrüsten auch auf der Startseite. Über „Start“ oder das Bankly-Logo gelangst du jederzeit zurück.
+
 Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp auf den Bildschirm oder die Escape-Taste überspringt die Animation. Unter „Einstellungen“ im Abschnitt „Fino“ kannst du sie erneut ansehen oder abschalten. Wenn das Gerät reduzierte Bewegung vorgibt, entfallen der animierte Start und die Seitenübergänge.
 
 Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.

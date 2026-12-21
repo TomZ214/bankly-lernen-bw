@@ -160,15 +160,15 @@ nav svg {
   height: 23px;
   stroke-width: 2.25;
 }
-nav button:nth-child(8) {
+nav button:nth-last-child(2) {
   margin-top: auto;
 }
-nav button:nth-child(n + 8) {
+nav button:nth-last-child(-n + 2) {
   font-size: 15px;
   gap: 13px;
   padding: 12px 17px;
 }
-nav button:nth-child(n + 8) svg {
+nav button:nth-last-child(-n + 2) svg {
   width: 21px;
 }
 nav button:hover,

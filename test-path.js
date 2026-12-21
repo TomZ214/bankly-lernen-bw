@@ -16,6 +16,7 @@ try {
   const loc = (s) => p.locator(s)
   const text = (s) => p.getByText(s, { exact: true }).filter({ visible: true }).first().click()
   await p.goto(url)
+  await text('Lernpfad')
   await loc('.clip-step').first().waitFor()
   if (process.env.GAME_SHOTS) await p.screenshot({ path: process.env.GAME_SHOTS + '/path.png' })
   const clip = loc('[data-clip=konto]')
@@ -64,6 +65,7 @@ try {
       { lf, gap },
     )
     await p.reload()
+    await text('Lernpfad')
     await loc('.step.now').waitFor()
     const ids = await loc('.clip-step').evaluateAll((nodes) => nodes.map((el) => el.dataset.clip))
     assert.equal(new Set(ids).size, ids.length)

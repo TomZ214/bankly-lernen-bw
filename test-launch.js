@@ -51,6 +51,8 @@ try {
   await speaker.click()
   assert(await page.locator('.speech audio').evaluate((audio) => audio.paused))
   await page.locator('.close-tip').click()
+  await menu.getByText('Lernpfad').click()
+  await page.getByLabel('Einführung überspringen').click()
   await page.evaluate(() => (window.transitions.length = 0))
   await menu.getByText('Lernfelder').click()
   await page.waitForFunction(() => window.transitions.includes('page-in'))

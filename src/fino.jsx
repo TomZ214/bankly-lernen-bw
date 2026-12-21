@@ -57,6 +57,20 @@ function FinoVoice({ line }) {
   )
 }
 
+export function HomeGreeting({ data }) {
+  const [closed, close] = useState(false)
+  if (closed || !data.hints) return null
+  const line = data.introduced ? greetingFor(data) : 'hello'
+  return (
+    <div className="speech home-voice">
+      <FinoVoice key={line} line={line} />
+      <button className="close-tip" aria-label="Begrüßung schließen" onClick={() => close(true)}>
+        <X size={15} />
+      </button>
+    </div>
+  )
+}
+
 const tour = [
   [greetings.hello[0], 'Tippe auf ▶ für ein Lernvideo oder auf den Stern für fünf Fragen.'],
   [
@@ -216,7 +230,7 @@ export function CompanionSettings({ data, update, go, setLaunching }) {
         Startanimation anzeigen
       </label>
       <p>
-        Tippe im Lernpfad auf den Lautsprecher, um Finos KI-Stimme zu hören. Bei reduzierter Bewegung
+        Tippe auf der Startseite auf den Lautsprecher, um Finos KI-Stimme zu hören. Bei reduzierter Bewegung
         überspringt Bankly die Startanimation.
       </p>
       <div className="companion-actions">

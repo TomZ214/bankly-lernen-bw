@@ -156,6 +156,8 @@ try {
   for (const i of [3, 4, 5]) await page.locator('.wear').nth(i).click()
   await page.reload()
   await wait('.profile .space-fox')
+  await wait('.welcome-stars svg')
+  await text('Lernpfad')
   await wait('.star-path .track-stars svg')
   await open()
   await page.locator('input[name=email]').fill(user.email)

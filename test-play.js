@@ -59,6 +59,7 @@ try {
   const fit = async () => assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await p.goto(process.env.APP_URL || 'http://127.0.0.1:3000')
   await p.locator('.speech').waitFor()
+  await text('Lernpfad')
   await text('Weiter')
   await text('Weiter')
   await text('Los geht’s')
@@ -170,6 +171,8 @@ try {
   assert.equal(await p.locator('.wear').count(), 6)
   for (const i of [3, 4, 5]) await p.locator('.wear').nth(i).click()
   await p.reload()
+  await p.locator('.welcome-land.landscape-night').waitFor()
+  await text('Lernpfad')
   await p.locator('.hero.prize-scene.night').waitFor()
   await p.locator('.profile .crest').waitFor()
   for (const width of [320, 375, 390, 500, 680, 820, 881, 1024, 1131, 1180, 1280, 1366, 1440]) {

@@ -520,6 +520,10 @@ export function Help() {
       <article className="tip">
         <h3>So lernst du mit Bankly</h3>
         <p>
+          Auf „Start“ findest du die nächste offene Lektion und ein Lernvideo für deinen Prüfungsteil. Hast du
+          noch Fehler, kannst du sie dort direkt üben. Sonst wartet ein täglich wechselndes Spiel.
+        </p>
+        <p>
           Der Lernpfad beginnt mit dem Privatkonto in Lernfeld 2. Mit vier von fünf richtigen Antworten
           schaffst du eine Lektion. Über „Lernfelder“ kannst du jedes Thema direkt üben.
         </p>
@@ -533,8 +537,9 @@ export function Help() {
         <p>
           Tippe oben auf die XP, um deine Sammlung zu öffnen. Jeder Monat bringt sechs Stufen und drei
           Missionen. Deine XP zählen als Saisonpunkte, und jeder weitere Lerntag in Folge bringt fünf
-          Zusatzpunkte. Der Bonus erhöht nur deinen Saisonstand. Ab Stufe 2 öffnet sich Finos Monatsfall. Für
-          die erste vollständige Lösung pro Fall bekommst du 15 XP. In den Einstellungen kannst du Finos Tipps
+          Zusatzpunkte. Der Bonus erhöht nur deinen Saisonstand. Deine gewählte Szene und die Sternenspur
+          siehst du auf der Startseite und im Lernpfad. Ab Stufe 2 öffnet sich Finos Monatsfall. Für die erste
+          vollständige Lösung pro Fall bekommst du 15 XP. In den Einstellungen kannst du Finos Tipps
           ausblenden oder die Einführung wiederholen.
         </p>
       </article>
