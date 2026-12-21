@@ -209,6 +209,14 @@ export function Film({ session, data, update, exit, go }) {
       if (n === 180)
         return 'Der ermäßigte Aufschlag für 60 Anteile stimmt. Addiere noch den Wert der Anteile.'
     }
+    if (key === 'kasse') {
+      if (n === 2330)
+        return 'Dein Sollbestand stimmt. Vergleiche ihn noch mit den gezählten Scheinen und Münzen.'
+      if (n === 2318.5) return 'Dein Istbestand stimmt. Wie viel fehlt bis zum Sollbestand am Schalter?'
+      if (n === 30)
+        return 'Die Scheine allein liegen 30 € unter dem Sollbestand. Zähle auch die Münzen zum Istbestand.'
+      if (n === 188.5) return 'Prüfe die 200 € aus dem Tresor. Am Schalter erhöhen sie den Sollbestand.'
+    }
     return f.hint
   }
   const check = (e) => {
@@ -219,6 +227,12 @@ export function Film({ session, data, update, exit, go }) {
       .replace(/^€\s*|\s*(€|Euro)$/i, '')
       .replace(/(\d)\s(?=\d{3}(?:[.,\s]|$))/g, '$1.')
     const n = amount.includes('€') ? null : parseInput(amount, '€')
+    if (key === 'kasse' && /^[-−]/.test(amount) && parseInput(amount.slice(1), '€') === f.answer)
+      return setResult({
+        kind: 'bad',
+        title: 'Die Kassendifferenz stimmt',
+        detail: 'Das Minus zeigt, dass Geld fehlt. Gib den gesuchten Fehlbetrag ohne Minuszeichen ein.',
+      })
     // A decimal point followed by three digits can also look like a German thousands separator.
     const raw = Number(amount.replace(',', '.'))
     if (n !== f.answer && /^\d+[.,]\d{3,}$/.test(amount) && Math.abs(raw - f.answer) < 0.01)

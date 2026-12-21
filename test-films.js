@@ -23,6 +23,7 @@ const solutions = {
   wert: 1500 - 500 - 150,
   freistellung: (1400 - 600) / 4,
   fonds: 60 * 80 + 60 * 4 * 0.75,
+  kasse: 2000 + 820 - 690 + 200 - (2300 + 18.5),
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -159,6 +160,15 @@ try {
         : f.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 }) + ' €'
     if (key === 'freistellung') await check('800', /Bemessungsgrundlage stimmt/)
     if (key === 'fonds') await check('83', /für einen Anteil stimmt/)
+    if (key === 'kasse') {
+      await check('2.330', /Sollbestand stimmt/)
+      await check('2.318,50 €', /Istbestand stimmt/)
+      await check('30', /auch die Münzen/)
+      await check('188.50', /aus dem Tresor/)
+      await check('−11,50 €', /Kassendifferenz stimmt.*ohne Minuszeichen/)
+      await check('-11.50', /Kassendifferenz stimmt/)
+      assert.equal((await state()).clips.kasse, undefined)
+    }
     await check(amount, /Richtig!.*\+10 XP/)
     if (key === 'rate') await snap('film-right', '.film form')
     assert((await feedback.textContent()).includes(f.why))

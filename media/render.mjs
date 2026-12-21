@@ -14,6 +14,7 @@ function draw({ t, marks, name, chapter }) {
     accent = chapter
       ? {
           tax: '#7eedc4',
+          cash: '#71f3d0',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -66,6 +67,7 @@ function draw({ t, marks, name, chapter }) {
     chapter
       ? {
           tax: '#154458',
+          cash: '#164359',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -111,7 +113,10 @@ function draw({ t, marks, name, chapter }) {
     animate(0, () => fit(heading, 60, 195, 66, '#fff', 'left', 1080))
     animate(0.26, () => fit(label, 565, 348, 34, dim, 'left', 560, 760))
     animate(0.7, () => fit(formula, 565, 432, 47, '#ffffff', 'left', 566))
-    const wait = Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43)
+    const wait =
+      kind === 'cash'
+        ? [2.35, 6.4, 3.6, 4.8, 2.35, 2.1, 2.35][phase]
+        : Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43)
     animate(wait, () => {
       rect(565, 497, 565, 118, 26, '#ffffff12')
       fit(outcome, 594, 560, 54, accent, 'left', 507, 970)
@@ -130,6 +135,79 @@ function draw({ t, marks, name, chapter }) {
       arc(mid, 465, 157, 25, amber, 0.765, 0.765 + a * 0.225)
       animate(0.1, () => text('?', mid, 447, 159, '#fff'))
       animate(0.5, () => text('Dein Fall', mid, 551, 31, dim))
+    } else if (kind === 'cash') {
+      const [start, deposit, payout, transfer, notes, coins] = graph
+      const subtotal = start + deposit - payout,
+        expected = subtotal + transfer,
+        counted = notes + coins
+      const coral = '#ff9f91'
+      function bill(x, y) {
+        rect(x, y, 180, 86, 10, '#259d90')
+        rect(x + 6, y + 6, 168, 74, 7, accent)
+        arc(x + 90, y + 43, 29, 5, '#259d90')
+        text('€', x + 90, y + 44, 38, navy)
+        for (const dx of [18, 143]) rect(x + dx, y + 19, 19, 48, 6, '#259d90')
+      }
+      if (phase === 0 || phase === 3) {
+        const counting = phase === 3
+        rect(left, 336, 432, 253, 28, '#668baa')
+        rect(left + 9, 345, 414, 225, 22, navy)
+        rect(left + 236, 346, 8, 224, 3, '#668baa')
+        for (let i = 0; i < 5; i++) {
+          animate(0.18 * i, () => bill(96, 453 - i * 18))
+          animate((counting ? 3.2 : 0.4) + 0.18 * i, () => {
+            const y = 500 - i * 23
+            rect(345, y, 105, 38, 19, '#ed9431')
+            rect(345, y - 8, 105, 34, 18, amber)
+          })
+        }
+        animate(counting ? 4.1 : 1.3, () => text('€', 398, 418, 29, navy))
+        text('Scheine', 186, 304, 32, dim)
+        text('Münzen', 398, 304, 32, dim)
+        animate(1.4, () => text(counting ? euro(notes) : '?', 186, 641, 41, accent))
+        animate(counting ? 4.2 : 1.4, () => text(counting ? euro(coins) : '?', 398, 641, 41, amber))
+      } else if (phase === 2) {
+        text('Tresor', mid, 298, 32, dim)
+        rect(119, 332, 322, 120, 22, pen)
+        rect(131, 344, 298, 96, 14, navy)
+        rect(154, 382, 252, 19, 8, '#08192b')
+        const travel = reveal(1.1, 1.6)
+        rect(left, 542, 432, 105, 20, pen)
+        rect(left + 10, 552, 412, 85, 13, navy)
+        bill(mid - 90, 390 + 163 * travel)
+        rect(left, 597, 432, 50, 15, pen)
+        rect(224, 615, 112, 12, 6, navy)
+        animate(1.7, () => text('+ ' + euro(transfer), mid, 492, 42, accent))
+        text('Schalterkasse', mid, 682, 31, dim)
+      } else {
+        const movements = phase === 1,
+          proof = phase === 5
+        const rows = movements
+          ? [
+              ['Start', euro(start), '#fff', 0],
+              ['Einzahlung', '+ ' + euro(deposit), accent, 3.2],
+              ['Auszahlung', '− ' + euro(payout), coral, 5.6],
+              ['Zwischenstand', euro(subtotal), amber, wait],
+            ]
+          : [
+              ['Ist', euro(counted), '#fff', 0],
+              proof
+                ? ['Fehlbetrag', '+ ' + euro(expected - counted), amber, 0.65]
+                : ['Soll', '− ' + euro(expected), dim, 0.65],
+              proof
+                ? ['Soll', euro(expected), accent, wait]
+                : ['Differenz', '−' + euro(expected - counted), coral, wait],
+            ]
+        rect(left, 282, 432, 381, 24, soft)
+        rows.forEach(([label, amount, color, delay], i) => {
+          const y = 336 + i * (movements ? 89 : 132)
+          animate(delay, () => {
+            if (i === rows.length - 1) rect(87, y - 48, 385, 3, 1, pen)
+            fit(label, 88, y, 33, dim, 'left', 210)
+            fit(amount, 472, y, 40, color, 'right', 166)
+          })
+        })
+      }
     } else if (kind === 'tax') {
       const [gross, free, pct] = graph
       const base = gross - free

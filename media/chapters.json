@@ -292,5 +292,20 @@
       ["Der gesamte Kauf", "50 Anteile", "50 × 82,40 €", "= 4.120 €", "Für fünfzig Anteile zahlt der Kunde 4.120 Euro. Ohne Rabatt wären es achtzig Euro mehr."],
       ["Ein neuer Rabatt", "Jetzt bist du dran", "25 % Rabatt", "60 Anteile", "Nun gibt es nur noch 25 Prozent Rabatt auf den gleichen Aufschlag. Was kosten sechzig Anteile?"]
     ]
+  },
+  "kasse": {
+    "chapter": "GAP 1    /    KASSENSTURZ",
+    "symbol": "€",
+    "kind": "cash",
+    "graph": [2500, 750, 980, 300, 2520, 35],
+    "scenes": [
+      ["Stimmt die Kasse?", "Filiale in Ulm", "Was steht im Buch?", "Was liegt im Fach?", "Feierabend in Ulm. Stimmt das Bargeld im Fach mit dem Kassenbuch überein?"],
+      ["Die Buchungen am Schalter", "Start mit 2.500 €", "+ 750 € − 980 €", "= 2.270 €", "Morgens sind 2.500 € in der Kasse. Kunden zahlen 750 € ein und heben 980 € ab.", "Morgens sind zweitausendfünfhundert Euro in der Kasse. Kunden zahlen siebenhundertfünfzig Euro ein und heben neunhundertachtzig Euro ab."],
+      ["Geld aus dem Tresor", "Sollbestand am Schalter", "2.270 € + 300 €", "= 2.570 €", "Aus dem Tresor kommen 300 Euro dazu. Am Schalter steigt der Sollbestand auf 2.570 Euro.", "Aus dem Tresor kommen dreihundert Euro dazu. Am Schalter steigt der Sollbestand auf zweitausendfünfhundertsiebzig Euro."],
+      ["Jetzt wird gezählt", "Istbestand am Schalter", "2.520 € + 35 €", "= 2.555 €", "Du zählst 2.520 € in Scheinen und 35 € in Münzen. Das ist der Istbestand.", "Du zählst zweitausendfünfhundertzwanzig Euro in Scheinen und fünfunddreißig Euro in Münzen. Das ist der Istbestand."],
+      ["Ist minus Soll", "Kassendifferenz", "2.555 € − 2.570 €", "= −15 €", "Ziehe den Sollbestand vom Istbestand ab. Das Minus zeigt dir, dass Geld fehlt."],
+      ["Wie viel fehlt?", "Fehlbetrag ohne Vorzeichen", "2.555 € + 15 €", "= 2.570 €", "Es fehlen 15 Euro. Zähle nach und prüfe auch den Beleg für die 300 Euro.", "Es fehlen fünfzehn Euro. Zähle nach und prüfe auch den Beleg für die dreihundert Euro."],
+      ["Dein Kassenabschluss", "Neue Schicht", "Auch die Münzen zählen", "Wie viel fehlt?", "Jetzt du. Wie viel fehlt in der nächsten Schicht? Rechne auf den Cent genau."]
+    ]
   }
 }
