@@ -231,6 +231,18 @@ export function Film({ session, data, update, exit, go }) {
       if (n === 6)
         return '6 € passen zum Video. Hier gilt ein anderes Bezugsverhältnis und auch die Preise haben sich geändert.'
     }
+    if (key === 'dispo') {
+      if (n === 18.75)
+        return 'Das wären 10 % auf den gesamten Sollbetrag. Für die 750 € über dem Limit gelten 14 %.'
+      if (n === 26.25)
+        return 'Das wären 14 % auf den gesamten Sollbetrag. Für die ersten 3.000 € gelten nur 10 %.'
+      if (n === 24)
+        return 'Prüfe, ob du die 750 € doppelt verzinst hast. Auf diesen Teil entfallen insgesamt 14 %.'
+      if (n === 15) return 'Die Zinsen bis zum Limit stimmen. Addiere die Zinsen für die restlichen 750 €.'
+      if (n === 5.25) return 'Der Zins für den Mehrbetrag stimmt. Was kosten die 3.000 € innerhalb des Dispos?'
+      if (n === 405) return 'Das sind die Zinsen für ein ganzes Jahr. Hier zählen nur 18 von 360 Tagen.'
+      if (n === 14) return '14 € passen zum Video. Rechne hier mit dem neuen Limit und 18 Zinstagen.'
+    }
     return f.hint
   }
   const check = (e) => {

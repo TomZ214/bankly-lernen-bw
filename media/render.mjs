@@ -16,6 +16,7 @@ function draw({ t, marks, name, chapter }) {
           tax: '#7eedc4',
           cash: '#71f3d0',
           rights: '#8eeaff',
+          overdraft: '#71e9d6',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -70,6 +71,7 @@ function draw({ t, marks, name, chapter }) {
           tax: '#154458',
           cash: '#164359',
           rights: '#323663',
+          overdraft: '#164963',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -131,13 +133,63 @@ function draw({ t, marks, name, chapter }) {
       if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
     const intro = ease(t / 1.05)
-    if (phase === 6 && kind !== 'market') {
+    if (phase === 6 && kind !== 'market' && kind !== 'overdraft') {
       const a = reveal(0, 1.3)
       arc(mid, 465, 157, 25, soft)
       arc(mid, 465, 157, 25, accent, 0, a * 0.75)
       arc(mid, 465, 157, 25, amber, 0.765, 0.765 + a * 0.225)
       animate(0.1, () => text('?', mid, 447, 159, '#fff'))
       animate(0.5, () => text('Dein Fall', mid, 551, 31, dim))
+    } else if (kind === 'overdraft') {
+      const [balance, limit, normal, higher, days, newBalance, newLimit] = graph
+      const transfer = phase === 6
+      const shift = transfer ? reveal(0, 1.1) : 0
+      const cut = 432 * ((1 - shift) * (limit / balance) + shift * (newLimit / newBalance))
+      const x = left + cut
+      const split = phase === 0 ? reveal(0.85) : phase === 1 ? reveal(wait) : 1
+      const w = 432 * intro
+      rect(left, 365, 432, 76, 15, soft)
+      rect(left, 365, w, 76, 15, accent)
+      if (split > 0) {
+        rect(x, 365, (432 - cut) * split, 76, 15, amber)
+        rect(x - 4, 365, 8, 76, 4, navy)
+        g.save()
+        g.globalAlpha = split
+        rect(x - 3, 330, 6, 128, 3, '#fff')
+        text(phase && !transfer ? 'Limit ' + euro(limit) : 'Limit', x, 303, 33)
+        text('Dispo', left + cut / 2, 405, 36, navy)
+        const known = !transfer && (phase > 2 || (phase === 2 && time >= wait))
+        text(known ? euro(balance - limit) : '?', x + (432 - cut) / 2, 405, 31, navy)
+        g.restore()
+      }
+      if (transfer) {
+        animate(0.7, () => text('Über dem Limit', mid, 534, 33, dim))
+        animate(wait, () => text(euro(newBalance) + ' − ' + euro(newLimit), mid, 600, 43, amber))
+      } else if (phase < 2) {
+        animate(0.65, () => text('Sollsaldo', mid, 535, 34, dim))
+        animate(1.05, () => text(euro(balance), mid, 604, 60))
+      } else {
+        // Keep each part of the balance paired with its own annual rate and interest.
+        if (phase >= 3) text(days + ' Tage', left, 303, 33, dim, 'left')
+        function part(i, amount, rate, color) {
+          const y = 491 + i * 96
+          const step = 3 + i
+          const active = phase === step || phase === 5
+          const interest = (amount * rate * days) / 36000
+          rect(left, y, 432, 81, 17, active ? color : soft)
+          rect(left, y + 12, 9, 57, 4, color)
+          const ink = active ? navy : color
+          text(euro(amount), left + 27, y + 42, 34, ink, 'left')
+          if (phase >= step) {
+            text(rate + ' % p. a.', 293, y + 42, 27, ink)
+            const show = phase === step ? wait : 0
+            animate(show, () => text('→ ' + euro(interest), 475, y + 42, 35, ink, 'right'))
+          } else text(i ? 'über dem Limit' : 'im Dispo', 475, y + 42, 30, dim, 'right')
+        }
+        part(0, limit, normal, accent)
+        if (phase === 2) animate(wait, () => part(1, balance - limit, higher, amber))
+        else part(1, balance - limit, higher, amber)
+      }
     } else if (kind === 'rights') {
       const [old, issue] = graph
       const prices = [old, old, old, issue]

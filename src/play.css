@@ -458,6 +458,10 @@
 .film .sessionbar {
   margin-bottom: 20px;
 }
+.film .sessionbar small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .film video {
   border-radius: 16px;
   background: #14243b;

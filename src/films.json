@@ -320,5 +320,19 @@
     "hint": "Addiere zum Wert von vier alten Aktien den Bezugspreis für eine neue. Teile diese Summe durch die Anzahl aller Aktien im Beispiel. Wie weit liegt der Mischkurs unter dem alten Kurs?",
     "why": "Vier alte Aktien und eine neue ergeben (4 × 76 € + 53,50 €) ÷ 5 = 71,50 € Mischkurs. Ein Recht ist 76 € − 71,50 € = 4,50 € wert. Die Probe stimmt ebenfalls. 53,50 € + 4 × 4,50 € = 71,50 €.",
     "transcript": "Die Stuttgarter AG gibt für je drei alte Aktien zu 68 € eine neue zu 44 € aus. Jede Altaktie liefert ein Bezugsrecht. Bei gleicher Dividendenberechtigung und ohne weitere Kurseinflüsse verteilen sich 3 × 68 € + 44 € = 248 € auf vier Aktien. Der Mischkurs beträgt 62 €. Der rechnerische Wert eines Rechts ist 68 € − 62 € = 6 €. Zum Bezug einer Aktie brauchst du drei Rechte im Wert von 18 € und zahlst 44 €. Wer die Rechte schon besitzt, muss die 18 € nicht zusätzlich überweisen."
+  },
+  "dispo": {
+    "title": "Über dem Dispolimit",
+    "duration": "0:49",
+    "topic": "Sollzinsen bei geduldeter Überziehung",
+    "lf": 2,
+    "lessons": [
+      "2-8"
+    ],
+    "question": "Ein Girokonto steht laut Wertstellung 18 Zinstage lang mit 3.750 € im Soll. Bis zum Dispolimit von 3.000 € gelten 10 % pro Jahr. Für den Betrag oberhalb des Limits gelten insgesamt 14 % pro Jahr. Wie hoch sind die gesamten Sollzinsen für diese 18 Tage bei 360 Zinstagen im Jahr?",
+    "answer": 20.25,
+    "hint": "Teile den Sollbetrag am Dispolimit auf. Multipliziere jeden Teil mit seinem eigenen Jahreszinssatz und mit 18 ÷ 360. Addiere dann beide Zinsbeträge.",
+    "why": "Im Dispo fallen 3.000 € × 0,10 × 18 ÷ 360 = 15 € an. Über dem Limit liegen 3.750 € − 3.000 € = 750 €. Dafür kommen 750 € × 0,14 × 18 ÷ 360 = 5,25 € hinzu. Zusammen sind das 20,25 €.",
+    "transcript": "Das Freiburger Girokonto steht 15 Zinstage lang mit 3.200 € im Soll. Bis zum Dispolimit von 2.400 € gelten 9 % pro Jahr. Die Bank duldet die Überziehung und berechnet nur auf die übrigen 800 € den höheren Jahreszins von 15 %. Bei 360 Zinstagen im Jahr ergeben sich für den Dispo 2.400 € × 0,09 × 15 ÷ 360 = 9 €. Für die Überziehung kommen 800 € × 0,15 × 15 ÷ 360 = 5 € dazu. Die Bank belastet insgesamt 14 € Sollzinsen."
   }
 }

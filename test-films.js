@@ -25,6 +25,8 @@ const solutions = {
   fonds: 60 * 80 + 60 * 4 * 0.75,
   bezug: (76 - 53.5) / (4 + 1),
   kasse: 2000 + 820 - 690 + 200 - (2300 + 18.5),
+  // Equivalent calculation: base rate on the whole balance plus the rate difference on the excess.
+  dispo: ((3750 * 10 + (3750 - 3000) * (14 - 10)) * 18) / 36000,
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -179,6 +181,29 @@ try {
       await check('6', /passen zum Video/)
       assert.equal((await state()).clips.bezug, undefined)
     }
+    if (key === 'dispo') {
+      await snap('dispo-caption', '.film video')
+      const captions = await loc('video').evaluate((v) =>
+        Array.from(v.textTracks[0].cues, (c) => [c.startTime, c.endTime, c.text]),
+      )
+      const chapter = JSON.parse(fs.readFileSync('media/chapters.json')).dispo
+      assert.equal(
+        captions.map((c) => c[2]).join(' ').replace(/\s+/g, ' '),
+        chapter.scenes.map((s) => s[4]).join(' ').replace(/\s+/g, ' '),
+      )
+      for (const [j, [start, end, lines]] of captions.entries()) {
+        assert(start >= (captions[j - 1]?.[1] || 0) && end > start && end <= seconds)
+        assert(lines.split('\n').length <= 2)
+      }
+      await check('18,75', /10 % auf den gesamten Sollbetrag/)
+      await check('26.25', /14 % auf den gesamten Sollbetrag/)
+      await check('24', /doppelt verzinst/)
+      await check('15', /bis zum Limit stimmen/)
+      await check('5,25 €', /Zins für den Mehrbetrag stimmt/)
+      await check('405', /ganzes Jahr/)
+      await check('14', /passen zum Video/)
+      assert.equal((await state()).clips.dispo, undefined)
+    }
     await check(amount, /Richtig!.*\+10 XP/)
     if (key === 'rate') await snap('film-right', '.film form')
     assert((await feedback.textContent()).includes(f.why))
@@ -214,7 +239,12 @@ try {
   await page.setViewportSize({ width: 320, height: 780 })
   await text('Schule')
   const school = page.getByLabel('Schulthema suchen')
-  for (const topic of ['Bedarf & Kontomodelle', 'Import aus den USA', 'Bezugsrechte und Depotabrechnung']) {
+  for (const topic of [
+    'Bedarf & Kontomodelle',
+    'Import aus den USA',
+    'Bezugsrechte und Depotabrechnung',
+    'Rechnungsabschluss mit Wertstellung',
+  ]) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
   }
@@ -222,10 +252,13 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['bezug', 'import', 'konto'],
+    ['bezug', 'dispo', 'import', 'konto'],
   )
   await play('bezug')
   await check('4,50', /Richtig!.*Wiederholung.*Ohne XP/)
+  await text('Fertig')
+  await play('dispo')
+  await check('20.25 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
   await text('Fertig')
   assert.deepEqual((await state()).days, data.days)
   await play('import')
