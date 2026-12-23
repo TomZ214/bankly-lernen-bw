@@ -323,6 +323,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
           setHud(next)
         }
       }
+      if (mode.current !== 'pause' && c.phase !== 'run' && c.y > 0) c.fall(dt)
       for (const e of c.events.splice(0)) handle(e)
       if (mode.current === 'menu' && !s.building) tuner.frame(ms, true, s.busy)
       // The last shaders are only waited for as long as somebody has patience.

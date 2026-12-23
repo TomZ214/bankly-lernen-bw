@@ -4,8 +4,8 @@ import { BasicDepthPacking, DepthTexture, DirectionalLight, Frustum, HalfFloatTy
 // covers the whole street, the upper one only the road around Fino, so that every stone and shoe has a sharp shadow.
 const sizes = [1024, 1536, 2048, 2048]
 // left, right, top, bottom, distance of the light, far end. The numbers of the wide one also stand in run-row.js.
-const WIDE = [-13, 13, 30, -12, 42, 90]
-const FINE = [-16, 16, 32, -13, 100, 170]
+const WIDE = [-14, 14, 30, -20, 100, 170]
+const FINE = [-16, 16, 32, -21, 100, 170]
 const CLOSE = [-7, 7, 7.5, -6.5, 100, 170]
 const right = new Vector3()
 const high = new Vector3()
@@ -51,7 +51,7 @@ export class Sun {
     shadow._viewportCount = both ? 2 : 1
     shadow._frameExtents.set(1, both ? 2 : 1)
     shadow._viewports = both ? [new Vector4(0, 0, 1, 1), new Vector4(0, 1, 1, 1)] : [new Vector4(0, 0, 1, 1)]
-    shadow.bias = both ? -0.00022 : -0.0005
+    shadow.bias = both ? -0.00022 : -0.00032
     shadow.normalBias = both ? 0.032 : 0.045
     // As three.js would do it, but the colour is only one number: nothing worth keeping, or the depth for soft shadows.
     const depthTexture = new DepthTexture(size, both ? size * 2 : size, UnsignedIntType)

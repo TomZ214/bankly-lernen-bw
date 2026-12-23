@@ -325,8 +325,8 @@ export class Track {
     this.break.quality(level)
     this.gates.quality(level)
     this.metal.detail(level)
-    // The economical level saves the shadows of small and distant things.
-    this.shade = level ? 50 : 30
+    // As far as the shadow picture reaches, see run-light-sun.js. The economical level saves the shadows of small things.
+    this.shade = 76
     for (const mesh of [this.coins, ...Object.values(this.bonus)]) mesh.castShadow = level > 0
     if (level > 1) this.fetch()
   }

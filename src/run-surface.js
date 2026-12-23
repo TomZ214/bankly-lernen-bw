@@ -154,9 +154,34 @@ const bend = /* glsl */ `
   float away = max(0.0, -mvPosition.z - 7.0);
   mvPosition.xy += uBend * away * away;
 `
+// The shadow picture covers only the street around Fino. Towards its edge all shadows fade, so that none of them appears
+// at once when he runs on. c = place in the picture, 0 to 1. Its lower end lies far ahead and gets more room.
+export const rim = /* glsl */ `
+float rimOf(vec3 c) {
+  #ifdef FINE
+    // Here the lower half of the picture holds the whole street, see run-light-sun.js.
+    c.y *= 2.0;
+  #endif
+  vec2 e = min(c.xy, 1.0 - c.xy) / vec2(0.06, c.y < 0.5 ? 0.17 : 0.06);
+  return c.z < 1.0 ? smoothstep(0.0, 1.0, min(e.x, e.y)) : 0.0;
+}
+`
+// Detailed and simple version of a thing take turns: over some metres both are drawn, each with the points that the other
+// one leaves out. uSwap: distance from Fino where the detailed one has vanished, length of the change, his z.
+// uWay: 1 detailed, -1 simple, 2 has no simple version and grows out of the ground, 0 always there
+export const swapHead = 'uniform vec3 uSwap; uniform float uWay; varying float vSwap;\n'
+export const swapAt = 'vSwap = clamp((-place[3].z - uSwap.z - uSwap.x) / uSwap.y + 1.0, 0.0, 1.0);\n'
+export const swapCut = /* glsl */ `
+  if (uWay != 0.0 && uWay < 1.5) {
+    float grain0 = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+    if (uWay > 0.0 ? grain0 < vSwap : grain0 >= vSwap) discard;
+  }
+`
+export const swapGone = '(uWay > 0.0 ? vSwap >= 1.0 : uWay < 0.0 && vSwap <= 0.0)'
 // The sun for all solid things: the soft shadows of the best level or those of three.js, both below drifting clouds
 const sunny = /* glsl */ `
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+  ${rim}
   #ifdef FINE
     ${open}
   #elif !defined(LEAN)
@@ -181,6 +206,7 @@ const sunny = /* glsl */ `
     #else
       float s = getShadow(map, size, strong, bias, soft, c);
     #endif
+    s = mix(1.0, s, rimOf(c.xyz / c.w));
     #ifdef DRIFT
       if (s > 0.0) s *= cloudShade(vWorld);
     #endif
@@ -200,6 +226,7 @@ const lean = ({ mats, color, shade, relief, glow, finish }) => /* glsl */ `
 #include <map_pars_fragment>
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
+${rim}
 uniform vec3 diffuse, emissive;
 uniform float roughness, metalness, opacity;
 varying vec3 vViewPosition, vNormal;
@@ -228,7 +255,7 @@ void main() {
   float open0 = 1.0;
   #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
     vec3 at0 = vDirectionalShadowCoord[0].xyz;
-    if (receiveShadow && at0.x > 0.0 && at0.x < 1.0 && at0.y > 0.0 && at0.y < 1.0 && at0.z < 1.0) open0 = texture(directionalShadowMap[0], at0 + vec3(0.0, 0.0, directionalLightShadows[0].shadowBias));
+    if (receiveShadow && at0.x > 0.0 && at0.x < 1.0 && at0.y > 0.0 && at0.y < 1.0 && at0.z < 1.0) open0 = mix(1.0, texture(directionalShadowMap[0], at0 + vec3(0.0, 0.0, directionalLightShadows[0].shadowBias)), rimOf(at0));
   #endif
   float roof0 = 1.0 - 0.93 * roofed * uRoofTint.a;
   vec3 sun0 = directionalLights[0].color * max(dot(normal, sunWay0), 0.0) * open0 * roof0 * RECIPROCAL_PI;

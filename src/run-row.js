@@ -1,6 +1,6 @@
 import { InstancedMesh, Object3D } from 'three'
 
-const SLOT = 5.4
+export const SLOT = 5.4
 export const TILE = 12
 export const AHEAD = 168
 export const hash = (a, b = 0) => {
@@ -8,6 +8,16 @@ export const hash = (a, b = 0) => {
   return n - Math.floor(n)
 }
 const dummy = new Object3D()
+// Moves the place where simple things melt into their detailed version, see swapCut in run-surface.js. While Fino stands
+// still the change comes to an end by itself, so that nothing stays full of dots.
+export const MELT = 8
+export const melt = (swap, edge, z, dt) => {
+  const { value } = swap
+  const goal = Math.abs(z - value.z) > 1e-6 ? 1 : 0
+  swap.part = Math.min(1, Math.max(0, (swap.part ?? 1) + (goal ? dt : -dt) * 2.5))
+  const long = Math.max(0.01, MELT * swap.part)
+  value.set(edge - (MELT - long) / 2, long, z)
+}
 
 // Only the first "casts" copies of a pool are drawn into the shadow map and only the first "near" ones into the mirror
 // of the wet street (run-water.js): small things far away are not more than a smear in there.
@@ -88,7 +98,8 @@ export class Row {
     const steep = Math.atan(Math.max(dir.y / flat, 0.42))
     const [dx, dz] = [x - course.x * 0.5, 9 + course.z - at]
     const along = (dx * dir.x + dz * dir.z) / flat - 6
-    return Math.abs(dz * dir.x - dx * dir.z) / flat < 15 + r && tall * Math.cos(steep) - along * Math.sin(steep) > -12
+    // 6 m more, because the street is only laid out again after 5.4 m
+    return Math.abs(dz * dir.x - dx * dir.z) / flat < 19 + r && tall * Math.cos(steep) - (along - 6) * Math.sin(steep) > -21
   }
   // Calls place(k, at, side, stage, r, q) for every slot of the visible street. r and q are fixed random numbers.
   frame() {

@@ -141,6 +141,8 @@ export class Warm {
     const slow = now - this.last > 70
     this.last = now
     if (this.early) return this.prepare(slow)
+    const { town } = this.stage
+    if (!town.soft) (town.soft = true), (town.slot = null)
     if (this.fresh) this.queue = this.collect()
     this.fresh = false
     if (this.glass && !slow) {

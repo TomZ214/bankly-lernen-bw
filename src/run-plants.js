@@ -1,5 +1,5 @@
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, MeshDepthMaterial, ShaderMaterial, UniformsLib, UniformsUtils } from 'three'
-import { air, centred } from './run-surface'
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, MeshDepthMaterial, ShaderMaterial, UniformsLib, UniformsUtils, Vector3 } from 'three'
+import { air, centred, rim, swapAt, swapCut, swapGone, swapHead } from './run-surface'
 
 // Gusts of wind that run over trees, grass and meadow alike: -0.3 to 1
 export const wind = /* glsl */ `
@@ -31,9 +31,12 @@ attribute vec2 card;
 varying vec2 vAt;
 varying vec3 vTint, vNormal, vRay, vAround;
 varying vec4 vLeaf, vHaze;
+${swapHead}
 HEAD
 void main() {
   mat4 place = modelMatrix * instanceMatrix;
+  ${swapAt}
+  if (uWay > 1.5) place[1] *= max(1.0 - vSwap, 0.001);
   vec3 transformed = position;
   vec3 up = normal;
   #ifdef PICTURE
@@ -59,6 +62,7 @@ void main() {
   float away = max(0.0, -mvPosition.z - 7.0);
   mvPosition.xy += uBend * away * away;
   gl_Position = projectionMatrix * mvPosition;
+  if (${swapGone}) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   vNormal = up;
   vRay = worldPosition.xyz - uEye;
   vec3 sky = skyLight(up, 1.0);
@@ -72,14 +76,18 @@ const fragmentShader = /* glsl */ `
 #include <packing>
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
+${rim}
 uniform sampler2D uLeaves;
 varying vec2 vAt;
 varying vec3 vTint, vNormal, vRay, vAround;
 varying vec4 vLeaf, vHaze;
+${swapHead}
 void main() {
   vec3 tint = vTint;
   float alpha = 1.0, shine = 1.0, soft = clamp(vLeaf.w, 0.0, 1.0);
   #ifdef PICTURE
+    // Not for the grass: a shader that can leave out points is slower on phones, even if it never does.
+    ${swapCut}
     vec3 pic = texture2D(uLeaves, vAt).rgb;
     // Dark is air. One value for shape and light keeps far leaves dense.
     float edge = max(fwidth(pic.g), 0.02);
@@ -103,7 +111,8 @@ void main() {
     if (at.x > 0.0 && at.x < 1.0 && at.y > 0.0 && at.y < 1.0 && at.z < 1.0) {
       float turn = interleavedGradientNoise(gl_FragCoord.xy) * 6.283;
       vec2 off = vec2(cos(turn), sin(turn)) * 2.6 / directionalLightShadows[0].shadowMapSize;
-      own = 0.5 * (texture(directionalShadowMap[0], vec3(at.xy + off, at.z - 0.002)) + texture(directionalShadowMap[0], vec3(at.xy - off, at.z - 0.002)));
+      own = 0.5 * (texture(directionalShadowMap[0], vec3(at.xy + off, at.z - 0.0014)) + texture(directionalShadowMap[0], vec3(at.xy - off, at.z - 0.0014)));
+      own = mix(1.0, own, rimOf(at));
     }
   #endif
   vec3 n = normalize(vNormal);
@@ -135,9 +144,10 @@ void main() {
   #include <colorspace_fragment>
 }
 `
+const never = { value: new Vector3(0, 1, 0) }
 // Material for everything that grows. "move" may change "transformed", "up" and "vTint" and has to declare "vec3 push".
 export function foliage(ctx, { picture = null, head = '', move = sway, uniforms = {}, glow = 0.45, headFragment = '', extra = '', ...rest }) {
-  const shared = { ...ctx.look.u, ...uniforms, uLeaves: { value: picture }, uWind: { value: ctx.calm ? 0.25 : 1 } }
+  const shared = { ...ctx.look.u, uSwap: never, uWay: { value: 0 }, ...uniforms, uLeaves: { value: picture }, uWind: { value: ctx.calm ? 0.25 : 1 } }
   const m = new ShaderMaterial({
     lights: true,
     vertexColors: true,

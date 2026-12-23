@@ -9,7 +9,7 @@ const looks = [
     az: -15.5, el: 24, sun: '#ffdcb0', power: 6.6, fill: 1.15,
     top: '#1565e0', mid: '#5fb4ff', low: '#ffd6cc', glow: '#b06a4a',
     haze: 0.0022, mist: 0.16, cover: 0.46, dark: 0.1,
-    night: 0, wet: 0.2, stars: 0, exposure: 1.08, tint: '#fffaf4', contrast: 1.04, colour: 1.17,
+    night: 0, wet: 0.03, stars: 0, exposure: 1.08, tint: '#fffaf4', contrast: 1.04, colour: 1.17,
     ground: '#62bf4e', road: '#9b929a', walk: '#d6cfbf', hill: '#3f8f74', lamps: 0,
     deep: '#dfeeff', lofty: '#fff8e4',
     cool: '#e6e2f2', lift: 0.42, front: '#8a5f42', front2: '#6e4a34', roof: '#54392e', place: [0.15, 0.15, 1, 0],

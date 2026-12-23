@@ -1,10 +1,11 @@
-import { Color, Object3D } from 'three'
+import { Color, Object3D, Vector3 } from 'three'
 import { BEAM, Glow, HALO, NIGHT, POOL } from './run-glow'
-import { AHEAD, hash, Row } from './run-row'
-import { dressed, shadowOnly, townPaint } from './run-window'
+import { AHEAD, hash, MELT, melt, Row, SLOT } from './run-row'
+import { dressed, townPaint } from './run-window'
 
-// Beyond this distance houses are drawn in their simple version, one number per quality level.
-const NEAR = [14, 26, 36, 56]
+// Beyond this distance houses are drawn in their simple version, one number per quality level. Over the last metres
+// before it one version melts into the other.
+const NEAR = [20, 32, 42, 60]
 const walls = {
   stuttgart: ['#f6d2a8', '#f2b8a2', '#cfe0dc', '#f7e7c4', '#e9a88f', '#b9d2dd', '#f3d98e', '#d9c3d6', '#fbf1df'],
   ulm: ['#fff1d8', '#fbdc9c', '#f3c9a4', '#e6efe0', '#f6b99b', '#d5e3e8', '#f9e9c0'],
@@ -29,7 +30,12 @@ export class Town extends Row {
     const { calm } = this.ctx
     this.paint = this.keep(townPaint(this.look, { calm }))
     this.near = NEAR[2]
-    this.hidden = this.keep(shadowOnly())
+    // Only the few houses that are just changing use the material that can melt. Until its shader is ready, see
+    // run-warm.js, they change at once.
+    this.swap = { value: new Vector3(NEAR[2], MELT, 0) }
+    this.melting = [1, -1].map((way) => this.keep(townPaint(this.look, { calm, name: 'wechsel', swap: { uSwap: this.swap, uWay: { value: way } } })))
+    this.soft = false
+    this.hidden = this.ctx.hidden
     this.homes = homes
     for (const name of ['haus1', 'haus2', 'haus3', 'altbau1', 'altbau2', 'altbau3', 'schwarzwaldhaus', 'muehle']) this.raise(name)
     for (const name of ['lichterkette', 'lichterkette2']) this.props[name] = this.stock(shape[name], 24, false, 0)
@@ -52,9 +58,10 @@ export class Town extends Row {
     // The left side of the street shows the same houses in a mirror.
     for (const side of ['>', '<']) {
       this.props[name + side] = this.stock(shape[name], 24, side === '<', 3)
-      this.props[name + '_fern' + side] = this.stock(shape[name + '_fern'], 32, side === '<', 0)
-      // Near houses throw the shadow of their simple version.
-      const shade = (this.props[name + '_shade' + side] = this.pool(shape[name + '_fern'], 24, this.hidden, 1))
+      this.props[name + '_fern' + side] = this.stock(shape[name + '_fern'], 32, side === '<', 3)
+      for (const [i, kind] of ['', '_fern'].entries()) this.props[name + kind + '_mix' + side] = this.stock(shape[name + kind], 12, side === '<', 3, this.melting[i])
+      // The shadow always comes from the simple version, so it stays the same when Fino comes closer.
+      const shade = (this.props[name + '_shade' + side] = this.pool(shape[name + '_fern'], 32, this.hidden, 1))
       if (side === '<') shade.scale.x = -1
     }
   }
@@ -81,8 +88,8 @@ export class Town extends Row {
       this.tall[name] = tall
     }
   }
-  stock(geometry, count, mirror, shadow) {
-    const mesh = this.pool(this.keep(dressed(geometry, count)), count, this.paint, shadow)
+  stock(geometry, count, mirror, shadow, material = this.paint) {
+    const mesh = this.pool(this.keep(dressed(geometry, count)), count, material, shadow)
     if (mirror) mesh.scale.x = -1
     return mesh
   }
@@ -106,13 +113,28 @@ export class Town extends Row {
     _seed.setXYZW(i, seed, hash(seed * 31, 3), hash(seed * 17, 5), float)
     mesh.dressed = true
   }
+  // The simple house that throws the shadow of this one, also when the house itself is already out of the picture
+  shadow(name, x, at, size, tall) {
+    const mesh = this.props[name]
+    const i = this.used[name] || 0
+    if (i >= mesh.instanceMatrix.count || !this.casts(x, at, this.wide[name] * size, this.tall[name] * size * tall)) return
+    dummy.position.set(Math.abs(x), 0, -at)
+    dummy.rotation.set(0, -Math.PI / 2, 0)
+    dummy.scale.set(size, size * tall, size)
+    dummy.updateMatrix()
+    mesh.setMatrixAt(i, dummy.matrix)
+    this.used[name] = mesh.casts = i + 1
+  }
   house(name, side, x, at, k, { size = 1, set = 'ulm', tall = 1 } = {}) {
     const seed = hash(k * 3.1, side + 9)
-    const far = at - this.course.z > this.near ? '_fern' : ''
+    // The street is laid out again after 5.4 m at the latest, so the change has to be prepared a little earlier.
+    const away = at - this.course.z
+    const far = away > this.near
     const wall = colours[set][Math.floor(hash(k * 0.73, side + 2) * colours[set].length)]
     const accent = colours.accents[Math.floor(hash(k * 1.31, side + 6) * accents.length)]
-    this.put(name + far + (side < 0 ? '<' : '>'), x, at, -Math.PI / 2, size, 0, wall, accent, seed, tall)
-    if (!far) this.put(name + '_shade' + (side < 0 ? '<' : '>'), x, at, -Math.PI / 2, size, 0, white, white, 0, tall)
+    const mix = this.soft && away > this.near - MELT && away < this.near + SLOT ? '_mix' : ''
+    for (const kind of mix ? ['', '_fern'] : [far ? '_fern' : '']) this.put(name + kind + mix + (side < 0 ? '<' : '>'), x, at, -Math.PI / 2, size, 0, wall, accent, seed, tall)
+    this.shadow(name + '_shade' + (side < 0 ? '<' : '>'), side * x, at, size, tall)
     const top = chimneys[name]
     if (!far && top) this.chimneys.push([side * (x + top[2] * size), top[1] * size * tall, -at + top[0] * size])
     if (name === 'muehle') this.wheels.push({ side: side < 0 ? '<' : '>', x: x + 0.2 * size, y: 1.75 * size, z: -at + 3.05 * size, size })
@@ -201,6 +223,7 @@ export class Town extends Row {
   }
   frame(dt, clock, menu) {
     this.fresh = false
+    melt(this.swap, this.near, this.course.z, dt)
     super.frame()
     this.dress()
     this.turning['>'].count = this.turning['<'].count = 0
@@ -225,7 +248,7 @@ export class Town extends Row {
   quality(level) {
     this.level = level
     this.near = NEAR[level]
-    this.paint.detail(level)
+    for (const m of [this.paint, ...this.melting]) m.detail(level)
     this.props.laterne.castShadow = level > 0
     this.slot = null
   }

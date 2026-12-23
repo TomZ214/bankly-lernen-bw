@@ -1,6 +1,6 @@
 import { BufferGeometry, InstancedBufferAttribute, MeshDepthMaterial } from 'three'
 import { rigged, riggedHead } from './run-rig'
-import { solid } from './run-surface'
+import { solid, swapAt, swapCut, swapGone, swapHead } from './run-surface'
 
 // The material of houses, vehicles and landmarks: plaster, wood, tiles and stone drawn by the shader, rooms behind the
 // windows without extra geometry, cloth in the wind and lamps with their own circuits.
@@ -544,9 +544,9 @@ const glow = /* glsl */ `
   if (vMat.y > 0.85) totalEmissiveRadiance += diffuseColor.rgb * vec3(1.1, 1.02, 1.4) * (0.07 + 0.3 * uAir.z);
   totalEmissiveRadiance += behind * (1.0 - 0.75 * pow(1.0 - abs(dot(normalize(vWorld - uEye), face)), 4.0));
 `
-// rig: pieces of the model move on their own, see run-break.js. Patterns stay where they were before it broke.
-export function townPaint(look, { calm, name = 'town', clear = 1, rig } = {}) {
-  const material = solid(look, { vertexColors: true, roughness: 1 }, { name, mats: true, head: rig ? riggedHead + head : head, move: rig ? move + rigged.replace('position, transformed', 'transformed, transformed') : move, headFragment, color, shade, relief, glow, finish, uniforms: { uCalm: { value: calm ? 1 : 0 }, uHazy: { value: clear }, ...rig?.uniforms } })
+// swap: uSwap and uWay, see run-surface.js. rig: pieces of the model move on their own, see run-break.js. Patterns stay where they were before it broke.
+export function townPaint(look, { calm, name = 'town', clear = 1, rig, swap } = {}) {
+  const material = solid(look, { vertexColors: true, roughness: 1 }, { name, mats: true, head: (swap ? swapHead : '') + (rig ? riggedHead : '') + head, move: swap ? move + swapAt + `if (${swapGone}) transformed = vec3(0.0);` : rig ? move + rigged.replace('position, transformed', 'transformed, transformed') : move, headFragment: swap ? swapHead + headFragment : headFragment, color: swap ? swapCut + color : color, shade, relief, glow, finish, uniforms: { uCalm: { value: calm ? 1 : 0 }, uHazy: { value: clear }, ...rig?.uniforms, ...swap } })
   material.defines = { ...material.defines, TOWN: 2 }
   material.detail = (level) => {
     const next = level > 1 ? 2 : level

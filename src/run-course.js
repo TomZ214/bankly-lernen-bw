@@ -264,6 +264,15 @@ export class Course {
     this.emit('hurt', { item })
     if (!this.hearts) this.stop(this.revived ? 'over' : 'chance')
   }
+  // Also used while the run stands still: whoever is stopped in the middle of a jump must not hang in the air. Returns
+  // whether he has just landed.
+  fall(dt) {
+    this.vy -= GRAVITY * dt
+    this.y += this.vy * dt
+    if (this.y > 0) return false
+    this.y = this.vy = 0
+    return true
+  }
   step(dt) {
     if (this.phase !== 'run') return
     this.time += dt
@@ -276,11 +285,7 @@ export class Course {
     const move = dt * (LANE / 0.17)
     this.x = Math.abs(target - this.x) <= move ? target : this.x + Math.sign(target - this.x) * move
     if (this.y > 0 || this.vy > 0) {
-      this.vy -= GRAVITY * dt
-      this.y += this.vy * dt
-      if (this.y <= 0) {
-        this.y = 0
-        this.vy = 0
+      if (this.fall(dt)) {
         this.emit('land')
         if (this.want > this.time && !this.asked) this.jump()
         this.want = null

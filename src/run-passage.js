@@ -202,7 +202,15 @@ export class Passage {
     mesh.frustumCulled = false
     mesh.castShadow = shadow === 1 || shadow === 2
     mesh.receiveShadow = shadow > 1
-    if (mesh.castShadow) shorten(mesh), this.casting.push(mesh), (mesh.userData.at = list.map((l) => l[2]))
+    if (mesh.castShadow) {
+      shorten(mesh)
+      this.casting.push(mesh)
+      g.computeBoundingBox()
+      const size = Math.max(...list.map(([, , , , s = 1]) => (typeof s === 'number' ? s : Math.max(...s))))
+      // From here on its shadow can reach the shadow picture, which ends 62 m ahead: a low sun makes it 2.4 times as long
+      // as the thing is high.
+      Object.assign(mesh.userData, { at: list.map((l) => l[2]), reach: 62 + 2.4 * size * g.boundingBox.max.y })
+    }
     group.add(mesh)
     return mesh
   }
@@ -445,7 +453,7 @@ export class Passage {
       const under = kind === 'tunnel' && -camera.position.z > p.from + 6
       for (const m of this.trees) if (m.parent.visible) (m.count = m.userData.at.findLastIndex((at) => at < reach) + 1), (m.visible = m.count > 0 && !under)
       // Parts far ahead throw no shadow into the picture yet.
-      for (const m of this.casting) if (m.parent.visible) m.casts = m.userData.at.findLastIndex((at) => p.from + at < z + 46) + 1
+      for (const m of this.casting) if (m.parent.visible) m.casts = m.userData.at.findLastIndex((at) => p.from + at < z + m.userData.reach) + 1
       uRoof.value.set(p.from, p.to, r.every, r.shift)
       tone.fromArray(r.tint)
       if (r.late) tone.lerp(dusk.fromArray(r.late), smooth(0.1, 0.8, (z - p.from) / (p.to - p.from)))

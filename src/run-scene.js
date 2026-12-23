@@ -172,6 +172,9 @@ export class Stage {
     this.drawn = 0
     this.look.snap()
     for (const p of [this.passage, this.ground, this.nature, this.town, this.track, this.life, this.fino, this.effects]) p.attach(course)
+    // The first layout of the street needs the sun of this town, not of the one where the last run ended.
+    const { from, to, part } = this.passage.tune(course.z)
+    this.look.step(from, 0, to, part)
   }
   react(e) {
     this.fino.react(e)

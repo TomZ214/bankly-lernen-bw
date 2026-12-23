@@ -15,8 +15,8 @@ const TAU = Math.PI * 2
 const LEVELS = [
   { most: 0, reach: 0, share: 0, near: 0, shade: 0 },
   { most: 0, reach: 0, share: 0, near: 0, shade: 0 },
-  { most: 22, reach: 64, share: 0.8, near: 13, shade: 24 },
-  { most: 44, reach: 104, share: 1, near: 30, shade: 46 },
+  { most: 22, reach: 64, share: 0.8, near: 13, shade: 64 },
+  { most: 44, reach: 104, share: 1, near: 30, shade: 64 },
 ]
 export const MOST = LEVELS[3].most
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))

@@ -355,7 +355,7 @@ export class Animals {
       if (!loose && a.fly < 0 && (ahead < 0.5 || abs(a.x) - 3 > ahead * camera.aspect * 1.15)) continue
       this[a.kind](a, clock, dt, d, calm)
       const herd = this.herds[a.kind]
-      ;(ahead < set.near ? herd.close : herd.away).add(a.row, ahead < 24 && set.near > 0)
+      ;(ahead < set.near ? herd.close : herd.away).add(a.row, ahead < 72 && set.near > 0)
     }
     for (const t of this.troupes) t.end()
   }

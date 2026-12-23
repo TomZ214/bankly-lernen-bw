@@ -416,6 +416,53 @@ async function early(browser) {
   await p.locator('.lauf.pause .run-quality small').getByText(/Bildpunkte/).waitFor()
   return p
 }
+// Trees and houses must not jump from light to dark when the street is laid out again every 5.4 m. The same place is drawn
+// 0.1 mm before and after.
+async function steady(browser) {
+  const p = await open(browser)
+  await p.evaluate(() => {
+    window.requestAnimationFrame = () => 0
+  })
+  const jumps = await p.evaluate(async () => {
+    const canvas = document.querySelector('.lauf canvas')
+    const { stage, course } = canvas
+    stage.setLevel(1)
+    stage.town.soft = true
+    const draw = stage.post.render
+    const set = (z, seen) => {
+      course.z = z
+      stage.swing = 1
+      stage.post.render = seen ? draw : () => {}
+      stage.frame(seen ? 1e-5 : 1 / 30)
+    }
+    stage.view = 'run'
+    for (let i = 0; i < 20; i++) set(30, false)
+    const [w, h] = [96, 208]
+    const pen = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true })
+    const look = (z) => {
+      set(z, true)
+      pen.drawImage(canvas, 0, 0, w, h)
+      return pen.getImageData(0, 0, w, h).data
+    }
+    const list = []
+    for (let n = 5; n < 10; n++) {
+      const z = 16 + n * 5.4
+      for (let i = 0; i < 6; i++) set(z - 0.5 + i * 0.09, false)
+      const [a, b] = [look(z - 1e-4), look(z + 1e-4)]
+      // Largest change of a block of 8 x 8 points
+      let most = 0
+      for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) {
+        let sum = 0
+        for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) sum += b[((y + j) * w + x + i) * 4 + 1] - a[((y + j) * w + x + i) * 4 + 1]
+        most = Math.max(most, Math.abs(sum) / 64)
+      }
+      list.push(Math.round(most * 10) / 10)
+    }
+    return list
+  })
+  assert(jumps.every((v) => v < 9), 'Springt beim Laufen: ' + jumps)
+  return p
+}
 // No connection: the game says so and offers another try.
 async function offline(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
@@ -449,7 +496,7 @@ const browser = await chromium.launch({
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 try {
-  const tests = { win, lose, leave, lost, early, offline, shaders }
+  const tests = { win, lose, leave, lost, early, steady, offline, shaders }
   // Two games at a time: without a graphics chip the processor draws them.
   const names = Object.keys(tests)
   const done = []
@@ -463,7 +510,7 @@ try {
   done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(tests)[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   for (const { value: p } of done) assert.deepEqual(p.errors, [])
-  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe und fehlende Verbindung')
+  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht und fehlende Verbindung')
 } finally {
   await browser.close()
 }
