@@ -251,14 +251,16 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       const auto = saved.current.level === undefined
       tuner = new Tuner(setLevel, s.level, !auto)
       if (!s.painted) s.setLevel(s.level, tuner.soft)
-      // What the player sees right now, for a look at the pause card
+      // Query the chip once per context. A synchronous WebGL query during a pause
+      // can block the menu while the renderer finishes pending frames.
+      const gl = s.renderer.getContext()
+      const device = painted(gl) ? 'ohne Grafikchip' : called(gl)
       live.current.info = () => {
-        const gl = s.renderer.getContext()
         return [
           ['Einfach', 'Mittel', 'Hoch', 'Ultra'][s.level],
-          `${gl.drawingBufferWidth} × ${gl.drawingBufferHeight} Bildpunkte`,
+          `${s.canvas.width} × ${s.canvas.height} Bildpunkte`,
           tuner.rate && `${Math.round(1000 / tuner.rate)} Bilder/s`,
-          painted(gl) ? 'ohne Grafikchip' : called(gl),
+          device,
         ].filter(Boolean).join(' · ')
       }
       making = s
