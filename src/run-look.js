@@ -6,30 +6,30 @@ import { Color, DataTexture, RGBAFormat, Vector2, Vector3, Vector4 } from 'three
 const looks = [
   {
     // Schwarzwald: misty golden morning
-    az: -15.5, el: 18, sun: '#ffd49a', power: 6.2, fill: 1.0,
-    top: '#1a66c8', mid: '#62aee8', low: '#ffe0bc', glow: '#a8662f',
-    haze: 0.0038, mist: 0.4, cover: 0.42, dark: 0.12,
-    night: 0, wet: 0.12, stars: 0, exposure: 1, tint: '#fff8f0', contrast: 1.05, colour: 1.05,
-    ground: '#5fae52', road: '#b0aca4', walk: '#d6cfbf', hill: '#3f8f74', lamps: 0,
+    az: -15.5, el: 24, sun: '#ffdcb0', power: 6.6, fill: 1.15,
+    top: '#1565e0', mid: '#5fb4ff', low: '#ffd6cc', glow: '#b06a4a',
+    haze: 0.0022, mist: 0.16, cover: 0.46, dark: 0.1,
+    night: 0, wet: 0.2, stars: 0, exposure: 1.08, tint: '#fffaf4', contrast: 1.04, colour: 1.17,
+    ground: '#62bf4e', road: '#9b929a', walk: '#d6cfbf', hill: '#3f8f74', lamps: 0,
     deep: '#dfeeff', lofty: '#fff8e4',
-    cool: '#cfe2ff', lift: 0.2, front: '#8a5f42', front2: '#6e4a34', roof: '#54392e', place: [0.15, 0.15, 1, 0],
+    cool: '#e6e2f2', lift: 0.42, front: '#8a5f42', front2: '#6e4a34', roof: '#54392e', place: [0.15, 0.15, 1, 0],
   },
   {
     // Stuttgart: sun breaks through after the rain
     az: 24, el: 35, sun: '#ffe8c2', power: 7.2, fill: 1.15,
     top: '#0d50bd', mid: '#4b9ae6', low: '#c4e2fb', glow: '#8f8470',
     haze: 0.0052, mist: 0.15, cover: 0.62, dark: 0.3,
-    night: 0, wet: 1, stars: 0, exposure: 0.98, tint: '#f7fbff', contrast: 1.08, colour: 1.04,
+    night: 0, wet: 0.72, stars: 0, exposure: 1.16, tint: '#fffcf6', contrast: 1.08, colour: 1.2,
     ground: '#7fb765', road: '#77838f', walk: '#d4d9db', hill: '#5f9a6a', lamps: 0,
     deep: '#e2f0ff', lofty: '#fffaf0',
-    cool: '#d6e4fa', lift: 0.36, front: '#d9cbb8', front2: '#a88fb0', roof: '#33507c', place: [1, 1, 0, 0],
+    cool: '#eceaf2', lift: 0.6, front: '#d9cbb8', front2: '#a88fb0', roof: '#33507c', place: [1, 1, 0, 0],
   },
   {
     // Ulm: sunset
     az: -6.5, el: 11, sun: '#ffb55e', power: 6.4, fill: 1.25,
     top: '#22409e', mid: '#7f86cf', low: '#ffc592', glow: '#d9762a',
     haze: 0.0036, mist: 0.24, cover: 0.42, dark: 0.35,
-    night: 0.35, wet: 0.1, stars: 0.05, exposure: 1.0, tint: '#ffffff', contrast: 1.08, colour: 1.03,
+    night: 0.35, wet: 0.1, stars: 0.05, exposure: 1.0, tint: '#ffffff', contrast: 1.08, colour: 1.16,
     ground: '#8fa653', road: '#918ea2', walk: '#d3c9cb', hill: '#74709c', lamps: 0.7,
     deep: '#dfe4ff', lofty: '#fff6e0',
     cool: '#a7acf5', lift: 0.5, front: '#dccbb4', front2: '#c39a78', roof: '#9a4a38', place: [1, 1, 0, 0],
@@ -39,7 +39,7 @@ const looks = [
     az: 11, el: 19.5, sun: '#a9c4ff', power: 2.4, fill: 1.0,
     top: '#030a34', mid: '#14246f', low: '#54499a', glow: '#3757a6',
     haze: 0.0056, mist: 0.45, cover: 0.34, dark: 0.55,
-    night: 1, wet: 0.45, stars: 1, exposure: 1.12, tint: '#fafaff', contrast: 1.06, colour: 1.04,
+    night: 1, wet: 0.45, stars: 1, exposure: 1.12, tint: '#fafaff', contrast: 1.06, colour: 1.16,
     ground: '#4f7a68', road: '#8f8ba6', walk: '#b8b2c8', hill: '#3a3f86', lamps: 1,
     deep: '#e4ebff', lofty: '#fff7e8',
     cool: '#98a2ee', lift: 0.15, front: '#b9b0b8', front2: '#8f86a8', roof: '#6a3a48', place: [0.6, 0, 0, 1],

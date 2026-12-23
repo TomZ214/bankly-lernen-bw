@@ -18,15 +18,15 @@ const other = new Color('#000')
 // depth: how deep the joints are in metres, grain: roughness of the surface, moss: how much grows in the joints,
 // more: tram rails, manhole covers, tracks of earth, flowers in the joints
 const stones = [
-  { map: 'feld', dark: '#8d7860', mid: '#bfa688', light: '#e6d3b2', joint: '#4a412c', moss: '#5f8a2e', mossy: 0.62, depth: 0.050, grain: 0.5, shine: 0.62, size: 0.66, more: [0, 0, 1, 1] },
-  { map: 'reihen', dark: '#465160', mid: '#6f7c8b', light: '#a5b1bb', joint: '#2b3038', moss: '#46603a', mossy: 0.12, depth: 0.04, grain: 0.4, shine: 0.5, size: 0.8, more: [1, 1, 0, 0.1] },
-  { map: 'reihen', dark: '#a87c58', mid: '#cfa679', light: '#efd3a4', joint: '#6d4f3a', moss: '#a08a4e', mossy: 0.3, depth: 0.05, grain: 0.5, shine: 0.66, more: [0, 0.7, 0, 0.35] },
-  { map: 'platten', dark: '#5b6680', mid: '#7f8ba6', light: '#aab6cc', joint: '#343b50', moss: '#4f7a62', mossy: 0.35, depth: 0.045, grain: 0.45, shine: 0.45, more: [0, 0.8, 0, 0.5] },
+  { map: 'reihen', dark: '#6c6470', mid: '#938a92', light: '#bdb2ae', joint: '#5d545e', moss: '#5f8a2e', mossy: 0.1, depth: 0.028, grain: 0.1, shine: 0.56, size: 0.85, more: [0, 0, 0, 0.4] },
+  { map: 'reihen', dark: '#667080', mid: '#8b95a1', light: '#b9c2c9', joint: '#474d57', moss: '#46603a', mossy: 0.08, depth: 0.03, grain: 0.15, shine: 0.5, size: 0.8, more: [1, 1, 0, 0.1] },
+  { map: 'reihen', dark: '#a87c58', mid: '#cfa679', light: '#efd3a4', joint: '#6d4f3a', moss: '#a08a4e', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.66, more: [0, 0.7, 0, 0.35] },
+  { map: 'platten', dark: '#5b6680', mid: '#7f8ba6', light: '#aab6cc', joint: '#343b50', moss: '#4f7a62', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.45, more: [0, 0.8, 0, 0.5] },
 ]
 
 // Pavements are paler than the road, so that the way stays easy to see.
 const walks = [
-  { map: 'reihen', dark: '#a08b70', mid: '#c4b08f', light: '#e2d3b4', joint: '#6b5a44', moss: '#5f8a2e', mossy: 0.5, depth: 0.025, grain: 0.4, shine: 0.75, size: 0.62, green: 1 },
+  { map: 'platten', dark: '#b39c86', mid: '#d3bca2', light: '#eedcc2', joint: '#86705f', moss: '#5f8a2e', mossy: 0.12, depth: 0.02, grain: 0.25, shine: 0.7, size: 0.9, green: 1 },
   { map: 'platten', dark: '#93a0ab', mid: '#b4bfc8', light: '#d5dde2', joint: '#58636d', moss: '#5b7a4a', mossy: 0.05, depth: 0.02, grain: 0.3, shine: 0.55, size: 0.8, green: 0.25 },
   { map: 'bogen', dark: '#b9957a', mid: '#d8b896', light: '#f1d9b4', joint: '#7a5c48', moss: '#a08a4e', mossy: 0.1, depth: 0.025, grain: 0.35, shine: 0.7, size: 1.1, green: 0.3 },
   { map: 'reihen', dark: '#7f88a8', mid: '#a0a9c6', light: '#c5cce0', joint: '#4a5270', moss: '#4f7a62', mossy: 0.25, depth: 0.025, grain: 0.4, shine: 0.55, size: 0.75, green: 0.6 },

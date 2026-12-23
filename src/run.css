@@ -45,20 +45,28 @@ html.running body {
 .lauf p {
   margin: 0;
 }
+/* The menu is there at once. Behind it stands the picture of the game until the real one is ready. */
 .run-load {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  font-size: 19px;
-  background: linear-gradient(#59b7f2, #dff4ff 62%, #8fcf8c 62.2%);
+  inset: -24px;
+  background: #8fc4ea url('/lauf/karte.webp') 50% 30% / cover;
+  filter: blur(9px);
 }
-.run-load .run-round {
-  position: absolute;
-  top: max(12px, env(safe-area-inset-top));
-  left: max(14px, env(safe-area-inset-left));
+.lauf.menu canvas {
+  animation: run-fade 0.45s;
+}
+.run-wait-ring {
+  width: 19px;
+  height: 19px;
+  border: 3px solid #ffffff66;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: run-turn 0.8s linear infinite;
+}
+@keyframes run-turn {
+  to {
+    transform: rotate(1turn);
+  }
 }
 .run-quiet {
   position: absolute;
@@ -66,15 +74,6 @@ html.running body {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-}
-.run-load img {
-  width: 150px;
-  animation: run-hop 0.62s ease-in-out infinite alternate;
-}
-@keyframes run-hop {
-  to {
-    transform: translateY(-16px) rotate(-2deg);
-  }
 }
 /* Display during the run */
 .run-hud {
@@ -588,6 +587,12 @@ html.running body {
 .run-quality .switch {
   grid-template-columns: repeat(4, 1fr);
 }
+.run-quality small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a6076;
+  text-wrap: balance;
+}
 .run-keys b {
   width: 100%;
   font-weight: 900;
@@ -974,8 +979,7 @@ html.running body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lauf *,
-  .run-load img {
+  .lauf * {
     animation-duration: 0.01ms;
   }
 }

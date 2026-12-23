@@ -305,7 +305,8 @@ export class Post {
         #endif
         c = tone(c);
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-        c = max(mix(vec3(l), c, grade.y), 0.0);
+        // Strong colours in the light, calm ones in the shade: otherwise the blue of the sky would drown the street.
+        c = max(mix(vec3(l), c, mix(min(grade.y, 0.74), grade.y, smoothstep(0.05, 0.36, l))), 0.0);
         // Each town has its own film: colour of the shadows and of the lights
         c *= mix(deep, lofty, smoothstep(0.02, 0.85, l));
         // The line for more contrast would cut off dark channels at zero, so a gentler one takes over down there. Not in

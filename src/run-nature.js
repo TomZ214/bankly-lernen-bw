@@ -129,8 +129,8 @@ export class Nature extends Row {
     if (over && stage === 3 && side > 0) return
     if (over) this.put('laub', x(9 + r * 6), at, r * 6, 0.9 + q * 0.4)
     else if (stage === 0) {
-      const free = (((k * 2 + side) % 9) + 9) % 9
-      if (![1, 3, 8].includes(free)) {
+      const free = (((k * 2 + side) % 5) + 5) % 5
+      if (![1, 3, 4].includes(free)) {
         this.put(r < 0.5 ? 'tanne' : 'tanne2', x(8.5 + q * 1.5), at + r * 2, r * 6, 1.15 + q * 0.6, undefined, r - 0.5)
         this.put('tanne', x(12 + r * 3), at - 1.5, q * 6, 1.35 + r * 0.6, undefined, q - 0.5)
       } else if (free === 3) this.put('birke', x(8.4 + q), at + r, r * 6, 1.35 + q * 0.4)

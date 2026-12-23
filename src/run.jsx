@@ -25,7 +25,7 @@ import { Course, hint, LANE, LEGS, powers } from './run-course'
 import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
 import { inside, play, quiet } from './run-sound'
-import { guess, Tuner } from './run-tune'
+import { called, guess, painted, Tuner } from './run-tune'
 import { GapSwitch } from './home'
 import { day, findField, label, lessons, plural } from './model'
 import { Earned } from './pass'
@@ -37,6 +37,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const number = new Intl.NumberFormat('de-DE')
 const soft = (text) => text.replaceAll('\u00ad', '')
 let models = null
+// Called while the page with the games is open, so that the game itself starts quickly.
+export const preload = () => (models ??= loadModels()).catch(() => (models = null))
 const places = ['im Schwarzwald', 'in Stuttgart', 'in Ulm', 'am Bodensee']
 const powerIcons = { shield: ShieldCheck, magnet: Magnet }
 
@@ -104,6 +106,9 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   const [lf, setLf] = useState(session.lf || 0)
   const [reason, setReason] = useState('')
   const [attempt, setAttempt] = useState(0)
+  // "Loslaufen" was pressed while the game was still loading.
+  const [wish, setWish] = useState(false)
+  const wished = useRef(0)
   const settings = data.runner
   const { gap } = data
   const sound = !settings.mute
@@ -241,18 +246,29 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     let work = null
     async function build() {
       const old = stage.current
+      if (!old) fresh()
       const s = new Stage(canvas.current, shape, { calm: calm.matches, level: saved.current.level })
       const auto = saved.current.level === undefined
       tuner = new Tuner(setLevel, s.level, !auto)
-      if (!s.painted) s.setLevel(s.level, false, tuner.soft)
+      if (!s.painted) s.setLevel(s.level, tuner.soft)
+      // What the player sees right now, for a look at the pause card
+      live.current.info = () => {
+        const gl = s.renderer.getContext()
+        return [
+          ['Einfach', 'Mittel', 'Hoch', 'Ultra'][s.level],
+          `${gl.drawingBufferWidth} × ${gl.drawingBufferHeight} Bildpunkte`,
+          tuner.rate && `${Math.round(1000 / tuner.rate)} Bilder/s`,
+          painted(gl) ? 'ohne Grafikchip' : called(gl),
+        ].filter(Boolean).join(' · ')
+      }
       making = s
       live.current.tune = (level) => {
         tuner = new Tuner(setLevel, level ?? guess(s.renderer.getContext()), level !== undefined)
-        setLevel(tuner.level, false, tuner.soft)
+        setLevel(tuner.level, tuner.soft)
         if (mode.current === 'pause') s.frame(0)
       }
       try {
-        await s.ready
+        await s.open(course.current)
       } catch (error) {
         if (gone || s !== making) return work
         s.dispose()
@@ -262,11 +278,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       // The browser took the graphics away while loading: the next attempt is already on its way.
       if (s !== making) return work
       if (gone) return s.dispose()
-      if (old) {
-        s.attach(course.current)
-        s.view = old.view
-        s.snap = true
-      }
+      if (old) s.view = old.view
       s.wear(saved.current.hat)
       stage.current = s
     }
@@ -301,7 +313,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       }
       if (mode.current === 'run') {
         for (let left = dt * s.pace; left > 0 && c.phase === 'run'; left -= 1 / 90) c.step(Math.min(left, 1 / 90))
-        if (!s.building) tuner.frame(ms, s.calmly)
+        if (!s.building) tuner.frame(ms, s.calmly, s.busy)
         const next = snapshot(c, live.current.first)
         const mark = JSON.stringify({ ...next, gate: next.gate?.z })
         if (mark !== shown) {
@@ -310,7 +322,9 @@ export default function Run({ data, update, exit, go, setModal, session }) {
         }
       }
       for (const e of c.events.splice(0)) handle(e)
-      if (mode.current === 'menu' && !s.building) tuner.frame(ms)
+      if (mode.current === 'menu' && !s.building) tuner.frame(ms, true, s.busy)
+      // The last shaders are only waited for as long as somebody has patience.
+      if (mode.current === 'menu' && wished.current && (s.complete || now - wished.current > 9000)) live.current.start()
       if (mode.current !== 'pause') s.frame(dt)
     }
     const box = canvas.current
@@ -334,7 +348,6 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       .then(() => {
         clearTimeout(slow)
         if (gone || !stage.current || mode.current === 'fail') return
-        prepare()
         addEventListener('resize', onResize)
         frame = requestAnimationFrame((now) => {
           last = now
@@ -360,9 +373,12 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt])
 
-  function prepare() {
+  function fresh() {
     course.current = new Course({ next: deck(gap, chosen, data.flash), calm: !!settings.calm })
     canvas.current.course = course.current
+  }
+  function prepare() {
+    fresh()
     stage.current.attach(course.current)
     inside(false)
     stage.current.view = 'menu'
@@ -386,11 +402,18 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     }, 1800)
   }
   function start() {
+    if (mode.current === 'load' || (mode.current === 'menu' && !wished.current && !stage.current.complete)) {
+      wished.current = performance.now()
+      return setWish(true)
+    }
+    wished.current = 0
+    setWish(false)
     prepare()
     stage.current.snap = false
     countdown()
     if (!data.introduced) update({ introduced: true })
   }
+  live.current.start = start
   function leaveShop() {
     stage.current.wear(settings.hat)
     stage.current.view = 'menu'
@@ -536,15 +559,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
         onPointerCancel={up}
         onContextMenu={(e) => e.preventDefault()}
       />
-      {view === 'load' && (
-        <div className="run-load" role="status">
-          <img src="/fox.webp" alt="" />
-          <strong>Fino schnürt die Schuhe …</strong>
-          <button className="run-round" aria-label="Spiel verlassen" onClick={() => exit()}>
-            <X strokeWidth={3} />
-          </button>
-        </div>
-      )}
+      {view === 'load' && <div className="run-load" />}
       {playing && hud && (
         <div className="run-hud" inert={view !== 'run'}>
           <div className="run-bar">
@@ -613,9 +628,9 @@ export default function Run({ data, update, exit, go, setModal, session }) {
           {count}
         </strong>
       )}
-      {view === 'menu' && (
+      {(view === 'load' || view === 'menu') && (
         <Menu
-          {...{ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record }}
+          {...{ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record, wish, loading: view === 'load' }}
           shop={() => ((stage.current.view = 'shop'), change('shop'))}
         />
       )}
@@ -712,7 +727,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
             <button className="secondary wide" onClick={() => setting({ mute: sound })}>
               {sound ? <Volume2 size={19} /> : <VolumeX size={19} />} Ton {sound ? 'an' : 'aus'}
             </button>
-            <Quality {...{ level: settings.level, choose: quality }} />
+            <Quality {...{ level: settings.level, choose: quality, info: live.current.info?.() }} />
             <button className="secondary wide" onClick={stop}>
               Lauf beenden
             </button>
@@ -736,6 +751,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
                 className="primary wide"
                 autoFocus
                 onClick={() => {
+                  wished.current = 0
+                  setWish(false)
                   models = null
                   change('load')
                   setAttempt(attempt + 1)
@@ -764,7 +781,7 @@ function Hint({ hint }) {
 }
 const focus = (node) => node?.focus({ preventScroll: true })
 // Without a choice the game finds out by itself what the device can draw smoothly.
-function Quality({ level, choose }) {
+function Quality({ level, choose, info }) {
   return (
     <div className="run-quality">
       <span id="run-quality">
@@ -782,6 +799,7 @@ function Quality({ level, choose }) {
           </button>
         ))}
       </div>
+      <small>{info}</small>
     </div>
   )
 }
@@ -803,7 +821,7 @@ function Keys() {
   )
 }
 
-function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record, shop }) {
+function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record, shop, wish, loading }) {
   const all = pool(gap).length
   const safe = learned(gap, data.flash)
   return (
@@ -812,7 +830,7 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
         <button className="run-round" aria-label="Spiel verlassen" onClick={() => exit()}>
           <X strokeWidth={3} />
         </button>
-        <button className="run-money" onClick={shop} aria-label={'Kleiderschrank, ' + number.format(data.runner.coins || 0) + ' Münzen'}>
+        <button className="run-money" onClick={shop} disabled={loading} aria-label={'Kleiderschrank, ' + number.format(data.runner.coins || 0) + ' Münzen'}>
           <Shirt size={21} fill="#8d6af0" stroke="#5b36bd" />
           <Coin />
           {number.format(data.runner.coins || 0)}
@@ -853,9 +871,12 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
             ))}
           </select>
         </label>
-        <button className="primary wide" autoFocus onClick={start}>
-          <Play size={20} fill="currentColor" /> Loslaufen
+        <button className="primary wide" autoFocus onClick={start} aria-disabled={wish}>
+          {wish ? <i className="run-wait-ring" /> : <Play size={20} fill="currentColor" />} {wish ? 'Gleich geht’s los …' : 'Loslaufen'}
         </button>
+        <p className="run-quiet" role="status">
+          {wish ? 'Das Spiel lädt noch und startet dann von selbst.' : ''}
+        </p>
         <div className="run-keys">
           <Keys />
         </div>

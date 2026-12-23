@@ -12,6 +12,15 @@ import { Earned } from './pass'
 
 // If the code of the game cannot be loaded, only the game is missing and not the whole app.
 const Run = lazy(() => import('./run.jsx').catch(() => ({ default: RunMissing })))
+// Fetches the 3D game while somebody looks at the list of games, but not on a connection that has to save data.
+function useRunSoon() {
+  useEffect(() => {
+    const { saveData, effectiveType = '' } = navigator.connection || {}
+    if (saveData || effectiveType.includes('2g')) return
+    const timer = setTimeout(() => import('./run.jsx').then((run) => run.preload()).catch(() => {}), 700)
+    return () => clearTimeout(timer)
+  }, [])
+}
 function RunWait({ exit, children }) {
   useBack(true, exit)
   useEffect(() => {
@@ -89,6 +98,7 @@ function Art({ detect }) {
 }
 
 export function Games({ begin, data }) {
+  useRunSoon()
   return (
     <div className="game-grid">
       <button className="run-promo" onClick={() => begin({ game: 'run' })}>

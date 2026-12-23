@@ -159,7 +159,7 @@ const sunny = /* glsl */ `
 #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
   #ifdef FINE
     ${open}
-  #elif defined(DRIFT)
+  #elif !defined(LEAN)
     // Even soft edge from nine looks (after I. Castano). The random looks of three.js show as dots on phones.
     float evenly(highp sampler2DShadow map, vec3 c, vec2 size) {
       if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
@@ -176,7 +176,7 @@ const sunny = /* glsl */ `
   float sunAt(highp sampler2DShadow map, vec2 size, float strong, float bias, float soft, vec4 c) {
     #ifdef FINE
       float s = sunOpen(map, c.xyz, bias);
-    #elif defined(DRIFT)
+    #elif !defined(LEAN)
       float s = evenly(map, c.xyz / c.w + vec3(0.0, 0.0, bias), size);
     #else
       float s = getShadow(map, size, strong, bias, soft, c);

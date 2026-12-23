@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
 import { hats } from './src/run-hats.js'
-import { guess, SHARP, Tuner } from './src/run-tune.js'
+import { called, guess, SHARP, Tuner } from './src/run-tune.js'
 
 const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
 const lessons = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr'].flatMap((n) =>
@@ -208,40 +208,50 @@ async function win(browser) {
   return p
 }
 
-// Slow devices first get fewer pixels, then a simpler level, and nothing changes while somebody reads a sign.
+// Slow devices get a simpler level and stay sharp as long as possible. Nothing changes while somebody reads a sign.
 function tuning() {
   globalThis.matchMedia = () => ({ matches: true })
-  const chip = (name) => guess({ getExtension: () => ({}), getParameter: () => name })
+  const gl = (name) => ({ getExtension: () => ({}), getParameter: () => name })
+  const chip = (name) => guess(gl(name))
   assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))'), chip('Apple GPU'))
   assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2 V@0502.0)'), 1)
   assert.equal(chip('Adreno (TM) 506'), 0)
+  assert.equal(called(gl('ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)')), 'Apple M1')
+  assert.equal(called(gl('ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)')), 'NVIDIA GeForce RTX 3060')
+  assert.equal(called(gl('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))')), 'Adreno (TM) 650')
+  assert.equal(called(gl('Apple GPU')), 'Apple GPU')
   // cost: milliseconds for one picture of each level with all of its pixels
-  const watch = (level, cost, { fixed, cap = 16, busy = 0 } = {}) => {
+  const watch = (level, cost, { fixed, cap = 16, asked = 0, busy = 0, odd = 0 } = {}) => {
     const steps = []
-    let [soft, time] = [0, 0]
+    let [soft, time, n] = [0, 0, 0]
     const tuner = new Tuner((...next) => {
       steps.push({ time, next })
-      ;[level, , soft] = next
+      ;[level, soft] = next
     }, level, fixed)
     // Every device starts anew here.
     tuner.soft = 0
     while (time < 40000 && !tuner.settled) {
-      const ms = Math.max(cap, cost[level] * SHARP[soft])
+      // Preparing something takes time, and now and then one picture is late for no reason.
+      const ms = time < busy ? 60 : odd && ++n % 10 === 0 ? odd : Math.max(cap, cost[level] * SHARP[soft])
       time += ms
-      tuner.frame(ms, time > busy)
+      tuner.frame(ms, time > asked, time < busy)
     }
-    steps.forEach((s, i) => assert(!i || s.time - steps[i - 1].time > 2000, 'Schärfe wechselt zu oft'))
+    steps.forEach((s, i) => assert(!i || s.time - steps[i - 1].time > 2000, 'Grafik wechselt zu oft'))
     return { steps: steps.map((s) => s.next), first: steps[0]?.time }
   }
   assert.deepEqual(watch(2, [5, 8, 15, 30]).steps, [])
-  assert.deepEqual(watch(2, [6, 10, 24, 50]).steps, [[2, false, 1]])
-  assert.deepEqual(watch(3, [6, 10, 20, 31]).steps, [[3, false, 2]])
-  assert.deepEqual(watch(2, [9, 18, 38, 80]).steps, [[2, false, 2], [1, false, 0]])
-  assert(watch(2, [6, 10, 24, 50], { busy: 7000 }).first > 7000)
-  // The level that a player chose stays. Without any gain the sharp picture comes back.
-  assert.deepEqual(watch(3, [6, 10, 25, 60], { fixed: true }).steps, [[3, false, 2]])
-  assert.deepEqual(watch(3, [5, 8, 15, 20], { fixed: true, cap: 33 }).steps, [[3, false, 2], [3, false, 0]])
-  assert.deepEqual(watch(0, [60, 60, 60, 60], { fixed: true }).steps, [])
+  // Loading for a long time or a few late pictures do not make a good device a bad one.
+  assert.deepEqual(watch(2, [5, 8, 15, 30], { busy: 12000 }).steps, [])
+  assert.deepEqual(watch(2, [5, 8, 15, 30], { odd: 180 }).steps, [])
+  assert.deepEqual(watch(2, [6, 10, 24, 50]).steps, [[1, 0]])
+  assert.deepEqual(watch(3, [6, 10, 20, 31]).steps, [[2, 0]])
+  assert.deepEqual(watch(3, [6, 10, 30, 80]).steps, [[1, 0]])
+  assert.deepEqual(watch(2, [24, 38, 60, 80]).steps, [[1, 0], [0, 0], [0, 1]])
+  assert(watch(2, [6, 10, 24, 50], { asked: 7000 }).first > 7000)
+  // Without any gain the good picture comes back.
+  assert.deepEqual(watch(1, [5, 8, 15, 20], { cap: 33 }).steps, [[0, 0], [1, 0]])
+  // What a player chose stays.
+  assert.deepEqual(watch(3, [6, 10, 25, 60], { fixed: true }).steps, [])
 }
 
 // Every shader has to work at every quality level.
@@ -264,7 +274,7 @@ async function shaders(browser) {
     const { stage } = canvas
     stage.frame(1 / 60)
     const before = [canvas.width, window.shaders.length]
-    stage.setLevel(3, false, 2)
+    stage.setLevel(3, 2)
     stage.frame(1 / 60)
     return { share: (canvas.width / before[0]) ** 2, more: window.shaders.length - before[1], level: stage.level, building: !!stage.building, error: stage.renderer.getContext().getError() }
   })
@@ -383,6 +393,29 @@ async function lost(browser) {
   p.errors = p.errors.filter((e) => !/context lost/i.test(e))
   return p
 }
+// The menu is there before the 3D picture. Who is quick starts as soon as everything is ready.
+async function early(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  const p = await context.newPage()
+  p.setDefaultTimeout(25000)
+  p.errors = []
+  p.on('pageerror', (e) => p.errors.push(e.message))
+  await p.addInitScript((data) => localStorage.setItem('bankly.de.v1', JSON.stringify(data)), start)
+  let release
+  const held = new Promise((resolve) => (release = resolve))
+  await p.route('**/lauf/*.glb', async (route) => (await held, route.continue()))
+  await p.goto(url)
+  await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').click()
+  await p.locator('.lauf.load').getByRole('button', { name: 'Loslaufen' }).click()
+  await p.getByRole('button', { name: 'Gleich geht’s los' }).waitFor()
+  assert(await p.locator('.run-menubar .run-money').isDisabled())
+  release()
+  await p.locator('.lauf.run').waitFor()
+  await p.keyboard.press('Escape')
+  await p.locator('.lauf.pause .run-quality small').getByText(/Bildpunkte/).waitFor()
+  return p
+}
 // No connection: the game says so and offers another try.
 async function offline(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
@@ -416,7 +449,7 @@ const browser = await chromium.launch({
   args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 })
 try {
-  const tests = { win, lose, leave, lost, offline, shaders }
+  const tests = { win, lose, leave, lost, early, offline, shaders }
   // Two games at a time: without a graphics chip the processor draws them.
   const names = Object.keys(tests)
   const done = []

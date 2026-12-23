@@ -400,7 +400,7 @@ export class Body {
             vec3 root = (modelMatrix * vec4(dot(a, vec4(_root.xyz, 1.0)), dot(b, vec4(_root.xyz, 1.0)), dot(c, vec4(_root.xyz, 1.0)), 1.0)).xyz;
             vec3 up = normalize(m * vec3(dot(a.xyz, n), dot(b.xyz, n), dot(c.xyz, n)));
             vec3 v = normalize(uEye - root);
-            float flat_ = pressed(_root.xyz), len = _root.w * (0.35 + 0.65 * flat_) * (1.0 - 0.2 * uSoak);
+            float flat_ = pressed(_root.xyz), len = _root.w * 0.6 * (0.35 + 0.65 * flat_) * (1.0 - 0.2 * uSoak);
             // Tufts on the far side cost nothing.
             if (dot(up, v) < -0.35 || flat_ < 0.08) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
             // Gusts run over the fur from front to back and part it.

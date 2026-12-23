@@ -122,11 +122,11 @@ export class Track {
   // Fine obstacles. Without this file the simple ones stay.
   fetch() {
     const { shape } = this
-    if (shape.fine) return this.refine()
-    this.ready = loadModels(['fuhrpark']).then((fine) => {
+    if (shape.fine) return this.refine(), (this.fetched = true)
+    loadModels(['fuhrpark']).then((fine) => {
       shape.fine = fine
       this.refine()
-    }, () => null)
+    }, () => null).then(() => (this.fetched = true))
   }
   refine() {
     const { shape } = this

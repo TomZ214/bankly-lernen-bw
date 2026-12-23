@@ -134,10 +134,13 @@ export class Town extends Row {
     }
     const accent = colours.accents[Math.floor(hash(k * 1.9, 2) * accents.length)]
     if (stage === 0) {
-      if ((((k * 2 + side) % 9) + 9) % 9 === 1) {
-        const mill = (((Math.floor((k * 2 + side) / 9) % 3) + 3) % 3) === 1
-        this.house(mill ? 'muehle' : 'schwarzwaldhaus', side, mill ? 10.4 : 11.6, at, k, { size: mill ? 1.12 : 1 })
+      if ((((k * 2 + side) % 5) + 5) % 5 === 1) {
+        const mill = (((Math.floor((k * 2 + side) / 5) % 4) + 4) % 4) === 1
+        this.house(mill ? 'muehle' : 'schwarzwaldhaus', side, mill ? 10.2 : 11.2, at, k, { size: mill ? 1.12 : 1 })
       }
+      // Lanterns stand here too, but by day they do not burn.
+      if (k % 3 === 0) this.put('laterne', x(4.55), at + 2.7, side < 0 ? 0 : Math.PI)
+      if (side > 0 && k % 6 === 1) this.put('lichterkette', 0, at, 0, 1, 0, white, accent, r)
     } else if (stage === 1) {
       if (r <= 0.9) this.house(['altbau2', 'altbau1', 'altbau3'][(((k + side) % 3) + 3) % 3], side, 9.1, at, k, { size: 1.06, set: 'stuttgart', tall: 0.94 + q * 0.12 })
       lamp(4.55)

@@ -16,10 +16,21 @@ export class Warm {
     this.queue = []
     this.done = new WeakSet()
     this.last = 0
+    // Shaders that nobody needs for the menu, and those of them that are being translated right now
+    this.rest = []
+    this.under = []
     // Without this extension the browser translates while drawing, so waiting would not help.
     this.silent = stage.renderer.extensions.has('KHR_parallel_shader_compile')
   }
-  compile() {
+  get busy() {
+    return !this.queue || this.fresh || this.queue.length > 0 || this.early
+  }
+  // The run must not start yet: some of its shaders are still missing.
+  get early() {
+    return this.rest.length > 0 || this.under.length > 0
+  }
+  // "seen": only what can be seen now, the rest follows bit by bit while the menu is open.
+  compile(seen = false) {
     const { renderer, scene, camera, post, town, sun, fill } = this.stage
     // The cameras for the hidden pixel and for things that fly past must see the lights too. Without them the same
     // material would need a second shader, right when the first smoke rises.
@@ -28,7 +39,9 @@ export class Warm {
     const before = renderer.getRenderTarget()
     // The shaders depend on where the picture goes.
     renderer.setRenderTarget(post.main || null)
-    const jobs = [renderer.compileAsync(scene, camera)]
+    this.rest = []
+    this.under = []
+    const jobs = [renderer.compileAsync(seen ? this.group(this.split()) : scene, camera, scene)]
     for (const [pass, target] of post.passes()) {
       renderer.setRenderTarget(target)
       jobs.push(renderer.compileAsync(pass, post.screen.camera))
@@ -37,6 +50,39 @@ export class Warm {
     this.queue = null
     this.guests()
     return Promise.all(jobs)
+  }
+  // compile() only wants to know the things in it.
+  group(things) {
+    return { traverse: (f) => things.forEach(f), traverseVisible() {} }
+  }
+  split() {
+    const { scene, town } = this.stage
+    const seen = []
+    scene.traverse((o) => {
+      if (!o.material) return
+      let on = o.count !== 0 && o.material !== town.hidden
+      for (let p = o; p && on; p = p.parent) on = p.visible
+      ;(on ? seen : this.rest).push(o)
+    })
+    return seen
+  }
+  // One new shader of the rest for each picture, more of them if the pictures are slow anyway
+  prepare(slow) {
+    const { renderer, scene, camera, post } = this.stage
+    const programs = renderer.info.programs
+    const many = programs.length
+    const before = renderer.getRenderTarget()
+    renderer.setRenderTarget(post.main || null)
+    const from = performance.now()
+    while (this.rest.length && (slow || programs.length === many) && performance.now() - from < (slow ? 30 : 5)) {
+      const o = this.rest.shift()
+      renderer.compile(this.group([o]), camera, scene)
+      this.under.push(o.material)
+    }
+    renderer.setRenderTarget(before)
+    this.under = this.under.filter((m) => renderer.properties.get(m).currentProgram?.isReady() === false)
+    // Now each of them can be drawn once into the hidden pixel.
+    if (!this.early) this.fresh = true
   }
   // The inhabitants come with a file of their own and nobody waits for them. They enter the street when their shaders
   // are ready.
@@ -94,6 +140,7 @@ export class Warm {
     const now = performance.now()
     const slow = now - this.last > 70
     this.last = now
+    if (this.early) return this.prepare(slow)
     if (this.fresh) this.queue = this.collect()
     this.fresh = false
     if (this.glass && !slow) {

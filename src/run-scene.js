@@ -20,10 +20,11 @@ import { Warm } from './run-warm'
 
 export { loadModels } from './run-models'
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt)
-// Limit of the pixel ratio for the picture quality from "economical" to "ultra"
-const levels = [1, 1.35, 2, 2.5]
+// Limit of the pixel ratio for the picture quality from "economical" to "ultra". The levels differ in light and detail, all
+// of them are sharp.
+const levels = [2, 2, 2, 3]
 // Large screens get fewer points for each of their pixels, in millions of points.
-const most = [1.5, 2.2, 3, 5]
+const most = [3, 3.4, 4.2, 6]
 
 // Seconds the arrival at the bank is shown before the result covers it
 const SHOW = 3.1
@@ -91,9 +92,7 @@ export class Stage {
     this.shade.agree(this.scene)
     this.post.mark(this.camera, [...Object.values(this.effects.weather.meshes).map((m) => m.mesh), this.effects.bits.mesh])
     this.warm = new Warm(this)
-    this.setLevel(level ?? guess(renderer.getContext()), this.painted)
-    // Pictures and shaders arrive side by side while the loading picture keeps moving.
-    this.ready = Promise.all([this.pictures.ready(), this.building, this.track.ready])
+    this.setLevel(level ?? guess(renderer.getContext()))
     // The browser may take the graphics away, for example while another app is open. run.jsx builds a new stage then.
     this.lost = (e) => {
       e.preventDefault()
@@ -102,13 +101,26 @@ export class Stage {
     canvas.addEventListener('webglcontextlost', this.lost)
     canvas.stage = this
   }
-  // "rough" is the last resort for very slow devices: even fewer pixels. "soft" is the first step of the good levels, see
-  // SHARP in run-tune.js. It needs new pictures to draw into but no new shaders.
-  setLevel(level, rough = false, soft = 0) {
-    const same = level === this.level && rough === this.rough
+  // Puts Fino at the start and prepares what can be seen there. Pictures and shaders arrive side by side.
+  open(course) {
+    this.attach(course)
+    this.snap = true
+    this.arrange(0)
+    this.effects.frame(0, 0, this.view, 0, 0)
+    this.sky.flyers.frame(0, this.camera, 0, true)
+    this.build(true)
+    return Promise.all([this.pictures.ready(), this.building])
+  }
+  // What the run needs is there: the fine obstacles and all shaders.
+  get complete() {
+    return !this.building && !this.warm.early && (this.level < 2 || !!this.track.fetched)
+  }
+  // "soft" is the last resort for very slow devices: fewer pixels, see SHARP in run-tune.js. It needs new pictures to draw
+  // into but no new shaders.
+  setLevel(level, soft = 0) {
+    const same = level === this.level
     if (same && soft === this.soft) return
     this.level = level
-    this.rough = rough
     this.soft = soft
     if (same) return this.resize()
     this.shade.quality(level)
@@ -117,18 +129,18 @@ export class Stage {
     this.parts.forEach((p) => p.quality(level))
     this.look.fit(level)
     this.resize()
-    this.build()
+    if (this.course) this.build()
   }
   sharpen() {
-    const { canvas, level, rough, soft } = this
+    const { canvas, level, soft } = this
     const area = ((canvas.clientWidth || innerWidth) * (canvas.clientHeight || innerHeight)) / 1e6
-    this.dpr = Math.min(devicePixelRatio || 1, levels[level], Math.sqrt(most[level] / area)) * (rough ? 0.7 : Math.sqrt(SHARP[soft]))
+    this.dpr = Math.min(devicePixelRatio || 1, this.painted ? 1 : levels[level], Math.sqrt(most[level] / area)) * Math.sqrt(SHARP[soft])
     this.renderer.setPixelRatio(this.dpr)
   }
   // The browser translates the shaders in the background. Until then the last picture stays and the run waits.
-  build() {
-    const job = this.warm.compile()
-    if (this.canvas.stage && !this.warm.silent) return
+  build(seen) {
+    const job = this.warm.compile(seen)
+    if (!seen && !this.warm.silent) return
     const mine = (this.building = job.then(() => {
       if (this.building !== mine) return
       this.building = null
@@ -182,6 +194,10 @@ export class Stage {
     return this.view === 'run' && this.course.phase !== 'run'
   }
   // A good moment for work that takes longer than one picture: no question is on a sign or about to appear.
+  // Shaders and pictures for later are still being prepared.
+  get busy() {
+    return !!(this.building || this.warm.busy || this.ground.strip)
+  }
   get calmly() {
     if (this.view !== 'run' || this.resting) return true
     const { asked, gates, passed, z, speed } = this.course
@@ -341,6 +357,16 @@ export class Stage {
     fill.position.set(x - 5, 6, z + 11)
     fill.target.position.set(x, 1, z)
   }
+  // Everything that moves on its own and decides what can be seen
+  arrange(dt) {
+    const { view, clock, resting } = this
+    const still = view === 'menu' || view === 'shop'
+    this.nature.frame(dt, clock)
+    this.town.frame(dt, clock, still)
+    this.track.frame(dt, clock, resting, still)
+    this.life.frame(dt, clock)
+    this.fino.frame(dt, clock, view, resting)
+  }
   frame(dt) {
     if (this.stopped || !this.course) return
     if (this.building) {
@@ -366,11 +392,7 @@ export class Stage {
     const { view, clock, resting } = this
     this.ctx.loose = view !== 'run' || resting || this.snap || !(this.swing >= 1)
     this.ground.frame(dt, clock)
-    this.nature.frame(dt, clock)
-    this.town.frame(dt, clock, view === 'menu' || view === 'shop')
-    this.track.frame(dt, clock, resting, view === 'menu' || view === 'shop')
-    this.life.frame(dt, clock)
-    this.fino.frame(dt, clock, view, resting)
+    this.arrange(dt)
     this.shoot(dt)
     this.light(dt)
     this.passage.frame(dt, clock, this.camera, this.flying)
