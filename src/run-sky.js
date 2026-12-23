@@ -25,7 +25,7 @@ vec3 bow(vec3 d) {
   one = one * one * (3.0 - 2.0 * one) + vec3(0.22, 0.0, 0.3) * smoothstep(0.2, 0.0, abs(t - 0.95));
   vec3 two = clamp(1.0 - abs(vec3(u) - vec3(0.2, 0.5, 0.8)) * 3.2, 0.0, 1.0);
   // Between the two it is a little darker, inside a little brighter.
-  return one * 0.42 + two * 0.07 + 0.035 * smoothstep(0.52, 0.44, r) - 0.02 * smoothstep(0.0, 0.3, t + 1.2) * step(t, 0.0);
+  return one * 0.27 + two * 0.05 + 0.035 * smoothstep(0.52, 0.44, r) - 0.02 * smoothstep(0.0, 0.3, t + 1.2) * step(t, 0.0);
 }
 // Ice clouds: long threads, combed by the wind
 float veil(vec2 q, float slide) {
@@ -96,7 +96,7 @@ void main() {
     vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), uSunDir));
     vec2 q = vec2(dot(d, side), dot(d, cross(uSunDir, side))) / 0.034;
     float seas = noise2(q * 2.1 + 4.0) * 0.65 + noise2(q * 5.0) * 0.35;
-    face = mix(face, vec3(0.86, 0.93, 1.1) * (1.05 - 0.5 * smoothstep(0.42, 0.68, seas)) * (0.75 + 0.35 * sqrt(max(1.0 - dot(q, q), 0.0))) * 1.5, moon);
+    face = mix(face, vec3(0.86, 0.93, 1.1) * (1.05 - 0.55 * smoothstep(0.4, 0.66, seas)) * (0.75 + 0.35 * sqrt(max(1.0 - dot(q, q), 0.0))) * 1.05, moon);
   }
   c = mix(c, face, disc);
   // Corona and a faint ring of ice crystals

@@ -18,10 +18,10 @@ const other = new Color('#000')
 // depth: how deep the joints are in metres, grain: roughness of the surface, moss: how much grows in the joints,
 // more: tram rails, manhole covers, tracks of earth, flowers in the joints
 const stones = [
-  { map: 'reihen', dark: '#6c6470', mid: '#938a92', light: '#bdb2ae', joint: '#5d545e', moss: '#5f8a2e', mossy: 0.1, depth: 0.028, grain: 0.1, shine: 0.56, size: 0.85, more: [0, 0, 0, 0.4] },
-  { map: 'reihen', dark: '#667080', mid: '#8b95a1', light: '#b9c2c9', joint: '#474d57', moss: '#46603a', mossy: 0.08, depth: 0.03, grain: 0.15, shine: 0.5, size: 0.8, more: [1, 1, 0, 0.1] },
-  { map: 'reihen', dark: '#a87c58', mid: '#cfa679', light: '#efd3a4', joint: '#6d4f3a', moss: '#a08a4e', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.66, more: [0, 0.7, 0, 0.35] },
-  { map: 'platten', dark: '#5b6680', mid: '#7f8ba6', light: '#aab6cc', joint: '#343b50', moss: '#4f7a62', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.45, more: [0, 0.8, 0, 0.5] },
+  { map: 'reihen', dark: '#8a7f82', mid: '#a89c98', light: '#c9bcb0', joint: '#77696a', moss: '#5f8a2e', mossy: 0.1, depth: 0.028, grain: 0.1, shine: 0.56, size: 0.85, more: [0, 0, 0, 0.4] },
+  { map: 'reihen', dark: '#717a88', mid: '#8d96a1', light: '#adb5bd', joint: '#5f6671', moss: '#46603a', mossy: 0.08, depth: 0.03, grain: 0.15, shine: 0.5, size: 0.8, more: [1, 1, 0, 0.1] },
+  { map: 'reihen', dark: '#a87c58', mid: '#cfa679', light: '#efd3a4', joint: '#8a6650', moss: '#a08a4e', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.66, more: [0, 0.7, 0, 0.35] },
+  { map: 'platten', dark: '#5b6680', mid: '#7f8ba6', light: '#aab6cc', joint: '#4a5270', moss: '#4f7a62', mossy: 0.15, depth: 0.035, grain: 0.2, shine: 0.45, more: [0, 0.8, 0, 0.5] },
 ]
 
 // Pavements are paler than the road, so that the way stays easy to see.
@@ -215,7 +215,7 @@ const color = /* glsl */ `
   base = mix(base, uMoss * (0.55 + 0.75 * fine), grown * 0.9);
   float paint = 0.0;
   LINES
-  base *= mix(0.72, 1.06, smoothstep(0.1, 0.85, high));
+  base *= mix(0.84, 1.05, smoothstep(0.1, 0.85, high));
   float steel = 0.0;
   #if DETAIL > 1
     EXTRAS
@@ -228,6 +228,8 @@ const color = /* glsl */ `
     float dent = noise2(vWorld.xz * vec2(0.5, 0.3) + 3.7) * 0.72 + noise2(vWorld.xz * vec2(1.5, 1.1)) * 0.28;
     float level = (dent - 0.78 + wet * 0.34 + (TRACK) * 0.05) * 5.5;
     pool = smoothstep(0.0, 0.07 + 0.25 * thin, level - high * 0.55 - 0.35) * smoothstep(0.02, 0.1, wet) * POOLS;
+    // Far ahead a puddle is only a dark speck that looks like dirt.
+    pool *= smoothstep(38.0, 16.0, far);
   #else
     pool = wet * smoothstep(0.42, 0.7, wide) * 0.6 * POOLS;
   #endif
@@ -356,9 +358,10 @@ const relief = /* glsl */ `
 `
 const finish = /* glsl */ `
   // Wet stones shine, but the low sun must not turn the whole street white.
-  outgoingLight -= max(reflectedLight.directSpecular - 0.9, vec3(0.0)) * damp * (1.0 - pool);
-  float hollow = mix(smoothstep(0.0, 0.72, high) * 0.6 + 0.4, 1.0, pool);
-  outgoingLight -= (reflectedLight.directDiffuse + reflectedLight.directSpecular) * (1.0 - own) * 0.85 * (1.0 - pool);
+  vec3 spark = max(reflectedLight.directSpecular - 0.35, vec3(0.0)) * damp * (1.0 - pool);
+  outgoingLight -= spark;
+  float hollow = mix(smoothstep(0.0, 0.6, high) * 0.4 + 0.6, 1.0, pool);
+  outgoingLight -= (reflectedLight.directDiffuse + reflectedLight.directSpecular - spark) * (1.0 - own) * 0.55 * (1.0 - pool);
   outgoingLight -= reflectedLight.indirectDiffuse * (1.0 - hollow);
   #if DETAIL > 0
   if (damp > 0.01) {
@@ -368,7 +371,10 @@ const finish = /* glsl */ `
     float strong = mix(damp * top * (0.05 + 0.3 * glance), (0.3 + 0.62 * glance) * (1.0 - 0.3 * thin), pool) * (1.0 - paint * 0.6);
     #if DETAIL > 1
       vec2 move = worldNormal.xz * mix(vec2(0.035, 0.05), vec2(0.1, 0.16), pool) * vec2(1.0, -1.0);
-      vec4 seen = pool > 0.6 ? mirrored(move, 0.0) : smeared(move, 0.045, 2.2);
+      // Puddles fade out far ahead, so the clear picture has to turn into the smeared one without a line.
+      float crisp = smoothstep(0.35, 0.85, pool);
+      vec4 seen = crisp > 0.0 ? mirrored(move, 0.0) : vec4(0.0);
+      if (crisp < 1.0) seen = mix(smeared(move, 0.045, 2.2), seen, crisp);
       // Without the second picture (dry stages) a puddle still shows the trees and houses around the street.
       vec3 over = (uMirrorAt.z > 0.5 ? skyLight(back, mix(0.5, 0.03, pool)) : gleam(back, 0.05)) * (1.0 - seen.a) + seen.rgb;
       // Water in the shade that shows nothing but sky would be a pure blue sheet.

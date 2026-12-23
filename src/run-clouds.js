@@ -31,7 +31,7 @@ import { free } from './run-surface'
 //   light  direction of the light on the clouds. Without it the sun of the stage is used.
 //   shine  forward scattering, share of light from behind, skylight, darkness of the base
 const weather = [
-  { form: [1.5, 2.7, 0.4, 0.26], kind: [0.3, 16, 0.4, 1], shine: [0.72, 0.2, 1, 0.3], wind: [0.012, 0.006], tone: [0.34, 0.66, 0.12, 0.045], clear: 4.5, seed: 0.13 },
+  { form: [1.4, 3.9, 0.5, 0.24], kind: [0.8, 22, 0.42, 1], shine: [0.6, 0.25, 1, 0.72], light: [-82, 34], wind: [0.012, 0.006], tone: [0.36, 0.62, 0.04, 0.012], clear: 4.5, seed: 0.13 },
   { form: [1.15, 5.8, 0.62, 0.17], kind: [1, 18, 0.42, 1], shine: [0.6, 0.25, 1, 0.55], light: [62, 38], wind: [0.018, 0.01], tone: [0.44, 0.72, 0.06, 0.018], clear: 9.5, seed: 0.37 },
   { form: [2.4, 3.5, 0.56, 0.24], kind: [0.25, 14, 0.42, 1], shine: [0.7, 0.2, 1, 0.3], light: [-7, -3], wind: [0.015, 0.012], tone: [0.36, 0.62, 0.3, 0.02], clear: 3.4, seed: 0.61 },
   { form: [1.5, 3.1, 0.45, 0.25], kind: [0.5, 14, 0.42, 1], shine: [0.62, 0.25, 1, 0.5], wind: [0.01, 0.008], tone: [0.17, 0.42, 0.0, 0.03], clear: 3.6, seed: 0.29 },
@@ -171,7 +171,8 @@ void main() {
           if (k < 2 && b > 0.0) b = carve(b, s, h, lod + 1.0);
           shade += b * (reach - last);
           last = reach;
-          reach *= 2.1;
+          // Fewer steps reach just as deep, otherwise the clouds of the lower levels would be flat and white.
+          reach *= LIGHT > 4 ? 2.1 : LIGHT > 3 ? 2.7 : 4.4;
         }
         shade *= uKind.y;
         float dense = thick * uKind.y;
@@ -250,6 +251,8 @@ vec4 cloudLight(vec4 data, vec3 d) {
   float bright = dot(uSunColor, vec3(0.3, 0.5, 0.2));
   // Thin parts keep the light of the sun, deep parts take its warm tint.
   vec3 hot = mix(uSunColor * uSunColor / max(bright, 0.01), uSunColor, clamp(sun * 1.4, 0.0, 1.0));
+  // What is lit fully is almost white, only the flanks stay warm.
+  hot = mix(hot, vec3(bright), 0.7 * smoothstep(0.12, 0.7, sun) * smoothstep(0.17, 0.36, uSunDir.y));
   vec3 above = mix(uSkyTop, uSkyMid, 0.45);
   vec3 c = hot * sun * uTone.x + mix(above, vec3(dot(above, vec3(0.3, 0.5, 0.2))), 0.25) * sky * uTone.y + uSkyLow * (1.0 - sky) * uTone.z;
   // Silver lining: thin edges in front of the sun or the moon light up.

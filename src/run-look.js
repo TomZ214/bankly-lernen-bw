@@ -6,8 +6,8 @@ import { Color, DataTexture, RGBAFormat, Vector2, Vector3, Vector4 } from 'three
 const looks = [
   {
     // Schwarzwald: misty golden morning
-    az: -15.5, el: 24, sun: '#ffdcb0', power: 6.6, fill: 1.15,
-    top: '#1565e0', mid: '#5fb4ff', low: '#ffd6cc', glow: '#b06a4a',
+    az: -15.5, el: 24, sun: '#ffdcb0', power: 6.6, fill: 1.35,
+    top: '#1565e0', mid: '#62b8ff', low: '#ffe2d4', glow: '#a8693c',
     haze: 0.0022, mist: 0.16, cover: 0.46, dark: 0.1,
     night: 0, wet: 0.03, stars: 0, exposure: 1.08, tint: '#fffaf4', contrast: 1.04, colour: 1.17,
     ground: '#62bf4e', road: '#9b929a', walk: '#d6cfbf', hill: '#3f8f74', lamps: 0,
@@ -16,11 +16,11 @@ const looks = [
   },
   {
     // Stuttgart: sun breaks through after the rain
-    az: 24, el: 35, sun: '#ffe8c2', power: 7.2, fill: 1.15,
+    az: 24, el: 35, sun: '#ffe6bd', power: 6.2, fill: 1.35,
     top: '#0d50bd', mid: '#4b9ae6', low: '#c4e2fb', glow: '#8f8470',
     haze: 0.0052, mist: 0.15, cover: 0.62, dark: 0.3,
     night: 0, wet: 0.72, stars: 0, exposure: 1.16, tint: '#fffcf6', contrast: 1.08, colour: 1.2,
-    ground: '#7fb765', road: '#77838f', walk: '#d4d9db', hill: '#5f9a6a', lamps: 0,
+    ground: '#7fb765', road: '#77838f', walk: '#c3cacf', hill: '#5f9a6a', lamps: 0,
     deep: '#e2f0ff', lofty: '#fffaf0',
     cool: '#eceaf2', lift: 0.6, front: '#d9cbb8', front2: '#a88fb0', roof: '#33507c', place: [1, 1, 0, 0],
   },
@@ -36,10 +36,10 @@ const looks = [
   },
   {
     // Bodensee: blue hour with moon and lanterns
-    az: 11, el: 19.5, sun: '#a9c4ff', power: 2.4, fill: 1.0,
-    top: '#030a34', mid: '#14246f', low: '#54499a', glow: '#3757a6',
-    haze: 0.0056, mist: 0.45, cover: 0.34, dark: 0.55,
-    night: 1, wet: 0.45, stars: 1, exposure: 1.12, tint: '#fafaff', contrast: 1.06, colour: 1.16,
+    az: 11, el: 19.5, sun: '#a9c4ff', power: 2.4, fill: 1.1,
+    top: '#030a34', mid: '#14246f', low: '#40479a', glow: '#3757a6',
+    haze: 0.0056, mist: 0.32, cover: 0.34, dark: 0.55,
+    night: 1, wet: 0.45, stars: 1, exposure: 1.14, tint: '#fafaff', contrast: 1.06, colour: 1.16,
     ground: '#4f7a68', road: '#8f8ba6', walk: '#b8b2c8', hill: '#3a3f86', lamps: 1,
     deep: '#e4ebff', lofty: '#fff7e8',
     cool: '#98a2ee', lift: 0.15, front: '#b9b0b8', front2: '#8f86a8', roof: '#6a3a48', place: [0.6, 0, 0, 1],

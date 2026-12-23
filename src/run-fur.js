@@ -130,7 +130,7 @@ vec3 dyed(vec4 k, float h, float r) {
   vec3 c = mix(root, tip, h);
   c = mix(c, mix(vec3(0.86, 0.63, 0.43), vec3(1.0, 0.92, 0.78), sqrt(h)), k.x);
   c = mix(c, mix(vec3(0.042, 0.014, 0.011), vec3(0.125, 0.040, 0.027), h), k.y);
-  return c * (0.80 + 0.42 * r);
+  return c * (0.87 + 0.28 * r);
 }
 // n = side of the tuft, t = along the hair, open = how much light gets there
 vec3 combed(vec3 base, vec4 k, vec3 n, vec3 t, vec3 v, float h, float r, float ao, float open) {
@@ -148,7 +148,7 @@ vec3 combed(vec3 base, vec4 k, vec3 n, vec3 t, vec3 v, float h, float r, float a
   vec3 tint = mix(vec3(1.0, 0.56, 0.20), vec3(1.0, 0.95, 0.86), k.x), half_ = normalize(vL + v);
   float h1 = dot(normalize(t + n * (0.10 + (r - 0.5) * 0.4)), half_), h2 = dot(normalize(t + n * (-0.18 + (r - 0.5) * 0.6)), half_);
   float gloss1 = pow(max(1.0 - h1 * h1, 0.0), mix(46.0, 80.0, uSoak)), gloss2 = pow(max(1.0 - h2 * h2, 0.0), 10.0);
-  c += vSun * smoothstep(-0.1, 0.4, nl) * open * (1.0 - 0.5 * k.y) * (gloss1 * (0.08 + 0.24 * r) * (1.0 + 3.2 * uSoak) * vec3(1.0, 0.93, 0.84) + gloss2 * 0.34 * r * r * tint);
+  c += vSun * smoothstep(-0.1, 0.4, nl) * open * (1.0 - 0.5 * k.y) * (gloss1 * (0.08 + 0.13 * r) * (1.0 + 3.2 * uSoak) * vec3(1.0, 0.93, 0.84) + gloss2 * (0.05 + 0.14 * r) * tint);
   // The sky lies on the coat as a soft band from above.
   float h3 = dot(normalize(t + n * (r - 0.5) * 0.5), normalize(v + vec3(0.0, 1.15, 0.0)));
   c += vSky * pow(max(1.0 - h3 * h3, 0.0), 12.0) * smoothstep(-0.25, 0.5, n.y) * open * ao * (0.14 + 0.34 * r * r + uSoak * 0.4) * mix(tint, vec3(0.9, 0.95, 1.0), 0.35) * (1.0 - 0.4 * k.y);
@@ -163,7 +163,7 @@ vec3 glowing(vec4 k, vec3 n, vec3 v, float ear) {
 vec3 against(vec4 k, vec3 n, vec3 v, float h) {
   float edge = 1.0 - abs(dot(n, v)), ahead = clamp(dot(-v, uSunDir) * 0.5 + 0.5, 0.0, 1.0), behind = ahead * ahead * ahead;
   vec3 through = mix(vec3(1.0, 0.47, 0.15), vec3(1.0, 0.92, 0.78), k.x) * (1.0 - 0.6 * k.y);
-  return (uSunColor * 0.20 * through * behind * (1.0 - 0.5 * uSoak) + uSkyMid * 0.16 + uGlow * 0.12) * edge * edge * (0.15 + 0.85 * h) + uSunColor * through * behind * behind * edge * h * 0.14;
+  return (uSunColor * 0.34 * through * behind * (1.0 - 0.5 * uSoak) + uSkyMid * 0.16 + uGlow * 0.12) * edge * edge * (0.15 + 0.85 * h) + uSunColor * through * behind * behind * edge * h * 0.14;
 }
 `
 
@@ -354,7 +354,7 @@ export class Body {
               float inside = mix(1.0, 0.62 + 0.55 * s.r, thick);
             #endif
             #ifdef TUFTS
-              inside *= mix(1.0, mix(0.62, 0.86, k.x), thin);
+              inside *= mix(1.0, mix(0.76, 0.9, k.x), thin);
             #endif
             vec3 n = normalize(vN), v = normalize(vV), t = normalize(vAlong);
             vec3 c = combed(base, k, n, t, v, h, s.g, mix(0.42, 1.0, vLong.y), inside);
@@ -438,11 +438,11 @@ export class Body {
             if (a < 0.12) discard;
             // Seen from afar single hairs would only flicker.
             float s = vLock.y, r = mix(0.5, q.g * 0.6 + vLock.z * 0.4, uClose), across = fract(vLock.x * 4.0) * 2.0 - 1.0;
-            vec3 t = normalize(vAlong), v = normalize(vV), n = normalize(normalize(vN) + vSide * (across * 0.75 + (q.b - 0.5) * 0.7));
+            vec3 t = normalize(vAlong), v = normalize(vV), n = normalize(normalize(vN) + vSide * (across * 0.5 + (q.b - 0.5) * 0.5));
             // Tufts on top shade the roots of the next ones.
             float deep = vMore.z * (1.0 - 0.55 * vCoat.x) * (0.2 + 0.8 * uClose);
-            float open = (1.0 - 0.62 * deep * smoothstep(0.75, 0.05, s)) * mix(1.0, q.a * 1.3, 0.6 * deep * uClose) * (1.0 - 0.22 * deep * across * across) * mix(0.86, 1.12, vLock.w);
-            vec3 base = dyed(vCoat, mix(0.62, smoothstep(0.1, 0.95, s), (0.25 + 0.75 * vMore.z) * (0.3 + 0.7 * uClose)), r);
+            float open = (1.0 - 0.4 * deep * smoothstep(0.75, 0.05, s)) * mix(1.0, q.a * 1.3, 0.4 * deep * uClose) * (1.0 - 0.14 * deep * across * across) * mix(0.86, 1.12, vLock.w);
+            vec3 base = dyed(vCoat, mix(0.62, 0.34 + 0.58 * smoothstep(0.0, 1.0, s), (0.25 + 0.75 * vMore.z) * (0.3 + 0.7 * uClose)), r);
             base *= mix(vec3(1.0), mix(vec3(0.62, 0.5, 0.45), vec3(0.72, 0.7, 0.68), vCoat.x), uSoak);
             vec3 c = combed(base, vCoat, n, t, v, s, r, vMore.x, open) + against(vCoat, normalize(vN), v, s) * vMore.z * open + glowing(vCoat, normalize(vN), v, vMore.y) * (0.5 + 0.7 * r);
             ${show}

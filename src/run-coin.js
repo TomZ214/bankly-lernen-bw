@@ -4,7 +4,7 @@ import { solid } from './run-surface'
 // Gold of the coins: pearls along the rim, fine rays in the field and a milled edge, all engraved by the shader, and a
 // bright band that runs over them. "rich" (0 to 1) lets them glow while every coin counts twice.
 export const minted = (look, rich) =>
-  solid(look, { vertexColors: true, roughness: 0.24, metalness: 0.9 }, {
+  solid(look, { vertexColors: true, roughness: 0.27, metalness: 0.78 }, {
     name: 'muenze',
     head: 'varying vec4 vCoin; varying vec3 vCoinX, vCoinY;',
     move: `vCoin = vec4(position, normal.z);
@@ -25,7 +25,7 @@ export const minted = (look, rich) =>
         float r0 = length(vCoin.xy), foot0 = fwidth(r0) + 0.0001;
         sharp0 = smoothstep(0.024, 0.006, foot0);
         cut0 = sharp0 * step(0.75, abs(vCoin.w)) * smoothstep(0.094, 0.088, abs(vCoin.z));
-        if (cut0 > 0.0) diffuseColor.rgb *= mix(1.0, 0.72 + 0.42 * minted(vCoin.xy), cut0);
+        if (cut0 > 0.0) diffuseColor.rgb *= mix(1.0, 0.82 + 0.36 * minted(vCoin.xy), cut0);
       #endif`,
     relief: `
       #ifndef LEAN
@@ -42,5 +42,8 @@ export const minted = (look, rich) =>
         }
       #endif`,
     glow: `totalEmissiveRadiance += diffuseColor.rgb * (uGlint.x + uAir.z * uGlint.y + uGlint.z * smoothstep(uGlint.w, 0.0, abs(fract(dot(vWorld, uWay.xyz) - uTime * uWay.w) - 0.5)) + uRich0 * (0.35 + 0.25 * sin(uTime * 5.0 + vWorld.z)));`,
-    uniforms: { uGlint: { value: new Vector4(0.12, 0.35, 1.6, 0.12) }, uWay: { value: new Vector4(0.064, 0.16, -0.08, 0.7) }, uHazy: { value: 0.45 }, uRich0: rich },
+    // Bright yellow outline, so that they stand out from every street
+    finish: `float turn0 = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);
+      outgoingLight += vec3(1.0, 0.62, 0.16) * turn0 * turn0 * turn0 * (0.7 - 0.35 * uAir.z);`,
+    uniforms: { uGlint: { value: new Vector4(0.26, 0.3, 1.6, 0.12) }, uWay: { value: new Vector4(0.064, 0.16, -0.08, 0.7) }, uHazy: { value: 0.45 }, uRich0: rich },
   })

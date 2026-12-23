@@ -340,7 +340,7 @@ export function surface(look, material, options = {}) {
         #ifdef RICH
           // Close to the ground a thing sees mostly its own shadow, below it nothing at all.
           float foot = smoothstep(-0.15, 1.1, vWorld.y + worldNormal.y * 0.35);
-          irradiance += PI * mix(vec3(dot(around, vec3(0.3, 0.5, 0.2))), around, 0.85) * uSky.w * mix(1.0, 0.3 + 0.7 * foot, 0.5 - 0.5 * worldNormal.y);
+          irradiance += PI * mix(vec3(dot(around, vec3(0.3, 0.5, 0.2))), around, 0.62) * uSky.w * mix(1.0, 0.3 + 0.7 * foot, 0.5 - 0.5 * worldNormal.y);
           irradiance += lampLight(vWorld, worldNormal);
           radiance += gleam(glide, material.roughness) * uSky.w * mix(1.0, 0.25 + 0.75 * smoothstep(0.0, 0.9, vWorld.y), smoothstep(0.1, -0.4, glide.y));
         #else
