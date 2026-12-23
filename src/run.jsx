@@ -25,6 +25,7 @@ import { Course, hint, LANE, LEGS, powers } from './run-course'
 import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
 import { inside, play, quiet } from './run-sound'
+import { grades } from './run-grades'
 import { called, guess, painted, Tuner } from './run-tune'
 import { GapSwitch } from './home'
 import { day, findField, label, lessons, plural } from './model'
@@ -257,7 +258,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       const device = painted(gl) ? 'ohne Grafikchip' : called(gl)
       live.current.info = () => {
         return [
-          ['Einfach', 'Mittel', 'Hoch', 'Ultra'][s.level],
+          grades[s.level + 1][1],
           `${s.canvas.width} × ${s.canvas.height} Bildpunkte`,
           tuner.rate && `${Math.round(1000 / tuner.rate)} Bilder/s`,
           device,
@@ -783,7 +784,6 @@ function Hint({ hint }) {
   )
 }
 const focus = (node) => node?.focus({ preventScroll: true })
-// Without a choice the game finds out by itself what the device can draw smoothly.
 function Quality({ level, choose, info }) {
   return (
     <div className="run-quality">
@@ -791,12 +791,7 @@ function Quality({ level, choose, info }) {
         <Sparkles size={18} /> Grafik
       </span>
       <div className="switch" role="group" aria-labelledby="run-quality">
-        {[
-          [undefined, 'Auto'],
-          [0, 'Einfach'],
-          [2, 'Hoch'],
-          [3, 'Ultra'],
-        ].map(([n, name]) => (
+        {grades.map(([n, name]) => (
           <button key={name} aria-pressed={level === n} onClick={() => choose(n)}>
             {name}
           </button>

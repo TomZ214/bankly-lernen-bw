@@ -48,6 +48,8 @@ import { challenges } from './challenge'
 import { AdvancedPicker, Advanced, parseInput } from './advanced'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
+import { grades } from './run-grades'
+import { measured } from './run-tune'
 export { Exam } from './exam'
 const compactDate = (d) => d.split('-').reverse().join('.')
 const goals = [15, 30, 50, 100]
@@ -429,6 +431,32 @@ export function Stats({ data, show, go }) {
     </div>
   )
 }
+function RunSettings({ data, update }) {
+  const { level: _, ...rest } = data.runner
+  const at = grades.find(([n]) => n === data.runner.level) || grades[0]
+  const found = grades.find(([n]) => n === measured())
+  return (
+    <article className="box">
+      <h3>Grafik in „Fino rennt“</h3>
+      <div className="goals grades" role="group" aria-label="Grafik in „Fino rennt“">
+        {grades.map(([n, name]) => (
+          <button
+            key={name}
+            aria-pressed={at[0] === n}
+            onClick={() => update({ runner: n === undefined ? rest : { ...rest, level: n } })}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <p>
+        {at[2]}
+        {at[0] === undefined && found?.[0] !== undefined && ' Zuletzt war das „' + found[1] + '“.'}
+        {at[0] > 1 && ' Ruckelt es, stell auf „Auto“.'}
+      </p>
+    </article>
+  )
+}
 export function SettingsPage({ account, data, update, replaceProfile, hasDamage, setModal, go, setLaunching }) {
   return (
     <div className="stack">
@@ -453,6 +481,7 @@ export function SettingsPage({ account, data, update, replaceProfile, hasDamage,
             : 'Mit „System“ wechselt die App automatisch zwischen Hell und Dunkel.'}
         </p>
       </article>
+      <RunSettings {...{ data, update }} />
       <CompanionSettings {...{ data, update, go, setLaunching }} />
       <article className="box">
         <h3>Dein Lernprofil</h3>

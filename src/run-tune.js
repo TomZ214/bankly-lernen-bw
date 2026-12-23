@@ -8,6 +8,8 @@ try {
 } catch {
   // Without storage every visit measures anew.
 }
+// The level that was right for this device last time, or null
+export const measured = () => found
 const keep = (level) => {
   if (found === level) return
   found = level

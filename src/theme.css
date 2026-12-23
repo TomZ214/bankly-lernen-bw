@@ -142,6 +142,18 @@ nav button[aria-current],
 .themes button {
   flex: 1;
 }
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.grades button {
+  justify-content: center;
+  padding-inline: 4px;
+  font-size: clamp(13px, 3.8vw, 15px);
+}
+.grades button:first-child {
+  grid-column: 1 / -1;
+}
 @media (max-width: 440px) {
   .themes {
     gap: 5px;

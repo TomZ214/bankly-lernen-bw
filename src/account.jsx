@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import {
-  getUser,
   getSettings,
   handleAuthCallback,
   onAuthChange,
   login,
   signup,
-  logout,
   oauthLogin,
   requestPasswordRecovery,
   updateUser,
@@ -25,6 +23,7 @@ import {
 import { restore, sum } from './model'
 import { decode } from './backup'
 import { Dialog } from './session'
+import { endLogin, isKept, keepLogin, lastLogin, renewLogin } from './keep-login'
 
 export function useAccount() {
   const [account, set] = useState({ ready: false })
@@ -38,23 +37,37 @@ export function useAccount() {
       try {
         if (new URLSearchParams(location.hash.slice(1)).has('error')) throw Error()
         callback = await handleAuthCallback()
-        user = callback?.user || (await getUser())
+        user = callback?.user || (await lastLogin())
       } catch {
         if (location.hash) history.replaceState(null, '', location.pathname + location.search)
         error = 'Die Anmeldung ist fehlgeschlagen oder der Link ist abgelaufen. Bitte melde dich erneut an.'
-        user = await getUser().catch(() => null)
+        user = await lastLogin().catch(() => null)
       }
       if (!active) return
+      keepLogin()
       set({ ready: true, open: !!callback || !!error, user, error, callback })
       off = onAuthChange((event, user) => {
+        keepLogin()
+        // The SDK also says "logout" when only the network was missing.
+        if (event === 'logout' && isKept()) return
         if (event === 'login' || event === 'logout') set({ ready: true, open: true, user })
         else set((a) => ({ ...a, user }))
       })
     }
-    load()
+    // Phones stop the app in the background, so an old session is renewed as soon as somebody looks at it again.
+    async function renew() {
+      if (document.hidden || !isKept()) return
+      if ((await renewLogin().catch(() => undefined)) === null && active && !isKept())
+        set({ ready: true, user: null, error: 'Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.' })
+    }
+    load().then(renew)
+    addEventListener('online', renew)
+    document.addEventListener('visibilitychange', renew)
     return () => {
       active = false
       off?.()
+      removeEventListener('online', renew)
+      document.removeEventListener('visibilitychange', renew)
     }
   }, [])
   return { ...account, clearCallback: () => set((a) => ({ ...a, error: '', callback: null })) }
@@ -234,6 +247,7 @@ function describe(data) {
   return sum(data.days) + ' XP · ' + Object.keys(data.done).length + ' Lektionen'
 }
 async function request(user, method, revision, data) {
+  await renewLogin().catch(() => undefined)
   const headers = { 'X-Bankly-Account': user.id }
   if (revision) headers['X-Bankly-Revision'] = revision
   if (data) headers['Content-Type'] = 'application/json'
@@ -260,7 +274,7 @@ function Storage({ account: { user, callback }, data, update }) {
     wait(true)
     ask(null)
     try {
-      if (method === 'logout') return await logout()
+      if (method === 'logout') return await endLogin()
       const file = await request(user, method, snapshot?.revision, method === 'PUT' ? data : undefined)
       const profile = method === 'PUT' ? data : file.backup ? decode(JSON.stringify(file.backup)) : null
       setSnapshot({ ...file, profile })

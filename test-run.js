@@ -438,6 +438,30 @@ async function early(browser) {
   await p.locator('.lauf.pause .run-quality small').getByText(/Bildpunkte/).waitFor()
   return p
 }
+// The choice in the settings of the app is the one the game starts with.
+async function choice(browser) {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  p.setDefaultTimeout(20000)
+  p.errors = []
+  p.on('pageerror', (e) => p.errors.push(e))
+  await p.goto(url)
+  const level = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).runner.level)
+  const box = p.getByRole('group', { name: 'Grafik in „Fino rennt“' })
+  await p.locator('.profile').click()
+  assert.equal(await box.getByRole('button', { name: 'Auto' }).getAttribute('aria-pressed'), 'true')
+  for (const [i, name] of ['Einfach', 'Mittel', 'Hoch', 'Ultra'].entries()) {
+    await box.getByRole('button', { name }).click()
+    assert.equal(await box.locator('[aria-pressed=true]').innerText(), name)
+    assert.equal(await level(), i)
+  }
+  await box.getByRole('button', { name: 'Auto' }).click()
+  assert.equal(await level(), undefined)
+  await box.getByRole('button', { name: 'Mittel' }).click()
+  await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').click()
+  await p.waitForFunction(() => document.querySelector('.lauf canvas')?.stage?.level === 1)
+  return p
+}
 // Trees and houses must not jump from light to dark when the street is laid out again every 5.4 m. The same place is drawn
 // 0.1 mm before and after.
 async function steady(browser) {
@@ -523,7 +547,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { win, lose, leave, lost, early, steady, offline, shaders }
+  const all = { win, lose, leave, lost, early, steady, offline, shaders, choice }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []
@@ -537,7 +561,7 @@ try {
   done.forEach((r, i) => r.status === 'rejected' && console.error(names[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   for (const { value: p } of done) assert.deepEqual(p.errors, [])
-  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht und fehlende Verbindung')
+  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht, Grafikwahl und fehlende Verbindung')
 } finally {
   await Promise.all(browsers.map((b) => b.close()))
 }

@@ -87,6 +87,7 @@ try {
   page.setDefaultTimeout(7500)
   const errors = []
   page.on('pageerror', (err) => errors.push(err))
+  let tokens = 'ok'
   let enabled = false,
     changed = false
   await page.route('**/.netlify/identity/**', async (route) => {
@@ -108,6 +109,8 @@ try {
       if (req.method() === 'PUT') changed = true
       return route.fulfill({ json: user })
     }
+    if (path === 'token' && tokens === 'offline') return route.abort()
+    if (path === 'token' && tokens === 'refused') return route.fulfill({ status: 400, json: { error: 'invalid_grant' } })
     if (path === 'token' || path === 'verify') return route.fulfill({ json: session })
     if (['recover', 'logout'].includes(path)) return route.fulfill({ json: {} })
     errors.push('Unexpected route ' + path)
@@ -227,15 +230,64 @@ try {
     Object.values(result.days).reduce((a, b) => a + b),
     160,
   )
+  // Closing the app on a phone deletes the cookies of the session. Nobody may have to sign in again because of that.
+  const forgetful = () => page.context().clearCookies()
+  const signedIn = async () => {
+    await open()
+    await page.getByText(user.email).waitFor()
+    await wait('.cloud-section .primary')
+  }
+  const inHours = async (hours) => {
+    // The session is older than the hour for which its token is valid.
+    const old = Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) - hours * 3600 })).toString('base64url')
+    await page.evaluate((jwt) => {
+      for (const name of ['gotrue.user', 'bankly.sitzung']) {
+        const saved = JSON.parse(localStorage.getItem(name))
+        if (saved) localStorage.setItem(name, JSON.stringify({ ...saved, token: { ...saved.token, access_token: jwt } }))
+      }
+    }, 'test.' + old + '.fixture')
+  }
+  await forgetful()
+  await page.reload()
+  await signedIn()
+  await inHours(9)
+  await forgetful()
+  tokens = 'offline'
+  await page.reload()
   await open()
+  await page.getByText(user.email).waitFor()
+  // The connection is back.
+  tokens = 'ok'
+  await page.evaluate(() => dispatchEvent(new Event('online')))
+  await page.waitForFunction(() => document.cookie.includes('nf_jwt'))
+  await page.reload()
+  await signedIn()
+  // Only the server can end the session.
+  await inHours(9)
+  await forgetful()
+  tokens = 'refused'
+  await page.reload()
+  await open()
+  await wait('.login-tabs')
+  assert.equal(await page.evaluate(() => localStorage.getItem('bankly.sitzung')), null)
+  tokens = 'ok'
+  await page.locator('input[name=email]').fill(user.email)
+  await fill()
+  await hit('.account form .primary')
+  await signedIn()
   await text('Abmelden')
+  await wait('.login-tabs')
+  await page.reload()
+  await open()
+  await wait('.login-tabs')
+  assert.equal(await page.evaluate(() => localStorage.getItem('bankly.sitzung') || localStorage.getItem('gotrue.user')), null)
   await text('Mit Google fortfahren')
   await wait('.cloud-section .primary')
   assert.equal(new URL(page.url()).hash, '')
   assert.deepEqual((await read(accountKey)).days, result.days)
   assert.deepEqual(errors, [])
   console.log(
-    'SDK mit Testantworten, Anmeldung, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
+    'SDK mit Testantworten, Anmeldung, dauerhafte Sitzung, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
   )
 } finally {
   await browser.close()
