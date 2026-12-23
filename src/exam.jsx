@@ -80,10 +80,11 @@ export function CaseDialog({ modal, close }) {
   const [reveal, setReveal] = useState(false),
     [phase, setPhase] = useState(0),
     [until, setUntil] = useState(0),
-    [remaining, setTime] = useState(0)
+    [remaining, setTime] = useState(0),
+    [notes, write] = useState('')
   useEffect(() => {
     if (!until) return
-    const tick = () => setTime(Math.max(0, Math.ceil((until - Date.now()) / 1000)))
+    const tick = () => setTime((left) => Math.min(left, Math.max(0, Math.ceil((until - Date.now()) / 1000))))
     const handle = setInterval(tick, 250)
     return () => clearInterval(handle)
   }, [until])
@@ -94,7 +95,12 @@ export function CaseDialog({ modal, close }) {
     setPhase(phase + 1)
   }
   return (
-    <Dialog close={close}>
+    <Dialog
+      close={close}
+      unsaved={
+        notes.trim() ? 'Deine Notizen verwerfen?' : phase > 0 && !reveal ? 'Gesprächssimulation beenden?' : ''
+      }
+    >
       <small className="eyebrow">{oral ? 'Gesprächssimulation' : 'Offene Aufgabe'}</small>
       <h2 id="dialogtitle">{name}</h2>
       <p>{text}</p>
@@ -117,7 +123,12 @@ export function CaseDialog({ modal, close }) {
           )}
         </>
       )}
-      <textarea aria-label="Deine Notizen" placeholder="Deine Notizen für diesen Fall …" />
+      <textarea
+        aria-label="Deine Notizen"
+        placeholder="Deine Notizen für diesen Fall …"
+        value={notes}
+        onChange={(e) => write(e.target.value)}
+      />
       {reveal && (
         <div className="tip">
           <strong>{oral ? 'Gesprächsleitfaden' : 'Lösungsvorschlag'}</strong>

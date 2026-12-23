@@ -3,6 +3,7 @@ import { ArrowRight, Check, Folder, Mail, RotateCcw, Trophy, X } from 'lucide-re
 import { day } from './model'
 import { Earned } from './pass'
 import { Dialog } from './session'
+import { useBack } from './back'
 import { mailRound } from './inbox'
 import './office.css'
 
@@ -61,6 +62,7 @@ export function OfficeRound({ session, data, update, exit, go, build, name, chil
   const idx = history.length,
     finished = idx === round.items.length
   const total = history.reduce((s, r) => s + r.points, 0)
+  useBack(true, () => (finished ? exit() : ask(true)))
   useEffect(() => {
     function escape(e) {
       if (e.key === 'Escape' && !finished && !quit) {

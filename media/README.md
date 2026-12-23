@@ -27,3 +27,24 @@ Die fünf Begrüßungen in `src/greetings.json` liefern sowohl den angezeigten T
 ```sh
 python3 media/greetings.py /pfad/zu/de_DE-thorsten-medium.onnx
 ```
+
+## 3D-Modelle und Oberflächen für „Fino rennt“
+
+Alle Modelle und Oberflächen sind in Python beschrieben. Es werden keine fremden Modelle oder Texturen verwendet. Benötigt werden `bpy`, `numpy`, `scipy`, `scikit-image`, `fast-simplification` und `pillow`.
+
+- `fino.py` baut Fino mit Skelett, `huete.py` die Kleidungsstücke
+- `leute.py` und `tiere.py` bauen Bewohner und Tiere (`leute.glb`), `strasse.py` alles, was auf den Gehwegen steht (`strasse.glb`)
+- `welt.py` sammelt Häuser aus `stadt.py`, Fahrzeuge und Hindernisse aus `fuhrpark.py`, Bauwerke aus `bauwerke.py`, dazu die Münzen. Die feinen Hindernisse kommen in `fuhrpark.glb`, das nur die beiden guten Stufen laden, ihre einfachen Fassungen aus `fuhrpark_leicht.py` in `welt.glb`
+- `reise.py` baut Tunnel, Talbrücke, Stadttor, Holzbrücke und die Schwellen zwischen den Etappen (`reise.glb`)
+- `boden.py`, `laub.py` und `himmel-berge.py` erzeugen Pflaster, Blätter und Bergketten als WebP. Die Pflaster gibt es auch klein (`-klein`) für die beiden einfachen Stufen
+- `sdf.py`, `scene.py` und `bau.py` enthalten die gemeinsamen Bausteine
+
+```sh
+cd media/3d
+./bauen.sh fino welt huete leute strasse reise
+python3 boden.py
+```
+
+`PYTHON` und `GLTF` können auf eigene Installationen von Python und gltf-transform zeigen. Neue Teile brauchen in Blender denselben Namen, den die Dateien `src/run-*.js` verwenden. Kleidungsstücke stehen zusätzlich mit Preis in `src/run-hats.js`. Ihre Symbole rendert `symbole.cjs` aus dem laufenden Spiel. Bäume, Gras, Wolken und Fell entstehen erst im Browser.
+
+Das Vorschaubild `public/lauf/karte.webp` ist mit einer Bild-KI nach einem Screenshot aus dem Spiel erstellt.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { cases } from './src/counter.js'
 import { mailboxes, mailRound } from './src/inbox.js'
 
-const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
 for (const gap of [1, 2])
   for (const [i, [name, folders, items]] of mailboxes[gap].entries()) {
     assert.equal(new Set(items.map((item) => item[1])).size, items.length)

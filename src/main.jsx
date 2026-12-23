@@ -24,7 +24,7 @@ import {
   Play,
 } from 'lucide-react'
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
-import { questions, paths, findField, label, sample, day, streak, sum, restore, key, score } from './model'
+import { questions, paths, findField, label, sample, day, streak, sum, restore, read, key, score, plural } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
 import { School } from './school'
@@ -42,6 +42,9 @@ import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
 import { useAccount } from './account'
+import { useBack } from './back'
+import { Rescue } from './rescue'
+import { Landing, shouldWelcome } from './landing'
 import './account.css'
 import './season.css'
 import { Home, Week, GapSwitch } from './home'
@@ -61,10 +64,14 @@ const tabs = [
 const HOME = 9
 const currentHour = () => day() + '-' + new Date().getHours()
 function Sidebar({ page, go, menu, setMenu }) {
+  const aside = React.useRef(null)
+  useEffect(() => {
+    if (menu) aside.current.querySelector('nav button').focus()
+  }, [menu])
   return (
     <>
       {menu && <button className="backdrop" aria-label="Menü schließen" onClick={() => setMenu(false)} />}
-      <aside className={menu ? 'open' : ''}>
+      <aside ref={aside} className={menu ? 'open' : ''}>
         <button className="brand" onClick={() => go(HOME)}>
           <img src="/mark.svg" alt="" />
           Bankly
@@ -95,11 +102,11 @@ function Sidebar({ page, go, menu, setMenu }) {
     </>
   )
 }
-function Top({ data, go, setMenu }) {
+function Top({ data, go, menu, setMenu }) {
   return (
     <header>
       <div className="top">
-        <button className="hamburger" aria-label="Menü" onClick={() => setMenu(true)}>
+        <button className="hamburger" aria-label="Menü" aria-expanded={menu} onClick={() => setMenu(true)}>
           <Menu />
         </button>
         <button className="brand compact" onClick={() => go(HOME)}>
@@ -116,7 +123,7 @@ function Top({ data, go, setMenu }) {
           className="metrics"
           title="Saisonpass öffnen"
           onClick={() => go(8)}
-          aria-label={'Saisonpass, ' + streak(data.days) + ' Tage in Folge, ' + sum(data.days) + ' XP'}
+          aria-label={'Saisonpass, ' + plural(streak(data.days), 'Tag', 'Tage') + ' in Folge, ' + sum(data.days) + ' XP'}
         >
           <Flame />
           {streak(data.days)}
@@ -185,6 +192,48 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
     node?.scrollIntoView({ block: 'center' })
     node?.focus({ preventScroll: true })
   }, [pathReturn])
+  useLayoutEffect(() => {
+    // Move a decoration down the path until no text or stop is in its way. The title boxes are wider than their text.
+    const clear = () => {
+      const range = document.createRange()
+      const taken = [...path.current.querySelectorAll('.disc, .now .caption')].map((e) =>
+        e.getBoundingClientRect(),
+      )
+      for (const box of path.current.querySelectorAll('.step:not(.now) .caption')) {
+        const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
+        while (words.nextNode()) {
+          range.selectNodeContents(words.currentNode)
+          taken.push(...range.getClientRects())
+        }
+      }
+      const end = path.current.getBoundingClientRect().bottom
+      for (const art of path.current.querySelectorAll('.bank, .coins')) {
+        art.style.translate = art.style.visibility = ''
+        const a = art.getBoundingClientRect()
+        // Both pictures have a transparent edge.
+        const x = a.width * 0.07,
+          y = a.height * 0.04
+        const free = (down) =>
+          a.bottom + down < end &&
+          !taken.some(
+            (t) =>
+              t.left < a.right - x &&
+              t.right > a.left + x &&
+              t.top < a.bottom + down - y &&
+              t.bottom > a.top + down + y,
+          )
+        let down = 0
+        while (down < 600 && !free(down)) down += 10
+        if (down < 600) art.style.translate = '0 ' + down + 'px'
+        else art.style.visibility = 'hidden'
+      }
+    }
+    clear()
+    document.fonts?.ready.then(() => path.current && clear())
+    const size = new ResizeObserver(clear)
+    size.observe(path.current)
+    return () => size.disconnect()
+  }, [f, data.done, data.clips])
   const { scene, trail } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
@@ -394,6 +443,12 @@ function App({ account }) {
   const videoView = React.useRef(null)
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
+  const [landing, showLanding] = useState(() => shouldWelcome(data, account))
+  const leaveLanding = () => {
+    showLanding(false)
+    // Fino has already said hello.
+    setJustOpened(false)
+  }
   const closeLaunch = React.useCallback(() => setLaunching(false), [])
   const [, setDate] = useState(currentHour)
   useLayoutEffect(() => {
@@ -412,13 +467,40 @@ function App({ account }) {
     device.addEventListener('change', sync)
     return () => device.removeEventListener('change', sync)
   }, [data.theme, launching])
+  const failed = React.useRef(false)
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(data))
+      failed.current = false
     } catch {
+      failed.current = true
       warn(true)
     }
   }, [data, storageKey])
+  useEffect(() => {
+    // Another tab may have saved progress. Adopt it, or the next change here would overwrite it.
+    const adopt = () => {
+      if (failed.current) return
+      const saved = read(storageKey)
+      if (saved)
+        setProfile((p) => (JSON.stringify(p.data) === JSON.stringify(saved) ? p : { data: saved, prior: {} }))
+    }
+    const changed = (e) => {
+      if (e.key === storageKey) adopt()
+    }
+    // Suspended tabs can miss storage events.
+    const visible = () => {
+      if (!document.hidden) adopt()
+    }
+    window.addEventListener('storage', changed)
+    window.addEventListener('pageshow', adopt)
+    document.addEventListener('visibilitychange', visible)
+    return () => {
+      window.removeEventListener('storage', changed)
+      window.removeEventListener('pageshow', adopt)
+      document.removeEventListener('visibilitychange', visible)
+    }
+  }, [storageKey])
   useEffect(() => {
     const tick = setInterval(() => setDate(currentHour()), 30000)
     const close = (e) => {
@@ -441,6 +523,8 @@ function App({ account }) {
     start(null)
     window.scrollTo(0, 0)
   }
+  useBack(page !== HOME, () => go(HOME), true)
+  useBack(menu, () => setMenu(false))
   const f = findField(data.view[data.gap])
   const show = (field) => {
     update({ gap: field.gap, view: { ...data.view, [field.gap]: field.lf } })
@@ -468,6 +552,7 @@ function App({ account }) {
     videoView,
     pathReturn,
     setLaunching,
+    showLanding,
     passPanel,
     go,
     data,
@@ -500,12 +585,19 @@ function App({ account }) {
       </PriorDays.Provider>
     )
   }
+  if (landing)
+    return (
+      <>
+        {launching && <BrandLaunch close={closeLaunch} />}
+        <Landing {...{ data, update, go, show, setModal }} close={leaveLanding} />
+      </>
+    )
   return (
     <>
       {launching && <BrandLaunch close={closeLaunch} />}
       <Sidebar {...{ page, go, menu, setMenu }} />
-      <div className="shell">
-        <Top {...{ data, go, setMenu }} />
+      <div className="shell" inert={menu}>
+        <Top {...{ data, go, menu, setMenu }} />
         {warning && (
           <div role="alert">
             Speichern im Browser nicht möglich. Dein Fortschritt gilt nur für diese Sitzung.
@@ -556,4 +648,8 @@ function Bankly() {
     )
   return <App key={account.user?.id || 'guest'} account={account} />
 }
-createRoot(document.getElementById('root')).render(<Bankly />)
+createRoot(document.getElementById('root')).render(
+  <Rescue>
+    <Bankly />
+  </Rescue>,
+)

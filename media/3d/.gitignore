@@ -1,0 +1,4 @@
+*.glb
+*.png
+*.webp
+__pycache__/

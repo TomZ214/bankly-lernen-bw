@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { CheckCircle, FolderOpen, LockKeyhole, ChevronRight } from 'lucide-react'
 import { Dialog } from './session'
 import { parseInput } from './advanced'
@@ -28,11 +28,20 @@ function CaseFile({ month, file, data, update, go, close }) {
   const [step, advance] = useState(0),
     [raw, enter] = useState(''),
     [hint, show] = useState(''),
-    [first, award] = useState(false)
+    [first, award] = useState(false),
+    [ready, settle] = useState(false)
+  const advanced = useRef(0)
   const question = file.steps[step]
+  useEffect(() => {
+    if (question) return
+    // A double click on the last check must not close the result right away.
+    const timer = setTimeout(() => settle(true), 400)
+    return () => clearTimeout(timer)
+  }, [question])
   function check(e) {
     e.preventDefault()
-    if (!question) return
+    // The second click of a double click hits the next, still empty step.
+    if (!question || (!raw && Date.now() - advanced.current < 500)) return
     const value = parseInput(raw, '€')
     if (value === null) return show('Bitte gib einen Betrag in Euro mit höchstens zwei Nachkommastellen ein.')
     if (value !== question[1]) return show(question[2])
@@ -46,10 +55,11 @@ function CaseFile({ month, file, data, update, go, close }) {
     }
     show('')
     enter('')
+    advanced.current = Date.now()
     advance(step + 1)
   }
   return (
-    <Dialog close={close}>
+    <Dialog close={close} unsaved={question && (step > 0 || raw.trim()) ? 'Monatsfall abbrechen?' : ''}>
       <small className="eyebrow">
         Finos Monatsfall · {month.slice(5)}/{month.slice(0, 4)}
       </small>
@@ -114,7 +124,11 @@ function CaseFile({ month, file, data, update, go, close }) {
           ) : (
             <p>Die 15 XP hast du schon beim ersten Mal erhalten.</p>
           )}
-          <button className="primary wide" onClick={close}>
+          <button
+            className="primary wide"
+            disabled={!ready}
+            onClick={close}
+          >
             Zurück zum Pass
           </button>
         </>

@@ -1,0 +1,436 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
+import { hats } from './src/run-hats.js'
+import { guess, SHARP, Tuner } from './src/run-tune.js'
+
+const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
+const lessons = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr'].flatMap((n) =>
+  read(n).flatMap((f) => f.lessons.map((l) => ({ ...l, lf: f.lf }))),
+)
+const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
+const blitz = read('blitz')
+
+function content() {
+  assert.equal(blitz.length, 240)
+  assert.equal(new Set(blitz.map((q) => q.id)).size, blitz.length)
+  for (const { id, lf, lesson, q } of blitz) {
+    assert.match(id, new RegExp('^b' + lf + '-\\d+$'))
+    assert.equal(lessons.find((l) => l.id === lesson)?.lf, lf, id)
+    assert.equal(q.length, 5)
+    assert(q.every(Boolean), id)
+    assert.equal(new Set(q.slice(1, 4)).size, 3, id)
+    assert(!known.has(q[0]), q[0])
+    known.add(q[0])
+    // Everything has to fit on the signs and to be readable while running.
+    assert(q[0].length <= 74, q[0])
+    for (const answer of q.slice(1, 4)) {
+      assert(answer.replaceAll('\u00ad', '').length <= 27, answer)
+      assert(answer.split(/[\s\u00ad-]/).every((word) => word.length <= 13), answer)
+    }
+  }
+}
+
+// Plays with short sight only: change lanes, jump, slide and answer.
+function play(seed, calm, wrong = []) {
+  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+  let id = 0
+  const next = () => ({ id: id++, prompt: 'Welche Frist gilt hier?', options: ['zwei Wochen', 'ein Monat', 'ein Jahr'] })
+  const c = new Course({ next, random, calm })
+  const solid = (i) => !shapes[i.type].low && !shapes[i.type].high
+  const reading = []
+  let shown = 0
+  while (!['done', 'over'].includes(c.phase) && c.time < 500) {
+    if (c.asked) {
+      const ok = !wrong.includes(c.asked.leg)
+      c.go(ok ? c.asked.right - 1 : ((c.asked.right + 1) % 3) - 1)
+    } else {
+      const ahead = c.items.filter((i) => i.z + shapes[i.type].length / 2 + 0.3 > c.z)
+      const row = ahead.find((i) => !solid(i) || i.z - shapes[i.type].length / 2 > c.z)
+      const free = (lane) => !ahead.some((i) => i.lane === lane && solid(i) && i.z - shapes[i.type].length / 2 < c.z + 2.6)
+      if (row && row.safe !== c.lane && c.y === 0) {
+        const to = c.lane + Math.sign(row.safe - c.lane)
+        if (free(to)) c.go(to)
+      }
+      const own = ahead.find((i) => i.lane === c.lane && !solid(i) && i.z > c.z)
+      const time = own && Math.abs(c.x - c.lane * LANE) < 1 ? (own.z - c.z) / c.speed : 9
+      if (time < 0.28 && shapes[own.type].low && c.y === 0) c.jump()
+      if (time < 0.25 && shapes[own.type].high && c.slide < 0.1) c.duck()
+    }
+    c.step(1 / 60)
+    for (const e of c.events.splice(0)) {
+      if (e.type === 'ask') shown = c.time
+      if (e.type === 'right' || e.type === 'wrong') reading.push(c.time - shown)
+    }
+    if (c.phase === 'explain') c.after()
+    if (c.phase === 'chance') c.revive(true)
+  }
+  return { c, reading }
+}
+// A beginner who only does what the arrows say, "delay" seconds after they appear. Returns the hearts at the first gate.
+function follow(seed, delay) {
+  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
+  const next = () => ({ prompt: 'Welche Frist gilt hier?', options: ['zwei Wochen', 'ein Monat', 'ein Jahr'] })
+  const c = new Course({ next, random })
+  const moves = { left: () => c.steer(-1), right: () => c.steer(1), jump: () => c.jump(), duck: () => c.duck() }
+  let shown = null
+  let at = 0
+  while (!c.asked && c.phase === 'run') {
+    const now = hint(c)
+    if (now !== shown) {
+      shown = now
+      at = c.time
+    }
+    if (shown && c.time - at >= delay) {
+      moves[shown]()
+      at = c.time + 0.4
+    }
+    c.step(1 / 60)
+  }
+  return c.hearts
+}
+function rules() {
+  let bumps = 0
+  for (let seed = 1; seed <= 30; seed++) {
+    const { c, reading } = play(seed * 7919, seed % 2 === 0)
+    assert.equal(c.phase, 'done', 'seed ' + seed)
+    assert.equal(c.firstTry, LEGS)
+    assert.equal(c.xp, 15)
+    assert(Math.min(...reading) > 3.5)
+    bumps += 3 - c.hearts
+  }
+  assert(bumps < 5, 'Too many collisions on tracks that are meant to be fair')
+  // Whoever follows the hints of the first run with a normal reaction time keeps the hearts.
+  for (const delay of [0.25, 0.4, 0.55])
+    for (let seed = 1; seed <= 12; seed++) assert(follow(seed * 104729, delay) >= 2, 'Hints come at the wrong time: ' + delay)
+  const { c } = play(5, false, [0, 1])
+  assert(c.answers.some((a) => a.again && a.ok), 'A missed question comes back')
+  assert(c.firstTry <= LEGS - 2)
+}
+
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
+const start = { started: true, introduced: true, startAnimation: false }
+async function open(browser, profile = {}, size = { width: 390, height: 844 }) {
+  const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' })
+  const p = await context.newPage()
+  p.setDefaultTimeout(25000)
+  p.errors = []
+  p.on('pageerror', (e) => p.errors.push(e.message))
+  p.on('console', (m) => m.type() === 'error' && p.errors.push(m.text()))
+  p.state = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))
+  p.text = (s) => p.getByText(s, { exact: true }).filter({ visible: true }).first().click()
+  // Runs through the given number of gates in fast motion.
+  p.gates = (n, ok = true) =>
+    p.evaluate(
+      ([n, ok]) => {
+        const { course: c } = document.querySelector('.lauf canvas')
+        const goal = c.passed + n
+        while (c.phase === 'run' && c.passed < goal) {
+          c.safeUntil = c.time + 1
+          if (c.asked) c.go((ok ? c.asked.right : (c.asked.right + 1) % 3) - 1)
+          c.step(1 / 60)
+        }
+      },
+      [n, ok],
+    )
+  await p.addInitScript((data) => {
+    if (!localStorage.getItem('bankly.de.v1')) localStorage.setItem('bankly.de.v1', JSON.stringify(data))
+  }, { ...start, ...profile })
+  // The game does not ask for shader errors, because every question takes time. So the test does it.
+  await p.addInitScript(() => {
+    const all = (window.shaders = [])
+    const link = WebGL2RenderingContext.prototype.linkProgram
+    WebGL2RenderingContext.prototype.linkProgram = function (program) {
+      link.call(this, program)
+      all.push([this, program])
+    }
+  })
+  await p.goto(url)
+  await p.text('Üben')
+  await p.locator('.run-promo').click()
+  await p.locator('.lauf.menu').waitFor()
+  return p
+}
+const begin = async (p) => {
+  await p.getByRole('button', { name: 'Loslaufen' }).click()
+  await p.locator('.lauf.run').waitFor()
+}
+
+async function win(browser) {
+  const p = await open(browser)
+  await begin(p)
+  await p.gates(3)
+  await p.locator('.run-way .good').nth(2).waitFor({ state: 'attached' })
+  await p.waitForTimeout(1400)
+  assert.equal(await p.locator('.run-toast').count(), 0)
+  await p.evaluate(() => {
+    const { course: c } = document.querySelector('.lauf canvas')
+    while (!c.asked) {
+      c.safeUntil = c.time + 1
+      c.step(1 / 60)
+    }
+  })
+  await p.locator('.run-ask').waitFor()
+  // The keyboard steers, the button of a lane as well.
+  const lane = () => p.evaluate(() => document.querySelector('.lauf canvas').course.lane)
+  await p.locator('.run-ask button').nth(0).click()
+  assert.equal(await lane(), -1)
+  await p.keyboard.press('ArrowRight')
+  assert.equal(await lane(), 0)
+  await p.gates(9)
+  await p.evaluate(() => {
+    const { course: c } = document.querySelector('.lauf canvas')
+    while (c.phase === 'run') {
+      c.safeUntil = c.time + 1
+      c.step(1 / 60)
+    }
+  })
+  await p.locator('.lauf.end').waitFor()
+  const data = await p.state()
+  assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 15 } })
+  assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), 15)
+  assert.equal(Object.keys(data.flash).length, LEGS)
+  assert(Object.values(data.flash).every((n) => n === 1))
+  assert(data.runner.coins > 300)
+  assert.equal(data.runner.coins, data.runner.best)
+  await p.text('Fertig')
+  await p.locator('.run-promo').getByText('Rekord').waitFor()
+  await p.locator('.profile').first().click()
+  await p.locator('input[type=file]').setInputFiles({
+    name: 'lauf.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ version: 2, profile: data })),
+  })
+  await p.text('Lernstand übernehmen')
+  await p.getByText('Lernstand übernommen.').waitFor()
+  assert.deepEqual((await p.state()).flash, data.flash)
+  return p
+}
+
+// Slow devices first get fewer pixels, then a simpler level, and nothing changes while somebody reads a sign.
+function tuning() {
+  globalThis.matchMedia = () => ({ matches: true })
+  const chip = (name) => guess({ getExtension: () => ({}), getParameter: () => name })
+  assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))'), chip('Apple GPU'))
+  assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2 V@0502.0)'), 1)
+  assert.equal(chip('Adreno (TM) 506'), 0)
+  // cost: milliseconds for one picture of each level with all of its pixels
+  const watch = (level, cost, { fixed, cap = 16, busy = 0 } = {}) => {
+    const steps = []
+    let [soft, time] = [0, 0]
+    const tuner = new Tuner((...next) => {
+      steps.push({ time, next })
+      ;[level, , soft] = next
+    }, level, fixed)
+    // Every device starts anew here.
+    tuner.soft = 0
+    while (time < 40000 && !tuner.settled) {
+      const ms = Math.max(cap, cost[level] * SHARP[soft])
+      time += ms
+      tuner.frame(ms, time > busy)
+    }
+    steps.forEach((s, i) => assert(!i || s.time - steps[i - 1].time > 2000, 'Schärfe wechselt zu oft'))
+    return { steps: steps.map((s) => s.next), first: steps[0]?.time }
+  }
+  assert.deepEqual(watch(2, [5, 8, 15, 30]).steps, [])
+  assert.deepEqual(watch(2, [6, 10, 24, 50]).steps, [[2, false, 1]])
+  assert.deepEqual(watch(3, [6, 10, 20, 31]).steps, [[3, false, 2]])
+  assert.deepEqual(watch(2, [9, 18, 38, 80]).steps, [[2, false, 2], [1, false, 0]])
+  assert(watch(2, [6, 10, 24, 50], { busy: 7000 }).first > 7000)
+  // The level that a player chose stays. Without any gain the sharp picture comes back.
+  assert.deepEqual(watch(3, [6, 10, 25, 60], { fixed: true }).steps, [[3, false, 2]])
+  assert.deepEqual(watch(3, [5, 8, 15, 20], { fixed: true, cap: 33 }).steps, [[3, false, 2], [3, false, 0]])
+  assert.deepEqual(watch(0, [60, 60, 60, 60], { fixed: true }).steps, [])
+}
+
+// Every shader has to work at every quality level.
+async function shaders(browser) {
+  const p = await open(browser, { runner: { level: 0 } })
+  for (const level of [0, 1, 2, 3]) {
+    const broken = await p.evaluate(async (level) => {
+      const { stage } = document.querySelector('.lauf canvas')
+      stage.setLevel(level)
+      await stage.building
+      const bad = window.shaders.filter(([gl, program]) => gl.isProgram(program) && !gl.getProgramParameter(program, gl.LINK_STATUS))
+      return bad.map(([gl, program]) => gl.getAttachedShaders(program)?.map((s) => gl.getShaderInfoLog(s)).join(' ') || gl.getProgramInfoLog(program))
+    }, level)
+    assert.deepEqual(broken, [], 'Shader der Stufe ' + level)
+  }
+  assert(await p.evaluate(() => window.shaders.length > 60))
+  // Fewer pixels need no new shaders and keep the level.
+  const soft = await p.evaluate(async () => {
+    const canvas = document.querySelector('.lauf canvas')
+    const { stage } = canvas
+    stage.frame(1 / 60)
+    const before = [canvas.width, window.shaders.length]
+    stage.setLevel(3, false, 2)
+    stage.frame(1 / 60)
+    return { share: (canvas.width / before[0]) ** 2, more: window.shaders.length - before[1], level: stage.level, building: !!stage.building, error: stage.renderer.getContext().getError() }
+  })
+  assert(Math.abs(soft.share - SHARP[2]) < 0.02, 'Anteil ' + soft.share)
+  assert.deepEqual({ ...soft, share: 0 }, { share: 0, more: 0, level: 3, building: false, error: 0 })
+  return p
+}
+
+async function lose(browser) {
+  const p = await open(browser, { gap: 2 }, { width: 844, height: 390 })
+  await begin(p)
+  for (let i = 0; i < 3; i++) {
+    await p.gates(1, false)
+    await p.locator('.lauf.explain').waitFor()
+    const prompt = await p.locator('#run-why').textContent()
+    const q = blitz.find(({ q }) => q[0].replace(/ (?=[€%])/g, '\u00a0') === prompt)
+    assert.equal((await p.locator('.run-pair b').textContent()).trim().replace(/\u00a0/g, ' '), 'Richtig: ' + q.q[1])
+    await p.waitForTimeout(750)
+    await p.locator('.run-card .primary').click()
+  }
+  await p.locator('.lauf.chance').waitFor()
+  await p.waitForTimeout(450)
+  const asked = (await p.locator('#run-chance').textContent()).replace(/\u00a0/g, ' ')
+  const answer = blitz.find(({ q }) => q[0] === asked).q[1].replaceAll('\u00ad', '')
+  // The whole text, because "150 €" also contains "50 €"
+  const plain = (s) => s.replaceAll('\u00ad', '').replaceAll('\u00a0', ' ').trim()
+  const texts = await p.locator('.run-options button').allTextContents()
+  await p.locator('.run-options button').nth(texts.findIndex((s) => plain(s) === plain(answer))).click()
+  await p.locator('.lauf.run').waitFor()
+  await p.gates(1, false)
+  await p.locator('.lauf.explain').waitFor()
+  await p.waitForTimeout(750)
+  // Two quick clicks must not count the run twice.
+  await p.locator('.run-card .primary').dblclick()
+  await p.locator('.lauf.end').waitFor()
+  assert((await p.locator('.run-missed article').count()) >= 3)
+  const data = await p.state()
+  assert.equal(data.arcade['run-2'].count, 1)
+  assert(Object.values(data.flash).every((n) => n === 0))
+  // From the result straight to the matching lesson
+  await p.locator('.run-missed button').first().click()
+  await p.locator('dialog').waitFor()
+  return p
+}
+
+async function leave(browser) {
+  const p = await open(browser, { runner: { coins: 1600 } })
+  await p.getByRole('button', { name: /Kleiderschrank/ }).click()
+  await p.text('Krone')
+  assert(await p.locator('.run-shop .primary').isDisabled())
+  await p.text(hats.brille[0])
+  await p.text('Sonnenbrille kaufen')
+  assert.deepEqual((await p.state()).runner, { coins: 100, hats: ['brille'], hat: 'brille' })
+  await p.text('Fertig')
+  // Leaving before the first gate does not count as a run.
+  await p.getByRole('button', { name: 'Loslaufen' }).click()
+  await p.locator('.lauf.count, .lauf.run').waitFor()
+  await p.keyboard.press('Escape')
+  await p.getByRole('button', { name: 'Lauf beenden' }).click()
+  await p.locator('.lauf.menu').waitFor()
+  assert.deepEqual((await p.state()).arcade, {})
+  await begin(p)
+  await p.keyboard.press('Escape')
+  await p.locator('.lauf.pause').waitFor()
+  await p.getByRole('button', { name: 'Einfach' }).click()
+  assert.equal((await p.state()).runner.level, 0)
+  await p.getByRole('button', { name: 'Auto' }).click()
+  assert.equal((await p.state()).runner.level, undefined)
+  await p.keyboard.press('Escape')
+  await p.locator('.lauf.count, .lauf.run').waitFor()
+  await p.keyboard.press('Escape')
+  await p.locator('.lauf.pause').waitFor()
+  const z = () => p.evaluate(() => document.querySelector('.lauf canvas').course.z)
+  const before = await z()
+  await p.waitForTimeout(300)
+  assert.equal(await z(), before)
+  await p.getByRole('button', { name: 'Weiterlaufen' }).click()
+  await p.locator('.lauf.run').waitFor()
+  await p.gates(2)
+  // The back button pauses, ends the run and then leaves the game.
+  await p.goBack()
+  await p.locator('.lauf.pause').waitFor()
+  // A double press must not end the run.
+  await p.goBack()
+  await p.locator('.lauf.pause').waitFor()
+  await p.waitForTimeout(650)
+  await p.goBack()
+  await p.locator('.lauf.end').waitFor()
+  assert.equal((await p.state()).arcade['run-1'].best, 2)
+  await p.goBack()
+  await p.locator('.run-promo').waitFor()
+  await p.locator('.run-promo').click()
+  await p.locator('.lauf.menu').waitFor()
+  await p.keyboard.press('Escape')
+  await p.locator('.run-promo').waitFor()
+  assert.equal(await p.evaluate(() => document.documentElement.classList.contains('running')), false)
+  return p
+}
+
+// The browser takes the graphics away and gives them back: the run waits and goes on.
+async function lost(browser) {
+  const p = await open(browser)
+  await begin(p)
+  await p.gates(2)
+  await p.evaluate(() => {
+    window.lose = document.querySelector('.lauf canvas').stage.renderer.getContext().getExtension('WEBGL_lose_context')
+    window.lose.loseContext()
+  })
+  await p.locator('.lauf.pause').waitFor()
+  await p.evaluate(() => window.lose.restoreContext())
+  await p.waitForFunction(() => !document.querySelector('.lauf canvas').stage.stopped)
+  await p.setViewportSize({ width: 844, height: 390 })
+  await p.getByRole('button', { name: 'Weiterlaufen' }).click()
+  await p.locator('.lauf.run').waitFor()
+  assert.equal(await p.evaluate(() => document.querySelector('.lauf canvas').course.passed), 2)
+  p.errors = p.errors.filter((e) => !/context lost/i.test(e))
+  return p
+}
+// No connection: the game says so and offers another try.
+async function offline(browser) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  const p = await context.newPage()
+  p.setDefaultTimeout(25000)
+  p.errors = []
+  await p.addInitScript((data) => localStorage.setItem('bankly.de.v1', JSON.stringify(data)), start)
+  await p.route('**/lauf/*.glb', (route) => route.abort())
+  await p.goto(url)
+  await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').click()
+  await p.getByText('Das Spiel lädt nicht').waitFor()
+  await p.unroute('**/lauf/*.glb')
+  await p.getByRole('button', { name: 'Nochmal versuchen' }).click()
+  await p.locator('.lauf.menu').waitFor()
+  await p.route('**/assets/run-*.js', (route) => route.abort())
+  await p.reload()
+  await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').click()
+  await p.getByRole('alert').getByText('Das Spiel lädt nicht').waitFor()
+  await p.getByRole('button', { name: 'Zurück' }).click()
+  await p.locator('.run-promo').waitFor()
+  return p
+}
+
+content()
+rules()
+tuning()
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+})
+try {
+  const tests = { win, lose, leave, lost, offline, shaders }
+  // Two games at a time: without a graphics chip the processor draws them.
+  const names = Object.keys(tests)
+  const done = []
+  const line = async () => {
+    for (let i = done.length; names[i]; i = done.length) {
+      done.push(null)
+      done[i] = (await Promise.allSettled([tests[names[i]](browser)]))[0]
+    }
+  }
+  await Promise.all([line(), line()])
+  done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(tests)[i], r.reason))
+  assert(done.every((r) => r.status === 'fulfilled'))
+  for (const { value: p } of done) assert.deepEqual(p.errors, [])
+  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe und fehlende Verbindung')
+} finally {
+  await browser.close()
+}

@@ -156,6 +156,9 @@ nav button[aria-current],
   .hero {
     background: linear-gradient(115deg, #113a40, #125354 75%, #12655b);
   }
+  :focus-visible {
+    outline-color: #85bafa;
+  }
   .scene {
     opacity: 0.42;
   }

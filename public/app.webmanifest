@@ -4,7 +4,7 @@
   "description": "Lernen für Berufsschule, GAP 1 und GAP 2 in Baden-Württemberg",
   "lang": "de",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/?lernen",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#008b73",

@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
 const films = JSON.parse(fs.readFileSync('src/films.json'))
 const b = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',

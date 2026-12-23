@@ -3,6 +3,7 @@
     "lf": 1,
     "lessons": [
       {
+        "id": "1-5",
         "title": "Verträge im Filialalltag",
         "note": "Prüfe zuerst, wer rechtsgeschäftlich handelt und ob die Erklärung wirksam ist. Trenne dann die Verpflichtung zur Leistung von der Übertragung eines Rechts. Bei Minderjährigen kommt es auf die rechtlichen Folgen und den Umfang einer Zustimmung an.",
         "q": [
@@ -44,6 +45,7 @@
         ]
       },
       {
+        "id": "1-6",
         "title": "Arbeitszeit & Schutzrechte",
         "note": "Beachte bei Arbeitszeitfällen das Alter, den Bezugszeitraum und mögliche Sonderregeln. Mutterschutz schützt die Gesundheit, Elternzeit ermöglicht Freistellung und Elterngeld ersetzt unter Voraussetzungen einen Teil des Einkommens.",
         "q": [
@@ -85,6 +87,7 @@
         ]
       },
       {
+        "id": "1-7",
         "title": "Projektplanung & Auswertung",
         "note": "Eine Filialaktion braucht ein messbares Ziel, Zuständigkeiten und einen Zeitplan. Bei parallelen Aufgaben bestimmt der längste notwendige Ablauf den Endtermin. Unterscheide bei der Auswertung Prozentpunkte, relative Veränderung und absolute Kosten.",
         "q": [
@@ -131,6 +134,7 @@
     "lf": 2,
     "lessons": [
       {
+        "id": "2-6",
         "title": "Kontorechte in Grenzfällen",
         "note": "Verwechsle Inhaberschaft, Verfügungsmacht und wirtschaftliche Berechtigung nicht. Eine Vollmacht wirkt in ihrem vereinbarten Umfang. Für Pfändungsschutz und gesetzliche Einlagensicherung ist die Zuordnung zum einzelnen Kontoinhaber wesentlich.",
         "q": [
@@ -172,6 +176,7 @@
         ]
       },
       {
+        "id": "2-7",
         "title": "Fristen & Zahlungsreklamationen",
         "note": "Ermittle zuerst Zahlungsart, Autorisierung und Zugangszeitpunkt. Für Standardüberweisungen gelten Geschäftstage und vereinbarte Annahmeschlüsse. Bei Reklamationen sind Erstattungsanspruch, Haftung und die Pflicht zur unverzüglichen Anzeige getrennt zu prüfen.",
         "q": [
@@ -213,6 +218,7 @@
         ]
       },
       {
+        "id": "2-8",
         "title": "Rechnungsabschluss mit Wertstellung",
         "note": "Für Zinsen zählt der wertgestellte Saldo. Teile den Zeitraum bei jeder Änderung von Saldo oder Zinssatz. Rechne Guthaben- und Sollzinsen separat und beachte, ob eine höhere Verzinsung nur den über die Kreditlinie hinausgehenden Betrag betrifft.",
         "q": [
@@ -259,6 +265,7 @@
     "lf": 3,
     "lessons": [
       {
+        "id": "3-5",
         "title": "Haftung & Registerprüfung",
         "note": "Trenne den Namen, unter dem ein Kaufmann auftritt, von der Person, die Rechte und Pflichten trägt. Prüfe bei Gesellschaften die aktuelle Vertretung und unterscheide bei der KG die eingetragene Haftsumme von der im Innenverhältnis vereinbarten Einlage.",
         "q": [
@@ -300,6 +307,7 @@
         ]
       },
       {
+        "id": "3-6",
         "title": "Kartenzahlungen & Firmenzugänge",
         "note": "Ein Händler muss Zahlungsentgelte und Rückerstattungen in seiner Kalkulation berücksichtigen. Prüfe getrennt, wer Aufträge technisch erfassen, prüfen und verbindlich freigeben darf. Bei SEPA-Firmenlastschriften ist die Mandatsprüfung durch die Zahlstelle besonders wichtig.",
         "q": [
@@ -341,6 +349,7 @@
         ]
       },
       {
+        "id": "3-7",
         "title": "Kursrisiko & Lieferbedingungen",
         "note": "Bei einer Mengennotierung in USD je EUR teilst du den Dollarbetrag durch den Kurs. Ordne gesicherte und ungesicherte Teilbeträge getrennt zu. Im Außenhandel können Gefahrübergang, Transportkosten und Zahlungssicherung zu unterschiedlichen Zeitpunkten ansetzen.",
         "q": [
@@ -387,6 +396,7 @@
     "lf": 4,
     "lessons": [
       {
+        "id": "4-5",
         "title": "Zinsstaffeln & Laufzeiten",
         "note": "Vergleiche bei gestaffelten Angeboten die tatsächlichen Euroerträge für denselben Zeitraum. Prüfe, ob ein Zinssatz für das gesamte Guthaben oder nur für eine Betragsstufe gilt. Eine Laufzeitenstaffel macht Teile des Kapitals zu verschiedenen Zeitpunkten verfügbar.",
         "q": [
@@ -428,6 +438,7 @@
         ]
       },
       {
+        "id": "4-6",
         "title": "Freistellung & Nettovergleich",
         "note": "Für den Steuerabzug zählt der bei der jeweiligen Bank noch nutzbare Freistellungsbetrag. Trenne Kapitalertragsteuer und Solidaritätszuschlag. Vergleiche bei unterschiedlichen Angeboten die Nettoerträge nach Steuern und vereinbarten Kosten für denselben Zeitraum.",
         "q": [
@@ -469,6 +480,7 @@
         ]
       },
       {
+        "id": "4-7",
         "title": "Bausparplan & Fördergrenzen",
         "note": "Beim Bausparen werden zunächst Guthaben und Bewertungszahl aufgebaut. Die Zuteilung hängt von den Tarifbedingungen ab. Rechne bei Förderungen zuerst die begünstigten Einzahlungen und die jeweilige Obergrenze aus. Die folgenden Beträge sind Vorgaben für die Rechenfälle.",
         "q": [
@@ -515,6 +527,7 @@
     "lf": 5,
     "lessons": [
       {
+        "id": "5-5",
         "title": "Überziehungsrahmen & Beratung",
         "note": "Unterscheide die vertraglich eingeräumte Kreditlinie von einer nur geduldeten Überschreitung. Bei längerer hoher Inanspruchnahme sind die gesetzlichen Beratungspflichten zu prüfen. Ein Vergleich der Kreditkosten muss auch die Entwicklung der Restschuld einbeziehen.",
         "q": [
@@ -526,11 +539,11 @@
             "Neuer Sollsaldo 1.650 + 790 = 2.440 €. Von der Überweisung waren noch 350 € durch den Rahmen gedeckt. Der darüber hinausgehende Betrag von 440 € wird lediglich geduldet."
           ],
           [
-            "Ein Verbraucher nutzt seine eingeräumte Überziehungsmöglichkeit von 3.000 € ununterbrochen sechs Monate lang mit durchschnittlich 2.100 €. Die übrigen Voraussetzungen von § 504a BGB liegen vor. Welche Pflicht trifft die Bank?",
+            "Ein Verbraucher nutzt seine eingeräumte Überziehungsmöglichkeit von 3.000 € ununterbrochen sechs Monate lang mit durchschnittlich 2.400 €. Die übrigen Voraussetzungen von § 504a BGB liegen vor. Welche Pflicht trifft die Bank?",
             "Sie muss eine Beratung zur weiteren Nutzung anbieten.",
             "Sie muss die Linie ohne Zustimmung in einen Ratenkredit umwandeln.",
             "Sie muss erst nach vollständiger Ausschöpfung des Rahmens beraten.",
-            "Zwei Drittel der Linie entsprechen 2.000 €. Der Durchschnitt von 2.100 € überschreitet die Schwelle. Die Bank muss ein Beratungsangebot unterbreiten. Eine Umschuldung setzt eine Vereinbarung voraus."
+            "75 % der Linie entsprechen 2.250 €. Der Durchschnitt von 2.400 € überschreitet die Schwelle. Die Bank muss ein Beratungsangebot unterbreiten. Eine Umschuldung setzt eine Vereinbarung voraus."
           ],
           [
             "Eine Kundin möchte einen konstanten Sollsaldo von 3.600 € über 90 Zinstage vergleichen. Die Linie kostet 12 % jährlich, eine Alternative bei gleichem Saldo 7 % jährlich plus einmalig 20 € Kosten. Bei beiden gelten 360 Tage. Was spart die Alternative?",
@@ -556,6 +569,7 @@
         ]
       },
       {
+        "id": "5-6",
         "title": "Leasing, Kauf & Schlussrate",
         "note": "Für einen fairen Vergleich brauchst du denselben Nutzungszeitraum. Addiere Anzahlungen, Raten und Schlusszahlungen. Berücksichtige beim Kauf den verbleibenden Fahrzeugwert und beim Leasing die vereinbarten Rückgabekosten. Prüfe zusätzlich, wann die Zahlungen fällig werden.",
         "q": [
@@ -597,6 +611,7 @@
         ]
       },
       {
+        "id": "5-7",
         "title": "Vorzeitige Rückzahlung & Ausfall",
         "note": "Bei vorzeitiger Rückzahlung eines Allgemein-Verbraucherdarlehens begrenzen mehrere Regeln die Entschädigung. Im Verzug gelten eigene Voraussetzungen für die Gesamtfälligstellung. Bei einer Verwertung ist der Nettoerlös der offenen Forderung gegenüberzustellen.",
         "q": [
@@ -633,7 +648,7 @@
             "Widerspruch beim zuständigen Mahngericht einlegen",
             "Einspruch gegen den Mahnbescheid bei der Bank einlegen",
             "Nur dem Gläubiger den Kontoauszug schicken und die gerichtliche Frist verstreichen lassen",
-            "Gegen den Mahnbescheid ist der Widerspruch beim Gericht vorgesehen. Die im Bescheid genannte Zweiwochenfrist sollte eingehalten werden. Der Einspruch ist dagegen das Rechtsmittel gegen einen Vollstreckungsbescheid."
+            "Gegen den Mahnbescheid ist der Widerspruch beim Gericht vorgesehen. Die im Bescheid genannte Zweiwochenfrist sollte eingehalten werden. Der Einspruch ist dagegen der Rechtsbehelf gegen einen Vollstreckungsbescheid."
           ]
         ]
       }

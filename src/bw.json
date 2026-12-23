@@ -5,6 +5,7 @@
     "full": "Konten führen und Anschaffungen finanzieren · Regionale Vertiefung",
     "lessons": [
       {
+        "id": "A-0",
         "title": "Import aus den USA",
         "note": "Ein Karlsruher Einzelunternehmer bestellt Ware in den USA. Erste Schritte bei einem Devisenfall sind die Klärung von Währung, Richtung des Geldflusses und Kursnotierung. Themenbezug über GRIPS, Sommer 2025 und Sommer 2023.",
         "q": [
@@ -46,6 +47,7 @@
         ]
       },
       {
+        "id": "A-1",
         "title": "Zinsen & Fahrzeugkauf",
         "note": "Eine Kundin aus Freiburg erhält Zinsen und plant ein neues Auto. Orientiere dich an den gegebenen Steuerannahmen und Vertragsklauseln. Themenbezug über GRIPS, Winter 2022/23.",
         "q": [
@@ -94,6 +96,7 @@
     "full": "Wirtschafts- und Sozialkunde · Kompetenzbereiche I bis III des Bildungsplans BW",
     "lessons": [
       {
+        "id": "W-0",
         "title": "I · Ausbildung & Beruf",
         "note": "Kompetenzbereich I verbindet das Ausbildungsverhältnis mit Arbeitsschutz, Tarifautonomie, Interessenvertretung und sozialer Sicherung.",
         "q": [
@@ -135,6 +138,7 @@
         ]
       },
       {
+        "id": "W-1",
         "title": "II · Soziale Marktwirtschaft",
         "note": "Unterscheide gesamtwirtschaftliche Größen und einzelne Märkte. Für ein Gewinnmaximum zählen Erlöse abzüglich Kosten, beim BIP die im Inland entstandene Leistung.",
         "q": [
@@ -167,15 +171,16 @@
             "Gewinn = Preis × Absatz − Kosten. Der höhere Umsatz von 800 € bringt nur 150 € Gewinn, die zweite Variante 200 €."
           ],
           [
-            "Der Staat setzt einen bindenden Höchstpreis unterhalb des Gleichgewichtspreises. Was entsteht im Standardmodell?",
-            "Nachfrageüberhang",
-            "Angebotsüberhang",
-            "Keine Änderung",
-            "Mehr Einheiten werden nachgefragt als zum niedrigen Preis angeboten. Es besteht eine Knappheit."
+            "Ein Mann wohnt in Lörrach und arbeitet in einem Betrieb in Basel. In welches BIP geht seine Arbeitsleistung ein?",
+            "In das BIP der Schweiz",
+            "In das BIP Deutschlands",
+            "Je zur Hälfte in beide",
+            "Das BIP erfasst die Leistung, die in einem Land entsteht. Der Wohnort spielt keine Rolle. Er zählt erst beim Bruttonationaleinkommen."
           ]
         ]
       },
       {
+        "id": "W-2",
         "title": "III · Wirtschaftspolitik",
         "note": "Beurteile die Konjunktur anhand mehrerer Indikatoren. Unterscheide Fiskalpolitik des Staates von Geldpolitik des Eurosystems und beachte mögliche Zielkonflikte.",
         "q": [
@@ -187,11 +192,11 @@
             "Aufträge gehen der Produktion typischerweise voraus. Der einzelne Indikator reicht für eine Gesamtdiagnose nicht aus."
           ],
           [
-            "Eine Region hat 8.000 registrierte Arbeitslose bei 200.000 zivilen Erwerbspersonen. Wie hoch ist die Quote auf dieser Basis?",
-            "4 %",
-            "3,85 %",
-            "25 %",
-            "Die Bezugsgröße enthält bereits die Arbeitslosen. 8.000 / 200.000 = 0,04."
+            "Eine Region zählt 188.000 zivile Erwerbstätige und 12.000 registrierte Arbeitslose. Wie hoch ist die Arbeitslosenquote, bezogen auf alle zivilen Erwerbspersonen?",
+            "6 %",
+            "6,38 %",
+            "5,66 %",
+            "Zu den Erwerbspersonen zählen Erwerbstätige und Arbeitslose. 12.000 / 200.000 = 0,06. Wer nur durch die Erwerbstätigen teilt, kommt auf 6,38 %."
           ],
           [
             "Software ersetzt dauerhaft einfache Erfassungsarbeiten. Offene Stellen erfordern andere Qualifikationen. Welche Arbeitslosigkeit liegt am ehesten vor?",
@@ -201,11 +206,11 @@
             "Das Qualifikationsprofil passt nicht mehr zur Arbeitsnachfrage. Weiterbildung kann den Übergang erleichtern."
           ],
           [
-            "Der Verbraucherpreisindex steigt von 120 auf 126. Wie hoch ist die Preissteigerungsrate?",
-            "5 %",
-            "6 %",
-            "4,76 %",
-            "Die Veränderung von sechs Punkten wird auf den alten Stand 120 bezogen. 6 / 120 = 5 %."
+            "Vor einem Jahr stand der Verbraucherpreisindex bei 125. Seitdem sind die Preise um 4 % gestiegen. Wo steht der Index jetzt?",
+            "130",
+            "129",
+            "120",
+            "4 % von 125 sind 5 Punkte, also 125 + 5 = 130. Wer 4 Punkte addiert, verwechselt Prozent und Punkte."
           ],
           [
             "Der Staat erhöht in einer Rezession seine Infrastrukturinvestitionen. Wie heißt diese Maßnahme?",
@@ -225,6 +230,7 @@
     "lessons": [
       {
         "examField": 8,
+        "id": "B-0",
         "title": "Depot & Altersvorsorge",
         "note": "Eine Kundin aus Mannheim vergleicht Abrechnung und Vorsorge. Beachte den Unterschied zwischen Handelstag und Wertstellung sowie das Bezugsjahr bei der Förderung. Themenbezug über GRIPS, Winter 2024/25 und Winter 2022/23.",
         "q": [
@@ -257,7 +263,7 @@
             "Für vor 2008 geborene Kinder gelten im klassischen Modell 185 €, für ab 2008 Geborene 300 €."
           ],
           [
-            "Modellrechnung mit 35.000 € Vorjahresbrutto, 4 % Sparziel, 175 € Grundzulage und 185 € Kinderzulage. Wie hoch ist der eigene Jahresbeitrag für die volle Förderung?",
+            "Riester-Altvertrag, Modellrechnung mit 35.000 € Vorjahresbrutto, 4 % Sparziel, 175 € Grundzulage und 185 € Kinderzulage. Wie hoch ist der eigene Jahresbeitrag für die volle Förderung?",
             "1.040 €",
             "1.400 €",
             "1.225 €",
@@ -267,6 +273,7 @@
       },
       {
         "examField": 9,
+        "id": "B-1",
         "title": "Wohnung in Ulm",
         "note": "Kaufpreis und Erwerbsnebenkosten ergeben den gesamten Kapitalbedarf. Prüfe anschließend Eigenkapital, Kreditrate und Tragfähigkeit getrennt.",
         "q": [

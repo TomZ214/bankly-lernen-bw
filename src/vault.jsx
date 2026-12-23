@@ -1,9 +1,10 @@
 import React, { useEffect, useId, useState } from 'react'
 import { ArrowRight, RotateCcw, Check, X, Sparkles, Trophy } from 'lucide-react'
 import { Earned } from './pass'
-import { day } from './model'
+import { day, plural } from './model'
 import { makeVault } from './vault-data'
 import { Dialog } from './session'
+import { useBack } from './back'
 
 function Safe({ open = false, turns = 0 }) {
   const unique = useId()
@@ -109,6 +110,7 @@ export function Vault({ data, update, exit, go }) {
   const round = rounds[index],
     complete = hits.length === 4
   const progress = index * 4 + hits.length
+  useBack(true, () => (result ? exit() : ask(true)))
   useEffect(() => {
     function key(e) {
       if (e.key === 'Escape' && !quit && !result) {
@@ -170,7 +172,7 @@ export function Vault({ data, update, exit, go }) {
         <div className="center">
           <Safe open />
           <h1>Tresor geöffnet!</h1>
-          <h3>12 Paare · {errors === 0 ? 'Fehlerfrei' : errors + ' Fehlversuche'}</h3>
+          <h3>12 Paare · {errors === 0 ? 'Fehlerfrei' : plural(errors, 'Fehlversuch', 'Fehlversuche')}</h3>
           {result.best && (
             <b className="newbest">
               <Trophy size={18} />

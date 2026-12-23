@@ -1,6 +1,6 @@
 import React, { useRef, useState, useLayoutEffect } from 'react'
 import { ArrowRight, ChevronRight, X, MessageCircle, Volume2, Play, Square } from 'lucide-react'
-import { day, streak } from './model'
+import { day, plural, streak } from './model'
 import { season } from './season'
 
 import greetings from './greetings.json'
@@ -13,7 +13,7 @@ function greetingFor(data) {
   return 'back'
 }
 
-function FinoVoice({ line }) {
+export function FinoVoice({ line }) {
   const audio = useRef(null)
   const [sound, setSound] = useState('idle')
   const playing = sound === 'playing'
@@ -129,12 +129,14 @@ export function Welcome({ data, update, go, field, justOpened }) {
     hint = [
       'Tagesziel erreicht!',
       s.next
-        ? 'Im Saisonpass fehlen dir noch ' +
-          (s.next.target - s.points) +
-          ' Punkte bis „' +
+        ? (s.next.target - s.points === 1 ? 'Im Saisonpass fehlt dir noch ' : 'Im Saisonpass fehlen dir noch ') +
+          plural(s.next.target - s.points, 'Punkt', 'Punkte') +
+          ' bis „' +
           s.next.title +
           '“.'
-        : 'Alle sechs Stufen geschafft! Schau dir auch die Missionen an.',
+        : s.missions.every((m) => m.open)
+          ? 'Alle Stufen und Missionen geschafft! Am Monatsersten startet der nächste Pass.'
+          : 'Alle sechs Stufen geschafft! Schau dir auch die Missionen an.',
       8,
       'Zum Pass',
     ]

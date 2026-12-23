@@ -4,12 +4,12 @@ import fs from 'node:fs'
 import { decks } from './src/vault-data.js'
 import { challenges } from './src/challenge.js'
 const fields = ['early', 'late', 'bw'].flatMap((n) => JSON.parse(fs.readFileSync('src/' + n + '.json')))
-for (const name of ['extra1', 'extra2', 'extraBW', 'praxis']) {
+for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + name + '.json'))) {
     fields.find((f) => f.lf === lf).lessons.push(...lessons)
   }
 }
-assert.equal(fields.flatMap((f) => f.lessons).length, 120)
+assert.equal(fields.flatMap((f) => f.lessons).length, 152)
 const prompts = new Map()
 assert.deepEqual(
   fields.slice(0, 13).map((f) => f.lf),
@@ -27,7 +27,7 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 600)
+assert.equal(prompts.size, 760)
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
@@ -38,7 +38,7 @@ try {
   const errors = []
   p.on('pageerror', (err) => errors.push(err))
   p.setDefaultTimeout(4500)
-  await p.goto(process.env.APP_URL || 'http://127.0.0.1:3000')
+  await p.goto(process.env.APP_URL || 'http://127.0.0.1:3000/?lernen')
   const click = (s) => p.locator(s).first().click()
   const text = (name) => p.getByText(name, { exact: true }).filter({ visible: true }).first().click()
   const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))

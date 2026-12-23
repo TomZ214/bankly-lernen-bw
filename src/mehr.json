@@ -1,0 +1,1416 @@
+[
+  {
+    "lf": 1,
+    "lessons": [
+      {
+        "id": "1-9",
+        "title": "Sozialversicherung & Beiträge",
+        "note": "Beiträge zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung teilen sich Betrieb und Beschäftigte in der Regel je zur Hälfte. Einzelne Zuschläge und Versicherungszweige folgen eigenen Regeln. Oberhalb der Beitragsbemessungsgrenze steigt der Beitrag nicht weiter.",
+        "q": [
+          [
+            "Ein 19-jähriger Azubi aus Reutlingen verdient 1.400 € brutto. Die Beitragssätze sind 17,5 % für die Krankenversicherung mit Zusatzbeitrag, 3,6 % für Pflege, 18,6 % für Rente und 2,6 % für die Arbeitslosenversicherung. Alle vier werden hälftig geteilt. Wie viel trägt er selbst im Monat?",
+            "296,10 €",
+            "592,20 €",
+            "270,90 €",
+            "Die Sätze ergeben zusammen 42,3 %. Die Hälfte davon sind 21,15 %. 1.400 € × 21,15 % = 296,10 €. Die andere Hälfte zahlt der Betrieb zusätzlich zum Bruttolohn."
+          ],
+          [
+            "Eine Azubi stürzt mit dem Rad auf dem direkten Weg in die Filiale und bricht sich den Arm. Wer ist für die Behandlungskosten zuständig?",
+            "Die gesetzliche Unfallversicherung",
+            "Die gesetzliche Krankenversicherung",
+            "Die private Haftpflichtversicherung",
+            "Der direkte Weg zur Arbeit ist mitversichert, man spricht vom Wegeunfall (§ 8 SGB VII). Je nach Betrieb ist eine Berufsgenossenschaft oder eine Unfallkasse zuständig. Die Beiträge zahlt der Betrieb allein."
+          ],
+          [
+            "Eine gesetzlich versicherte Filialleiterin verdient 7.200 € brutto im Monat. Rechne mit einer Beitragsbemessungsgrenze von 6.000 € und einem Arbeitnehmeranteil von 8,75 %. Wie hoch ist ihr eigener Beitrag zur Krankenversicherung?",
+            "525 €",
+            "630 €",
+            "1.050 €",
+            "Beiträge fallen nur bis zur Beitragsbemessungsgrenze an. 6.000 € × 8,75 % = 525 €. Die 1.200 € darüber bleiben beitragsfrei. Die Grenze wird jedes Jahr neu festgelegt."
+          ],
+          [
+            "Eine kinderlose Azubi ist 25 Jahre alt und verdient 1.500 € brutto. Rechne mit 3,6 % Grundbeitrag zur Pflegeversicherung, hälftig geteilt mit dem Betrieb, und 0,9 % Zuschlag für Kinderlose. Wie viel zahlt sie selbst?",
+            "40,50 €",
+            "33,75 €",
+            "27,00 €",
+            "Vom Grundbeitrag trägt sie 1,8 %. Den Zuschlag zahlen kinderlose Versicherte ab 23 Jahren allein, der Betrieb beteiligt sich nicht. 1.500 € × (1,8 % + 0,9 %) = 40,50 €."
+          ],
+          [
+            "Deine Krankenkasse erhöht den Zusatzbeitrag von 2,5 % auf 2,9 %. Du verdienst 1.250 € brutto und bist dort erst seit fünf Monaten Mitglied. Was gilt für dich?",
+            "2,50 € mehr Beitrag im Monat, Sonderkündigung möglich",
+            "5,00 € mehr Beitrag im Monat, Sonderkündigung möglich",
+            "2,50 € mehr Beitrag im Monat, Kündigung erst nach zwölf Monaten",
+            "1.250 € × 0,4 % = 5,00 €. Den Zusatzbeitrag teilst du dir mit dem Betrieb, also bleiben 2,50 €. Bei einer Erhöhung greift die übliche Bindung von zwölf Monaten nicht. Kündigen kannst du bis zum Ende des ersten Monats mit dem höheren Beitrag (§ 175 SGB V)."
+          ]
+        ]
+      },
+      {
+        "id": "1-10",
+        "title": "JAV, Betriebsrat & Tarifvertrag",
+        "note": "Ein Tarifvertrag setzt Mindeststandards und bindet zunächst nur die Mitglieder der Tarifparteien. Der Betriebsrat ist an vielen Entscheidungen des Arbeitgebers zu beteiligen, auch an Kündigungen. Die JAV vertritt Jugendliche und Auszubildende und wird von ihnen gewählt.",
+        "q": [
+          [
+            "In einer Bank in Heilbronn wird die JAV gewählt. Ein 27-jähriger Azubi möchte seine Stimme abgeben. Darf er das?",
+            "Ja, bei Azubis spielt das Alter keine Rolle.",
+            "Nein, wählen darf nur, wer unter 25 Jahre alt ist.",
+            "Nein, er darf nur den Betriebsrat mitwählen.",
+            "Wählen dürfen alle Beschäftigten unter 18 und alle, die im Betrieb eine Berufsausbildung machen (§§ 60, 61 BetrVG). Die frühere Altersgrenze von 25 Jahren für Azubis ist seit 2021 weggefallen."
+          ],
+          [
+            "Eine JAV-Vertreterin beendet im Juli ihre Ausbildung. Die Bank teilt ihr mit, dass sie nicht übernommen wird. Wie kann sie nach dem BetrVG trotzdem ein Arbeitsverhältnis erreichen?",
+            "Sie verlangt es schriftlich in den letzten drei Monaten vor Ausbildungsende.",
+            "Sie beantragt es bei der IHK spätestens am Tag der mündlichen Prüfung.",
+            "Sie bittet den Betriebsrat in den drei Monaten danach um seine Zustimmung.",
+            "Verlangt sie die Weiterbeschäftigung rechtzeitig und schriftlich, gilt ein unbefristetes Arbeitsverhältnis als begründet (§ 78a BetrVG). Will die Bank das verhindern, muss sie vor das Arbeitsgericht ziehen."
+          ],
+          [
+            "Für eine tarifgebundene Kundenberaterin sieht der Tarifvertrag 30 Urlaubstage vor. In ihrem Arbeitsvertrag stehen 32 Tage, das Gesetz verlangt mindestens 20 Tage. Alles gilt für die Fünftagewoche. Wie viele Tage stehen ihr zu?",
+            "32 Tage",
+            "30 Tage",
+            "20 Tage",
+            "Der Tarifvertrag ist eine Untergrenze. Eine Abmachung zugunsten der Beschäftigten geht vor. Das nennt man Günstigkeitsprinzip (§ 4 Abs. 3 TVG)."
+          ],
+          [
+            "Ein Azubi ist in keiner Gewerkschaft. In seinem Ausbildungsvertrag steht, dass die Tarifverträge für das private Bankgewerbe gelten. Welche Vergütung steht ihm zu?",
+            "Die Tarifvergütung, weil sein Vertrag darauf verweist",
+            "Die gesetzliche Mindestvergütung, weil er kein Mitglied ist",
+            "Die Tarifvergütung, weil jeder Tarifvertrag für alle gilt",
+            "Unmittelbar gilt ein Tarifvertrag nur für Mitglieder der Tarifparteien (§§ 3, 4 TVG). Hier macht ihn die Klausel im Vertrag anwendbar. Nur Tarifverträge, die der Staat für allgemeinverbindlich erklärt, gelten für die ganze Branche."
+          ],
+          [
+            "Eine Bank mit Betriebsrat kündigt einem Kundenberater schriftlich und mit richtiger Frist. Den Betriebsrat informiert sie erst zwei Tage später. Wie ist die Kündigung zu beurteilen?",
+            "Sie ist unwirksam, der Betriebsrat war vorher anzuhören.",
+            "Sie ist wirksam, weil Schriftform und Frist eingehalten sind.",
+            "Sie wird wirksam, wenn der Betriebsrat nachträglich zustimmt.",
+            "Der Betriebsrat ist vor jeder Kündigung anzuhören, sonst ist sie unwirksam (§ 102 BetrVG). Eine spätere Zustimmung heilt den Fehler nicht. Die Bank müsste nach der Anhörung neu kündigen."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 2,
+    "lessons": [
+      {
+        "id": "2-11",
+        "title": "Empfängerprüfung & Echtzeit",
+        "note": "Vor der Freigabe einer SEPA-Überweisung vergleicht die Bank den eingegebenen Empfängernamen mit dem Inhaber des Zielkontos. Kommt es zu einem Schaden, zählt, wer einen Fehler gemacht hat. Für Echtzeitüberweisungen gelten eigene Regeln zu Dauer und Entgelt.",
+        "q": [
+          [
+            "Eine Kundin tippt online als Empfängerin „Anna Meier“ ein. Das Konto zur IBAN gehört „Anna Maier“. Die Empfängerüberprüfung ergibt deshalb nur eine teilweise Übereinstimmung. Wie geht es weiter?",
+            "Die Bank zeigt den hinterlegten Namen an, die Kundin entscheidet.",
+            "Die Bank lehnt den Auftrag ab, bis der Name genau stimmt.",
+            "Die Bank berichtigt den Namen selbst und führt den Auftrag aus.",
+            "Weicht der Name nur wenig ab, nennt die Bank den Namen, der zum Konto gehört. Die Kundin kann ihn vergleichen, ihre Eingabe korrigieren, freigeben oder abbrechen. Die Prüfung stoppt den Auftrag nicht von selbst."
+          ],
+          [
+            "Die Empfängerüberprüfung meldet „keine Übereinstimmung“. Ein Kunde gibt die 1.900 € trotzdem frei. Das Geld geht an die eingegebene IBAN, das Konto gehört einem Betrüger. Wer trägt den Schaden grundsätzlich?",
+            "Der Kunde, weil er trotz der Warnung freigegeben hat",
+            "Seine Bank, weil der Name nicht zur IBAN gepasst hat",
+            "Die Empfängerbank, weil sie das Konto des Betrügers führt",
+            "Seine Bank hat richtig geprüft, gewarnt und an die angegebene IBAN überwiesen. Dann haftet sie grundsätzlich nicht. Anders ist es, wenn sie nicht prüft oder fälschlich eine Übereinstimmung meldet."
+          ],
+          [
+            "Eine Bank berechnet 0,20 € je Standardüberweisung im Online-Banking. Ein Kunde sendet dort im Monat 12 Standard- und 8 Echtzeitüberweisungen in Euro. Wie viel darf die Bank dafür insgesamt höchstens berechnen?",
+            "4,00 €",
+            "2,40 €",
+            "5,60 €",
+            "Eine Echtzeitüberweisung darf nicht mehr kosten als eine vergleichbare Standardüberweisung. Kostenlos muss sie nicht sein. 20 × 0,20 € = 4,00 €."
+          ],
+          [
+            "Eine Kundin bestellt in einem unbekannten Onlineshop gegen Vorkasse. Nach der Eingabe von Name und IBAN meldet ihre Bank „Übereinstimmung“. Was bestätigt diese Meldung?",
+            "Der Name passt zum Inhaber des Kontos.",
+            "Der Shop ist seriös und liefert die Ware.",
+            "Die Bank ersetzt den Betrag, falls nichts ankommt.",
+            "Geprüft wird nur, ob Name und IBAN zusammengehören. Auch Betrüger können ein Konto unter dem genannten Namen führen. Bei einem unbekannten Shop bleibt Vorkasse riskant."
+          ],
+          [
+            "Am Samstag um 20 Uhr will eine Vermieterin in Tübingen die Schlüssel übergeben, sobald 1.500 € Kaution auf ihrem Konto sind. Der Mieter zahlt per Online-Banking. Welcher Auftrag passt?",
+            "Eine Echtzeitüberweisung, sie ist in Sekunden da.",
+            "Eine Standardüberweisung, sie ist bis Mitternacht da.",
+            "Eine Terminüberweisung, sie ist noch am selben Abend da.",
+            "Echtzeitüberweisungen laufen an jedem Tag rund um die Uhr und kommen in höchstens 10 Sekunden an. Standardüberweisungen richten sich nach Geschäftstagen. Prüfe den Empfänger genau, denn zurückholen lässt sich das Geld kaum."
+          ]
+        ]
+      },
+      {
+        "id": "2-12",
+        "title": "Kartenmissbrauch & Phishing",
+        "note": "Kläre zuerst, ob der Kunde der Zahlung selbst zugestimmt hat. Fehlt die Zustimmung, muss die Bank grundsätzlich erstatten. Ob der Kunde etwas mitträgt, hängt vom Grad seines Verschuldens, vom Zeitpunkt der Sperranzeige und von der starken Kundenauthentifizierung ab.",
+        "q": [
+          [
+            "Ein Dieb späht an der Kasse die PIN aus, stiehlt die Karte und hebt 640 € ab. Der Kunde war nur leicht fahrlässig, hätte den Diebstahl aber vorher bemerken können. Gleich nach der Entdeckung lässt er die Karte sperren. Wie viel muss die Bank mindestens erstatten?",
+            "590 €",
+            "640 €",
+            "490 €",
+            "Vor der Sperranzeige kann die Bank bei leichter Fahrlässigkeit höchstens 50 € vom Kunden verlangen (§ 675v BGB). 640 € − 50 € = 590 €. Die alte Grenze von 150 € gilt seit 2018 nicht mehr."
+          ],
+          [
+            "Eine Kundin trägt ihre PIN auf einem Zettel im Geldbeutel bei der Karte. Beides wird gestohlen. Vor der Sperranzeige hebt der Dieb mit Karte und PIN 900 € ab, danach noch 300 €. Wie viel trägt sie nach dem BGB grundsätzlich selbst?",
+            "900 €",
+            "1.200 €",
+            "50 €",
+            "Die PIN bei der Karte aufzubewahren ist grob fahrlässig. Dann gilt die Grenze von 50 € nicht und sie haftet für die 900 €. Für Schäden nach der Sperranzeige haftet sie nicht mehr (§ 675v BGB)."
+          ],
+          [
+            "Ein Kunde gibt seine Kartendaten grob fahrlässig auf einer gefälschten Seite ein. Betrüger kaufen damit online für 420 € ein. Die Bank hat dabei keine starke Kundenauthentifizierung verlangt. Wie viel trägt der ehrliche Kunde selbst?",
+            "0 €",
+            "50 €",
+            "420 €",
+            "Verlangt die Bank keine starke Kundenauthentifizierung, haftet der Kunde auch bei grober Fahrlässigkeit nicht. Eine Ausnahme gilt nur, wenn er selbst betrügen wollte (§ 675v Abs. 4 BGB)."
+          ],
+          [
+            "Am Montag meldet eine Kundin ihrer Bank eine Abbuchung, der sie nie zugestimmt hat. Gegen sie besteht kein Betrugsverdacht. Montag bis Freitag sind Geschäftstage. Wann muss die Bank das Geld spätestens erstatten?",
+            "Bis Ende Dienstag",
+            "Bis Ende Freitag",
+            "Bis acht Wochen nach der Meldung",
+            "Die Bank erstattet unverzüglich, spätestens bis zum Ende des Geschäftstags nach der Anzeige (§ 675u BGB). Die acht Wochen gehören zur Rückgabe einer autorisierten Basislastschrift."
+          ],
+          [
+            "Ein Betrüger gibt sich per Messenger als Enkel aus. Eine Kundin glaubt ihm, überweist 3.500 € und gibt den Auftrag selbst in ihrer App frei. Warum greift die Erstattungspflicht für nicht autorisierte Zahlungen hier nicht?",
+            "Sie hat der Zahlung selbst zugestimmt.",
+            "Sie hätte binnen 24 Stunden Anzeige erstatten müssen.",
+            "Die Pflicht gilt nur für Zahlungen mit Karte.",
+            "Auch eine Zahlung, die auf einer Täuschung beruht, ist autorisiert, wenn die Kundin sie selbst freigibt. Sie sollte trotzdem sofort die Bank und die Polizei informieren. Manchmal lässt sich das Geld noch stoppen."
+          ]
+        ]
+      },
+      {
+        "id": "2-13",
+        "title": "P-Konto & Basiskonto",
+        "note": "Auf dem P-Konto ist in jedem Monat ein Grundfreibetrag vor Pfändung geschützt, mit Nachweis auch mehr. Geschütztes Guthaben, das übrig bleibt, verfällt nicht sofort. Ein Basiskonto steht Verbrauchern zu, die sich rechtmäßig in der EU aufhalten. Ablehnen darf die Bank nur aus Gründen, die im Gesetz stehen.",
+        "q": [
+          [
+            "Auf ein gepfändetes P-Konto gehen im Monat 2.400 € Lohn ein, anderes Guthaben gibt es nicht. Der Grundfreibetrag beträgt 1.590 €. Eine Bescheinigung für ein unterhaltsberechtigtes Kind erhöht ihn um 597,42 €. Welcher Teil des Lohns ist nicht geschützt?",
+            "212,58 €",
+            "810,00 €",
+            "1.802,58 €",
+            "Geschützt sind 1.590 € + 597,42 € = 2.187,42 €. 2.400 € − 2.187,42 € = 212,58 €. Die Freibeträge werden jedes Jahr zum 1. Juli angepasst."
+          ],
+          [
+            "Das Girokonto einer Kundin ist bereits gepfändet. Am Montag verlangt sie die Umwandlung in ein P-Konto. Montag bis Freitag sind Geschäftstage. Ab wann muss die Bank es spätestens als P-Konto führen?",
+            "Ab Freitag",
+            "Ab Dienstag",
+            "Ab dem nächsten Monatsersten",
+            "Bei gepfändetem Guthaben gilt der Beginn des vierten Geschäftstags nach dem Verlangen (§ 850k ZPO). Dienstag, Mittwoch und Donnerstag sind die ersten drei, Freitag ist der vierte."
+          ],
+          [
+            "Im Mai gehen auf einem gepfändeten P-Konto 1.590 € ein, genau so hoch ist der Freibetrag. Der Kunde gibt davon 1.290 € aus. Im Juni gehen wieder 1.590 € ein. Reste aus früheren Monaten gibt es nicht. Wie viel ist im Juni insgesamt geschützt?",
+            "1.890 €",
+            "1.590 €",
+            "3.180 €",
+            "Von Mai bleiben 1.590 € − 1.290 € = 300 € übrig. Geschütztes Guthaben, das nicht verbraucht wurde, bleibt noch drei Monate zusätzlich geschützt (§ 899 ZPO). 1.590 € + 300 € = 1.890 €."
+          ],
+          [
+            "Ein Mann ohne Girokonto beantragt in Pforzheim ein Basiskonto. Er lebt rechtmäßig in Deutschland, hat negative Schufa-Einträge und kein festes Einkommen. Sonst gibt es keine Auffälligkeiten. Wie entscheidet die Bank?",
+            "Sie eröffnet es, denn schlechte Bonität ist kein Ablehnungsgrund.",
+            "Sie lehnt den Antrag ab, weil ein regelmäßiger Geldeingang fehlt.",
+            "Sie eröffnet es erst, wenn die Schufa-Einträge gelöscht sind.",
+            "Das Zahlungskontengesetz zählt die Ablehnungsgründe auf, etwa ein bereits vorhandenes nutzbares Konto. Schlechte Bonität gehört nicht dazu. Die Bank muss das Konto innerhalb von zehn Geschäftstagen anbieten oder den Antrag ablehnen. Bei Streit hilft die BaFin."
+          ],
+          [
+            "Eine Kundin mit zwei Kindern möchte auf ihrem P-Konto mehr als den Grundfreibetrag schützen. Was legt sie der Bank dafür vor?",
+            "Eine Bescheinigung, etwa der Familienkasse",
+            "Eine eigene Erklärung mit Unterschrift",
+            "Die Kontoauszüge der letzten drei Monate",
+            "Erhöhungsbeträge berücksichtigt die Bank nur mit Nachweis. Bescheinigen dürfen zum Beispiel die Familienkasse, Sozialleistungsträger, der Arbeitgeber und anerkannte Schuldnerberatungen (§ 903 ZPO)."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 3,
+    "lessons": [
+      {
+        "id": "3-10",
+        "title": "Wer vertritt die Gesellschaft?",
+        "note": "Ohne abweichende Vereinbarung gilt die gesetzliche Vertretungsregel. Sie ist bei OHG, KG, eGbR und GmbH verschieden. Prüfe deshalb zuerst die Rechtsform und dann den Registereintrag. Trenne dabei Kapitalanteil, Haftung und Vertretungsmacht.",
+        "q": [
+          [
+            "Eine OHG aus Aalen hat drei Gesellschafterinnen. Im Handelsregister steht keine Abweichung von der gesetzlichen Vertretung. Eine von ihnen beantragt allein ein Geschäftskonto. Was gilt?",
+            "Sie darf die OHG allein vertreten.",
+            "Alle drei müssen gemeinsam handeln.",
+            "Eine zweite Gesellschafterin muss mitwirken.",
+            "Bei der OHG gilt nach dem Gesetz Einzelvertretung. Jede Gesellschafterin kann die OHG allein verpflichten, wenn der Vertrag nichts anderes bestimmt (§ 124 HGB)."
+          ],
+          [
+            "Drei Architekten führen ihr Büro als eGbR. Im Gesellschaftsregister steht keine Abweichung von der gesetzlichen Vertretung. Zwei von ihnen haben den Kontoantrag unterschrieben. Was gilt?",
+            "Die Unterschrift des dritten Architekten fehlt noch.",
+            "Der Antrag ist wirksam, weil die Mehrheit unterschrieben hat.",
+            "Der Antrag ist wirksam, schon eine Unterschrift hätte genügt.",
+            "Eine GbR wird nach dem Gesetz von allen Gesellschaftern gemeinsam vertreten (§ 720 BGB). Das gilt auch für die eGbR. Eine andere Regel müssten sie vereinbaren und zum Gesellschaftsregister anmelden."
+          ],
+          [
+            "Eine Kommanditistin hat 80 % des Kapitals in eine KG eingebracht. Ohne Vollmacht will sie im Namen der KG einen Kreditvertrag unterschreiben. Wie ist das zu beurteilen?",
+            "Sie darf die KG nicht vertreten, das ist Sache der Komplementäre.",
+            "Sie darf unterschreiben, weil ihr die Mehrheit des Kapitals gehört.",
+            "Sie darf unterschreiben, aber nur bis zur Höhe ihrer Einlage.",
+            "Kommanditisten sind von der gesetzlichen Vertretung der KG ausgeschlossen (§ 170 HGB). Die Höhe der Einlage ändert daran nichts. Die KG könnte ihr aber eine Vollmacht oder Prokura erteilen."
+          ],
+          [
+            "Eine GmbH & Co. KG möchte einen Kontokorrentkredit aufnehmen. Einzige Komplementärin ist die GmbH. Wer unterschreibt für die KG, wenn es keine Vollmachten gibt?",
+            "Die Geschäftsführung der GmbH",
+            "Die Kommanditisten der KG",
+            "Die Gesellschafter der GmbH",
+            "Die KG wird von ihrer Komplementärin vertreten. Das ist hier die GmbH, und für sie handelt ihre Geschäftsführung (§ 35 GmbHG). Die Bank prüft deshalb die Registerauszüge von KG und GmbH."
+          ],
+          [
+            "Laut Gesellschaftsvertrag einer OHG darf jeder Gesellschafter allein nur Geschäfte bis 10.000 € abschließen. Einer nimmt für die OHG allein 40.000 € Kredit auf. Die Bank kennt diese interne Grenze nicht. Welche Folge hat das?",
+            "Die OHG schuldet die vollen 40.000 €.",
+            "Die OHG schuldet nur 10.000 €.",
+            "Der Kreditvertrag ist unwirksam.",
+            "Die Vertretungsmacht lässt sich gegenüber Dritten nicht auf einen Betrag begrenzen (§ 124 Abs. 4 HGB). Die Grenze wirkt nur intern. Entsteht der OHG ein Schaden, kann sie von dem Gesellschafter Ersatz verlangen."
+          ]
+        ]
+      },
+      {
+        "id": "3-11",
+        "title": "Akkreditiv Schritt für Schritt",
+        "note": "Der Importeur beauftragt seine Bank, sie eröffnet das Akkreditiv zugunsten des Exporteurs. Eine Bank im Exportland avisiert es, das heißt sie leitet es weiter. Sie kann es auch bestätigen. Nach der Verladung legt der Exporteur die verlangten Dokumente vor. Dafür gelten feste Fristen.",
+        "q": [
+          [
+            "Ein Exporteur aus Reutlingen liefert Maschinen in ein Land mit politischen Risiken. Er vertraut weder dem Käufer noch der dortigen Bank ganz. Was schützt ihn am besten?",
+            "Ein Akkreditiv, das eine deutsche Bank bestätigt",
+            "Ein Akkreditiv, das eine deutsche Bank nur avisiert",
+            "Ein Inkasso mit Dokumenten gegen Zahlung",
+            "Mit der Bestätigung gibt die deutsche Bank ein eigenes Zahlungsversprechen ab. Beim bloßen Avisieren leitet sie das Akkreditiv nur weiter. Beim Inkasso verspricht keine Bank die Zahlung."
+          ],
+          [
+            "Ein Akkreditiv nach den ERA 600 ist bis 15. Juni gültig und nennt keine eigene Vorlagefrist. Im Original-Konnossement steht als Verladedatum der 10. Mai. Bis wann muss der Exporteur die Dokumente spätestens vorlegen? Die genannten Tage sind Bankarbeitstage.",
+            "Bis 31. Mai",
+            "Bis 15. Juni",
+            "Bis 15. Mai",
+            "Ohne eigene Frist gelten höchstens 21 Kalendertage nach der Verladung, aber nie länger als die Gültigkeit des Akkreditivs (Art. 14 ERA 600). 10. Mai + 21 Tage = 31. Mai. Fünf Bankarbeitstage hat dagegen die Bank für die Prüfung."
+          ],
+          [
+            "Ein Akkreditiv verlangt eine Handelsrechnung über 500 neue Pumpen. In der vorgelegten Rechnung stehen 500 gebrauchte Pumpen. Wie geht die prüfende Bank vor?",
+            "Sie rügt die Abweichung und zahlt vorerst nicht.",
+            "Sie zahlt, weil die Stückzahl übereinstimmt.",
+            "Sie lässt die Pumpen im Hafen begutachten.",
+            "Die Warenbeschreibung in der Rechnung muss zum Akkreditiv passen. Bei Abweichungen entfällt das Zahlungsversprechen zunächst. Der Exporteur kann rechtzeitig neue Dokumente vorlegen oder der Importeur nimmt die Abweichung hin."
+          ],
+          [
+            "Die Dokumente entsprechen dem Akkreditiv vollständig. Der Importeur schickt seiner Bank Fotos von verrosteter Ware und verlangt, die Zahlung zu stoppen. Was macht die eröffnende Bank grundsätzlich?",
+            "Sie zahlt, das Akkreditiv ist vom Kaufvertrag getrennt.",
+            "Sie wartet, bis der Streit über die Mängel geklärt ist.",
+            "Sie kürzt die Zahlung um den Wert der Mängel.",
+            "Banken befassen sich mit Dokumenten, nicht mit Waren (Art. 5 ERA 600). Bei passenden Dokumenten müssen sie zahlen. Mängel klärt der Importeur mit dem Exporteur. Schutz bietet ein vorher verlangtes Prüfzertifikat."
+          ],
+          [
+            "Eine Bank verlangt für die Bestätigung eines Akkreditivs 0,25 % je angefangene drei Monate und einmalig 90 €. Das Akkreditiv lautet über 120.000 € und läuft fünf Monate. Wie hoch sind die Kosten insgesamt?",
+            "690 €",
+            "390 €",
+            "590 €",
+            "Fünf Monate sind zwei angefangene Zeiträume von je drei Monaten. 120.000 € × 0,25 % = 300 €. 2 × 300 € + 90 € = 690 €. Taggenau wird hier nicht gerechnet."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 4,
+    "lessons": [
+      {
+        "id": "4-10",
+        "title": "Einlagensicherung im Ernstfall",
+        "note": "Prüfe zuerst, was eine Einlage ist und was als Wertpapier nur verwahrt wird. Die gesetzliche Grenze gilt je Person und Institut, nicht je Konto. Für bestimmte Gutschriften, etwa aus dem Verkauf der eigenen Wohnung, gibt es sechs Monate lang einen höheren Schutz.",
+        "q": [
+          [
+            "Ein Kunde hat seine selbst bewohnte Wohnung in Ulm verkauft. Vor zwei Monaten wurden ihm 380.000 € auf sein Girokonto gutgeschrieben, weitere Einlagen hat er dort nicht. Jetzt tritt bei der Bank der Entschädigungsfall ein, alle Nachweise liegen vor. Wie viel ist gesetzlich geschützt?",
+            "380.000 €",
+            "100.000 €",
+            "280.000 €",
+            "Nach dem Verkauf einer privat genutzten Wohnimmobilie schützt § 8 EinSiG sechs Monate lang bis zu 500.000 €. Die 380.000 € liegen darunter und sind voll gedeckt. 100.000 € ist die Grenze im Normalfall."
+          ],
+          [
+            "Die Gutschrift von 380.000 € aus einem Wohnungsverkauf liegt sieben Monate zurück. Der Kunde will das Geld weiter täglich verfügbar halten und vollständig gesetzlich schützen lassen. Was empfiehlst du?",
+            "Je höchstens 100.000 € bei vier Instituten anlegen",
+            "Je höchstens 100.000 € auf vier Konten deiner Bank anlegen",
+            "Je 190.000 € bei zwei verschiedenen Instituten anlegen",
+            "Nach sechs Monaten endet der erhöhte Schutz. Dann gelten wieder 100.000 € je Person und Institut. Weitere Konten im selben Haus erhöhen die Grenze nicht. Bei zwei Instituten wären jeweils 90.000 € ungeschützt."
+          ],
+          [
+            "Eine Bank fällt aus. Eine Kundin hat dort 40.000 € Festgeld, Zertifikate dieser Bank für 25.000 € und im Depot Anteile an Aktienfonds für 30.000 €. Welchen Betrag deckt die gesetzliche Einlagensicherung?",
+            "40.000 €",
+            "65.000 €",
+            "95.000 €",
+            "Nur das Festgeld ist eine Einlage. Zertifikate sind Schuldverschreibungen, hier trägt die Kundin das Ausfallrisiko der Bank. Die Fondsanteile gehören ihr selbst. Die Bank verwahrt sie nur und muss sie herausgeben."
+          ],
+          [
+            "Eine Kundin der Sparkasse fragt, was das Besondere an der Institutssicherung ist. Welche Antwort passt?",
+            "Das System stützt ein gefährdetes Mitglied, damit es gar nicht erst ausfällt.",
+            "Das System zahlt Sparern ihr Geld erst nach dem Ende der Insolvenz zurück.",
+            "Das System ersetzt auch Kursverluste aus Fonds und Zertifikaten der Sparer.",
+            "Sparkassen und Genossenschaftsbanken haben solche Sicherungssysteme. Sie sollen die Mitglieder zahlungsfähig halten. Daneben besteht wie bei jeder Bank der gesetzliche Anspruch bis 100.000 €."
+          ],
+          [
+            "Eine private Bank gehört dem freiwilligen Einlagensicherungsfonds an. Laut Statut sind je Privatkunde 8,75 % der maßgeblichen Eigenmittel der Bank gesichert, höchstens aber 3 Mio. €. Die Eigenmittel betragen 24 Mio. €. Welche Sicherungsgrenze gilt?",
+            "2,1 Mio. €",
+            "3 Mio. €",
+            "100.000 €",
+            "24 Mio. € × 8,75 % = 2,1 Mio. €. Das liegt unter dem Höchstbetrag, also zählt die kleinere Zahl. Der Höchstbetrag von 3 Mio. € gilt seit 2025 und sinkt 2030 auf 1 Mio. €. Der Fonds greift erst oberhalb des gesetzlichen Schutzes."
+          ]
+        ]
+      },
+      {
+        "id": "4-11",
+        "title": "VL, Sparzulage und Prämie",
+        "note": "Vermögenswirksame Leistungen fördert der Staat je nach Anlage. Beim Bausparen sind es 9 % auf höchstens 470 € im Jahr, bei Aktienfonds 20 % auf höchstens 400 €. Achte darauf, welches Einkommen das Gesetz meint und wie lange das Geld gebunden ist.",
+        "q": [
+          [
+            "Ein Azubi lässt monatlich 34 € vermögenswirksame Leistungen in einen förderfähigen Aktienfonds fließen. Alle Voraussetzungen sind erfüllt. Wie hoch ist die Arbeitnehmer-Sparzulage für ein volles Jahr?",
+            "80,00 €",
+            "81,60 €",
+            "36,72 €",
+            "12 × 34 € = 408 €. Beim Aktienfonds werden höchstens 400 € gefördert. 20 % davon sind 80 €. Der Satz von 9 % gehört zum Bausparen."
+          ],
+          [
+            "Eine Angestellte spart monatlich je 40 € vermögenswirksam in einem Bausparvertrag und in einem Aktienfonds. Alle Voraussetzungen sind erfüllt. Welche Arbeitnehmer-Sparzulage ergibt sich im Jahr vor einer Rundung?",
+            "122,30 €",
+            "139,20 €",
+            "80,00 €",
+            "Eingezahlt werden je 480 €. Beim Bausparen zählen 470 € × 9 % = 42,30 €, beim Fonds 400 € × 20 % = 80 €. Beide Förderungen stehen nebeneinander. Zusammen sind es 122,30 €."
+          ],
+          [
+            "Ein alleinstehender Kunde verdient 43.500 € brutto im Jahr. Laut Steuerbescheid beträgt sein zu versteuerndes Einkommen 37.800 €. Die Einkommensgrenze für die Arbeitnehmer-Sparzulage liegt bei 40.000 €. Was sagst du ihm?",
+            "Er kann sie bekommen, sein zu versteuerndes Einkommen passt.",
+            "Er geht leer aus, sein Bruttogehalt liegt 3.500 € zu hoch.",
+            "Er bekommt sie gekürzt, weil sein Brutto die Grenze übersteigt.",
+            "Entscheidend ist das zu versteuernde Einkommen, nicht das Bruttogehalt. Viele Kunden verschenken die Zulage, weil sie die beiden Größen verwechseln. Für zusammen veranlagte Paare gilt die doppelte Grenze."
+          ],
+          [
+            "Eine Kundin hat für ihren VL-Fondssparplan drei Jahre lang Sparzulage beantragt. Jetzt will sie alles verkaufen und eine Reise bezahlen. Ein gesetzlicher Ausnahmefall liegt nicht vor. Was ist die Folge?",
+            "Sie verliert die Sparzulage für diesen Vertrag.",
+            "Sie muss dem Arbeitgeber die VL zurückzahlen.",
+            "Sie behält die Sparzulage für die drei Jahre.",
+            "Geförderte VL-Verträge sind sieben Jahre gesperrt. Wer vorher verfügt, verliert den Anspruch auf die Zulage. Die Leistungen des Arbeitgebers sind Arbeitslohn und bleiben ihr."
+          ],
+          [
+            "Eine Kundin schließt mit 22 Jahren einen Bausparvertrag ab und beantragt jedes Jahr die Wohnungsbauprämie. Nach sieben Jahren will sie das Guthaben für eine Weltreise nutzen. Bekommt sie die Prämie trotzdem?",
+            "Ja, weil sie bei Vertragsabschluss jünger als 25 war.",
+            "Ja, weil nach sieben Jahren jeder frei verfügen darf.",
+            "Nein, weil eine Reise nichts mit Wohnen zu tun hat.",
+            "Die Wohnungsbauprämie verlangt grundsätzlich eine Verwendung rund ums Wohnen. Wer bei Abschluss noch keine 25 Jahre alt war, darf nach sieben Jahren einmal frei verfügen und bekommt die Prämie für die letzten sieben Sparjahre."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 5,
+    "lessons": [
+      {
+        "id": "5-10",
+        "title": "Neues Kreditrecht seit November 2026",
+        "note": "Für Verbraucherkredite ab dem 20. November 2026 gelten neue Regeln zu Kleinkrediten, Werbung, Kreditprüfung, Widerruf und Zahlungsproblemen. Für Ratenkredite reicht jetzt die Textform. Nach einem Widerruf gibt der Kunde das Geld zurück und zahlt den Sollzins nur für die Zeit, in der er es hatte.",
+        "q": [
+          [
+            "Ein Kunde kauft im Dezember 2026 online Kopfhörer für 150 €. Ein Zahlungsdienst bezahlt den Händler, der Kunde zahlt dem Dienst drei zinsfreie Monatsraten. Welche Aussage stimmt?",
+            "Auch hier gelten Schutzregeln für Verbraucherkredite.",
+            "Unter 200 € gibt es keine Schutzregeln für Kredite.",
+            "Ohne Zinsen gibt es keine Schutzregeln für Kredite.",
+            "Seit dem 20. November 2026 sind auch Kredite unter 200 €, zinsfreie und kurz laufende Kredite erfasst. Dazu gehören eine Prüfung der Kreditwürdigkeit und ein Widerrufsrecht. Gibt der Händler selbst ein kurzes Zahlungsziel, kann eine Ausnahme gelten."
+          ],
+          [
+            "Die Prüfung ergibt, dass eine Kundin die Raten für den gewünschten Autokredit wahrscheinlich nicht zahlen kann. Sie will unterschreiben, dass sie das Risiko selbst trägt. Was tust du?",
+            "Den Kredit so ablehnen und eine tragbare Lösung besprechen",
+            "Den Kredit mit der unterschriebenen Erklärung auszahlen",
+            "Den Kredit mit einem höheren Zinssatz zum Ausgleich auszahlen",
+            "Nach § 505a BGB darf die Bank den Vertrag nur schließen, wenn die vertragsgemäße Rückzahlung wahrscheinlich ist. Eine Erklärung der Kundin oder ein höherer Zins ersetzt das nicht. Für eine kleinere Summe ist neu zu prüfen."
+          ],
+          [
+            "Ein Ratenkredit wird am 1. Dezember 2026 geschlossen. Über das Widerrufsrecht hat die Bank richtig informiert, eine andere Pflichtangabe fehlt aber und wird nie nachgeholt. Wann erlischt das Widerrufsrecht spätestens?",
+            "Am 15. Dezember 2027",
+            "Am 15. Dezember 2026",
+            "Erst mit der letzten Rate",
+            "Fehlt eine Pflichtangabe, beginnt die normale Frist von 14 Tagen nicht zu laufen. Bei richtiger Widerrufsinformation erlischt das Recht trotzdem spätestens zwölf Monate und 14 Tage nach Vertragsschluss (§ 356b BGB)."
+          ],
+          [
+            "Eine Kundin widerruft ihren Ratenkredit über 12.000 € fristgerecht. Sie überweist das Geld 20 Zinstage nach der Auszahlung zurück. Vereinbart sind 6 % Sollzins pro Jahr, gerechnet wird mit 360 Tagen. Raten hat sie noch nicht gezahlt. Wie viel muss sie insgesamt zahlen?",
+            "12.040 €",
+            "12.000 €",
+            "12.060 €",
+            "Sie gibt das Darlehen zurück und zahlt den Sollzins für die Nutzungszeit. 12.000 € × 0,06 × 20 ÷ 360 = 40 €. Mit 60 € Zinsen hättest du einen ganzen Monat gerechnet. Für die Rückzahlung hat sie nach dem Widerruf höchstens 30 Tage Zeit."
+          ],
+          [
+            "Ein Kunde hat seinen Ratenkredit im Dezember 2026 abgeschlossen. Ein Jahr später gerät er wegen Kurzarbeit mit zwei Raten in Rückstand. Die Bank denkt an Kündigung und Vollstreckung. Was verlangt das neue Recht vorher?",
+            "Angemessene Nachsicht prüfen, etwa eine Ratenpause oder längere Laufzeit",
+            "Einen Teil der Restschuld erlassen, sobald der Kunde das beantragt",
+            "Einen zweiten Kredit auszahlen, damit der Kunde die Raten begleichen kann",
+            "Nach § 497a BGB muss die Bank vor der Vollstreckung angemessene Nachsicht üben, soweit das angebracht ist. Eine solche Maßnahme bietet sie spätestens mit der Frist vor der Kündigung an. Außerdem verweist sie auf die Schuldnerberatung. Einen Erlass kann der Kunde nicht verlangen."
+          ]
+        ]
+      },
+      {
+        "id": "5-11",
+        "title": "Bürgschaft und Schuldbeitritt",
+        "note": "Wer bürgt, haftet für eine fremde Schuld. Diese Haftung hängt davon ab, was der Hauptschuldner noch schuldet. Wer einer Schuld beitritt, haftet dagegen selbst neben der anderen Person. Prüfe immer Form, Höchstbetrag und ob die Haftung tragbar ist.",
+        "q": [
+          [
+            "Eine Mutter will für den Ratenkredit ihres Sohnes bürgen. Sie schickt der Bank eine E-Mail mit dem Satz „Ich bürge für die 8.000 €“. Ist die Bürgschaft wirksam?",
+            "Nein, sie muss ihre Erklärung auf Papier unterschreiben.",
+            "Ja, seit November 2026 reicht dafür die Textform aus.",
+            "Ja, sobald die Bank den Eingang der E-Mail bestätigt.",
+            "§ 766 BGB verlangt für die Bürgschaft einer Privatperson die Schriftform und schließt die elektronische Form aus. Die neue Textform gilt nur für den Kreditvertrag selbst. Kaufleute können im Handelsgeschäft auch formlos bürgen."
+          ],
+          [
+            "Eine Kundin bürgt selbstschuldnerisch bis höchstens 10.000 € für den Kredit ihres Bruders. Die Bürgschaft umfasst auch Zinsen. Nach der Kündigung sind noch 7.400 € Restschuld und 180 € Zinsen offen. Wie viel kann die Bank von ihr verlangen?",
+            "7.580 €",
+            "10.000 €",
+            "7.400 €",
+            "Die Bürgschaft richtet sich nach der offenen Hauptschuld. 7.400 € + 180 € = 7.580 €. Der Höchstbetrag von 10.000 € begrenzt die Haftung nur nach oben."
+          ],
+          [
+            "Eine Bürgin hat der Bank die offene Kreditschuld ihres Bruders vollständig bezahlt. Was gilt danach?",
+            "Die Forderung gegen den Bruder geht auf die Bürgin über.",
+            "Die Forderung erlischt, der Bruder ist jetzt schuldenfrei.",
+            "Die Bank behält die Forderung und treibt sie beim Bruder ein.",
+            "Soweit die Bürgin zahlt, geht die Forderung der Bank gegen den Hauptschuldner kraft Gesetzes auf sie über (§ 774 BGB). Sie kann das Geld also von ihrem Bruder zurückfordern."
+          ],
+          [
+            "Ein Kunde hat einen Ratenkredit. Seine Partnerin ist der Schuld wirksam beigetreten. Offen und fällig sind 6.000 €. Was kann die Bank von der Partnerin fordern?",
+            "Die vollen 6.000 €, insgesamt aber nur einmal",
+            "Höchstens 3.000 €, weil beide je zur Hälfte haften",
+            "Die vollen 6.000 €, aber erst nach einer Pfändung beim Kunden",
+            "Beim Schuldbeitritt haften beide als Gesamtschuldner (§ 421 BGB). Die Bank kann von jedem den ganzen Betrag verlangen, bekommt ihn aber nur einmal. Der Ausgleich untereinander ist Sache der beiden."
+          ],
+          [
+            "Ein Unternehmer will 60.000 € Kredit. Seine Frau hat mit dem Betrieb nichts zu tun, verdient 600 € netto im Monat und besitzt kein Vermögen. Die Bank verlangt trotzdem ihre Bürgschaft über die volle Summe. Welches Problem besteht?",
+            "Die Bürgschaft kann wegen krasser Überforderung sittenwidrig sein.",
+            "Die Bürgschaft ist per Gesetz auf die halbe Kreditsumme begrenzt.",
+            "Die Bürgschaft gilt nur, wenn ein Gericht sie vorher genehmigt.",
+            "Ihr pfändbares Einkommen reicht nicht einmal für die laufenden Zinsen, und sie bürgt nur aus Nähe zu ihrem Mann. In solchen Fällen vermuten die Gerichte Sittenwidrigkeit (§ 138 BGB). Die Bürgschaft wäre dann nichtig und als Sicherheit wertlos."
+          ]
+        ]
+      },
+      {
+        "id": "5-12",
+        "title": "Schufa, Score und Auskunft",
+        "note": "Eine Auskunftei sammelt Daten über Verträge, Anfragen und Zahlungsstörungen. Ein Score nennt eine Wahrscheinlichkeit für eine Gruppe, keine Vorhersage für eine einzelne Person. Unterscheide, was die Auskunftei weiß und was die Bank selbst erfragen muss.",
+        "q": [
+          [
+            "Ein Kunde hat einen sehr guten Schufa-Score und wundert sich, dass du trotzdem Gehaltsnachweise brauchst. Wie erklärst du das?",
+            "Die Schufa kennt sein Einkommen und seine Miete nicht.",
+            "Die Schufa gibt Gehaltsdaten nur an das Finanzamt weiter.",
+            "Die Schufa darf Scores nur für Baufinanzierungen nennen.",
+            "Der Score sagt etwas über das statistische Ausfallrisiko. Ob die Rate zum Budget passt, zeigt erst die Haushaltsrechnung mit Einkommen und Ausgaben. Beides gehört zur Prüfung der Kreditwürdigkeit."
+          ],
+          [
+            "Eine Kundin will erst einmal nur die Kreditzinsen mehrerer Banken vergleichen. Welche Anfrage stellst du bei der Schufa?",
+            "Anfrage Kreditkonditionen, andere Banken sehen sie nicht",
+            "Anfrage Kredit, nur sie erlaubt ein persönliches Angebot",
+            "Anfrage Girokonto, weil noch kein Kredit beantragt ist",
+            "Diese Anfrage ist zum Vergleichen gedacht und wirkt nicht auf den Score. Die Anfrage Kredit sehen andere Banken für kurze Zeit. Sie passt erst, wenn die Kundin den Kredit wirklich beantragt."
+          ],
+          [
+            "Ein Onlinekredit wird im Dezember 2026 vollautomatisch abgelehnt. Der Kunde versteht den Grund nicht und hält die Daten für falsch. Welches Recht hat er?",
+            "Er kann eine Erläuterung und eine Prüfung durch einen Menschen verlangen.",
+            "Er kann verlangen, dass die Bank den Kredit bis zur Klärung auszahlt.",
+            "Er kann verlangen, dass die Bank ihm für die Absage eine Entschädigung zahlt.",
+            "Bei automatisierten Entscheidungen darf der Kunde eine verständliche Erklärung verlangen, seine Sicht darlegen und eine Prüfung durch eine Person fordern. Falsche Daten muss die Auskunftei berichtigen. Einen Anspruch auf den Kredit hat er dadurch nicht."
+          ],
+          [
+            "Eine Auskunftei speichert bezahlte Zahlungsstörungen drei Jahre ab der Zahlung. Wurde binnen 100 Tagen nach der Meldung bezahlt und gibt es keine weiteren negativen Daten, sind es 18 Monate. Meldung am 2. Februar 2026, Zahlung am 10. März 2026, sonst keine Einträge. Wann endet die Speicherung?",
+            "Am 10. September 2027",
+            "Am 10. März 2029",
+            "Am 2. August 2027",
+            "Zwischen Meldung und Zahlung liegen 36 Tage, also gilt die kürzere Frist. Sie beginnt mit der Zahlung, nicht mit der Meldung. 18 Monate nach dem 10. März 2026 ist der 10. September 2027."
+          ],
+          [
+            "250 Kreditnehmer einer Scoregruppe schulden je 8.000 €. Erfahrungsgemäß fallen 4 % aus. Bei jedem Ausfall verliert die Bank im Schnitt 40 % der Schuld. Mit welchem Verlust rechnet sie insgesamt?",
+            "32.000 €",
+            "80.000 €",
+            "48.000 €",
+            "4 % von 250 sind 10 Ausfälle. 10 × 8.000 € × 40 % = 32.000 €. Der Score hilft, das Risiko der Gruppe zu schätzen. Wer genau ausfällt, sagt er nicht."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 6,
+    "lessons": [
+      {
+        "id": "6-7",
+        "title": "Elastizitäten richtig deuten",
+        "note": "Teile immer die prozentuale Mengenänderung durch die prozentuale Änderung der Ursache. Das kann der eigene Preis, der Preis eines anderen Gutes oder das Einkommen sein. Rechne jede Änderung in Prozent vom alten Wert und achte auf das Vorzeichen.",
+        "q": [
+          [
+            "Eine andere Bank erhöht ihre Kontogebühr von 5,00 € auf 5,50 €. Daraufhin steigt die Zahl der neuen Konten bei deiner Bank von 2.000 auf 2.080 im Jahr, sonst ändert sich nichts. Welche Kreuzpreiselastizität ergibt sich und was bedeutet sie?",
+            "+0,4, die Konten sind Substitute",
+            "+2,5, die Konten sind Substitute",
+            "+0,4, die Konten sind Komplemente",
+            "Die Menge bei deiner Bank steigt um 4 %, der fremde Preis um 10 %. 4 ÷ 10 = 0,4. Das Vorzeichen ist positiv, die Kunden weichen also aus. Bei Komplementen wie Drucker und Patrone wäre es negativ."
+          ],
+          [
+            "Das durchschnittliche Einkommen steigt von 2.500 € auf 2.600 €. Die Nachfrage nach einer billigen Eigenmarke sinkt von 500 auf 490 Packungen, die Preise bleiben gleich. Was ergibt die Einkommenselastizität?",
+            "−0,5, das Gut ist inferior",
+            "−2, das Gut ist inferior",
+            "+0,5, das Gut ist superior",
+            "Die Menge sinkt um 2 %, das Einkommen steigt um 4 %. −2 ÷ 4 = −0,5. Bei mehr Einkommen kaufen die Leute weniger davon und greifen zu besseren Produkten. So ein Gut heißt inferior."
+          ],
+          [
+            "40.000 Kunden nutzen ein Kontomodell. Der Preis soll um 5 % steigen, die Preiselastizität der Nachfrage beträgt −0,6. Mit wie vielen Kunden rechnet die Bank danach?",
+            "38.800",
+            "38.000",
+            "39.760",
+            "5 % × 0,6 = 3 % weniger Nachfrage. 3 % von 40.000 sind 1.200, es bleiben 38.800 Kunden. Die Nachfrage reagiert unelastisch, die Zahl der Kunden sinkt weniger stark als der Preis steigt."
+          ],
+          [
+            "Die Nachfrage nach der Kreditkarte einer Bank hat eine Preiselastizität von −1,8. Die Bank will den Umsatz mit der Karte steigern. Was empfiehlt das Modell?",
+            "Preis senken, die Menge wächst prozentual stärker",
+            "Preis erhöhen, die Menge sinkt prozentual schwächer",
+            "Preis halten, der Umsatz bleibt bei jedem Preis gleich",
+            "Der Betrag liegt über 1, die Nachfrage ist elastisch. Sinkt der Preis um 1 %, steigt die Menge um etwa 1,8 %. Der Umsatz wächst. Ob auch der Gewinn steigt, hängt von den Kosten ab."
+          ],
+          [
+            "Ein einzelner Anbieter erhöht seinen Preis. Bei welchem Gut reagieren die Kunden vermutlich am stärksten?",
+            "Benzin einer Tankstelle neben vier anderen",
+            "Ein lebenswichtiges Medikament ohne Ersatz",
+            "Trinkwasser aus dem örtlichen Leitungsnetz",
+            "Je leichter Kunden ausweichen können, desto elastischer ist die Nachfrage. An der Kreuzung fährt man einfach zur nächsten Tankstelle. Für das Medikament und das Leitungswasser fehlt ein naher Ersatz."
+          ]
+        ]
+      },
+      {
+        "id": "6-8",
+        "title": "Marktversagen und Staatseingriff",
+        "note": "Märkte versagen, wenn Kosten oder Nutzen bei Unbeteiligten anfallen oder wenn man niemanden von der Nutzung ausschließen kann. Der Staat kann mit Preisen, Verboten, Zuschüssen oder eigenen Angeboten eingreifen. Bei Preisvorgaben zählen Angebot und Nachfrage zum vorgegebenen Preis.",
+        "q": [
+          [
+            "Ein Betrieb stellt ein Produkt für 40 € je Stück her. Dabei entstehen Umweltschäden von 15 € je Stück, die die Allgemeinheit trägt. Eine Kundin würde höchstens 50 € zahlen. Lohnt sich das Stück für die Gesellschaft insgesamt?",
+            "Nein, es fehlen 5 €.",
+            "Ja, 10 € bleiben übrig.",
+            "Ja, 25 € bleiben übrig.",
+            "Zu den 40 € kommen 15 € externe Kosten. 55 € Gesamtkosten stehen 50 € Zahlungsbereitschaft gegenüber. Der Betrieb rechnet nur mit seinen 40 € und würde trotzdem verkaufen. Genau das ist hier das Marktversagen."
+          ],
+          [
+            "Ein Werk stößt 800 t CO2 aus. 300 t kann es für 45 € je Tonne vermeiden, den Rest nur für 90 € je Tonne. Für jede Tonne, die es ausstößt, zahlt es im Modell 60 €. Wie hoch sind seine geringsten Gesamtkosten?",
+            "43.500 €",
+            "48.000 €",
+            "36.000 €",
+            "Vermeiden lohnt sich nur, wo es weniger als 60 € je Tonne kostet. 300 × 45 € = 13.500 €, dazu 500 × 60 € = 30.000 €. Zusammen sind das 43.500 €. So lenkt der Preis zu den günstigsten Einsparungen."
+          ],
+          [
+            "Eine Gemeinde am Neckar baut einen Hochwasserdamm. Ein privates Unternehmen hätte ihn kaum über freiwillige Beiträge der Anwohner finanzieren können. Warum?",
+            "Auch wer nichts zahlt, wird vom Damm geschützt.",
+            "Die Anwohner haben vom Damm keinen Nutzen.",
+            "Der Schutz lässt sich auf Zahler begrenzen.",
+            "Der Damm ist ein öffentliches Gut. Niemand lässt sich ausschließen, und der Schutz des einen mindert den Schutz des anderen nicht. Viele würden als Trittbrettfahrer warten, bis andere zahlen."
+          ],
+          [
+            "Für ein Produkt gilt die Nachfrage 500 − 10p und das Angebot 20p − 100, p in Euro. Der Staat setzt einen verbindlichen Mindestpreis von 25 €. Was entsteht?",
+            "Angebotsüberhang von 150 Stück",
+            "Nachfrageüberhang von 150 Stück",
+            "Angebotsüberhang von 100 Stück",
+            "Bei 25 € werden 250 Stück nachgefragt und 400 angeboten. 150 Stück bleiben übrig. Das Gleichgewicht läge bei 20 € und 300 Stück. Für den Überhang vergleichst du beide Mengen beim Mindestpreis."
+          ],
+          [
+            "Eine Bank bezahlt Weiterbildungen. Vom Wissen der Beschäftigten profitieren später auch andere Betriebe in der Region. Was erwartet das Modell, wenn der Staat nicht fördert?",
+            "Weniger Weiterbildung, als für alle zusammen gut wäre",
+            "Mehr Weiterbildung, als für alle zusammen gut wäre",
+            "Genau so viel Weiterbildung, wie für alle gut ist",
+            "Die Bank rechnet nur mit ihrem eigenen Nutzen. Der Nutzen für andere ist ein positiver externer Effekt und fließt nicht in ihre Entscheidung ein. Zuschüsse können den Anreiz erhöhen."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 7,
+    "lessons": [
+      {
+        "id": "7-7",
+        "title": "Zahlungen richtig buchen",
+        "note": "Buche immer aus Sicht deiner Bank. Geht Geld an eine andere Bank oder kommt es von dort, läuft es über das Guthaben deiner Bank bei der Bundesbank. Das ist ein Aktivkonto. Kasse und Bundesbankguthaben bilden zusammen die Barreserve.",
+        "q": [
+          [
+            "Ein Kunde hat 5.000 € Guthaben auf dem Girokonto. Er überweist 900 € Miete auf ein Konto bei einer anderen Bank. Die Verrechnung läuft über die Bundesbank. Wie bucht seine Bank?",
+            "Verbindlichkeiten gegenüber Kunden an Bundesbankguthaben",
+            "Bundesbankguthaben an Verbindlichkeiten gegenüber Kunden",
+            "Verbindlichkeiten gegenüber Kunden an Kasse",
+            "Die Schuld gegenüber dem Kunden sinkt im Soll, das Bundesbankguthaben sinkt im Haben. Umgekehrt buchst du einen Zahlungseingang. Die Kasse ist nur bei Bargeld beteiligt."
+          ],
+          [
+            "Vor den Feiertagen lässt sich eine Bank 150.000 € Bargeld von der Bundesbank liefern. Der Betrag wird ihrem Bundesbankkonto belastet. Wie ändern sich Kasse und Barreserve?",
+            "Die Kasse steigt um 150.000 €, die Barreserve bleibt gleich.",
+            "Kasse und Barreserve steigen jeweils um 150.000 €.",
+            "Die Kasse steigt um 150.000 €, die Barreserve sinkt um 150.000 €.",
+            "Die Bank tauscht Bundesbankguthaben in Bargeld. Beides gehört zur Barreserve, deshalb ändert sich nur ihre Zusammensetzung. Der Buchungssatz lautet Kasse an Bundesbankguthaben. Das ist ein Aktivtausch."
+          ],
+          [
+            "Ein Fitnessstudio hat genug Guthaben auf seinem Konto. Seine Bank hat ihm eine eingezogene Lastschrift über 49 € schon gutgeschrieben. Nun gibt die Bank des Mitglieds die Lastschrift zurück, weil dessen Konto nicht gedeckt ist. Was geschieht bei der Bank des Studios? Entgelte bleiben außer Acht.",
+            "Bundesbankguthaben und Kundeneinlage sinken um je 49 €.",
+            "Bundesbankguthaben und Kundeneinlage steigen um je 49 €.",
+            "Die Bank hat 49 € Aufwand, die Kundeneinlage bleibt gleich.",
+            "Die Bank macht die Gutschrift rückgängig und belastet das Konto des Studios. Zugleich gibt sie den Betrag über die Bundesbank zurück. Der Vorgang ist erfolgsneutral, denn den Ausfall trägt das Studio und nicht die Bank."
+          ],
+          [
+            "Eine Kundin hat 500 € Guthaben und einen Dispo von 2.000 €. Sie überweist 1.200 € an eine andere Bank. Forderungen und Verbindlichkeiten bucht die Bank getrennt. Welcher Buchungssatz stimmt?",
+            "Verbindlichkeiten 500 € und Forderungen 700 € an Bundesbankguthaben 1.200 €",
+            "Verbindlichkeiten 700 € und Forderungen 500 € an Bundesbankguthaben 1.200 €",
+            "Bundesbankguthaben 1.200 € an Verbindlichkeiten 500 € und Forderungen 700 €",
+            "Zuerst wird das Guthaben von 500 € aufgebraucht, die Schuld der Bank fällt auf null. Die übrigen 700 € leiht sich die Kundin über den Dispo. Das ist eine neue Forderung der Bank. Das Bundesbankguthaben sinkt um den ganzen Betrag."
+          ],
+          [
+            "Das Bundesbankkonto einer Bank steht am Morgen bei 12,4 Mio. €. Es gehen 5,1 Mio. € Überweisungen ein und 6,3 Mio. € hinaus. Aus Lastschriften, die ihre Kunden einziehen, erhält sie 2,0 Mio. €. Für Lastschriften, die Kundenkonten belasten, zahlt sie 1,6 Mio. €. Dazu holt sie 0,5 Mio. € Bargeld ab. Wie hoch ist der Endstand?",
+            "11,1 Mio. €",
+            "11,6 Mio. €",
+            "10,3 Mio. €",
+            "12,4 + 5,1 − 6,3 + 2,0 − 1,6 − 0,5 = 11,1 Mio. €. Eingezogene Lastschriften bringen Geld, eingelöste kosten Geld. Auch abgeholtes Bargeld mindert das Bundesbankguthaben. Wer es vergisst, kommt auf 11,6 Mio. €."
+          ]
+        ]
+      },
+      {
+        "id": "7-8",
+        "title": "GuV und Vorsorge der Bank",
+        "note": "Zinsüberschuss plus Provisionsüberschuss minus Verwaltungsaufwand minus Risikovorsorge zeigt den Erfolg des Bankgeschäfts. Für allgemeine Bankrisiken kennt das HGB zwei Wege. Stille Vorsorge nach § 340f steckt in niedrigeren Wertansätzen. Der Fonds nach § 340g ist ein eigener Posten auf der Passivseite.",
+        "q": [
+          [
+            "Eine Filiale bucht an einem Tag 340 € Dispozinsen, 120 € Depotentgelte und 75 € Provision für eine vermittelte Versicherung. Welcher Betrag gehört zu den Provisionserträgen?",
+            "195 €",
+            "75 €",
+            "535 €",
+            "Entgelte für Dienstleistungen wie Depotführung und Vermittlung sind Provisionserträge. 120 + 75 = 195 €. Dispozinsen sind der Preis für geliehenes Geld und gehören zu den Zinserträgen."
+          ],
+          [
+            "Eine Bank hat 96 Mio. € Zinserträge, 52 Mio. € Zinsaufwendungen, 18 Mio. € Provisionserträge und 4 Mio. € Provisionsaufwendungen. Der Verwaltungsaufwand beträgt 39 Mio. €, die Risikovorsorge 6 Mio. €. Weitere Posten gibt es nicht. Wie hoch ist das Ergebnis vor Steuern?",
+            "13 Mio. €",
+            "19 Mio. €",
+            "17 Mio. €",
+            "Zinsüberschuss 96 − 52 = 44 Mio. €, Provisionsüberschuss 18 − 4 = 14 Mio. €. Davon gehen 39 und 6 Mio. € ab, es bleiben 13 Mio. €. Ohne Risikovorsorge wären es 19 Mio. €, ohne Provisionsaufwand 17 Mio. €."
+          ],
+          [
+            "Ein Firmenkunde aus Pforzheim wird insolvent. Die Bank rechnet mit 400.000 € Ausfall und bildet dafür erstmals eine Einzelwertberichtigung. Was ändert sich in ihrem Abschluss?",
+            "Die Risikovorsorge im Kreditgeschäft steigt, das Ergebnis sinkt.",
+            "Der Zinsaufwand für Kundeneinlagen steigt, das Ergebnis sinkt.",
+            "Nur die Forderung in der Bilanz sinkt, das Ergebnis bleibt gleich.",
+            "Der erwartete Ausfall ist sofort Aufwand, auch wenn noch kein Geld endgültig verloren ist. Er steht in der GuV bei den Abschreibungen und Wertberichtigungen auf Forderungen. Mit den Zinsen der Einlagen hat er nichts zu tun."
+          ],
+          [
+            "Stille Vorsorge nach § 340f HGB darf höchstens 4 % der begünstigten Forderungen und Wertpapiere betragen, gerechnet vor Abzug der Vorsorge. Dieser Bestand beträgt bei einer Bank 650 Mio. €. Bisher sind 21 Mio. € Vorsorge gebildet. Wie viel darf sie noch zuführen?",
+            "5 Mio. €",
+            "26 Mio. €",
+            "4,16 Mio. €",
+            "Die Obergrenze liegt bei 650 × 0,04 = 26 Mio. €. Davon sind 21 Mio. € schon genutzt, also bleiben 5 Mio. €. Die 4 % beziehen sich auf den Bestand vor Abzug der Vorsorge, nicht auf die verbleibenden 629 Mio. €."
+          ],
+          [
+            "Eine Bank hätte 8 Mio. € Jahresüberschuss. Vor dem Abschluss führt sie noch 3 Mio. € dem Fonds für allgemeine Bankrisiken nach § 340g HGB zu. Die Steuern ändern sich dadurch nicht. Was zeigt der veröffentlichte Abschluss?",
+            "5 Mio. € Jahresüberschuss, die Vorsorge ist sichtbar.",
+            "8 Mio. € Jahresüberschuss, die Vorsorge ist sichtbar.",
+            "5 Mio. € Jahresüberschuss, die Vorsorge bleibt verborgen.",
+            "Die Zuführung ist Aufwand und wird in der GuV gesondert gezeigt. Deshalb sinkt der Jahresüberschuss auf 8 − 3 = 5 Mio. €. Der Fonds steht offen auf der Passivseite und zählt zum Kernkapital der Bank. Verborgen bliebe nur stille Vorsorge nach § 340f HGB."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 8,
+    "lessons": [
+      {
+        "id": "8-8",
+        "title": "Steuern auf Depoterträge",
+        "note": "Auf Kapitalerträge behält die Bank 25 % Kapitalertragsteuer ein, dazu 5,5 % Solidaritätszuschlag auf diese Steuer. Freistellungsauftrag, Teilfreistellung und Verluste mindern vorher den Ertrag. Vorabpauschale = Fondswert am Jahresanfang × Basiszins × 0,7, höchstens der Wertzuwachs des Jahres.",
+        "q": [
+          [
+            "Eine Kundin hat Aktien für 4.000 € gekauft und verkauft sie für 5.200 €, Kosten bleiben außer Betracht. Im Freistellungsauftrag sind noch 400 € frei, Verluste gibt es keine. Wie viel Steuer behält die Bank ein? Rechne mit 25 % Kapitalertragsteuer und 5,5 % Solidaritätszuschlag, ohne Kirchensteuer.",
+            "211 €",
+            "316,50 €",
+            "244 €",
+            "Gewinn 1.200 €, davon sind 400 € freigestellt. Auf 800 € fallen 200 € Kapitalertragsteuer an. Der Solidaritätszuschlag beträgt 5,5 % von diesen 200 €, also 11 €. Er wird nicht auf den Gewinn berechnet."
+          ],
+          [
+            "Ein Aktienfonds im Privatdepot schüttet 900 € aus. Für ihn gelten 30 % Teilfreistellung. Der Freistellungsauftrag ist schon verbraucht, Verluste gibt es keine. Auf welchen Betrag berechnet die Bank die Kapitalertragsteuer?",
+            "630 €",
+            "900 €",
+            "270 €",
+            "30 % der Ausschüttung bleiben steuerfrei, das sind 270 €. Steuerpflichtig sind die übrigen 70 %, also 630 €. Die Teilfreistellung gleicht aus, dass der Fonds selbst schon Steuern zahlt."
+          ],
+          [
+            "Ein thesaurierender Fonds im Depot ist am Jahresanfang 20.000 € wert und am Jahresende 20.250 €. Es gab keine Käufe, Verkäufe oder Ausschüttungen. Rechne mit 2,5 % Basiszins. Wie hoch ist die Vorabpauschale vor einer Teilfreistellung?",
+            "250 €",
+            "350 €",
+            "500 €",
+            "20.000 € × 2,5 % × 0,7 = 350 €. Der Fonds ist aber nur um 250 € gestiegen. Mehr als diesen Wertzuwachs setzt die Bank nicht an, also 250 €."
+          ],
+          [
+            "Ein Kunde hat im März Anteile an einem Rentenfonds mit 700 € Verlust verkauft. Im Juni desselben Jahres schreibt ihm dieselbe Bank 1.000 € Zinsen gut. Einen Freistellungsauftrag gibt es nicht. Von welchem Betrag behält die Bank im Juni Steuer ein?",
+            "300 €",
+            "1.000 €",
+            "1.700 €",
+            "Der Fondsverlust steht im allgemeinen Verlusttopf und mindert spätere Zinsen: 1.000 − 700 = 300 €. Verluste aus Aktienverkäufen führt die Bank noch getrennt. Das Bundesverfassungsgericht verlangt dafür bis Ende 2027 eine neue Regel."
+          ],
+          [
+            "Eine Kundin hat in diesem Jahr bei Bank A Verluste mit Fonds gemacht und bei Bank B Gewinne. Sie möchte beides in der Steuererklärung für dieses Jahr verrechnen. Was braucht sie dafür von Bank A?",
+            "Eine Verlustbescheinigung, beantragt bis zum 15. Dezember",
+            "Einen Freistellungsauftrag, gestellt bis zum 31. Dezember",
+            "Eine Nichtveranlagungsbescheinigung, beantragt bis zum 31. Januar",
+            "Jede Bank verrechnet nur die eigenen Töpfe. Mit der Verlustbescheinigung kann das Finanzamt den Verlust von Bank A gegen den Gewinn bei Bank B rechnen. Ohne Antrag bleibt der Verlust im Topf von Bank A für die nächsten Jahre."
+          ]
+        ]
+      },
+      {
+        "id": "8-9",
+        "title": "Beratung oder reine Order?",
+        "note": "Empfiehlt die Bank ein Wertpapier, prüft sie die Geeignetheit: Kenntnisse, Erfahrung, Anlageziele und finanzielle Lage. Kauft jemand ohne Beratung ein komplexes Papier, prüft sie nur die Angemessenheit, also Kenntnisse und Erfahrung. Die Kosten nennt sie vor dem Kauf.",
+        "q": [
+          [
+            "Eine Kundin will ohne Beratung ein komplexes Zertifikat kaufen. Damit hat sie keine Erfahrung, und die Prüfung ergibt: nicht angemessen. Wie geht es richtig weiter?",
+            "Die Bank warnt sie und darf die Order danach auf ihren Wunsch ausführen.",
+            "Die Bank muss die Order ablehnen, auch wenn die Kundin darauf besteht.",
+            "Die Bank führt die Order ohne Hinweis aus, weil sie nicht beraten hat.",
+            "Im beratungsfreien Geschäft prüft die Bank die Angemessenheit und muss warnen, wenn sie fehlt (§ 63 Abs. 10 WpHG). Entscheiden darf die Kundin danach selbst. Eine Empfehlung wäre hier etwas anderes, sie müsste geeignet sein."
+          ],
+          [
+            "Ein Kunde möchte eine persönliche Empfehlung für seine 30.000 €. Zu Einkommen und Vermögen will er aber nichts sagen. Was gilt für die Bank?",
+            "Sie darf ihm kein Wertpapier empfehlen, solange die Angaben fehlen.",
+            "Sie darf empfehlen, wenn er einen Verzicht auf die Prüfung unterschreibt.",
+            "Sie darf empfehlen, wenn sie sich auf breit gestreute Fonds beschränkt.",
+            "Ohne Angaben zur finanziellen Lage kann die Bank nicht prüfen, ob er mögliche Verluste tragen kann. Dann ist eine Empfehlung verboten (§ 64 Abs. 3 WpHG). Ein unterschriebener Verzicht ändert daran nichts."
+          ],
+          [
+            "Beratungsgespräch in der Filiale in Reutlingen: Die Kundin will den empfohlenen Fonds gleich kaufen. Wann muss sie die Geeignetheitserklärung bekommen?",
+            "Bevor der Kauf abgeschlossen wird",
+            "Zusammen mit der Abrechnung",
+            "Mit dem nächsten Depotauszug",
+            "Die Kundin soll vor dem Kauf nachlesen können, warum der Fonds zu ihr passt (§ 64 Abs. 4 WpHG). Nur bei einer Beratung aus der Ferne, etwa am Telefon, darf die Erklärung unter engen Voraussetzungen direkt nach dem Abschluss kommen."
+          ],
+          [
+            "Kosteninformation vor einem Fondskauf über 20.000 €: einmalig 2 % Einstiegskosten und 1,4 % laufende Kosten im Jahr, beides bezogen auf 20.000 €. Wie hoch sind die Kosten bei fünf Jahren Haltedauer im Durchschnitt pro Jahr?",
+            "360 € (1,8 %)",
+            "680 € (3,4 %)",
+            "280 € (1,4 %)",
+            "Einmalig 400 €, dazu fünfmal 280 € laufende Kosten. Das sind 1.800 € in fünf Jahren oder 360 € pro Jahr. 360 ÷ 20.000 = 1,8 %. Der Einstieg fällt nur einmal an und verteilt sich auf alle fünf Jahre. Kosten und Risiken fasst auch das Basisinformationsblatt zusammen."
+          ],
+          [
+            "Eine Kundin ruft an, um sich zu einem Fonds beraten zu lassen und ihn eventuell zu kaufen. Was gilt für dieses Telefongespräch?",
+            "Die Bank weist auf die Aufzeichnung hin und nimmt das Gespräch auf.",
+            "Die Bank nimmt das Gespräch erst auf, wenn die Kundin wirklich kauft.",
+            "Die Bank nimmt das Gespräch nur auf, wenn die Kundin es beantragt.",
+            "Gespräche, die zu einem Wertpapierauftrag führen sollen, muss die Bank aufzeichnen (§ 83 WpHG). Das gilt auch, wenn am Ende kein Kauf zustande kommt. Lehnt die Kundin ab, bleibt zum Beispiel ein Termin in der Filiale."
+          ]
+        ]
+      },
+      {
+        "id": "8-10",
+        "title": "Optionsscheine und Zertifikate",
+        "note": "Ein Call gewinnt, wenn der Basiswert steigt. Sein innerer Wert = (Kurs − Basispreis) × Bezugsverhältnis, nie unter null. Was der Schein mehr kostet, ist Zeitwert. Einfacher Hebel = Kurs × Bezugsverhältnis ÷ Preis des Scheins. Beim Discountzertifikat begrenzt der Cap die Rückzahlung.",
+        "q": [
+          [
+            "Ein Call-Optionsschein kostet 1,40 €. Die Aktie steht bei 82 €, der Basispreis beträgt 70 € und das Bezugsverhältnis 0,1. Wie hoch ist der Zeitwert des Scheins?",
+            "0,20 €",
+            "1,20 €",
+            "2,60 €",
+            "Innerer Wert: (82 − 70) × 0,1 = 1,20 €. Der Schein kostet 1,40 €. Die übrigen 0,20 € zahlt man für die Chance, dass die Aktie bis zum Laufzeitende weiter steigt. Dieser Zeitwert schmilzt bis dahin auf null."
+          ],
+          [
+            "Eine Aktie steht bei 60 €. Ein Call darauf kostet 1,20 €, das Bezugsverhältnis ist 0,1. Wie hoch ist der einfache Hebel?",
+            "5",
+            "50",
+            "0,2",
+            "60 € × 0,1 ÷ 1,20 € = 5. Mit einem Schein bewegt man also Aktien im fünffachen Wert des Einsatzes. Ohne das Bezugsverhältnis käme man auf 50 und würde das Risiko völlig falsch einschätzen."
+          ],
+          [
+            "Ein Kunde hat 500 Calls für je 2 € gekauft. Basispreis 50 €, Bezugsverhältnis 1. Am letzten Tag der Laufzeit steht die Aktie bei 48 €. Was bleibt ihm?",
+            "Nichts, sein Einsatz von 1.000 € ist verloren.",
+            "Nichts, und er muss noch 1.000 € nachzahlen.",
+            "Sein Einsatz von 1.000 €, nur ohne Gewinn.",
+            "Niemand nutzt das Recht, für 50 € zu kaufen, wenn die Aktie an der Börse 48 € kostet. Der Schein verfällt wertlos. Mehr als seinen Einsatz verliert der Käufer aber nicht, denn er hat ein Recht und keine Pflicht."
+          ],
+          [
+            "Bei einem Knock-out-Call liegen Basispreis und Knock-out-Schwelle bei 40 €. Laut Bedingungen reicht es, wenn die Aktie die Schwelle einmal berührt. Sie fällt morgens kurz auf 39,50 € und schließt abends bei 46 €. Wie steht es um das Papier?",
+            "Es ist am Morgen verfallen und praktisch wertlos.",
+            "Es hat am Abend einen inneren Wert von 6 € je Aktie.",
+            "Es ruht und lebt am nächsten Handelstag wieder auf.",
+            "Mit dem ersten Berühren der Schwelle ist das Papier endgültig ausgeknockt. Die Erholung auf 46 € hilft nicht mehr. Deshalb kann hier schon eine kurze Schwankung den ganzen Einsatz kosten."
+          ],
+          [
+            "Eine Aktie kostet 50 €. Ein Discountzertifikat auf eine Aktie gibt es für 45 €, der Cap liegt bei 52 €. Am Laufzeitende steht die Aktie bei 58 €. Wie viel Gewinn macht der Anleger je Zertifikat ohne Kosten und Steuern?",
+            "7 €",
+            "13 €",
+            "8 €",
+            "Der Cap begrenzt die Rückzahlung auf 52 €. 52 − 45 = 7 €. Den Anstieg über 52 € hinaus bekommt der Anleger nicht. Dafür war der Einstieg 5 € günstiger als bei der Aktie."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 9,
+    "lessons": [
+      {
+        "id": "9-8",
+        "title": "Grundschuld und Rangfolge",
+        "note": "Der Rang entscheidet, wer bei einer Zwangsversteigerung zuerst Geld bekommt. In derselben Abteilung zählt die Reihenfolge der Einträge, zwischen Abteilung II und III das Datum. Eine Änderung braucht die Zustimmung dessen, der dadurch schlechter steht.",
+        "q": [
+          [
+            "Im Grundbuch stehen zwei Grundschulden: Rang 1 für Bank A über 180.000 €, Rang 2 für Bank B über 60.000 €. Beide Banken haben Forderungen in dieser Höhe. Bei der Zwangsversteigerung sind nach Kosten 210.000 € zu verteilen, Zinsen bleiben außer Betracht. Wie viel bekommt Bank B?",
+            "30.000 €",
+            "60.000 €",
+            "52.500 €",
+            "Zuerst bekommt Bank A ihre vollen 180.000 €. Für Bank B bleiben 210.000 − 180.000 = 30.000 €. Die restlichen 30.000 € bekommt sie aus dem Haus nicht mehr. Geteilt wird nicht nach Anteilen, sondern streng nach Rang."
+          ],
+          [
+            "In Abteilung II steht ein Wohnungsrecht vom 4. März, in Abteilung III eine Grundschuld vom 18. März desselben Jahres. Rangvermerke gibt es nicht. Was hat Vorrang?",
+            "Das Wohnungsrecht, denn es wurde früher eingetragen.",
+            "Die Grundschuld, denn Abteilung III geht vor Abteilung II.",
+            "Keines, denn verschiedene Abteilungen sind gleichrangig.",
+            "Zwischen den Abteilungen zählt das Datum der Eintragung (§ 879 BGB). Für die Bank ist das gefährlich: Ein Haus mit vorrangigem Wohnungsrecht lässt sich schlechter versteigern. Oft verlangt sie deshalb einen Rangrücktritt."
+          ],
+          [
+            "Eine Familie in Esslingen braucht Geld für eine neue Heizung. Die neue Bank verlangt eine Grundschuld auf Rang 1. Dort steht noch die Grundschuld der alten Bank, deren Kredit weiterläuft. Was ist dafür nötig?",
+            "Die alte Bank stimmt einem Rangrücktritt zu.",
+            "Die Familie beantragt allein einen Rangtausch.",
+            "Der Notar trägt die neue Bank vor der alten ein.",
+            "Beim Rangrücktritt gibt die alte Bank ihren besseren Platz freiwillig auf (§ 880 BGB), und die Änderung wird ins Grundbuch eingetragen. Ohne ihre Zustimmung können weder die Familie noch der Notar den Rang ändern."
+          ],
+          [
+            "Eine Kundin hat ihr Baudarlehen komplett zurückgezahlt und möchte die Grundschuld aus dem Grundbuch entfernen lassen. Welches Papier braucht sie dafür von der Bank?",
+            "Löschungsbewilligung",
+            "Löschungsvormerkung",
+            "Abtretungserklärung",
+            "Mit der beglaubigten Löschungsbewilligung und ihrem eigenen Antrag löscht das Grundbuchamt die Grundschuld. Das kostet Gebühren. Wer bald wieder Kredit braucht, lässt sie oft stehen und nutzt sie neu als Sicherheit."
+          ],
+          [
+            "In der Grundschuldurkunde beim Notar unterwirft sich der Eigentümer der sofortigen Zwangsvollstreckung. Was hat die Bank davon?",
+            "Sie kann bei einem Zahlungsausfall ohne vorherige Klage vollstrecken.",
+            "Sie wird schon bei der ersten verspäteten Rate Eigentümerin des Hauses.",
+            "Sie kann das Haus auch dann versteigern, wenn alle Raten bezahlt sind.",
+            "Die Urkunde ist ein Vollstreckungstitel. Die Bank spart sich den Weg über ein Gerichtsurteil. Kündigen und die gesetzlichen Fristen einhalten muss sie trotzdem, und das Haus fällt ihr nicht automatisch zu."
+          ]
+        ]
+      },
+      {
+        "id": "9-9",
+        "title": "Baukredit vorzeitig ablösen",
+        "note": "Aus einem Baukredit mit Zinsbindung kommt man in den ersten zehn Jahren nur mit berechtigtem Interesse vorzeitig heraus, etwa beim Verkauf der Immobilie. Die Bank darf dann ihren Zinsschaden verlangen. Er zählt nur bis zu dem Tag, zu dem der Kunde ohnehin hätte kündigen können.",
+        "q": [
+          [
+            "Ein Paar aus Tübingen trennt sich und verkauft das gemeinsame Haus. Der Kredit wurde vor sechs Jahren voll ausgezahlt, die Zinsbindung läuft noch vier Jahre. Der Vertrag enthält alle Pflichtangaben. Was gilt?",
+            "Die Bank muss die Ablösung zulassen und darf eine Entschädigung verlangen.",
+            "Die Bank muss die Ablösung zulassen und darf dafür kein Geld verlangen.",
+            "Die Bank darf die Ablösung bis zum Ende der Zinsbindung verweigern.",
+            "Der Verkauf ist ein berechtigtes Interesse (§ 490 Abs. 2 BGB). Das Paar kann kündigen, muss der Bank aber den Zinsschaden ersetzen. Diese Zahlung heißt Vorfälligkeitsentschädigung."
+          ],
+          [
+            "Eine Kundin löst 150.000 € Restschuld zwei Jahre vor Ende ihrer zehnjährigen Zinsbindung ab. Ihr Vertragszins beträgt 3,6 %, die Bank kann das Geld für 2,4 % neu anlegen. Rechne vereinfacht ohne Tilgung, Abzinsung und ersparte Kosten. Wie hoch ist der Zinsschaden?",
+            "3.600 €",
+            "1.800 €",
+            "10.800 €",
+            "Der Bank fehlen 3,6 − 2,4 = 1,2 Prozentpunkte. 150.000 € × 1,2 % × 2 Jahre = 3.600 €. Die vollen 3,6 % sind nicht verloren, weil sie das zurückgezahlte Geld wieder anlegt."
+          ],
+          [
+            "Ein privater Baukredit hat 15 Jahre Zinsbindung und wurde vor genau neun Jahren voll ausgezahlt. Neue Vereinbarungen gab es seither nicht. Das Haus wird verkauft, der Kredit sofort abgelöst. Für welche Zeit darf die Bank höchstens Zinsschaden berechnen?",
+            "1 Jahr und 6 Monate",
+            "1 Jahr und 3 Monate",
+            "6 Jahre",
+            "Zehn Jahre nach der vollen Auszahlung hätte der Kunde mit sechs Monaten Frist kündigen können (§ 489 BGB). Bis dahin fehlen noch ein Jahr und die Kündigungsfrist von sechs Monaten. Nur so lange durfte die Bank sicher mit den Zinsen rechnen."
+          ],
+          [
+            "Eine Kundin verkauft ihre Wohnung in Aalen und kauft ein mindestens gleichwertiges Haus. Ihren günstigen Baukredit möchte sie unverändert behalten. Welche Lösung passt?",
+            "Das neue Haus tritt als Sicherheit an die Stelle der Wohnung.",
+            "Der Käufer der Wohnung übernimmt automatisch ihren Kredit.",
+            "Der Kredit läuft ganz ohne Grundschuld zum alten Zins weiter.",
+            "Das nennt man Pfandtausch. Der Kreditvertrag läuft weiter, deshalb entsteht kein Zinsschaden. Die Bank prüft Wert und Rang beim neuen Haus. Es fallen Kosten für Notar und Grundbuch an."
+          ],
+          [
+            "In einem Vertrag über ein privates Baudarlehen fehlen ausreichende Angaben, wie die Vorfälligkeitsentschädigung berechnet wird. Der Kunde verkauft das Haus und löst den Kredit ab. Welche Folge hat der Fehler?",
+            "Die Bank bekommt keine Vorfälligkeitsentschädigung.",
+            "Die Entschädigung ist auf 1 % der Restschuld gedeckelt.",
+            "Der Kreditvertrag ist von Anfang an unwirksam.",
+            "Ohne ausreichende Angaben ist der Anspruch ausgeschlossen (§ 502 Abs. 2 BGB). Die Grenze von 1 % gilt nur für Allgemein-Verbraucherdarlehen, zum Beispiel einen Ratenkredit, und nicht für Baukredite."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 10,
+    "lessons": [
+      {
+        "id": "10-7",
+        "title": "Staatshaushalt und Schuldenbremse",
+        "note": "Die Nettokreditaufnahme zeigt, wie stark die Schulden des Staates wachsen. Für das Defizit und den Schuldenstand gibt es EU-Grenzen von 3 % und 60 % des BIP. Die Schuldenbremse im Grundgesetz ist strenger. Seit 2025 gilt eine zusätzliche Ausnahme, vor allem für Verteidigung.",
+        "q": [
+          [
+            "Ein Staat gibt im Jahr 520 Mrd. € aus, die Tilgung alter Schulden nicht mitgerechnet. Er nimmt 485 Mrd. € ein, vor allem Steuern. Außerdem löst er fällige Anleihen über 120 Mrd. € mit neuen Krediten ab. Wie hoch ist die Nettokreditaufnahme?",
+            "35 Mrd. €",
+            "155 Mrd. €",
+            "120 Mrd. €",
+            "Netto zählt nur, was die Schulden wachsen lässt. 520 − 485 = 35 Mrd. €. Die 120 Mrd. € ersetzen alte Schulden durch neue. Zusammen ergeben sich 155 Mrd. € Bruttokreditaufnahme."
+          ],
+          [
+            "Ein Anleger fragt in der Beratung nach Anleihen eines Eurolands. Dessen BIP beträgt 800 Mrd. €, der Schuldenstand 520 Mrd. € und das jährliche Defizit 20 Mrd. €. Welche der beiden EU-Grenzen hält das Land ein?",
+            "Nur die Grenze für das Defizit",
+            "Nur die Grenze für den Schuldenstand",
+            "Beide Grenzen",
+            "Das Defizit beträgt 20 / 800 = 2,5 % des BIP, erlaubt sind 3 %. Der Schuldenstand liegt bei 520 / 800 = 65 %, die Grenze ist 60 %. Hohe Schulden und ein kleines Defizit können also zusammen vorkommen."
+          ],
+          [
+            "Die Schuldenbremse erlaubt dem Bund ein strukturelles Defizit von 0,35 % des BIP. Das maßgebliche BIP beträgt 4.400 Mrd. €. Wie viel Kredit ist das, wenn Konjunktur und Ausnahmen außer Acht bleiben?",
+            "15,4 Mrd. €",
+            "132 Mrd. €",
+            "1,54 Mrd. €",
+            "4.400 × 0,0035 = 15,4 Mrd. €. Wer 132 Mrd. € ausrechnet, hat die EU-Grenze von 3 % verwendet. In einem Abschwung darf der Bund zusätzlich Kredite aufnehmen, im Aufschwung entsprechend weniger."
+          ],
+          [
+            "Seit der Änderung des Grundgesetzes im März 2025 zählen bestimmte Ausgaben für Verteidigung und Sicherheit bei der Schuldenbremse nur bis 1 % des BIP mit. Das BIP beträgt 4.400 Mrd. €, diese Ausgaben liegen bei 90 Mrd. €. Welchen Teil darf der Bund zusätzlich mit Krediten bezahlen?",
+            "46 Mrd. €",
+            "44 Mrd. €",
+            "90 Mrd. €",
+            "1 % von 4.400 Mrd. € sind 44 Mrd. €. Dieser Teil fällt weiter unter die normale Regel. Nur der Betrag darüber ist ausgenommen, also 90 − 44 = 46 Mrd. €."
+          ],
+          [
+            "Eine Kundin hält eine Bundesanleihe mit festem Zins. Der Staat gibt viele neue Anleihen aus, und die Käufer verlangen dafür höhere Renditen. Was bedeutet das für ihre Anleihe?",
+            "Der Kurs sinkt, der vereinbarte Zins bleibt gleich.",
+            "Der Kurs steigt, weil der Zins angehoben wird.",
+            "Der Kurs bleibt gleich, weil der Bund dafür haftet.",
+            "Neue Anleihen bringen mehr, deshalb ist die alte nur mit Abschlag verkäuflich. Der Zins steht bis zum Ende fest. Hält die Kundin bis zur Fälligkeit, zahlt der Bund den Nennwert zurück."
+          ]
+        ]
+      },
+      {
+        "id": "10-8",
+        "title": "Vom EZB-Beschluss zum Kundenzins",
+        "note": "Die EZB setzt drei Leitzinsen. Banken verleihen überschüssiges Geld kaum billiger, als sie es selbst über Nacht beim Eurosystem anlegen können. Ein Beschluss wirkt zuerst am Geldmarkt, später auf Kredite, Einlagen, Wechselkurs und Preise. Kurze und lange Zinsen reagieren nicht immer gleich.",
+        "q": [
+          [
+            "Viele Banken haben mehr Zentralbankguthaben, als sie brauchen. Welcher Leitzins bestimmt dann vor allem, zu welchem Satz sich Banken über Nacht Geld leihen?",
+            "Der Satz der Einlagefazilität",
+            "Der Satz der Hauptrefinanzierung",
+            "Der Satz der Spitzenrefinanzierung",
+            "Eine Bank verleiht Geld kaum billiger, als sie es beim Eurosystem anlegen kann. Deshalb liegen die kurzen Geldmarktzinsen nahe am Einlagesatz. Die EZB steuert ihre Geldpolitik zurzeit vor allem über diesen Satz."
+          ],
+          [
+            "Eine Bank legt 36 Mio. € überschüssiges Geld beim Eurosystem an. Der Einlagesatz steigt von 2,50 % auf 2,75 %. Wie viel mehr Zinsen bekommt sie dadurch für 30 Tage, wenn das Jahr mit 360 Tagen gerechnet wird?",
+            "7.500 €",
+            "90.000 €",
+            "82.500 €",
+            "Der Satz steigt um 0,25 Prozentpunkte. 36.000.000 × 0,0025 × 30 / 360 = 7.500 €. Für ein ganzes Jahr wären es 90.000 €. Die gesamten Zinsen für 30 Tage betragen 82.500 €."
+          ],
+          [
+            "Ein Betrieb in Göppingen hat ein variables Darlehen über 480.000 €. Der Zins wird alle drei Monate an den Euribor angepasst. Der Euribor steigt um 0,25 Prozentpunkte. Um wie viel steigt die Zinszahlung für das nächste Quartal (90 von 360 Tagen) bei gleicher Restschuld?",
+            "300 €",
+            "1.200 €",
+            "100 €",
+            "480.000 × 0,0025 = 1.200 € im Jahr, für 90 von 360 Tagen also 300 €. Bei variablen Krediten kommt eine Zinserhöhung schnell an. Kredite mit Zinsbindung ändern sich erst nach deren Ende."
+          ],
+          [
+            "Die EZB senkt die Leitzinsen. Ein Paar wundert sich, dass Baukredite mit zehn Jahren Zinsbindung trotzdem teurer geworden sind. Welche Erklärung passt?",
+            "Lange Zinsen hängen vor allem von Erwartungen am Kapitalmarkt ab.",
+            "Baukredite sind von Senkungen der Leitzinsen gesetzlich ausgenommen.",
+            "Banken dürfen eine Zinssenkung erst nach einem Jahr weitergeben.",
+            "Leitzinsen wirken direkt auf kurze Laufzeiten. Der Zins für zehn Jahre richtet sich nach den Renditen von Bundesanleihen und Pfandbriefen. Rechnen Anleger mit mehr Inflation oder mehr Staatsschulden, kann er steigen, obwohl die EZB senkt."
+          ],
+          [
+            "Die EZB erhöht die Zinsen, die US-Notenbank nicht. Der Euro wertet daraufhin auf. Ein Betrieb in Reutlingen kauft Rohstoffe in Dollar und verkauft Maschinen in die USA. Was ist zu erwarten?",
+            "Der Einkauf wird in Euro billiger, der Verkauf schwieriger.",
+            "Der Einkauf wird in Euro teurer, der Verkauf leichter.",
+            "Einkauf und Verkauf bleiben gleich, solange in Dollar gezahlt wird.",
+            "Für denselben Dollarbetrag braucht der Betrieb weniger Euro. Seine Maschinen werden für Kunden in den USA teurer, oder er bekommt umgerechnet weniger Euro. Billigere Importe dämpfen die Inflation. So wirkt Geldpolitik auch über den Wechselkurs."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 11,
+    "lessons": [
+      {
+        "id": "11-7",
+        "title": "Zinsspanne und Betriebsergebnis",
+        "note": "Spannen setzen Beträge ins Verhältnis zur durchschnittlichen Bilanzsumme. Die Bruttozinsspanne ist der Zinsüberschuss geteilt durch diese Bilanzsumme. Genauso rechnest du mit Provisionsüberschuss, Verwaltungsaufwand und Risikovorsorge. Der Zinsüberschuss besteht aus Konditionsbeiträgen und Strukturbeitrag.",
+        "q": [
+          [
+            "Eine Bank hat 84 Mio. € Zinserträge und 46 Mio. € Zinsaufwendungen. Die durchschnittliche Bilanzsumme beträgt 1.900 Mio. €. Wie hoch ist die Bruttozinsspanne, gerundet auf zwei Nachkommastellen?",
+            "2,00 %",
+            "4,42 %",
+            "45,24 %",
+            "Der Zinsüberschuss beträgt 84 − 46 = 38 Mio. €. 38 / 1.900 × 100 = 2,00 %. Wer nur die Zinserträge nimmt, vergisst die Kosten der Einlagen. Bezugsgröße ist die Bilanzsumme, nicht der Zinsertrag."
+          ],
+          [
+            "Eine Bank erreicht 2,0 % Bruttozinsspanne und 0,7 % Provisionsspanne. Der Verwaltungsaufwand liegt bei 1,6 % und die Risikovorsorge bei 0,3 % der durchschnittlichen Bilanzsumme von 1.500 Mio. €. Wie hoch ist das Betriebsergebnis nach Risikovorsorge, wenn weitere Posten fehlen?",
+            "12 Mio. €",
+            "16,5 Mio. €",
+            "1,5 Mio. €",
+            "2,0 + 0,7 − 1,6 − 0,3 = 0,8 %. 0,8 % von 1.500 Mio. € sind 12 Mio. €. Vor Risikovorsorge wären es 16,5 Mio. €, ohne Provisionen nur 1,5 Mio. €."
+          ],
+          [
+            "Im Vorstand gibt es Streit. Die Bruttozinsspanne ist von 2,0 % auf 1,9 % gefallen, die durchschnittliche Bilanzsumme aber von 2.000 auf 2.200 Mio. € gewachsen. Wie hat sich der Zinsüberschuss verändert?",
+            "Er ist um 1,8 Mio. € gestiegen.",
+            "Er ist um 2,0 Mio. € gesunken.",
+            "Er ist um 3,8 Mio. € gestiegen.",
+            "Vorher waren es 2.000 × 0,02 = 40 Mio. €, jetzt 2.200 × 0,019 = 41,8 Mio. €. Das größere Volumen gleicht die kleinere Spanne mehr als aus. Schau deshalb immer auf Prozentwert und Betrag."
+          ],
+          [
+            "Der Zinsüberschuss einer Bank beträgt 44 Mio. €. Aus der Marktzinsmethode stammen 17 Mio. € Konditionsbeiträge der Kredite und 12 Mio. € Konditionsbeiträge der Einlagen. Wie hoch ist der Strukturbeitrag?",
+            "15 Mio. €",
+            "27 Mio. €",
+            "73 Mio. €",
+            "Was nicht aus dem Kundengeschäft kommt, stammt aus unterschiedlichen Laufzeiten. 44 − 17 − 12 = 15 Mio. €. Auch die Einlagen liefern Konditionsbeiträge, deshalb ziehst du beide Seiten ab."
+          ],
+          [
+            "Eine Regionalbank will weniger vom Zinsniveau abhängen. Welche Maßnahme stärkt gezielt ihre Provisionsspanne?",
+            "Mehr Beratung zu Wertpapieren und Versicherungen",
+            "Mehr Baufinanzierungen mit langer Zinsbindung",
+            "Mehr Tagesgeldkonten mit höherem Zins",
+            "Depotentgelte und Vermittlungsprovisionen sind Provisionserträge. Sie hängen kaum vom Abstand zwischen Kredit- und Einlagenzins ab. Baufinanzierungen und Tagesgeld wirken dagegen auf den Zinsüberschuss."
+          ]
+        ]
+      },
+      {
+        "id": "11-8",
+        "title": "Fristen und Zinsänderungsrisiko",
+        "note": "Banken leihen sich Geld oft kurz und verleihen es lang. Der Strukturbeitrag ist die Differenz der Marktzinsen für beide Laufzeiten mal Volumen. Läuft kurz geliehenes Geld aus, gilt der neue Marktzins. Der Festzinskredit bleibt, wie er ist.",
+        "q": [
+          [
+            "Eine Bank vergibt 6 Mio. € Baukredite mit zehn Jahren Zinsbindung zu 3,9 %. Sie finanziert sie mit Geld für drei Monate. Der Marktzins liegt für zehn Jahre bei 3,1 % und für drei Monate bei 2,4 %. Wie hoch ist der Strukturbeitrag zu Beginn, auf ein Jahr gerechnet?",
+            "42.000 €",
+            "48.000 €",
+            "90.000 €",
+            "Der Strukturbeitrag vergleicht nur die Marktzinsen. 3,1 − 2,4 = 0,7 Prozentpunkte, bei 6 Mio. € sind das 42.000 €. Die 48.000 € aus 3,9 − 3,1 sind der Konditionsbeitrag. Beide zusammen ergeben 90.000 €."
+          ],
+          [
+            "Eine Bank hat 6 Mio. € Festzinskredite vergeben, als der Marktzins für zehn Jahre bei 3,1 % lag. Das Geld dafür lieh sie sich für drei Monate zu 2,4 %. Nun kostet die Verlängerung 3,5 %. Wie hoch ist der Strukturbeitrag jetzt, auf ein Jahr gerechnet?",
+            "−24.000 €",
+            "+24.000 €",
+            "−66.000 €",
+            "Der Festzinskredit bleibt mit 3,1 % bewertet, das kurze Geld kostet 3,5 %. 3,1 − 3,5 = −0,4 Prozentpunkte, bei 6 Mio. € also −24.000 €. Die 66.000 € sind nur der Anstieg der Refinanzierungskosten."
+          ],
+          [
+            "Bei einer Bank sind 500 Mio. € Kredite und 380 Mio. € Einlagen für das ganze Jahr fest verzinst. Alles andere ist auf beiden Bilanzseiten variabel verzinst. Zu Jahresbeginn steigen alle Marktzinsen um 1 Prozentpunkt, variable Posten folgen sofort voll. Was passiert mit dem Zinsüberschuss in diesem Jahr?",
+            "Er sinkt um 1,2 Mio. €.",
+            "Er steigt um 1,2 Mio. €.",
+            "Er sinkt um 5,0 Mio. €.",
+            "500 − 380 = 120 Mio. € Festzinskredite sind mit variablem Geld finanziert. Dieses Geld kostet 1 Prozentpunkt mehr, die Kredite bringen nicht mehr ein. 120 × 0,01 = 1,2 Mio. € weniger. Bei den anderen Posten gleicht sich der Effekt aus."
+          ],
+          [
+            "Eine Bank hat viele Kredite mit langer Zinsbindung und finanziert sie vor allem mit Tagesgeld. Sie erwartet steigende Zinsen. Welche Maßnahme senkt ihr Zinsänderungsrisiko?",
+            "Sie gibt mehrjährige Sparbriefe mit festem Zins aus.",
+            "Sie wirbt mit Aktionen mehr Tagesgeld bei Neukunden ein.",
+            "Sie vergibt weitere Kredite mit zehn Jahren Zinsbindung.",
+            "Mit Sparbriefen sichert sich die Bank ihre Kosten für mehrere Jahre. Die Laufzeiten beider Seiten passen besser zusammen. Mehr Tagesgeld oder mehr lange Kredite vergrößern die Lücke. Zinsswaps wären ein weiterer Weg."
+          ],
+          [
+            "Nach Gerüchten im Internet heben viele Kunden gleichzeitig ihr Tagesgeld ab. Die Kredite der Bank laufen noch jahrelang und werden pünktlich bezahlt. Welches Risiko zeigt sich hier zuerst?",
+            "Liquiditätsrisiko",
+            "Währungsrisiko",
+            "Kreditausfallrisiko",
+            "Die Bank braucht sofort Geld, das in langen Krediten steckt. Das ist die Kehrseite, wenn kurzes Geld lang verliehen wird. Ein Ausfallrisiko läge vor, wenn Kreditnehmer nicht zahlen könnten."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 12,
+    "lessons": [
+      {
+        "id": "12-7",
+        "title": "Altersvorsorge neu ab 2027",
+        "note": "Ab 2027 gilt für neue Verträge eine neue Förderung statt Riester. Grundzulage im Jahr: 50 % auf die ersten 360 € Eigenbeitrag, 25 % auf den Teil darüber bis 1.800 €. Dazu 1 € Kinderzulage je eingezahltem Euro, höchstens 300 € pro Kind. Mindestens 120 € Eigenbeitrag sind nötig.",
+        "q": [
+          [
+            "Eine förderberechtigte Angestellte (35, keine Kinder) zahlt 2027 selbst 1.000 € in ihr neues Altersvorsorgedepot ein. Wie hoch ist die Grundzulage für dieses Jahr?",
+            "340 €",
+            "500 €",
+            "250 €",
+            "Erste Stufe: 360 € × 50 % = 180 €. Zweite Stufe: 640 € × 25 % = 160 €. Zusammen sind das 340 €. Weder die 50 % noch die 25 % gelten für den ganzen Beitrag. Den einmaligen Bonus von 200 € gibt es nur beim Start vor dem 25. Geburtstag."
+          ],
+          [
+            "Ein förderberechtigter Vater (40) zahlt 2027 selbst 1.200 € in einen neuen Vertrag ein. Für ein Kind steht ihm die Kinderzulage zu. Wie viel Zulage bekommt er insgesamt?",
+            "690 €",
+            "390 €",
+            "900 €",
+            "Grundzulage: 360 € × 50 % + 840 € × 25 % = 180 + 210 = 390 €. Kinderzulage: 1 € je eingezahltem Euro, höchstens 300 €. Zusammen 690 €."
+          ],
+          [
+            "Ein Kunde hat seit 2015 einen Riester-Vertrag. Im Januar 2027 fragt er in der Filiale, was damit passiert. Welche Auskunft ist richtig?",
+            "Er kann ihn mit der bisherigen Förderung weiterführen.",
+            "Er wird ohne sein Zutun auf die neue Förderung umgestellt.",
+            "Er muss ihn kündigen und die Zulagen zurückzahlen.",
+            "Verträge aus der Zeit vor 2027 haben Bestandsschutz. Der Kunde kann freiwillig wechseln und behält dabei die alten Zulagen. Vorsicht: Schließt er einen neuen geförderten Vertrag ab, gilt die neue Förderung auch für den alten. Zurück kann er dann nicht mehr."
+          ],
+          [
+            "Eine Kundin (52) will neu geförderte Vorsorge abschließen. Zu Beginn der Auszahlung soll mindestens so viel Geld da sein, wie eingezahlt wurde. Auf mögliche höhere Erträge verzichtet sie dafür. Was passt?",
+            "Vertrag mit 100 % Beitragsgarantie",
+            "Vertrag mit 80 % Beitragsgarantie",
+            "Depot ohne Beitragsgarantie",
+            "Nur die Garantie über 100 % sichert die eingezahlten Beiträge zum Start der Auszahlung ganz ab. Bei 80 % kann ein Teil fehlen. Ein Depot ohne Garantie hat die größten Chancen, aber auch das volle Kursrisiko."
+          ],
+          [
+            "Ein Kunde kann zu Beginn der Auszahlung zwischen einer lebenslangen Rente und einem Auszahlungsplan bis zum 85. Geburtstag wählen. Er nimmt den Auszahlungsplan. Welches Risiko trägt er dadurch selbst?",
+            "Er wird älter, als sein Geld aus dem Vertrag reicht.",
+            "Er muss mit 85 alle Zulagen an den Staat zurückzahlen.",
+            "Er verliert mit 85 auch seine gesetzliche Rente.",
+            "Der Auszahlungsplan endet, eine lebenslange Rente nicht. Wer Geld bis zum Lebensende braucht, ist mit der Rente sicherer. Die gesetzliche Rente läuft unabhängig davon weiter."
+          ]
+        ]
+      },
+      {
+        "id": "12-8",
+        "title": "Gesetzliche Rente berechnen",
+        "note": "Wer ein Jahr lang genau so viel verdient wie der Durchschnitt, bekommt einen Entgeltpunkt. Monatliche Altersrente = Entgeltpunkte × Zugangsfaktor × aktueller Rentenwert. Zur Regelaltersgrenze ist der Zugangsfaktor 1,0. Wer früher geht, bekommt für immer einen Abschlag.",
+        "q": [
+          [
+            "Eine Bankkauffrau verdient in einem Jahr 62.400 € brutto. Das Durchschnittsentgelt aller Versicherten beträgt im Fall 52.000 €. Wie viele Entgeltpunkte bekommt sie für dieses Jahr?",
+            "1,2",
+            "1,0",
+            "0,83",
+            "62.400 ÷ 52.000 = 1,2. Sie verdient 20 % mehr als der Durchschnitt und bekommt deshalb 20 % mehr als einen Punkt. Einkommen über der Beitragsbemessungsgrenze würde nicht mehr zählen."
+          ],
+          [
+            "Ein Kunde geht nach 45 Arbeitsjahren zur Regelaltersgrenze in Rente. Er hat 40 Entgeltpunkte gesammelt. Der aktuelle Rentenwert beträgt seit Juli 2026 42,52 €. Wie hoch ist seine monatliche Bruttorente?",
+            "1.700,80 €",
+            "1.913,40 €",
+            "141,73 €",
+            "40 × 1,0 × 42,52 € = 1.700,80 €. Es zählen die gesammelten Punkte und nicht die Arbeitsjahre. Das Ergebnis ist schon die Monatsrente, du teilst also nicht mehr durch zwölf."
+          ],
+          [
+            "Zur Regelaltersgrenze würde eine Kundin 1.500 € Altersrente bekommen. Sie geht 24 Monate früher. Rechne mit 0,3 % Abschlag je Monat, fehlende Beiträge bleiben außer Betracht. Wie hoch ist ihre Rente?",
+            "1.392 €",
+            "1.491 €",
+            "1.446 €",
+            "24 × 0,3 % = 7,2 % Abschlag. 1.500 € × 7,2 % = 108 €, es bleiben 1.392 €. Der Abschlag gilt nicht nur bis zur Regelaltersgrenze, sondern für die gesamte Rentenzeit."
+          ],
+          [
+            "Eine Kundin verdient genau das Durchschnittsentgelt. Sie überlegt, vier Jahre lang auf halbe Stelle mit halbem Gehalt zu gehen. Um wie viel sinkt dadurch ihre spätere Monatsrente bei einem Rentenwert von 42,52 €? Rechne ohne Zeiten für Kinder oder Pflege.",
+            "85,04 €",
+            "170,08 €",
+            "42,52 €",
+            "Pro Jahr sammelt sie 0,5 statt 1,0 Entgeltpunkte. In vier Jahren fehlen 2 Punkte. 2 × 42,52 € = 85,04 € weniger Rente im Monat, und das lebenslang."
+          ],
+          [
+            "Zum 1. Juli wird der aktuelle Rentenwert erhöht. Ein Kunde bezieht schon seit Jahren Altersrente und zahlt keine Beiträge mehr. Was ändert sich für ihn?",
+            "Seine Rente steigt, denn seine Punkte sind nun mehr wert.",
+            "Seine Rente bleibt gleich, denn der Wert gilt nur für neue Renten.",
+            "Seine Rente steigt erst, wenn er wieder Beiträge einzahlt.",
+            "Die Zahl der Entgeltpunkte bleibt gleich. Sie werden aber mit dem neuen, höheren Rentenwert multipliziert. So steigen auch laufende Renten."
+          ]
+        ]
+      },
+      {
+        "id": "12-9",
+        "title": "Betriebsrente aus dem Gehalt",
+        "note": "Bei der Entgeltumwandlung fließt ein Teil des Bruttogehalts direkt in eine Betriebsrente. Bis 4 % der Beitragsbemessungsgrenze fallen darauf keine Steuern und Sozialabgaben an. Spart auch der Betrieb Sozialabgaben, muss er in der Regel 15 % dazugeben. Versteuert wird die Rente später.",
+        "q": [
+          [
+            "Eine Angestellte wandelt monatlich 200 € ihres Bruttogehalts in eine Direktversicherung um. Der Betrieb spart dadurch Sozialabgaben und zahlt den gesetzlichen Zuschuss von 15 %. Wie viel fließt jeden Monat in den Vertrag?",
+            "230 €",
+            "215 €",
+            "170 €",
+            "15 % von 200 € sind 30 €. Zusammen fließen 230 € in den Vertrag. Der Zuschuss kommt zum umgewandelten Betrag dazu und wird nicht davon abgezogen."
+          ],
+          [
+            "Durch 200 € Entgeltumwandlung zahlt ein Kunde monatlich 44 € weniger Steuern und 42 € weniger Sozialabgaben. Um wie viel sinkt sein Nettogehalt?",
+            "114 €",
+            "86 €",
+            "200 €",
+            "200 − 44 − 42 = 114 €. So viel fehlt ihm auf dem Konto, während 200 € in die Vorsorge gehen. Die 86 € sind die Ersparnis. Später sind auf die Betriebsrente Steuern und meist auch Beiträge zur Kranken- und Pflegeversicherung fällig."
+          ],
+          [
+            "Rechne mit der Beitragsbemessungsgrenze der Rentenversicherung für 2027 von 8.850 € im Monat. Bis zu welchem gesamten Monatsbeitrag ist die Entgeltumwandlung in eine Direktversicherung frei von Sozialabgaben?",
+            "354 €",
+            "708 €",
+            "1.327,50 €",
+            "8.850 € × 4 % = 354 €. Steuerfrei sind sogar 8 %, also 708 €. Auf den Teil über 354 € fallen dann aber Sozialabgaben an. Die 15 % sind der Zuschuss des Betriebs und keine Grenze."
+          ],
+          [
+            "Eine Kundin kündigt nach 14 Monaten ihre Stelle in Ravensburg. Ihre Betriebsrente hat sie nur aus eigener Entgeltumwandlung aufgebaut. Was passiert mit dem bisher aufgebauten Anspruch?",
+            "Er bleibt ihr erhalten, denn er ist sofort unverfallbar.",
+            "Er verfällt, denn sie war keine drei Jahre im Betrieb.",
+            "Er geht an den Betrieb, denn sie hat selbst gekündigt.",
+            "Wer auf eigenes Gehalt verzichtet, behält den Anspruch vom ersten Tag an. Die Frist von drei Jahren betrifft Betriebsrenten, die der Arbeitgeber allein bezahlt. Oft lässt sich der Vertrag im neuen Betrieb fortführen."
+          ],
+          [
+            "Eine Kundin mit 3.400 € Bruttogehalt möchte Entgelt in eine Direktversicherung umwandeln. Eine ehrliche Beratung nennt auch Nachteile. Welcher Hinweis stimmt?",
+            "Ihre gesetzliche Rente fällt später etwas niedriger aus.",
+            "Ihre Betriebsrente wird jedes Jahr doppelt besteuert.",
+            "Ihr Betrieb darf das Geld in einer Krise selbst verwenden.",
+            "Auf den umgewandelten Teil fließen keine Rentenbeiträge, also sammelt sie etwas weniger Entgeltpunkte. Auch Leistungen wie Krankengeld oder Elterngeld können sinken. Der Zuschuss des Betriebs gleicht das zum Teil aus."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": 13,
+    "lessons": [
+      {
+        "id": "13-8",
+        "title": "Förderkredit und Bürgschaftsbank",
+        "note": "Förderkredite von KfW und L-Bank laufen meist über die Hausbank. Eine Haftungsfreistellung regelt, wer von beiden Banken einen Ausfall trägt. Die Bürgschaftsbank steht gegenüber der Hausbank ein. Frag dich immer: Wer stellt den Antrag, wer trägt den Verlust, wer schuldet das Geld?",
+        "q": [
+          [
+            "Eine Gründerin will in Karlsruhe eine Kaffeerösterei eröffnen und dafür einen Förderkredit der L-Bank nutzen. Welche Reihenfolge ist richtig?",
+            "Antrag über die Hausbank stellen, danach die Röstmaschine bestellen",
+            "Röstmaschine bestellen, danach den Antrag über die Hausbank stellen",
+            "Röstmaschine bestellen, danach die Rechnung bei der L-Bank einreichen",
+            "Der Antrag läuft über die Hausbank und muss vor Beginn des Vorhabens gestellt sein. Eine verbindliche Bestellung gilt in der Regel schon als Beginn. Wer zu früh bestellt, riskiert die Förderung."
+          ],
+          [
+            "Eine Hausbank hat einen KfW-Kredit ausgezahlt und ist zu 80 % von der Haftung freigestellt. Der Betrieb wird zahlungsunfähig. Nach Verwertung aller Sicherheiten bleiben 60.000 € offen. Welchen Verlust trägt die Hausbank?",
+            "12.000 €",
+            "48.000 €",
+            "60.000 €",
+            "Die KfW trägt 80 % des Ausfalls, das sind 48.000 €. Bei der Hausbank bleiben 20 %, also 12.000 €. Weil sie selbst mit im Risiko ist, prüft sie die Bonität trotzdem sorgfältig."
+          ],
+          [
+            "Ein Kunde liest, dass die KfW seine Hausbank zu 80 % von der Haftung freistellt. Er meint, im Notfall müsse er nur 20 % zurückzahlen. Was stimmt?",
+            "Er schuldet weiter den ganzen Kredit.",
+            "Er schuldet nur den Anteil der Hausbank.",
+            "Er schuldet nur den Teil ohne Sicherheiten.",
+            "Die Haftungsfreistellung gilt zwischen KfW und Hausbank. Am Kreditvertrag des Kunden ändert sie nichts. Er muss Kapital und Zinsen vollständig zahlen."
+          ],
+          [
+            "Eine Schreinerei in Balingen hat einen guten Geschäftsplan, aber zu wenig Sicherheiten für einen Investitionskredit. Wie kann die Bürgschaftsbank Baden-Württemberg helfen?",
+            "Mit einer Ausfallbürgschaft gegenüber der Hausbank",
+            "Mit einem eigenen Kredit direkt an die Schreinerei",
+            "Mit einem Zuschuss, der nicht zurückgezahlt wird",
+            "Die Bürgschaftsbank vergibt keine Kredite und keine Zuschüsse. Sie bürgt gegenüber der Hausbank und ersetzt so fehlende Sicherheiten. Der Betrieb zahlt dafür Provision und schuldet den Kredit weiter selbst."
+          ],
+          [
+            "Die Bürgschaftsbank übernimmt bei einem Kredit 80 % des Ausfalls. Der Betrieb wird insolvent, 180.000 € sind noch offen. Die Sicherheiten bringen 40.000 €. Zinsen und Kosten bleiben außer Acht. Wie hoch ist der Verlust der Hausbank?",
+            "28.000 €",
+            "36.000 €",
+            "8.000 €",
+            "Eine Ausfallbürgschaft greift erst nach Verwertung der Sicherheiten. Der Ausfall beträgt 180.000 − 40.000 = 140.000 €. Davon zahlt die Bürgschaftsbank 80 %, also 112.000 €. Der Hausbank fehlen 28.000 €. Wer die Sicherheiten vergisst, kommt auf 36.000 €."
+          ]
+        ]
+      },
+      {
+        "id": "13-9",
+        "title": "Leverage-Effekt und Covenants",
+        "note": "Vom Ertrag des gesamten Kapitals gehen zuerst die Kreditzinsen ab. Der Rest gehört den Eigentümern. Eigenkapitalrendite = Gewinn ÷ Eigenkapital. Vergleiche immer die Gesamtkapitalrendite vor Zinsen mit dem Kreditzins. Covenants sind Klauseln im Kreditvertrag, zum Beispiel zu Kennzahlen.",
+        "q": [
+          [
+            "Ein Betrieb arbeitet mit 400.000 € Eigenkapital und 600.000 € Kredit zu 5 %. Das gesamte Kapital bringt 9 % Rendite vor Zinsen. Steuern bleiben außer Acht. Wie hoch ist die Eigenkapitalrendite?",
+            "15 %",
+            "22,5 %",
+            "6 %",
+            "9 % von 1.000.000 € sind 90.000 €. Davon gehen 600.000 × 0,05 = 30.000 € Zinsen ab. 60.000 / 400.000 × 100 = 15 %. Wer die Zinsen vergisst, landet bei 22,5 %."
+          ],
+          [
+            "Zwei Betriebe setzen je 1 Mio. € Kapital ein und erzielen damit 8 % Rendite vor Zinsen. A hat 500.000 € Kredit, B 800.000 €, beide zu 5 %. Steuern bleiben außer Acht. Wer hat die höhere Eigenkapitalrendite?",
+            "B mit 20 %, A erreicht 11 %.",
+            "A, weil sein Gewinn mit 55.000 € höher ist.",
+            "Beide gleich, weil das Kapital je 8 % bringt.",
+            "A verdient 80.000 − 25.000 = 55.000 € auf 500.000 € Eigenkapital, das sind 11 %. B verdient 80.000 − 40.000 = 40.000 € auf 200.000 €, das sind 20 %. Der Kredit kostet weniger, als das Kapital bringt. Das hebt die Rendite, erhöht aber auch das Risiko."
+          ],
+          [
+            "Ein Betrieb hat 200.000 € Eigenkapital und 800.000 € Kredit zu 5 %. In einem schwachen Jahr bringt das gesamte Kapital nur 3 % Rendite vor Zinsen. Wie hoch ist die Eigenkapitalrendite ohne Steuern?",
+            "−5 %",
+            "15 %",
+            "3 %",
+            "3 % von 1.000.000 € sind 30.000 €. Die Zinsen kosten 40.000 €. Es entsteht ein Verlust von 10.000 €, das sind −5 % des Eigenkapitals. Der Hebel wirkt also auch nach unten."
+          ],
+          [
+            "Ein Unternehmer will Maschinen mit neuem Kredit zu 6,5 % kaufen. Sein Betrieb bringt 5,8 % Gesamtkapitalrendite vor Zinsen, die neuen Maschinen ebenso. Wie wirkt der Kredit auf die Eigenkapitalrendite?",
+            "Sie sinkt, weil der Kredit mehr kostet, als er einbringt.",
+            "Sie steigt, weil kein eigenes Geld eingesetzt wird.",
+            "Sie bleibt gleich, weil die Gesamtrendite gleich bleibt.",
+            "Jeder geliehene Euro bringt 5,8 % und kostet 6,5 %. Die Lücke von 0,7 Prozentpunkten zahlen die Eigentümer. Mehr Kredit lohnt sich für die Eigenkapitalrendite nur, wenn die Gesamtkapitalrendite über dem Kreditzins liegt."
+          ],
+          [
+            "Eine Bank finanziert einen Betrieb mit hohem Kreditanteil. Sie will früh reagieren können, wenn sich die Bilanz des Betriebs verschlechtert. Welche Vereinbarung passt dazu?",
+            "Covenant: Die Eigenkapitalquote beträgt mindestens 20 %.",
+            "Disagio: Bei der Auszahlung werden 2 % einbehalten.",
+            "Tilgungsfreie Zeit: Zwei Jahre lang werden nur Zinsen gezahlt.",
+            "Wird die vereinbarte Quote verfehlt, darf die Bank je nach Vertrag zum Beispiel neue Sicherheiten oder einen höheren Zins verlangen. So erfährt sie von Problemen, bevor Raten ausbleiben. Disagio und Tilgungspause betreffen nur Auszahlung und Rückzahlung."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "lf": "W",
+    "lessons": [
+      {
+        "id": "W-3",
+        "title": "II · Sozialstaat & Steuern",
+        "note": "Viele Beiträge zur Sozialversicherung teilen sich Betrieb und Beschäftigte. Bei der Einkommensteuer gilt ein höherer Satz nur für den Teil des Einkommens in dieser Stufe. Frage bei Sozialleistungen, ob eine Versicherung zahlt oder der Staat bei Bedürftigkeit hilft.",
+        "q": [
+          [
+            "Eine Azubi verdient 1.300 € brutto und 1.030 € netto. Der Beitrag zur gesetzlichen Rentenversicherung beträgt insgesamt 18,6 % und wird je zur Hälfte getragen. Wie viel wird ihr dafür abgezogen?",
+            "120,90 €",
+            "241,80 €",
+            "95,79 €",
+            "Die Azubi trägt die Hälfte, also 9,3 % vom Bruttolohn. 1.300 € × 0,093 = 120,90 €. Der Betrieb zahlt noch einmal denselben Betrag dazu."
+          ],
+          [
+            "In einem Modell bleiben 12.000 € Einkommen steuerfrei. Die nächsten 20.000 € werden mit 20 % besteuert, alles darüber mit 30 %. Wie viel Steuer fällt bei 40.000 € Einkommen an?",
+            "6.400 €",
+            "12.000 €",
+            "8.400 €",
+            "20.000 € × 20 % = 4.000 €, dazu 8.000 € × 30 % = 2.400 €. Zusammen sind das 6.400 €. Der höchste Satz trifft nur die letzten 8.000 €. Durch eine Gehaltserhöhung sinkt das Netto in diesem Modell also nie."
+          ],
+          [
+            "Haushalt A hat 1.800 € netto im Monat und gibt alles für Einkäufe aus. Haushalt B hat 5.400 € netto und gibt davon die Hälfte aus. Auf alle Einkäufe fällt derselbe Umsatzsteuersatz an. Wie wirkt die Steuer, gemessen am Einkommen?",
+            "Sie belastet Haushalt A anteilig stärker.",
+            "Sie belastet Haushalt B anteilig stärker.",
+            "Sie belastet beide anteilig gleich stark.",
+            "Die Umsatzsteuer hängt am Konsum. A verwendet dafür 100 % seines Einkommens, B nur 50 %. In Euro zahlt B zwar mehr, im Verhältnis zum Einkommen aber weniger. Die progressive Einkommensteuer wirkt umgekehrt."
+          ],
+          [
+            "Ein Angestellter verliert nach drei Jahren versicherungspflichtiger Arbeit durch eine betriebsbedingte Kündigung seine Stelle. Er hat 30.000 € gespart und meldet sich rechtzeitig arbeitslos. Was steht ihm zu?",
+            "Arbeitslosengeld, sein Erspartes spielt keine Rolle",
+            "Grundsicherung, sobald sein Erspartes verbraucht ist",
+            "Arbeitslosengeld, sobald sein Erspartes verbraucht ist",
+            "Das Arbeitslosengeld ist eine Versicherungsleistung. Dafür genügen in der Regel zwölf Beitragsmonate in den letzten 30 Monaten. Die Grundsicherung für Arbeitsuchende zahlt der Staat aus Steuern und prüft vorher Einkommen und Vermögen."
+          ],
+          [
+            "Zwei Kolleginnen sind bei derselben gesetzlichen Krankenkasse pflichtversichert. Eine verdient 2.000 €, die andere 4.000 € brutto. Beide brauchen dieselbe Operation. Was gilt für die Kollegin mit 4.000 €?",
+            "Sie zahlt mehr Beitrag und wird gleich behandelt.",
+            "Sie zahlt mehr Beitrag und wird besser behandelt.",
+            "Sie zahlt gleich viel Beitrag und wird gleich behandelt.",
+            "In der gesetzlichen Krankenversicherung gilt das Solidaritätsprinzip. Der Beitrag richtet sich bis zu einer Obergrenze nach dem Einkommen, die medizinische Leistung nach dem Bedarf."
+          ]
+        ]
+      },
+      {
+        "id": "W-4",
+        "title": "III · Europäische Union & Euro",
+        "note": "Im Binnenmarkt bewegen sich Waren, Personen, Dienstleistungen und Kapital frei. Die Länder im Euroraum teilen zusätzlich Währung und Leitzins, ihre Steuern und Haushalte bestimmen sie selbst. Als Grenzen gelten 3 % des BIP für das Defizit und 60 % für den Schuldenstand.",
+        "q": [
+          [
+            "Eine Französin aus Straßburg arbeitet als Angestellte bei einer Bank in Kehl. Eine Arbeitserlaubnis braucht sie nicht. Welche Freiheit des Binnenmarkts nutzt sie?",
+            "Freier Personenverkehr",
+            "Freier Kapitalverkehr",
+            "Freier Dienstleistungsverkehr",
+            "Wer in einem anderen EU-Land angestellt arbeitet, nutzt die Freizügigkeit der Arbeitnehmer. Sie gehört zum freien Personenverkehr. Freier Dienstleistungsverkehr wäre es, wenn eine französische Firma in Kehl einen Auftrag ausführt."
+          ],
+          [
+            "Ein Euro-Land hat ein BIP von 500 Mrd. €. Der Staat gibt in diesem Jahr 17,5 Mrd. € mehr aus, als er einnimmt. Sein Schuldenstand beträgt 290 Mrd. €. Welche der beiden EU-Grenzen hält das Land ein?",
+            "Nur die Grenze für den Schuldenstand",
+            "Nur die Grenze für das Staatsdefizit",
+            "Die Grenzen für Defizit und Schulden",
+            "17,5 ÷ 500 = 3,5 % Defizit, erlaubt sind 3 %. 290 ÷ 500 = 58 % Schuldenstand, das liegt unter 60 %. Eine zu hohe Neuverschuldung kann ein Verfahren der EU auslösen."
+          ],
+          [
+            "Zwei Euro-Länder entwickeln sich verschieden. In Land A boomt die Wirtschaft und die Preise steigen stark. Land B steckt in der Rezession. Vor welchem Problem steht die Geldpolitik?",
+            "Ein gemeinsamer Leitzins passt nicht zu beiden Ländern.",
+            "Land A wertet seine Währung gegenüber Land B zu stark ab.",
+            "Land B senkt seinen eigenen Leitzins stärker als Land A.",
+            "Land A bräuchte höhere Zinsen, Land B niedrigere. Der EZB-Rat entscheidet aber für den ganzen Euroraum. Eigene Leitzinsen und Wechselkurse untereinander haben die Mitglieder nicht mehr."
+          ],
+          [
+            "Ein Maschinenbauer aus Reutlingen verkauft seit Jahren nach Bulgarien und rechnete bisher in Lew ab. Seit dem 1. Januar 2026 ist der Euro dort die Währung. Was ändert sich dadurch für den Betrieb?",
+            "Kosten für den Umtausch von Lew in Euro entfallen.",
+            "Zölle zwischen beiden Ländern fallen jetzt weg.",
+            "Die Umsatzsteuersätze beider Länder sind jetzt gleich.",
+            "Bulgarien ist das 21. Land im Euroraum. Der Lew hatte zwar schon lange einen festen Kurs zum Euro, der Umtausch kostete aber trotzdem Geld. Zollfrei war der Handel bereits, weil Bulgarien seit 2007 zur EU gehört. Steuersätze legt jedes Land selbst fest."
+          ],
+          [
+            "Die EU beschließt eine Richtlinie zum Verbraucherschutz bei Krediten. Ab wann müssen Banken in Deutschland die neuen Regeln gegenüber ihren Kunden anwenden?",
+            "Sobald das deutsche Umsetzungsgesetz gilt",
+            "Sobald die Richtlinie im EU-Amtsblatt steht",
+            "Sobald die Bank ihre AGB freiwillig anpasst",
+            "Eine Richtlinie gibt den Staaten ein Ziel vor. Sie müssen es in eigenes Recht umsetzen. So kam das neue Kreditrecht zum 20. November 2026. Eine EU-Verordnung wie die DSGVO gilt dagegen unmittelbar."
+          ]
+        ]
+      }
+    ]
+  }
+]

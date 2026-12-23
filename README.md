@@ -5,7 +5,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 120 Lektionen mit 600 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- 152 Lektionen mit 760 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- „Fino rennt“, ein 3D-Laufspiel mit 240 Blitzfragen, vier Etappen von Schwarzwald bis Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -21,6 +22,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 ## Start und Begrüßung
 
+Neue Gäste sehen beim ersten Öffnen eine Begrüßungsseite aus `src/landing.jsx` mit einer kleinen Kassenaufgabe, dem Prüfungsplaner und einer Übersicht aller 13 Lernfelder. Angemeldete und alle mit gespeichertem Fortschritt überspringen sie, ebenso die installierte App und die Adresse `/?lernen`. Unter „Hilfe & Quellen“ lässt sie sich erneut ansehen.
+
 Die Startseite zeigt das Tagesziel, die aktuelle Woche und den Saisonpass mit der nächsten Belohnung. „Heute für dich“ schlägt für den gewählten Prüfungsteil eine offene Lektion und ein Lernvideo vor. Offene Fehler im Prüfungsteil haben Vorrang vor dem täglich wechselnden Spiel. Freigeschaltete Szenen und die Sternenspur erscheinen nach dem Ausrüsten auch auf der Startseite. Über „Start“ oder das Bankly-Logo gelangst du jederzeit zurück.
 
 Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp auf den Bildschirm oder die Escape-Taste überspringt die Animation. Unter „Einstellungen“ im Abschnitt „Fino“ kannst du sie erneut ansehen oder abschalten. Wenn das Gerät reduzierte Bewegung vorgibt, entfallen der animierte Start und die Seitenübergänge.
@@ -29,17 +32,53 @@ Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab.
 
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 51 der 120 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 54 der 152 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Ergebnisse gibt es Hinweise zum Rechenweg. Die erste selbstständige Lösung bringt 10 XP. Wer die Lösung einblendet, kann im selben Durchgang ohne XP weiterüben. Der Fortschritt wird in der Lernstandsicherung mitgeführt.
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 20 zusätzlichen Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
+Unter „Lernfelder“ zeigt „Neu“ die 32 zuletzt ergänzten Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 
 Die XP oben öffnen den Saisonpass. Die Saisonpunkte ergeben sich aus den im jeweiligen Kalendermonat verdienten XP und fünf Bonuspunkten für jeden Lerntag, auf den am Vortag ebenfalls eine Lernaktivität entfiel. Die erste Stufe ist mit 20 Punkten erreicht. Weitere Stufen folgen bei 60, 120, 200, 300 und 450 Punkten. Ein Monatswechsel oder eine Pause löscht keine verdienten Extras. Frühere Monate lassen sich auf der Passseite auswählen. Die lokale Sicherung enthält den XP-Verlauf und die angelegten Extras. Auch Sicherungen aus Version 1 können geladen werden.
 
 Die Missionen belohnen 50 XP an einem Tag, drei Lerntage und fünf Tage mit je mindestens 20 XP. Die Vorschau zeigt gesperrte und verdiente Extras. Für die Sternenspur und den Sternenregen gibt es eigene Plätze, die sich mit Profilbild, Titel und Lernpfadmotiv kombinieren lassen. Ab der zweiten Stufe öffnet sich Finos Monatsfall. Vier Falltypen wechseln sich mit unterschiedlichen Beträgen ab. Jede Monatsakte bringt einmalig 15 XP. Abgeschlossene Fälle sind in der Sicherung enthalten.
+
+## Fino rennt
+
+Fino läuft auf drei Spuren und muss durch das Tor mit der richtigen Antwort. Eine Runde hat zwölf Tore und dauert gut drei Minuten. Gesteuert wird mit Wischen, Tippen oder den Pfeiltasten. Während eine Frage offen ist, lässt eine Wischbewegung nach oben Fino zum Tor sprinten. Nach einer falschen Antwort hält das Spiel an und erklärt die Lösung, die Frage kommt in derselben Runde und in späteren Runden wieder. Sind alle Herzen weg, bringt eine richtige Antwort Fino einmal pro Runde zurück. Für jede sofort richtige Antwort gibt es 1 XP, dazu 3 XP im Ziel. Münzen lassen sich im Kleiderschrank ausgeben und haben keinen Einfluss auf XP oder Saisonpass.
+
+Ein Lauf ist eine Reise durch den Tag: nebliger Morgen im Schwarzwald, Stuttgart nach dem Regen, Sonnenuntergang in Ulm und Nacht am Bodensee.
+
+Die Regeln stehen ohne Grafik in `src/run-course.js`, die Oberfläche in `src/run.jsx`. `src/run-scene.js` setzt das Bild zusammen und führt die Kamera. Die Teile des Bildes liegen in eigenen Dateien:
+
+- `run-look.js` Licht, Farben und Wetter je Etappe, `run-surface.js` gemeinsames Material mit Himmelslicht, Dunst und Laternen
+- `run-stuff.js` Oberflächenbilder für Putz, Lack, Metall, Holz und Stein, `run-mirror.js` Spiegelbild der Straße, beides rechnet der Grafikchip beim Start aus, `run-bake.js` das Werkzeug dafür
+- `run-sky.js`, `run-clouds.js`, `run-far.js` Himmel, räumliche Wolken, Berge, Ballone und Vögel
+- `run-horizon.js` Burg, Dörfer, Viadukt mit Dampfzug und Luftschiff vor den Bergen
+- `run-passage.js`, `run-mist.js` Tunnel, Talbrücke und Stadttor zwischen den Etappen, Wolkenmeer von oben
+- `run-ground.js`, `run-water.js` Pflaster mit Tiefe, Pfützen, Spiegelbild und Bodensee, `run-fish.js` springende Fische
+- `run-nature.js`, `run-plants.js`, `run-grass.js` Bäume, Büsche und Wiesen im Wind
+- `run-town.js`, `run-window.js`, `run-glow.js` Häuser, Zimmer hinter den Fenstern, Lampen
+- `run-track.js`, `run-gates.js` Hindernisse, Münzen, Bank und Antworttore, `run-portal.js` die Orte in den Toren, `run-coin.js` das Gold der Münzen
+- `run-break.js` Hindernisse zerbrechen in Teile mit Schwerkraft
+- `run-life.js` lädt Bewohner, Tiere und Straßenmöbel nach, ab Stufe 2
+- `run-people.js`, `run-cast.js` Bewohner auf den Gehwegen: Verhalten, Figuren und Szenen
+- `run-animals.js` Tauben, Katzen, Dackel, Schwäne, Falter und andere Tiere
+- `run-props.js` Cafés, Marktstände, Uhren mit echter Zeit, Fahnen und Wäsche
+- `run-rig.js` Knochen für viele bewegte Figuren in einem Zeichenaufruf
+- `run-fino.js`, `run-fur.js` Bewegung, Fell und Kleidung, `run-locks.js` einzelne Haarbüschel, `run-moves.js` Kunststücke und Tanz, `run-steps.js` Fußspuren, `run-trace.js` Wellen und Wind um Fino
+- `run-shield.js` die Glaskugel der Einlagensicherung, `run-glass.js` Lichtbrechung, `run-jewel.js` die Bonus-Schmuckstücke
+- `run-effects.js`, `run-particles.js`, `run-weather.js` Partikel, Lichtspur, Feuerwerk, Regen, Blätter und Glühwürmchen
+- `run-post.js` Leuchten, Lichtstrahlen, Kontaktschatten, Tiefenunschärfe und Farbwirkung
+- `run-light-view.js` Weg vom Bildpunkt zurück zum Ort in der Welt, für alle Lichtschritte
+- `run-light-sun.js` Sonne mit zwei Schattenbildern und weichen Rändern
+- `run-light.js` indirektes Licht mit Farbe und Berührungsschatten
+- `run-light-air.js` Lichtbahnen im Dunst und Höfe um die Laternen
+- `run-light-still.js` ruhige Kanten über die Zeit, Bewegungsunschärfe im Sprint
+- `run-light-eye.js` Auge, das sich an hell und dunkel gewöhnt, Staub auf der Linse
+
+Three.js wird erst beim Öffnen des Spiels geladen. Es gibt vier Qualitätsstufen. `run-tune.js` wählt nach Grafikchip und gemessener Bildrate. Reicht die Leistung auf den beiden oberen Stufen nicht, sinkt erst die Schärfe auf 80 oder 65 Prozent der Bildpunkte, dann die Stufe. In der Pause lässt sich die Grafik auch fest einstellen, dann passt sich nur die Schärfe an. Mit reduzierter Bewegung entfallen Wackeln, Zoom, Zeitlupe und Blitze, und es fliegt weniger Konfetti. Die Fragen liegen in `src/blitz.json`. Jeder Eintrag nennt eine feste `id`, das Lernfeld, die passende Lektion und Frage, richtige Antwort, zwei falsche Antworten und Erklärung. Fragen haben höchstens 74, Antworten höchstens 27 Zeichen. Lange Wörter brauchen weiche Trennzeichen, damit sie auf die Schilder passen. `test-run.js` prüft das und spielt 30 zufällige Strecken durch. Die Modelle entstehen aus den Skripten in `media/3d`, siehe [Produktionshinweise](media/README.md).
 
 ## Konto und Lernstand
 
@@ -83,7 +122,7 @@ Apple-Anmeldung und die Löschung des gesamten Kontos in der App sind vor einer 
 
 ## Inhalte pflegen
 
-Die Lernfelder stehen in `src/early.json` und `src/late.json`, die regionalen Ergänzungen in `src/bw.json`. Die Vertiefungen in `src/extra1.json`, `src/extra2.json`, `src/extraBW.json` und `src/praxis.json` werden je Lernfeld angehängt. In den regionalen Fällen für GAP 2 regelt `examField` die Zuordnung zum richtigen Kurztest. Die erste Antwort je Datensatz ist korrekt. Die App mischt die angezeigte Reihenfolge. Bestehende Einträge möglichst nicht umsortieren, da Fortschrittsdaten die Positionsnummern enthalten. Die Karteikarten stehen in `src/cards.js`, die Prüfungsszenarien in `src/exam.jsx`.
+Die Lernfelder stehen in `src/early.json` und `src/late.json`, die regionalen Ergänzungen in `src/bw.json`. Die Vertiefungen in `src/extra1.json`, `src/extra2.json`, `src/extraBW.json`, `src/praxis.json` und `src/mehr.json` werden je Lernfeld angehängt. In den regionalen Fällen für GAP 2 regelt `examField` die Zuordnung zum richtigen Kurztest. Die erste Antwort je Datensatz ist korrekt. Die App mischt die angezeigte Reihenfolge. Jede Lektion hat eine feste `id` aus Lernfeld und laufender Nummer, zum Beispiel `4-12`. Neue Lektionen bekommen die nächste freie Nummer ihres Lernfelds und können in jeder Datei stehen. Vergebene IDs nie ändern oder wiederverwenden, da der gespeicherte Fortschritt darauf verweist. Fragen werden innerhalb einer Lektion nach Position gezählt und deshalb nicht umsortiert. `test-robust.js` prüft die IDs. Die Karteikarten stehen in `src/cards.js`, die Prüfungsszenarien in `src/exam.jsx`.
 
 ## Quellen und Grenzen
 

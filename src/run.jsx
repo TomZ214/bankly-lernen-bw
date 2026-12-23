@@ -1,0 +1,1031 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUp,
+  BookOpen,
+  Check,
+  Heart,
+  Magnet,
+  Pause,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  Shirt,
+  Sparkles,
+  Star,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react'
+import { deck, learned, pool, recall, runFields } from './blitz'
+import { Course, hint, LANE, LEGS, powers } from './run-course'
+import { loadModels, Stage } from './run-scene'
+import { hats } from './run-hats'
+import { inside, play, quiet } from './run-sound'
+import { guess, Tuner } from './run-tune'
+import { GapSwitch } from './home'
+import { day, findField, label, lessons, plural } from './model'
+import { Earned } from './pass'
+import { Bolt } from './art'
+import { useBack } from './back'
+import './run.css'
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+const number = new Intl.NumberFormat('de-DE')
+const soft = (text) => text.replaceAll('\u00ad', '')
+let models = null
+const places = ['im Schwarzwald', 'in Stuttgart', 'in Ulm', 'am Bodensee']
+const powerIcons = { shield: ShieldCheck, magnet: Magnet }
+
+const hints = {
+  jump: [ArrowUp, 'Spring!'],
+  duck: [ArrowDown, 'Rutsch!'],
+  left: [ArrowLeft, 'Nach links!'],
+  right: [ArrowRight, 'Nach rechts!'],
+}
+function snapshot(c, first) {
+  const gate = c.asked
+  const left = (name) => (c.active[name] > c.time ? Math.ceil(c.active[name] - c.time) : 0)
+  return {
+    hearts: c.hearts,
+    coins: c.coins,
+    times: c.multiplier,
+    passed: c.passed,
+    marks: c.answers.map((a) => (a.ok ? 'good' : 'bad')),
+    lane: Math.round(c.x / LANE) + 1,
+    gate,
+    rush: c.mayRush,
+    fast: c.fast,
+    shield: !!c.active.shield,
+    magnet: left('magnet'),
+    double: left('double'),
+    hint: first ? hint(c) : null,
+  }
+}
+function Coin({ size = 22 }) {
+  return (
+    <svg className="run-coin" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="13" r="10.5" fill="#d98a06" />
+      <circle cx="12" cy="11.5" r="10.5" fill="#ffc928" />
+      <path
+        d="M15.8 7.7a5 5 0 1 0 0 7.6M6.8 10.3h6m-6 2.7h5.2"
+        stroke="#9a5b00"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  )
+}
+function Hearts({ n }) {
+  return (
+    <span className="run-hearts" role="img" aria-label={plural(n, 'Herz', 'Herzen')}>
+      {[0, 1, 2].map((i) => (
+        <Heart key={i} className={i < n ? '' : 'lost'} fill="currentColor" />
+      ))}
+    </span>
+  )
+}
+
+export default function Run({ data, update, exit, go, setModal, session }) {
+  const canvas = useRef(null)
+  const stage = useRef(null)
+  const course = useRef(null)
+  const mode = useRef('load')
+  const [view, setView] = useState('load')
+  const [hud, setHud] = useState(null)
+  const [count, setCount] = useState(3)
+  const [toast, setToast] = useState(null)
+  const [card, setCard] = useState(null)
+  const [result, setResult] = useState(null)
+  const [lf, setLf] = useState(session.lf || 0)
+  const [reason, setReason] = useState('')
+  const [attempt, setAttempt] = useState(0)
+  const settings = data.runner
+  const { gap } = data
+  const sound = !settings.mute
+  const fields = useMemo(() => runFields(gap), [gap])
+  const chosen = fields.includes(lf) ? lf : 0
+  const live = useRef({})
+  const change = (to) => {
+    if (to !== mode.current) since.current = performance.now()
+    mode.current = to
+    setView(to)
+  }
+  const later = useRef([])
+  const wait = (fn, ms) => later.current.push(setTimeout(fn, ms))
+  const say = (text, kind, more) => {
+    const key = Math.random()
+    setToast({ text, kind, more, key })
+    wait(() => setToast((t) => (t?.key === key ? null : t)), more ? 2300 : 1250)
+  }
+  const since = useRef(0)
+  // Ignores a second tap that was still meant for the previous screen.
+  const tooSoon = (ms) => performance.now() - since.current < ms
+  const setting = (more) => update({ runner: { ...settings, ...more } })
+  function quality(level) {
+    const { level: _, ...rest } = settings
+    update({ runner: level === undefined ? rest : { ...rest, level } })
+    live.current.tune(level)
+  }
+
+  function finish() {
+    const c = course.current
+    if (c.saved) return
+    c.saved = true
+    const key = day()
+    const record = 'run-' + gap
+    const old = data.arcade[record]
+    const xp = c.xp
+    const top = settings.best > 0 && c.coins > settings.best
+    update({
+      arcade: { ...data.arcade, [record]: { count: (old?.count || 0) + 1, best: Math.max(xp, old?.best || 0) } },
+      days: xp ? { ...data.days, [key]: (data.days[key] || 0) + xp } : data.days,
+      flash: recall(data.flash, c.answers),
+      runner: {
+        ...settings,
+        best: Math.max(c.coins, settings.best || 0),
+        coins: (settings.coins || 0) + c.coins,
+      },
+    })
+    const missed = [...new Set(c.answers.filter((a) => !a.ok).map((a) => a.q))]
+    setResult({
+      done: c.phase === 'done',
+      stars: c.stars,
+      coins: c.coins,
+      right: c.firstTry,
+      asked: new Set(c.answers.map((a) => a.q)).size,
+      stage: places[c.stage],
+      left: LEGS - c.passed,
+      top,
+      xp,
+      missed,
+    })
+  }
+  const saved = useRef(null)
+  saved.current = settings
+  const first = ![1, 2].some((n) => data.arcade['run-' + n])
+  Object.assign(live.current, { finish, sound, first })
+
+  function handle(e) {
+    const c = course.current
+    const { sound } = live.current
+    stage.current?.react(e)
+    // The stone bridge between the second and third town has no roof.
+    inside(c.passages.some((p) => p.stage !== 2 && c.z > p.from && c.z < p.to))
+    if (e.type === 'hurt' || e.type === 'block') play({ van: 'horn', tram: 'bell' }[e.item.type] || 'crash', sound)
+    if (e.type === 'ask') setToast(null)
+    if (e.type === 'right') {
+      play('right', sound)
+      say(e.heart ? 'Richtig! Ein Herz zurück' : ['Richtig!', 'Genau!', 'Stark!', 'Sitzt!'][c.right % 4], 'right')
+      return
+    }
+    if (e.type === 'wrong') {
+      play('wrong', sound)
+      setCard({ gate: e.gate })
+      wait(() => change('explain'), calm.matches ? 0 : 500)
+      return
+    }
+    if (e.type === 'chance') {
+      // Not the question whose answer was just explained
+      const missed = c.answers.filter((a) => !a.ok).map((a) => a.q)
+      const q = missed.filter((m) => m !== missed.at(-1)).at(-1) || c.next()
+      const options = [0, 1, 2].sort(() => Math.random() - 0.5)
+      setCard({ q, options, picked: null })
+      wait(() => change('chance'), mode.current === 'explain' ? 0 : 650)
+      return
+    }
+    if (e.type === 'done' || e.type === 'over') {
+      play(e.type, sound)
+      live.current.finish()
+      wait(() => change('end'), e.type === 'done' && !calm.matches ? 3000 : 250)
+      return
+    }
+    if (e.type === 'power') e.power === 'heart' ? say('Ein Herz zurück', 'power') : say(powers[e.power][0], 'power', powers[e.power][1])
+    if (e.type === 'block') say('Einlagensicherung hat gehalten', 'power')
+    if (e.type === 'revive') say('Weiter geht’s!', 'right')
+    play(e.type === 'land' ? '' : e.type, sound)
+  }
+
+  // Load the models once, then draw until the game is left.
+  useEffect(() => {
+    let gone = false
+    let frame = 0
+    let last = 0
+    let shown = ''
+    let tuner = null
+    let dark = 0
+    let shape = null
+    let slow = 0
+    const fail = (why) => {
+      if (gone || mode.current === 'fail') return
+      // What was reached so far still counts.
+      const c = course.current
+      if (c?.answers.length && !['done', 'over'].includes(c.phase)) {
+        c.phase = 'over'
+        live.current.finish()
+      }
+      setReason(why)
+      change('fail')
+    }
+    const onResize = () => {
+      stage.current?.resize()
+      if (mode.current === 'pause') stage.current?.frame(0)
+    }
+    const setLevel = (...how) => stage.current?.setLevel(...how)
+    // Builds the picture. This happens again if the browser took the graphics away in the meantime.
+    let making = null
+    let work = null
+    async function build() {
+      const old = stage.current
+      const s = new Stage(canvas.current, shape, { calm: calm.matches, level: saved.current.level })
+      const auto = saved.current.level === undefined
+      tuner = new Tuner(setLevel, s.level, !auto)
+      if (!s.painted) s.setLevel(s.level, false, tuner.soft)
+      making = s
+      live.current.tune = (level) => {
+        tuner = new Tuner(setLevel, level ?? guess(s.renderer.getContext()), level !== undefined)
+        setLevel(tuner.level, false, tuner.soft)
+        if (mode.current === 'pause') s.frame(0)
+      }
+      try {
+        await s.ready
+      } catch (error) {
+        if (gone || s !== making) return work
+        s.dispose()
+        console.error(error)
+        throw Object.assign(new Error('Bilder fehlen'), { why: 'net' })
+      }
+      // The browser took the graphics away while loading: the next attempt is already on its way.
+      if (s !== making) return work
+      if (gone) return s.dispose()
+      if (old) {
+        s.attach(course.current)
+        s.view = old.view
+        s.snap = true
+      }
+      s.wear(saved.current.hat)
+      stage.current = s
+    }
+    function restored() {
+      // The graphics are back, so the limit of five seconds in tick() ends. Building may take longer on a busy device.
+      dark = Infinity
+      if (making !== stage.current) making?.dispose()
+      stage.current?.dispose()
+      work = build()
+      work.then(() => {
+        dark = 0
+        if (mode.current === 'pause') stage.current?.frame(0)
+      }, (error) => fail(error.why || '3d'))
+    }
+    function tick(now) {
+      frame = requestAnimationFrame(tick)
+      const s = stage.current
+      const c = course.current
+      const ms = now - last
+      last = now
+      const dt = Math.min(0.05, ms / 1000)
+      if (s.stopped) {
+        // Without graphics the run waits. If they do not come back, it is at least counted.
+        if (!dark) {
+          dark = now
+          live.current.pause()
+        }
+        if (now - dark > 5000 && mode.current !== 'fail') {
+          fail('3d')
+        }
+        return
+      }
+      if (mode.current === 'run') {
+        for (let left = dt * s.pace; left > 0 && c.phase === 'run'; left -= 1 / 90) c.step(Math.min(left, 1 / 90))
+        if (!s.building) tuner.frame(ms, s.calmly)
+        const next = snapshot(c, live.current.first)
+        const mark = JSON.stringify({ ...next, gate: next.gate?.z })
+        if (mark !== shown) {
+          shown = mark
+          setHud(next)
+        }
+      }
+      for (const e of c.events.splice(0)) handle(e)
+      if (mode.current === 'menu' && !s.building) tuner.frame(ms)
+      if (mode.current !== 'pause') s.frame(dt)
+    }
+    const box = canvas.current
+    box.addEventListener('webglcontextrestored', restored)
+    slow = setTimeout(() => mode.current === 'load' && fail('net'), 25000)
+    Promise.all([
+      (models ??= loadModels()),
+      document.fonts.load('900 40px "Nunito"', 'Äß€').catch(() => null),
+    ])
+      .then(
+        ([loaded]) => {
+          shape = loaded
+          return gone || build()
+        },
+        (error) => {
+          models = null
+          console.error(error)
+          fail('net')
+        },
+      )
+      .then(() => {
+        clearTimeout(slow)
+        if (gone || !stage.current || mode.current === 'fail') return
+        prepare()
+        addEventListener('resize', onResize)
+        frame = requestAnimationFrame((now) => {
+          last = now
+          tick(now)
+          change('menu')
+        })
+      })
+      .catch((error) => {
+        console.error(error)
+        fail(error.why || '3d')
+      })
+    return () => {
+      gone = true
+      cancelAnimationFrame(frame)
+      clearTimeout(slow)
+      box.removeEventListener('webglcontextrestored', restored)
+      later.current.forEach(clearTimeout)
+      removeEventListener('resize', onResize)
+      stage.current?.dispose()
+      stage.current = null
+      quiet()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt])
+
+  function prepare() {
+    course.current = new Course({ next: deck(gap, chosen, data.flash), calm: !!settings.calm })
+    canvas.current.course = course.current
+    stage.current.attach(course.current)
+    inside(false)
+    stage.current.view = 'menu'
+    stage.current.snap = true
+    setResult(null)
+    setHud(null)
+    setCard(null)
+    setToast(null)
+  }
+  function countdown() {
+    change('count')
+    setCount(3)
+    play('count', sound)
+    stage.current.view = 'run'
+    wait(() => (setCount(2), play('count', sound)), 600)
+    wait(() => (setCount(1), play('count', sound)), 1200)
+    wait(() => {
+      play('go', sound)
+      setHud(snapshot(course.current, live.current.first))
+      change('run')
+    }, 1800)
+  }
+  function start() {
+    prepare()
+    stage.current.snap = false
+    countdown()
+    if (!data.introduced) update({ introduced: true })
+  }
+  function leaveShop() {
+    stage.current.wear(settings.hat)
+    stage.current.view = 'menu'
+    change('menu')
+  }
+  const pause = () => {
+    if (mode.current === 'count') {
+      later.current.forEach(clearTimeout)
+      change('pause')
+    } else if (mode.current === 'run' && course.current.phase === 'run') change('pause')
+  }
+  live.current.pause = pause
+  function toMenu() {
+    prepare()
+    change('menu')
+  }
+  function stop() {
+    // A run without a single gate does not count.
+    if (!course.current.passed) return toMenu()
+    course.current.stop('over')
+    change('run')
+  }
+  function onward() {
+    if (tooSoon(700)) return
+    const c = course.current
+    c.after()
+    if (c.phase === 'run') change('run')
+  }
+  function rescue(i) {
+    if (card.picked !== null || tooSoon(400)) return
+    setCard({ ...card, picked: i })
+    const ok = card.options[i] === 0
+    play(ok ? 'right' : 'wrong', sound)
+    if (ok)
+      wait(() => {
+        if (course.current.phase !== 'chance') return
+        course.current.revive(true)
+        change(document.hidden || !document.hasFocus() ? 'pause' : 'run')
+      }, 900)
+  }
+
+  useEffect(() => {
+    const keys = {
+      ArrowLeft: (c) => c.steer(-1),
+      KeyA: (c) => c.steer(-1),
+      ArrowRight: (c) => c.steer(1),
+      KeyD: (c) => c.steer(1),
+      ArrowUp: (c) => c.jump(),
+      KeyW: (c) => c.jump(),
+      Space: (c) => c.jump(),
+      ArrowDown: (c) => c.duck(),
+      KeyS: (c) => c.duck(),
+      Digit1: (c) => c.go(-1),
+      Digit2: (c) => c.go(0),
+      Digit3: (c) => c.go(1),
+    }
+    function press(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.code === 'Escape') {
+        e.preventDefault()
+        return e.repeat || live.current.escape()
+      }
+      if (e.code === 'KeyP') return e.repeat || (mode.current === 'pause' ? live.current.escape() : live.current.pause())
+      if (mode.current !== 'run' || !keys[e.code]) return
+      // The space bar presses the button that has the focus.
+      if (e.code === 'Space' && e.target.closest?.('button')) return
+      e.preventDefault()
+      if (!e.repeat) keys[e.code](course.current)
+    }
+    const leave = () => live.current.pause()
+    const hide = () => document.hidden && leave()
+    addEventListener('keydown', press)
+    addEventListener('blur', leave)
+    document.addEventListener('visibilitychange', hide)
+    return () => {
+      removeEventListener('keydown', press)
+      removeEventListener('blur', leave)
+      document.removeEventListener('visibilitychange', hide)
+    }
+  }, [])
+  // The page behind the game must not scroll or react.
+  useEffect(() => {
+    document.documentElement.classList.add('running')
+    return () => document.documentElement.classList.remove('running')
+  }, [])
+  // Escape and the browser's back button always go one step back.
+  function back() {
+    const at = mode.current
+    if (['run', 'count'].includes(at)) pause()
+    else if (at === 'explain') onward()
+    else if (at === 'shop') leaveShop()
+    else if (at === 'pause' || at === 'chance') tooSoon(600) || stop()
+    else exit()
+  }
+  // On the keyboard Escape opens and closes the break.
+  live.current.escape = () => (mode.current === 'pause' ? countdown() : back())
+  useBack(true, back)
+
+  const touch = useRef(null)
+  const down = (e) => {
+    if (mode.current !== 'run') return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 22, used: false }
+  }
+  const moved = (e) => {
+    const t = touch.current
+    if (!t || e.pointerId !== t.id) return
+    const dx = e.clientX - t.x
+    const dy = e.clientY - t.y
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < t.far) return
+    const c = course.current
+    if (Math.abs(dx) > Math.abs(dy)) c.steer(Math.sign(dx))
+    else if (dy < 0) c.jump()
+    else c.duck()
+    // One long swipe may contain a second move, but only after a clearly longer way.
+    Object.assign(t, { x: e.clientX, y: e.clientY, far: 70, used: true })
+  }
+  const up = (e) => {
+    const t = touch.current
+    touch.current = null
+    if (!t || t.used || e.type === 'pointercancel' || mode.current !== 'run') return
+    // A tap points at a gate while a question is open and at a direction otherwise.
+    const c = course.current
+    const third = Math.min(2, Math.floor((e.clientX / innerWidth) * 3)) - 1
+    if (c.asked) c.go(third)
+    else if (third) c.steer(third)
+    else if (hud?.hint === 'duck' || e.clientY > innerHeight * 0.8) c.duck()
+    else c.jump()
+  }
+
+  const gate = hud?.gate
+  const record = data.arcade['run-' + gap]
+  const playing = ['run', 'count', 'explain', 'chance', 'pause'].includes(view)
+  return (
+    <main className={'lauf ' + view}>
+      <canvas
+        ref={canvas}
+        aria-label="3D-Laufspiel. Steuere Fino mit den Pfeiltasten oder durch Wischen."
+        role="img"
+        onPointerDown={down}
+        onPointerMove={moved}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onContextMenu={(e) => e.preventDefault()}
+      />
+      {view === 'load' && (
+        <div className="run-load" role="status">
+          <img src="/fox.webp" alt="" />
+          <strong>Fino schnürt die Schuhe …</strong>
+          <button className="run-round" aria-label="Spiel verlassen" onClick={() => exit()}>
+            <X strokeWidth={3} />
+          </button>
+        </div>
+      )}
+      {playing && hud && (
+        <div className="run-hud" inert={view !== 'run'}>
+          <div className="run-bar">
+            <button className="run-round" aria-label="Pause" onClick={pause}>
+              <Pause fill="currentColor" />
+            </button>
+            <Hearts n={hud.hearts} />
+            <span className="run-way" role="img" aria-label={'Tor ' + hud.passed + ' von ' + LEGS}>
+              {Array.from({ length: LEGS }, (_, i) => (
+                <i key={i} className={hud.marks[i] ?? ''} />
+              ))}
+              <b>
+                {hud.passed}/{LEGS}
+              </b>
+            </span>
+            <span className="run-money">
+              <Coin />
+              {number.format(hud.coins)}
+              {hud.times > 1 && <b key={hud.times}>×{hud.times}</b>}
+            </span>
+          </div>
+          <div className="run-powers">
+            {['shield', 'magnet', 'double'].map((name) => {
+              const Icon = powerIcons[name]
+              return (
+                !!hud[name] && (
+                  <span key={name} className={name}>
+                    {Icon ? <Icon /> : <b>×2</b>}
+                    {name !== 'shield' && hud[name] + ' s'}
+                  </span>
+                )
+              )
+            })}
+          </div>
+          {gate && !gate.done && (
+            <section className="run-ask" key={gate.z} aria-live="polite">
+              <h2>{gate.q.prompt}</h2>
+              <div style={{ '--long': Math.max(6, ...gate.options.flatMap((o) => o.split(/[ \u00ad-]/).map((w) => w.length))) }}>
+                {gate.options.map((text, i) => (
+                  <button
+                    key={text}
+                    className={'lane' + i + (i === hud.lane ? ' here' : '')}
+                    onPointerDown={() => course.current.go(i - 1)}
+                    onClick={() => course.current.go(i - 1)}
+                  >
+                    {text}
+                  </button>
+                ))}
+              </div>
+              <button className={'run-rush' + (hud.fast ? ' fast' : '')} disabled={!hud.rush} onClick={() => course.current.sprint(true)}>
+                <ArrowUp strokeWidth={3.5} /> {hud.fast ? 'Sprint! 15 statt 10 Münzen' : 'Schon sicher? Sprint!'}
+              </button>
+            </section>
+          )}
+        </div>
+      )}
+      {view === 'run' && hud?.hint && !toast && <Hint {...{ hint: hud.hint }} key={hud.hint} />}
+      {toast && view === 'run' && (
+        <strong key={toast.key} className={'run-toast ' + toast.kind} role="status">
+          {toast.text}
+          {toast.more && <small>{toast.more}</small>}
+        </strong>
+      )}
+      {view === 'count' && (
+        <strong key={count} className="run-count" aria-hidden="true">
+          {count}
+        </strong>
+      )}
+      {view === 'menu' && (
+        <Menu
+          {...{ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record }}
+          shop={() => ((stage.current.view = 'shop'), change('shop'))}
+        />
+      )}
+      {view === 'shop' && (
+        <Shop
+          {...{ settings, setting, sound }}
+          tryOn={(name) => stage.current.wear(name)}
+          close={leaveShop}
+        />
+      )}
+      {view === 'explain' && card?.gate && (
+        <div className="run-sheet">
+          <section
+            className="run-card"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="run-why"
+            aria-describedby="run-no run-pair run-because"
+          >
+            <small className="run-no" id="run-no">
+              <X strokeWidth={3} /> Leider falsch
+            </small>
+            <h2 id="run-why">{card.gate.q.prompt}</h2>
+            <p className="run-pair" id="run-pair">
+              <s>
+                <span className="run-quiet">Deine Antwort: </span>
+                {card.gate.options[card.gate.chosen]}
+              </s>
+              <b>
+                <Check strokeWidth={3} /> <span className="run-quiet">Richtig: </span>
+                {card.gate.options[card.gate.right]}
+              </b>
+            </p>
+            <p id="run-because">{card.gate.q.explanation}</p>
+            <button className="primary wide" autoFocus onClick={onward}>
+              {course.current.hearts > 0 ? 'Weiterlaufen' : 'Weiter'} <ArrowRight size={19} />
+            </button>
+          </section>
+        </div>
+      )}
+      {view === 'chance' && card?.q && (
+        <div className="run-sheet">
+          <section className="run-card" role="alertdialog" aria-modal="true" aria-labelledby="run-again run-chance">
+            <small className="run-again" id="run-again">
+              <Heart fill="currentColor" /> Zweite Chance
+            </small>
+            <h2 id="run-chance" tabIndex={-1} ref={focus}>
+              {card.q.prompt}
+            </h2>
+            <div className="run-options">
+              {card.options.map((o, i) => (
+                <button
+                  key={o}
+                  disabled={card.picked !== null}
+                  className={card.picked === null ? '' : o === 0 ? 'right' : i === card.picked ? 'wrong' : ''}
+                  onClick={() => rescue(i)}
+                >
+                  {soft(card.q.options[o])}
+                </button>
+              ))}
+            </div>
+            {card.picked === null ? (
+              <p>Richtig beantwortet läufst du mit einem Herz weiter.</p>
+            ) : card.options[card.picked] === 0 ? (
+              <p role="status">Richtig! Fino rappelt sich auf.</p>
+            ) : (
+              <>
+                <p role="status">{card.q.explanation}</p>
+                <button
+                  className="primary wide"
+                  autoFocus
+                  onClick={() => {
+                    course.current.revive(false)
+                    change('run')
+                  }}
+                >
+                  Zur Auswertung <ArrowRight size={19} />
+                </button>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+      {view === 'pause' && (
+        <div className="run-sheet">
+          <section className="run-card" role="dialog" aria-label="Pause">
+            <h2>Pause</h2>
+            <div className="run-keys">
+              <Keys />
+            </div>
+            <button className="primary wide" autoFocus onClick={countdown}>
+              <Play size={19} fill="currentColor" /> Weiterlaufen
+            </button>
+            <button className="secondary wide" onClick={() => setting({ mute: sound })}>
+              {sound ? <Volume2 size={19} /> : <VolumeX size={19} />} Ton {sound ? 'an' : 'aus'}
+            </button>
+            <Quality {...{ level: settings.level, choose: quality }} />
+            <button className="secondary wide" onClick={stop}>
+              Lauf beenden
+            </button>
+          </section>
+        </div>
+      )}
+      {view === 'end' && result && (
+        <Result {...{ data, go, result, start, exit, setModal }} menu={toMenu} />
+      )}
+      {view === 'fail' && (
+        <div className="run-sheet">
+          <section className="run-card" role="alert">
+            <h2>{reason === 'net' ? 'Das Spiel lädt nicht' : 'Die 3D-Grafik startet nicht'}</h2>
+            <p>
+              {reason === 'net'
+                ? 'Prüfe deine Internetverbindung und versuche es noch einmal.'
+                : 'Lade die Seite neu oder öffne Bankly in einem anderen Browser. Die übrigen Spiele laufen auch ohne 3D-Grafik.'}
+            </p>
+            {reason === 'net' && (
+              <button
+                className="primary wide"
+                autoFocus
+                onClick={() => {
+                  models = null
+                  change('load')
+                  setAttempt(attempt + 1)
+                }}
+              >
+                <RotateCcw size={19} /> Nochmal versuchen
+              </button>
+            )}
+            <button className={(reason === 'net' ? 'secondary' : 'primary') + ' wide'} autoFocus={reason !== 'net'} onClick={() => exit()}>
+              Zurück
+            </button>
+          </section>
+        </div>
+      )}
+    </main>
+  )
+}
+
+function Hint({ hint }) {
+  const [Icon, text] = hints[hint]
+  return (
+    <strong className={'run-hint ' + hint} role="status">
+      <Icon strokeWidth={3.5} /> {text}
+    </strong>
+  )
+}
+const focus = (node) => node?.focus({ preventScroll: true })
+// Without a choice the game finds out by itself what the device can draw smoothly.
+function Quality({ level, choose }) {
+  return (
+    <div className="run-quality">
+      <span id="run-quality">
+        <Sparkles size={18} /> Grafik
+      </span>
+      <div className="switch" role="group" aria-labelledby="run-quality">
+        {[
+          [undefined, 'Auto'],
+          [0, 'Einfach'],
+          [2, 'Hoch'],
+          [3, 'Ultra'],
+        ].map(([n, name]) => (
+          <button key={name} aria-pressed={level === n} onClick={() => choose(n)}>
+            {name}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+const coarse = matchMedia('(pointer: coarse)')
+function Keys() {
+  return (
+    <>
+      <b>{coarse.matches ? 'Wisch über den Bildschirm:' : 'Pfeiltasten:'}</b>
+      <span>
+        <ArrowLeftRight /> Lenken
+      </span>
+      <span>
+        <ArrowUp /> Springen
+      </span>
+      <span>
+        <ArrowDown /> Rutschen
+      </span>
+    </>
+  )
+}
+
+function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record, shop }) {
+  const all = pool(gap).length
+  const safe = learned(gap, data.flash)
+  return (
+    <div className="run-menu">
+      <div className="run-menubar">
+        <button className="run-round" aria-label="Spiel verlassen" onClick={() => exit()}>
+          <X strokeWidth={3} />
+        </button>
+        <button className="run-money" onClick={shop} aria-label={'Kleiderschrank, ' + number.format(data.runner.coins || 0) + ' Münzen'}>
+          <Shirt size={21} fill="#8d6af0" stroke="#5b36bd" />
+          <Coin />
+          {number.format(data.runner.coins || 0)}
+        </button>
+        <button
+          className="run-round"
+          aria-label="Ton"
+          aria-pressed={sound}
+          onClick={() => setting({ mute: sound })}
+        >
+          {sound ? <Volume2 /> : <VolumeX />}
+        </button>
+      </div>
+      <section className="run-start">
+        <h1>Fino rennt</h1>
+        <p>Lauf durch das Tor mit der richtigen Antwort. Nach zwölf Toren bist du am Tresor.</p>
+        <div className="run-set">
+          <GapSwitch gap={gap} change={(n) => update({ gap: n })} />
+          <div className="switch" role="group" aria-label="Tempo">
+            {[
+              [true, 'Ruhig'],
+              [false, 'Normal'],
+            ].map(([slow, name]) => (
+              <button key={name} aria-pressed={!!data.runner.calm === slow} onClick={() => setting({ calm: slow })}>
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <label className="run-field">
+          <span>Thema</span>
+          <select value={chosen} onChange={(e) => setLf(Number(e.target.value))}>
+            <option value="0">Alles aus GAP {gap}</option>
+            {fields.map((lf) => (
+              <option key={lf} value={lf}>
+                LF {lf} · {findField(lf).title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="primary wide" autoFocus onClick={start}>
+          <Play size={20} fill="currentColor" /> Loslaufen
+        </button>
+        <div className="run-keys">
+          <Keys />
+        </div>
+        <p className="run-stand">
+          {record ? 'Rekord ' + number.format(data.runner.best || 0) + ' Münzen · ' : 'Bis 15 XP · '}
+          {safe} von {all} Fragen sicher
+        </p>
+      </section>
+    </div>
+  )
+}
+
+function Shop({ settings, setting, sound, tryOn, close }) {
+  const owned = settings.hats || []
+  const money = settings.coins || 0
+  const [look, choose] = useState(settings.hat || '')
+  const [name, price] = hats[look] || []
+  const has = !look || owned.includes(look)
+  const worn = (settings.hat || '') === look
+  const pick = (id) => {
+    choose(id)
+    tryOn(id)
+    play('steer', sound)
+    // What Fino already owns is worn right away.
+    if (!id || owned.includes(id)) setting({ hat: id })
+  }
+  return (
+    <div className="run-menu">
+      <div className="run-menubar">
+        <button className="run-round" aria-label="Zurück" onClick={close}>
+          <ArrowLeft strokeWidth={3} />
+        </button>
+        <span className="run-money">
+          <Coin />
+          {number.format(money)}
+        </span>
+      </div>
+      <section className="run-start run-shop">
+        <h1>Kleiderschrank</h1>
+        <div>
+          {Object.entries(hats).map(([id, [title, cost]]) => (
+            <button
+              key={id}
+              aria-pressed={look === id}
+              className={owned.includes(id) ? 'owned' : ''}
+              onClick={() => pick(look === id && owned.includes(id) ? '' : id)}
+            >
+              <img src={'/lauf/' + id + '.webp'} alt="" />
+              <strong>{title}</strong>
+              <span>
+                {owned.includes(id) ? (
+                  settings.hat === id ? (
+                    <>
+                      <Check size={15} strokeWidth={3.5} /> Trägt Fino
+                    </>
+                  ) : (
+                    'Gehört dir'
+                  )
+                ) : (
+                  <>
+                    <Coin size={16} /> {number.format(cost)}
+                  </>
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+        {has || worn ? (
+          <button className="primary wide" onClick={close}>
+            Fertig
+          </button>
+        ) : (
+          <button
+            className="primary wide"
+            disabled={money < price}
+            onClick={() => {
+              setting({ coins: money - price, hats: [...owned, look], hat: look })
+              play('power', sound)
+            }}
+          >
+            {money < price ? 'Noch ' + number.format(price - money) + ' Münzen' : name + ' kaufen'}
+          </button>
+        )}
+      </section>
+    </div>
+  )
+}
+
+function Result({ data, go, result: r, start, exit, menu, setModal }) {
+  const title = r.done ? (r.right >= 10 ? 'Tresor geknackt!' : 'Im Ziel!') : 'Schluss ' + r.stage
+  return (
+    <div className="run-menu run-end">
+      <section className="run-start">
+        <div className="run-stars" role="img" aria-label={r.stars + ' von 3 Sternen'}>
+          {[1, 2, 3].map((n) => (
+            <Star key={n} className={n <= r.stars ? 'on' : ''} fill="currentColor" />
+          ))}
+        </div>
+        <h1>{title}</h1>
+        <div className="run-sums">
+          <span>
+            <b>
+              {r.right} / {r.asked}
+            </b>
+            sofort richtig
+          </span>
+          <span>
+            <b>
+              <Coin size={20} /> {number.format(r.coins)}
+            </b>
+            {r.top ? 'Neuer Rekord' : 'Münzen'}
+          </span>
+          <span>
+            <b>
+              <Bolt size={20} /> +{r.xp}
+            </b>
+            XP
+          </span>
+        </div>
+        <Earned {...{ data, go, xp: r.xp }} />
+        <p className="run-goal">
+          {!r.done
+            ? r.left
+              ? 'Bis zum Tresor ' + (r.left === 1 ? 'fehlt noch ein Tor.' : 'fehlen noch ' + r.left + ' Tore.')
+              : 'Alle Tore geschafft. Nur das letzte Stück bis zum Tresor hat gefehlt.'
+            : r.stars === 3
+              ? 'Drei Sterne. Mehr geht nicht.'
+              : r.right < 10
+                ? 'Für den nächsten Stern: 10 Fragen sofort richtig beantworten.'
+                : 'Für den nächsten Stern: 1.500 Münzen sammeln. Eine Serie zählt jede Münze mehrfach.'}
+        </p>
+        <button className="primary wide" autoFocus onClick={start}>
+          <RotateCcw size={19} /> Nochmal laufen
+        </button>
+        <div className="run-pairbtn">
+          <button className="secondary" onClick={menu}>
+            Thema ändern
+          </button>
+          <button className="secondary" onClick={() => exit()}>
+            Fertig
+          </button>
+        </div>
+        {r.missed.length > 0 && (
+          <div className="run-missed">
+            <h2>Das kommt wieder dran</h2>
+            {r.missed.map((q) => {
+              const lesson = lessons.find((l) => l.id === q.lesson)
+              return (
+                <article key={q.id}>
+                  <strong>{q.prompt}</strong>
+                  <b>
+                    <Check size={17} strokeWidth={3} /> {soft(q.options[0])}
+                  </b>
+                  <p>{q.explanation}</p>
+                  {lesson && (
+                    <button
+                      onClick={() => {
+                        exit()
+                        setModal(lesson)
+                      }}
+                    >
+                      <BookOpen size={17} /> {label(lesson.lf)}: {lesson.title}
+                    </button>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}

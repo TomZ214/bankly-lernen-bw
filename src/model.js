@@ -5,9 +5,10 @@ import extra1 from './extra1.json'
 import extra2 from './extra2.json'
 import extraBW from './extraBW.json'
 import praxis from './praxis.json'
-const extra = [...extra1, ...extra2, ...extraBW, ...praxis]
-const recent = new Set(praxis.flatMap((f) => f.lessons))
-// Append new material so saved lesson and question IDs remain stable.
+import mehr from './mehr.json'
+const extra = [...extra1, ...extra2, ...extraBW, ...praxis, ...mehr]
+const recent = new Set(mehr.flatMap((f) => f.lessons))
+// Saved progress refers to the lesson IDs in the content files. Never change or reuse an ID.
 export const fields = [...early, ...late, ...bw].map((f) => ({
   ...f,
   gap: f.lf <= 5 || f.lf === 'A' ? 1 : 2,
@@ -15,7 +16,6 @@ export const fields = [...early, ...late, ...bw].map((f) => ({
     recent: recent.has(l),
     advanced: Math.max(0, i - f.lessons.length + 1),
     ...l,
-    id: f.lf + '-' + i,
     lf: f.lf,
     qs: l.q.map(([prompt, answer, b, c, explanation], n) => ({
       prompt,
@@ -23,7 +23,7 @@ export const fields = [...early, ...late, ...bw].map((f) => ({
       answer,
       options: [answer, b, c],
       explanation,
-      id: [f.lf, i, n].join('-'),
+      id: l.id + '-' + n,
       lf: f.lf,
       title: l.title,
     })),
@@ -45,8 +45,11 @@ export const defaults = {
   hints: true,
   startAnimation: true,
   introduced: false,
+  started: false,
   arcade: {},
   clips: {},
+  flash: {},
+  runner: {},
   solved: {},
   subjects: [],
   study: false,
@@ -61,13 +64,27 @@ export const defaults = {
   total: 0,
 }
 export const key = 'bankly.de.v1'
-export function restore(storageKey = key) {
+export const isDay = (d) =>
+  typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d))
+const kind = (v) => (v === null ? 'null' : Array.isArray(v) ? 'list' : typeof v)
+// Damaged entries fall back to their default, the remaining progress is kept.
+function repair(saved) {
+  const data = { ...defaults, ...saved }
+  for (const k in defaults) if (kind(data[k]) !== kind(defaults[k])) data[k] = defaults[k]
+  if (![1, 2].includes(data.gap)) data.gap = defaults.gap
+  if (![1, 2].every((n) => paths[n].includes(data.view[n]))) data.view = defaults.view
+  if (data.date && !isDay(data.date)) data.date = ''
+  return data
+}
+export function read(storageKey = key) {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(storageKey)) }
+    const saved = JSON.parse(localStorage.getItem(storageKey))
+    return kind(saved) === 'object' ? repair(saved) : null
   } catch {
-    return defaults
+    return null
   }
 }
+export const restore = (storageKey = key) => read(storageKey) || defaults
 export function day(offset = 0) {
   const d = new Date()
   d.setDate(d.getDate() + offset)
@@ -83,6 +100,16 @@ export function streak(days) {
   while (day(-n - from) in days) n++
   return n
 }
+const span = (date) => Math.round((Date.parse(date) - Date.parse(day())) / 86400000)
+// Lessons per week needed to finish one part of the exam in time.
+export function pace(gap, date, data) {
+  if (!isDay(date) || date <= day()) return null
+  const days = span(date)
+  const open = lessons.filter((l) => findField(l.lf).gap === gap && !data.done[l.id]).length
+  const perWeek = Math.min(open, Math.ceil((open * 7) / days))
+  return { days, open, perWeek, tight: open / days > 3 }
+}
+export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many)
 export const sum = (days) => Object.values(days).reduce((a, b) => a + b, 0)
 export const score = (f, data) => f.lessons.filter((l) => data.done[l.id]).length
 export const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)

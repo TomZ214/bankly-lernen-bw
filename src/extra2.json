@@ -3,6 +3,7 @@
     "lf": 6,
     "lessons": [
       {
+        "id": "6-4",
         "title": "Marktgleichgewicht berechnen",
         "note": "Setze im Gleichgewicht angebotene und nachgefragte Menge gleich. Setze den ermittelten Preis danach in eine der beiden Funktionen ein. Bei Preisvorgaben bestimmt die kürzere Marktseite die tatsächlich handelbare Menge. Für eine Elastizität nach der Ausgangswertmethode beziehst du beide relativen Änderungen auf ihre Ausgangswerte.",
         "q": [
@@ -44,6 +45,7 @@
         ]
       },
       {
+        "id": "6-5",
         "title": "Marktmacht und Kooperation",
         "note": "Vergleiche bei einem Anbieter für jede Preisstufe den Gewinn aus Erlös abzüglich Gesamtkosten. Bei mehreren großen Anbietern spielen die Reaktionen der Konkurrenz eine Rolle. Prüfe bei Kooperationen, ob Unternehmen rechtlich und wirtschaftlich selbstständig handeln und ob der Wettbewerb beeinträchtigt wird.",
         "q": [
@@ -90,6 +92,7 @@
     "lf": 7,
     "lessons": [
       {
+        "id": "7-4",
         "title": "Kundenkontokorrent und Anlageabgang",
         "note": "Buche stets aus Sicht der Bank. Ein Kundenguthaben ist eine Verbindlichkeit, ein in Anspruch genommener Dispo eine Forderung. Wechselt ein Saldo das Vorzeichen, zerlege den Vorgang am Nullpunkt. Beim Verkauf von Anlagevermögen ergibt sich der Erfolg aus Nettoerlös minus Restbuchwert.",
         "q": [
@@ -131,6 +134,7 @@
         ]
       },
       {
+        "id": "7-5",
         "title": "Risiken zum Bilanzstichtag",
         "note": "Ermittle die Einzelwertberichtigung (EWB) aus dem voraussichtlichen Ausfall nach realisierbaren Rückflüssen. Wende den vorgegebenen Satz der Pauschalwertberichtigung (PWB) nur auf den verbleibenden maßgeblichen Bestand an. Erfolgswirksam ist bei sonst unverändertem Bestand die Änderung des Wertberichtigungssaldos.",
         "q": [
@@ -177,6 +181,7 @@
     "lf": 8,
     "lessons": [
       {
+        "id": "8-4",
         "title": "Bezugsrechte und Depotabrechnung",
         "note": "Bei einer Kapitalerhöhung gegen Einlagen verteilst du den Wert alter Aktien plus Emissionserlös auf alle Aktien. Ohne Dividendennachteil ist der rechnerische Wert eines Bezugsrechts die Differenz zwischen altem Kurs und Mischkurs. Berücksichtige beim Wertpapierverkauf auch Mindestprovisionen, Stückzinsen und weitere Spesen.",
         "q": [
@@ -218,6 +223,7 @@
         ]
       },
       {
+        "id": "8-5",
         "title": "Orderbuch, Risiko und Verwahrung",
         "note": "Im Orderbuch zählen je Preis alle ausführbaren Aufträge. Maßgeblich für den Umsatz ist die kleinere der beiden Seiten. Bei einer Kommission handelt die Bank im eigenen Namen für fremde Rechnung. Trenne bei der Beratung Marktrisiken, Emittentenrisiken und die rechtliche Verwahrung.",
         "q": [
@@ -264,6 +270,7 @@
     "lf": 9,
     "lessons": [
       {
+        "id": "9-4",
         "title": "Ertragswert und Beleihung",
         "note": "Beim vereinfachten gespaltenen Ertragswertverfahren gehört ein Teil des jährlichen Reinertrags zum Boden. Ziehe die Bodenwertverzinsung ab, kapitalisiere nur den Gebäudeanteil und addiere anschließend den Bodenwert. Ein für die Finanzierung festgelegter Beleihungswert kann vom errechneten Ertragswert abweichen.",
         "q": [
@@ -305,6 +312,7 @@
         ]
       },
       {
+        "id": "9-5",
         "title": "Sondertilgung und Vertragsrisiken",
         "note": "Lies den Darlehensvertrag auf Zahlungszeitpunkte, Sondertilgungsrechte und Zinsbindung. Eine frühere Rückzahlung verringert die Zinsbasis. Unterscheide das gesetzliche Kündigungsrecht vom vertraglichen Tilgungsrecht. Gebäude und bewegliches Inventar sind regelmäßig getrennt zu versichern.",
         "q": [
@@ -351,6 +359,7 @@
     "lf": 10,
     "lessons": [
       {
+        "id": "10-4",
         "title": "Preisniveau und reale Kaufkraft",
         "note": "Ein Index fasst einzelne Preisänderungen mit den Gewichten eines Warenkorbs zusammen. Zur Preisbereinigung teilst du nominale Beträge durch den Preisfaktor. Eine Differenz von Prozentwerten liefert beim Realzins oder beim Reallohn nur eine Näherung.",
         "q": [
@@ -392,6 +401,7 @@
         ]
       },
       {
+        "id": "10-5",
         "title": "Außenwirtschaft und Zentralbank",
         "note": "Die Leistungsbilanz umfasst Waren, Dienstleistungen, Primär- und Sekundäreinkommen. Bei einer Notierung in Fremdwährung je Euro rechnest du den Fremdwährungsbetrag durch Division in Euro um. Für die Bankberatung zählt die gemeinsame Wirkung von Zins, Wechselkurs und Kosten.",
         "q": [
@@ -438,6 +448,7 @@
     "lf": 11,
     "lessons": [
       {
+        "id": "11-4",
         "title": "Von der GuV zum Betriebsergebnis",
         "note": "Bereinige das externe Ergebnis um neutrale Vorgänge. Neutrale Aufwendungen werden hinzugerechnet, neutrale Erträge abgezogen. Berücksichtige danach kalkulatorische Größen. Unterscheiden sich interne und externe Wertansätze für denselben Vorgang, wirkt nur die Differenz.",
         "q": [
@@ -479,6 +490,7 @@
         ]
       },
       {
+        "id": "11-5",
         "title": "Deckungsbeiträge und Engpässe",
         "note": "Trenne Konditionsbeitrag, Risikokosten, direkt zurechenbare Prozesskosten und Fixkosten der jeweiligen Stufe. Bei knapper Kapazität vergleiche den Deckungsbeitrag je Engpasseinheit. Bei Zusatzaufträgen mit freier Kapazität zählen die zusätzlichen Kosten und Erlöse.",
         "q": [
@@ -525,6 +537,7 @@
     "lf": 12,
     "lessons": [
       {
+        "id": "12-4",
         "title": "Hinterbliebene und Rentenbeginn",
         "note": "Ermittle die laufende Versorgungslücke für jede Lebensphase getrennt. Prüfe, wie lange Leistungen fließen, und unterscheide laufenden Bedarf von einmaligen Verpflichtungen. Bei der Altersvorsorge müssen Zielbetrag und Prognose in derselben Kaufkraft und auf gleicher Steuerbasis vorliegen.",
         "q": [
@@ -566,6 +579,7 @@
         ]
       },
       {
+        "id": "12-5",
         "title": "Leistungen und Vertragsklauseln",
         "note": "Leistungsauslöser, Versicherungssumme und Laufzeit stehen im Vertrag. Bei einer Gliedertaxe wird der Prozentsatz für vollständigen Funktionsverlust mit der tatsächlichen Einschränkung gewichtet. Wende eine vereinbarte Progression erst auf den so ermittelten Invaliditätsgrad an.",
         "q": [
@@ -612,6 +626,7 @@
     "lf": 13,
     "lessons": [
       {
+        "id": "13-4",
         "title": "Zahlungsziele und Kapitaldienst",
         "note": "Verwende für Debitoren und Kreditoren jeweils passende Umsätze oder Einkäufe mit derselben Umsatzsteuerbasis wie die Bestände. Das Zahlungsverhalten beeinflusst den Betriebsmittelbedarf. Zur Kapitaldienstprüfung gehören neben dem Cashflow auch notwendige Investitionen, Entnahmen und bestehende Verpflichtungen.",
         "q": [
@@ -653,6 +668,7 @@
         ]
       },
       {
+        "id": "13-5",
         "title": "Sicherheiten und Kreditausfall",
         "note": "Unterscheide den Nominalwert einer Sicherheit vom vorsichtig angesetzten Erlös. Bei einer Insolvenz mindert die Befriedigung aus einer Sicherheit die verbleibende ungesicherte Forderung. Eine Quote auf diese Restforderung darf erst danach hinzugerechnet werden.",
         "q": [

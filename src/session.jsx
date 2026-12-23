@@ -4,28 +4,68 @@ import { sample, day, pct, label, findField } from './model'
 import { Fino } from './fino'
 import { Earned } from './pass'
 import { Bolt } from './art'
+import { useBack } from './back'
 
-export function Dialog({ children, close }) {
-  const ref = useRef(null)
+// Pass a question as "unsaved" while the dialog holds input that would be lost on closing.
+export function Dialog({ children, close, unsaved }) {
+  const ref = useRef(null),
+    pressed = useRef(false),
+    mounted = useRef(false)
+  const [asking, ask] = useState(false)
+  const confirming = asking && !!unsaved
   useEffect(() => {
-    const dialog = ref.current
+    const dialog = ref.current,
+      opener = document.activeElement
+    mounted.current = true
     dialog.showModal()
-    return () => dialog.close()
+    return () => {
+      mounted.current = false
+      dialog.close()
+      // React has already removed the dialog, so the browser cannot return the focus itself.
+      if (opener?.isConnected && document.activeElement === document.body) opener.focus({ preventScroll: true })
+    }
   }, [])
+  const leave = () => (unsaved ? ask(true) : close())
+  useBack(true, leave)
   return (
     <dialog
       ref={ref}
       aria-labelledby="dialogtitle"
-      onCancel={close}
+      onCancel={(e) => {
+        if (e.target !== ref.current) return
+        if (unsaved) e.preventDefault()
+        leave()
+      }}
+      onClose={(e) => {
+        // Browsers may close a dialog on repeated Escape without asking.
+        if (e.target === ref.current && mounted.current) close()
+      }}
+      onPointerDown={(e) => {
+        pressed.current = e.target === ref.current
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) close()
+        // Neither selecting text beyond the edge nor the second click of a double click closes the dialog.
+        if (e.target === ref.current && pressed.current && e.detail < 2) leave()
       }}
     >
       <div className="dialogbody">
-        <button className="x iconbtn" aria-label="Schließen" onClick={close}>
+        <button className="x iconbtn" aria-label="Schließen" onClick={leave}>
           <X size={21} />
         </button>
         {children}
+        {confirming && (
+          <div className="discard" role="alertdialog" aria-label={unsaved}>
+            <strong>{unsaved}</strong>
+            <div>
+              <button className="primary" autoFocus onClick={() => ask(false)}>
+                Weitermachen
+              </button>
+              <button className="secondary" onClick={close}>
+                Verwerfen
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </dialog>
   )
@@ -58,6 +98,14 @@ export function Session({ data, update, session, exit, go, show, begin }) {
     [time, tick] = useState(minutes * 60)
   const [result, display] = useState(null)
   const sent = useRef(false)
+  const feedback = useRef(null),
+    proceed = useRef(null)
+  useEffect(() => {
+    if (!checked) return
+    // Keep the explanation and the button visible on small screens. A long text wins over the button.
+    proceed.current.scrollIntoView({ block: 'nearest' })
+    if (feedback.current.getBoundingClientRect().top < 0) feedback.current.scrollIntoView({ block: 'start' })
+  }, [checked])
   const q = qs[idx],
     answer = answers[idx],
     right = answer === q.answer,
@@ -95,7 +143,11 @@ export function Session({ data, update, session, exit, go, show, begin }) {
   }
   useEffect(() => {
     if (!minutes || result) return
-    const timer = setInterval(() => tick(Math.max(0, Math.ceil((end - Date.now()) / 1000))), 250)
+    const timer = setInterval(
+      // Never add time back if the device clock is set back.
+      () => tick((left) => Math.min(left, Math.max(0, Math.ceil((end - Date.now()) / 1000)))),
+      250,
+    )
     return () => clearInterval(timer)
   }, [minutes, result, end])
   useEffect(() => {
@@ -117,6 +169,7 @@ export function Session({ data, update, session, exit, go, show, begin }) {
     if (minutes && Date.now() >= end) return tick(0)
     if (!checked) save([...answers.slice(0, idx), opt])
   }
+  useBack(true, () => (result ? exit() : ask(true)))
   useEffect(() => {
     const keydown = (e) => {
       if (quit || result) return
@@ -266,7 +319,7 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         ))}
       </div>
       {checked && (
-        <div role="status" className={'feedback ' + (right ? 'right' : 'wrong')}>
+        <div ref={feedback} role="status" className={'feedback ' + (right ? 'right' : 'wrong')}>
           <h3>
             {right ? <Check /> : <Lightbulb />}
             {right ? 'Richtig! +5 XP' : 'Fast! So geht’s'}
@@ -274,7 +327,7 @@ export function Session({ data, update, session, exit, go, show, begin }) {
           <p>{q.explanation}</p>
         </div>
       )}
-      <button className="primary wide next" onClick={advance} disabled={!answer}>
+      <button ref={proceed} className="primary wide next" onClick={advance} disabled={!answer}>
         {checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
         <ArrowRight size={20} />
       </button>

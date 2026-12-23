@@ -30,7 +30,11 @@ import {
   defaults,
   score,
   pct,
+  isDay,
+  pace,
+  plural,
 } from './model'
+import { askedField, normal } from './search'
 import { Account } from './account'
 import { Games } from './games.jsx'
 import { FilmList, LessonFilms } from './films'
@@ -121,28 +125,24 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
 export function Pages(ctx) {
   const [query, search] = useState(''),
     [filter, change] = useState(0)
-  const term = query.trim().toLowerCase()
+  const term = normal(query.trim()),
+    asked = askedField(query)
+  const matches = (lf, texts) =>
+    asked ? lf === asked : normal([label(lf), ...texts].join(' ')).includes(term)
   const fresh =
     filter === 3
-      ? lessons.filter(
-          (l) =>
-            l.recent &&
-            [l.title, l.note, label(l.lf), findField(l.lf).title].join(' ').toLowerCase().includes(term),
-        )
+      ? lessons.filter((l) => l.recent && matches(l.lf, [l.title, l.note, findField(l.lf).title]))
       : []
   const hits = fields.filter(
     (f) =>
-      (!filter || f.gap === filter) &&
-      [f.title, f.full, label(f.lf), ...f.lessons.map((l) => l.title)].join(' ').toLowerCase().includes(term),
+      (!filter || f.gap === filter) && matches(f.lf, [f.title, f.full, ...f.lessons.map((l) => l.title)]),
   )
   const foundCards = term
     ? fields
         .filter((f) => (!filter || f.gap === filter) && cards[f.lf])
         .flatMap((f) =>
           cards[f.lf]
-            .filter(([title, answer, task]) =>
-              [title, answer, task?.prompt].join(' ').toLowerCase().includes(term),
-            )
+            .filter(([title, answer, task]) => normal([title, answer, task?.prompt].join(' ')).includes(term))
             .map((pair) => [f, pair]),
         )
     : []
@@ -317,13 +317,14 @@ export function Practice({ data, begin, setModal, videoView }) {
   )
 }
 export function Stats({ data, show, go }) {
+  const plan = pace(data.gap, data.date, data)
   return (
     <div className="stack">
       <PassLink {...{ go, data }} />
       <div className="figures">
         {[
           [sum(data.days), 'XP gesamt'],
-          [streak(data.days), 'Tage in Folge'],
+          [streak(data.days), streak(data.days) === 1 ? 'Tag in Folge' : 'Tage in Folge'],
           [pct(data.correct, data.total) + ' %', 'Richtig'],
           [data.mistakes.length, 'Offene Fehler'],
         ].map(([n, t]) => (
@@ -342,8 +343,15 @@ export function Stats({ data, show, go }) {
               ? 'Heute'
               : data.date < day()
                 ? 'Vergangen'
-                : Math.round((Date.parse(data.date) - Date.parse(day())) / 86400000) + ' Tage verbleibend'}
+                : plural(Math.round((Date.parse(data.date) - Date.parse(day())) / 86400000), 'Tag', 'Tage') +
+                  ' verbleibend'}
           </p>
+          {plan?.open > 0 && (
+            <p>
+              Mit {plan.perWeek} {plan.perWeek === 1 ? 'Lektion' : 'Lektionen'} pro Woche schaffst du die offenen{' '}
+              {plan.open} in GAP {data.gap} bis dahin.
+            </p>
+          )}
         </article>
       )}
       <article className="box">
@@ -381,7 +389,7 @@ export function Stats({ data, show, go }) {
               GAP {n}
               <small>
                 {data.vault[n]
-                  ? 'Bester Durchlauf mit ' + data.vault[n].best + ' Fehlversuchen'
+                  ? 'Bester Durchlauf mit ' + plural(data.vault[n].best, 'Fehlversuch', 'Fehlversuchen')
                   : 'Noch kein Tresor geöffnet'}
               </small>
             </span>
@@ -455,7 +463,14 @@ export function SettingsPage({ account, data, update, setModal, go, setLaunching
         <p>Bankkaufleute · Baden-Württemberg</p>
         <label className="input">
           Dein nächster Prüfungstermin
-          <input type="date" value={data.date} onChange={(e) => update({ date: e.target.value })} />
+          <input
+            type="date"
+            max="2099-12-31"
+            value={data.date}
+            onChange={(e) => {
+              if (!e.target.value || isDay(e.target.value)) update({ date: e.target.value })
+            }}
+          />
         </label>
         <p>Der Countdown erscheint in deiner Statistik.</p>
       </article>
@@ -527,7 +542,7 @@ const sources = [
     'https://www.u-form-shop.de/$WS/u-form/websale8_shop-u-form/produkte/medien/pdf/842.pdf',
   ],
 ]
-export function Help() {
+export function Help({ showLanding }) {
   return (
     <div className="stack">
       <article className="tip">
@@ -544,6 +559,15 @@ export function Help() {
           Eine abgeschlossene Runde zählt für deine Serie. Jede richtige Quizantwort gibt 5 XP. Die Serie
           wächst, wenn du an aufeinanderfolgenden Tagen übst.
         </p>
+        <button
+          className="secondary"
+          onClick={() => {
+            showLanding(true)
+            window.scrollTo(0, 0)
+          }}
+        >
+          Startseite ansehen
+        </button>
       </article>
       <article className="box">
         <h3>Fino und dein Saisonpass</h3>
@@ -845,7 +869,7 @@ export function Modal(ctx) {
         <h2 id="dialogtitle">Dein Lernfeldziel</h2>
         <p>
           Schließe alle {f.lessons.length} Lektionen ab, um den Pokal zu erhalten. Noch{' '}
-          {f.lessons.length - score(f, data)} Lektionen bis zum Ziel.
+          {plural(f.lessons.length - score(f, data), 'Lektion', 'Lektionen')} bis zum Ziel.
         </p>
         <button className="primary wide" onClick={close}>
           Verstanden

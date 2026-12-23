@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
 const lesson = JSON.parse(fs.readFileSync('src/late.json')).find((f) => f.lf === 8).lessons[0]
 const answers = new Map(lesson.q.map(([q, a]) => [q, a]))
 const browser = await chromium.launch({

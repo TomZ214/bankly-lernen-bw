@@ -36,10 +36,14 @@ export function AdvancedPicker({ data, setModal }) {
 
 // A comma or a point can be used as decimal separator. A group of three is a thousands group in German.
 export function parseInput(value, unit) {
-  const t = value
+  const plain = value.trim()
+  const t = (
+    unit === '€' && plain.startsWith('€')
+      ? plain.slice(1)
+      : plain.replace(new RegExp('(?:' + unit + (unit === '€' ? '|euro?' : '') + ')$', 'i'), '')
+  )
     .trim()
-    .replace(new RegExp(unit + '$'), '')
-    .trim()
+    .replace(/(\d)\s(?=\d{3}(?:[.,\s]|$))/g, '$1.')
   if (!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(t)) return null
   return Number(t.replace(/\.(?=\d{3}(?:\.|,|$))/g, '').replace(',', '.'))
 }

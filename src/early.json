@@ -5,6 +5,7 @@
     "full": "Die eigene Rolle im Betrieb und im Wirtschaftsleben mitgestalten",
     "lessons": [
       {
+        "id": "1-0",
         "title": "Rechte & Verträge",
         "note": "Ab der Geburt ist ein Mensch rechtsfähig. Ob er selbstständig wirksam Verträge schließen kann, hängt von seiner Geschäftsfähigkeit ab. Bei Minderjährigen kommt es auch auf die Art des Geschäfts und die Zustimmung der gesetzlichen Vertretung an.",
         "q": [
@@ -46,6 +47,7 @@
         ]
       },
       {
+        "id": "1-1",
         "title": "Kauf & Verbraucherschutz",
         "note": "Ein Kaufvertrag verpflichtet zur Übergabe und Eigentumsübertragung einer mangelfreien Sache sowie zur Zahlung und Abnahme. Bei Mängeln hat die Nacherfüllung regelmäßig Vorrang. Für den Zahlungsverzug ist eine Mahnung oft, aber nicht immer nötig.",
         "q": [
@@ -87,6 +89,7 @@
         ]
       },
       {
+        "id": "1-2",
         "title": "Ausbildung in der Bank",
         "note": "Bank und Berufsschule teilen sich die Ausbildung. Die Ausbildungsordnung beschreibt die betrieblichen Vorgaben, der Rahmenlehrplan die schulischen Inhalte. Das BBiG regelt weitere Rechte und Pflichten, das JArbSchG schützt Jugendliche.",
         "q": [
@@ -128,6 +131,7 @@
         ]
       },
       {
+        "id": "1-3",
         "title": "Arbeitswelt & Mitbestimmung",
         "note": "Tarifverträge werden von Gewerkschaften mit Arbeitgebern oder Arbeitgeberverbänden geschlossen. Im Betrieb vertreten Betriebsrat und Jugend- und Auszubildendenvertretung unterschiedliche Interessen. Gesetzliche Schutzrechte bilden den Rahmen.",
         "q": [
@@ -169,6 +173,7 @@
         ]
       },
       {
+        "id": "1-4",
         "title": "Abrechnung & Zusammenarbeit",
         "note": "Vom Bruttoentgelt gehen unter anderem Lohnsteuer und Arbeitnehmerbeiträge zur Sozialversicherung ab. Im Arbeitsalltag helfen konkrete Rückmeldungen, verständliche Sprache und ein bewusster Umgang mit Ressourcen.",
         "q": [
@@ -217,6 +222,7 @@
     "full": "Konten für Privatkunden führen und den Zahlungsverkehr abwickeln",
     "lessons": [
       {
+        "id": "2-0",
         "title": "Bedarf & Kontomodelle",
         "note": "Erst den Alltag der Kundschaft verstehen, dann Leistungen und Gesamtkosten vergleichen. Für ein Basiskonto gelten besondere Zugangsregeln. Pfändungsschutz setzt ein Einzelkonto voraus.",
         "q": [
@@ -258,6 +264,7 @@
         ]
       },
       {
+        "id": "2-1",
         "title": "Kontoeröffnung & Vollmacht",
         "note": "Bei der Eröffnung prüft die Bank die Identität, die Vertretungsbefugnis und gegebenenfalls den wirtschaftlich Berechtigten. Kontoinhaber und verfügungsberechtigte Person können verschieden sein.",
         "q": [
@@ -299,6 +306,7 @@
         ]
       },
       {
+        "id": "2-2",
         "title": "Überweisung & Lastschrift",
         "note": "Bei der Überweisung löst der Zahler den Auftrag aus. Bei der Lastschrift zieht der Zahlungsempfänger auf Grundlage eines Mandats ein. Auftragseingang, Geschäftstage und Zahlungsart bestimmen die Fristen.",
         "q": [
@@ -340,6 +348,7 @@
         ]
       },
       {
+        "id": "2-3",
         "title": "Karten & digitales Bezahlen",
         "note": "Eine Debitkarte belastet das verbundene Konto zeitnah. Eine Chargekarte sammelt Umsätze bis zur Abrechnung. Starke Kundenauthentifizierung kombiniert unabhängige Merkmale aus Wissen, Besitz und Inhärenz.",
         "q": [
@@ -381,6 +390,7 @@
         ]
       },
       {
+        "id": "2-4",
         "title": "Kontoabschluss & Sicherheit",
         "note": "Für die Zinsrechnung zählt die Wertstellung. Einlagensicherung wird grundsätzlich je Einleger und Institut berechnet. Bankgeheimnis und Datenschutz gelten neben den gesetzlichen Pflichten zur Geldwäscheprävention.",
         "q": [
@@ -422,6 +432,7 @@
         ]
       },
       {
+        "id": "2-5",
         "title": "Nachlass & Kundenservice",
         "note": "Mit dem Tod gehen Rechte und Pflichten grundsätzlich auf die Erben über. Die Bank klärt die Legitimation, die Reichweite vorhandener Vollmachten und steuerliche Pflichten. Bei Beschwerden hilft eine verständliche Zusammenfassung.",
         "q": [
@@ -470,6 +481,7 @@
     "full": "Konten für Geschäfts- und Firmenkunden führen und den Zahlungsverkehr abwickeln",
     "lessons": [
       {
+        "id": "3-0",
         "title": "Firma & Rechtsformen",
         "note": "Die Firma ist der Name, unter dem ein Kaufmann seine Geschäfte betreibt. Bei der Kontoeröffnung zählen Rechtsform, Register und Vertretungsregelung. Wer haftet, muss nicht zugleich zur Vertretung berechtigt sein.",
         "q": [
@@ -511,6 +523,7 @@
         ]
       },
       {
+        "id": "3-1",
         "title": "Vertretung & Prokura",
         "note": "Registerauszug und Identitätsnachweis ergänzen sich. Für Gesamtvertretung sind die vorgesehenen Unterschriften nötig. Prokura wird ausdrücklich erteilt, während eine Handlungsvollmacht enger auf übliche Geschäfte zugeschnitten ist.",
         "q": [
@@ -552,6 +565,7 @@
         ]
       },
       {
+        "id": "3-2",
         "title": "Geschäftskonto & Einzug",
         "note": "Umsatzvolumen, Bargeldbedarf, Kartenakzeptanz und Freigabewege prägen die Wahl des Geschäftskontos. Beim Lastschrifteinzug hängen die Rechte des Zahlers vom Verfahren und der Autorisierung ab.",
         "q": [
@@ -593,6 +607,7 @@
         ]
       },
       {
+        "id": "3-3",
         "title": "Devisen & Wechselkurse",
         "note": "Bei der Mengennotierung steht der Gegenwert von 1 € in Fremdwährung im Kurs. Fremdwährungsbetrag geteilt durch Kurs ergibt Euro. Ein Termingeschäft fixiert den vereinbarten Wechselkurs für einen späteren Termin.",
         "q": [
@@ -634,6 +649,7 @@
         ]
       },
       {
+        "id": "3-4",
         "title": "Dokumente & Außenhandel",
         "note": "Beim Inkasso vermitteln Banken die Herausgabe von Dokumenten. Beim Dokumentenakkreditiv verpflichtet sich die eröffnende Bank zur Leistung gegen konforme Dokumente. Incoterms regeln unter anderem Kosten und Gefahrübergang.",
         "q": [
@@ -682,6 +698,7 @@
     "full": "Kunden über Anlagen auf Konten und staatlich gefördertes Sparen beraten",
     "lessons": [
       {
+        "id": "4-0",
         "title": "Sparziele & Anlageformen",
         "note": "Vor dem Produktvergleich stehen Anlagezweck, Zeitraum, Risikobereitschaft und Liquiditätsbedarf. Sicherheit, Verfügbarkeit und Rendite stehen oft im Konflikt. Nachhaltigkeitswünsche können die Auswahl zusätzlich prägen.",
         "q": [
@@ -723,6 +740,7 @@
         ]
       },
       {
+        "id": "4-1",
         "title": "Sparkonto & Kündigung",
         "note": "Spareinlagen dienen der Vermögensbildung und sind grundsätzlich nicht für den Zahlungsverkehr vorgesehen. Die Sparurkunde dokumentiert die Einlage. Kündigungsfristen und vorzeitige Verfügungen richten sich nach den Bedingungen.",
         "q": [
@@ -764,6 +782,7 @@
         ]
       },
       {
+        "id": "4-2",
         "title": "Zinsen berechnen",
         "note": "Einfache Zinsen ergeben sich aus Kapital × Jahreszinssatz als Dezimalzahl × Zeitanteil. Bei 30/360 haben volle Monate 30 Tage. Bei Zinseszins werden gutgeschriebene Zinsen selbst wieder verzinst.",
         "q": [
@@ -805,15 +824,16 @@
         ]
       },
       {
+        "id": "4-3",
         "title": "Steuern auf Zinserträge",
         "note": "Ein Freistellungsauftrag nutzt den Sparer-Pauschbetrag beim Steuerabzug. Die Bank berücksichtigt das noch verfügbare Volumen. Eine gültige Nichtveranlagungsbescheinigung kann bei geringem Gesamteinkommen den Steuerabzug vermeiden.",
         "q": [
           [
-            "Eine alleinstehende Kundin hat für das Steuerjahr 2025 bereits Freistellungsaufträge über 650 € verteilt. Welches weitere Volumen bleibt?",
+            "Eine alleinstehende Kundin hat für dieses Jahr bereits Freistellungsaufträge über 650 € verteilt. Welches weitere Volumen bleibt?",
             "350 €",
             "550 €",
             "1.350 €",
-            "Für Einzelpersonen beträgt der Sparer-Pauschbetrag 2025 insgesamt 1.000 €. 1.000 € − 650 € = 350 €."
+            "Für Einzelpersonen beträgt der Sparer-Pauschbetrag 1.000 € im Jahr. 1.000 € − 650 € = 350 €."
           ],
           [
             "Eine Bank schreibt 780 € Zinsen gut. Noch 300 € sind freigestellt. Wie hoch ist die Kapitalertragsteuer bei 25 % ohne Zuschläge und Verlustverrechnung?",
@@ -846,6 +866,7 @@
         ]
       },
       {
+        "id": "4-4",
         "title": "Bausparen & Förderung",
         "note": "Die Bausparsumme setzt sich bei voller Inanspruchnahme aus Guthaben und Bauspardarlehen zusammen. Bei Sparzulage und Wohnungsbauprämie zählen unter anderem Anlageform, Einkommensgrenzen und Verwendung. Für dieselben Beiträge ist keine doppelte Förderung vorgesehen.",
         "q": [
@@ -894,6 +915,7 @@
     "full": "Allgemein-Verbraucherdarlehensverträge abschließen",
     "lessons": [
       {
+        "id": "5-0",
         "title": "Kreditarten & Leasing",
         "note": "Ein Dispositionskredit ist eine vereinbarte Überziehungsmöglichkeit. Ein Ratenkredit hat einen Rückzahlungsplan. Beim Leasing steht die Nutzung des Gegenstands für die Vertragszeit im Vordergrund. Für den Vergleich zählen Gesamtkosten und Eigentumsverhältnisse.",
         "q": [
@@ -935,6 +957,7 @@
         ]
       },
       {
+        "id": "5-1",
         "title": "Bonität & Haushaltsrechnung",
         "note": "Kreditfähigkeit betrifft den rechtswirksamen Vertragsschluss. Kreditwürdigkeit bezeichnet die erwartete Fähigkeit und Bereitschaft zur Rückzahlung. Einkommen, Kosten, bisheriges Zahlungsverhalten und bestehende Verpflichtungen fließen in die Beurteilung ein.",
         "q": [
@@ -976,6 +999,7 @@
         ]
       },
       {
+        "id": "5-2",
         "title": "Vertrag & Kreditkosten",
         "note": "Vor Vertragsabschluss erhält der Verbraucher rechtzeitig standardisierte Informationen. Der Sollzins betrifft die Verzinsung, der effektive Jahreszins berücksichtigt auch einzubeziehende Kosten und den Zahlungszeitpunkt. Für den Gesamtbetrag werden alle vereinbarten Zahlungen des Kreditnehmers erfasst.",
         "q": [
@@ -1017,6 +1041,7 @@
         ]
       },
       {
+        "id": "5-3",
         "title": "Sicherheiten & Absicherung",
         "note": "Sicherheiten können den Verlust bei Kreditausfall begrenzen. Zu unterscheiden sind persönliche Haftung und Rechte an Sachen oder Forderungen. Die Bank prüft den realisierbaren Wert und die rechtlichen Grenzen.",
         "q": [
@@ -1053,11 +1078,12 @@
             "Versicherte Risiken, Ausschlüsse, Wartezeiten und Kosten",
             "Nur die Höhe der Darlehensrate",
             "Nur die Zahl der Filialen des Versicherers",
-            "Versicherungsschutz hängt von konkreten Bedingungen ab. Eine Police deckt nicht zwangsläufig alle Ursachen eines Zahlungsausfalls."
+            "Versicherungsschutz hängt von konkreten Bedingungen ab. Eine Police deckt nicht zwangsläufig alle Ursachen eines Zahlungsausfalls. Seit 2025 darf sie frühestens eine Woche nach dem Kreditvertrag abgeschlossen werden (§ 7a VVG)."
           ]
         ]
       },
       {
+        "id": "5-4",
         "title": "Verzug & Kreditüberwachung",
         "note": "Bei Zahlungsschwierigkeiten werden Ursachen, Restschuld und tragbare Lösungen geprüft. Für eine Gesamtfälligstellung wegen Zahlungsverzugs gelten bei Teilzahlungsdarlehen mehrere Voraussetzungen. Ein gerichtlicher Mahnbescheid allein ist noch kein Vollstreckungstitel.",
         "q": [
@@ -1080,7 +1106,7 @@
             "750 €",
             "1.500 €",
             "300 €",
-            "Bei mehr als drei Jahren Laufzeit gelten 5 % des Nennbetrags, hier 750 €. Weitere Voraussetzungen sind Verzug mit mindestens zwei aufeinanderfolgenden Teilzahlungen ganz oder teilweise und eine erfolglose qualifizierte Zweiwochenfrist."
+            "Bei mehr als drei Jahren Laufzeit gelten 5 % des Nennbetrags, hier 750 €. Weitere Voraussetzungen sind Verzug mit mindestens zwei aufeinanderfolgenden Teilzahlungen ganz oder teilweise und eine erfolglose qualifizierte Zweiwochenfrist. Bei Verträgen ab dem 20.11.2026 bietet die Bank spätestens mit dieser Frist eine Nachsichtsmaßnahme an, soweit sie dazu verpflichtet ist (§ 497a BGB)."
           ],
           [
             "Welches Dokument ist im gerichtlichen Mahnverfahren ein Vollstreckungstitel?",

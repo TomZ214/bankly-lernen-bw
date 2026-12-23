@@ -1,0 +1,128 @@
+import { InstancedMesh, Object3D } from 'three'
+
+const SLOT = 5.4
+export const TILE = 12
+export const AHEAD = 168
+export const hash = (a, b = 0) => {
+  const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
+  return n - Math.floor(n)
+}
+const dummy = new Object3D()
+
+// Only the first "casts" copies of a pool are drawn into the shadow map and only the first "near" ones into the mirror
+// of the wet street (run-water.js): small things far away are not more than a smear in there.
+export const shorten = (mesh) => {
+  let all = 0
+  mesh.casts = mesh.near = Infinity
+  mesh.onBeforeShadow = () => {
+    all = mesh.count
+    mesh.count = Math.min(all, mesh.casts)
+  }
+  mesh.onBeforeRender = (renderer, scene, camera) => {
+    all = mesh.count
+    if (camera.userData.mirror) mesh.count = Math.min(all, mesh.near)
+  }
+  mesh.onAfterShadow = mesh.onAfterRender = () => (mesh.count = all)
+  return mesh
+}
+
+// Base for everything that lines the street. The content depends only on the position, so any part can be redrawn at
+// any time. Subclasses fill this.props with pools and place them in layout().
+export class Row {
+  constructor(ctx) {
+    Object.assign(this, { ctx, shape: ctx.shape, look: ctx.look })
+    this.trash = []
+    this.props = {}
+    this.build()
+  }
+  keep(thing) {
+    this.trash.push(thing)
+    return thing
+  }
+  // shadow: 0 none, 1 casts, 2 casts and receives, 3 only receives
+  pool(geometry, count, material, shadow = 0) {
+    const mesh = new InstancedMesh(geometry, material, count)
+    mesh.count = 0
+    mesh.frustumCulled = false
+    mesh.castShadow = shadow === 1 || shadow === 2
+    mesh.receiveShadow = shadow > 1
+    shorten(mesh)
+    this.ctx.scene.add(mesh)
+    return this.keep(mesh)
+  }
+  attach(course) {
+    this.course = course
+    this.slot = null
+  }
+  stageAt(z) {
+    const { starts } = this.course
+    let n = 0
+    while (n + 1 < starts.length && starts[n + 1] <= z) n++
+    return n
+  }
+  put(name, x, at, turn = 0, size = 1, y = 0) {
+    const mesh = this.props[name]
+    const i = (this.used[name] = (this.used[name] || 0) + 1) - 1
+    if (i >= mesh.instanceMatrix.count) return
+    dummy.position.set(x, y, -at)
+    dummy.rotation.set(0, turn, 0)
+    dummy.scale.setScalar(size)
+    dummy.updateMatrix()
+    mesh.setMatrixAt(i, dummy.matrix)
+  }
+  // Can a thing with radius r at this place get into the picture before the street is laid out again? "loose" is set by the
+  // scene while the camera does not simply follow Fino.
+  sees(x, at, r) {
+    const { camera, loose } = this.ctx
+    if (loose) return true
+    // The camera stands 6.5 m behind him. In a sprint it opens up to about 98 degrees.
+    const ahead = at - this.course.z + 6.5 + r
+    return ahead > 0 && Math.abs(x) - r - 2.4 < ahead * camera.aspect * 1.15
+  }
+  // Can a thing with this radius and height throw a shadow into the part of the street that the shadow map covers? The
+  // numbers belong to the light in run-scene.js.
+  casts(x, at, r, tall) {
+    const { dir } = this.look.now
+    const { course } = this
+    const flat = Math.hypot(dir.x, dir.z)
+    const steep = Math.atan(Math.max(dir.y / flat, 0.42))
+    const [dx, dz] = [x - course.x * 0.5, 9 + course.z - at]
+    const along = (dx * dir.x + dz * dir.z) / flat - 6
+    return Math.abs(dz * dir.x - dx * dir.z) / flat < 15 + r && tall * Math.cos(steep) - along * Math.sin(steep) > -12
+  }
+  // Calls place(k, at, side, stage, r, q) for every slot of the visible street. r and q are fixed random numbers.
+  frame() {
+    const { z } = this.course
+    const first = Math.floor((z - 16) / SLOT)
+    const { loose, camera } = this.ctx
+    if (first === this.slot && loose === this.loose && camera.aspect === this.aspect) return
+    this.slot = first
+    this.loose = loose
+    this.aspect = camera.aspect
+    this.used = {}
+    for (const mesh of Object.values(this.props)) {
+      if (mesh.casts !== undefined) mesh.casts = 0
+      if (this.reflect) mesh.near = 0
+    }
+    const end = this.course.finish ? this.course.finish + 4 : Infinity
+    for (let k = first; k < first + (AHEAD + 16) / SLOT; k++)
+      if (!this.ctx.passage.covers(k * SLOT)) for (const side of [-1, 1]) this.place(k, k * SLOT, side, this.stageAt(k * SLOT), hash(k, side), hash(k * 1.7, side + 4), k * SLOT > end)
+    this.extra?.(z)
+    for (const [name, mesh] of Object.entries(this.props)) {
+      mesh.count = Math.min(this.used[name] || 0, mesh.instanceMatrix.count)
+      mesh.visible = mesh.count > 0
+      if (mesh.visible) this.send(mesh)
+    }
+  }
+  send(mesh) {
+    const { instanceMatrix } = mesh
+    instanceMatrix.clearUpdateRanges()
+    instanceMatrix.addUpdateRange(0, mesh.count * 16)
+    instanceMatrix.needsUpdate = true
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+  }
+  quality() {}
+  dispose() {
+    this.trash.forEach((t) => t.dispose())
+  }
+}

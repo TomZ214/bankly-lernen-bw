@@ -73,8 +73,10 @@
   justify-content: space-between;
   font-size: 14px;
   min-width: 0;
+  hyphens: manual;
 }
 .season-choice select {
+  margin-top: 0;
   font-size: 14px;
   min-width: 0;
   padding: 8px 29px 8px 12px;

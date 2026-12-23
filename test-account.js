@@ -126,7 +126,7 @@ try {
   const guestKey = 'bankly.de.v1',
     accountKey = guestKey + ':account:' + user.id
   const read = (k) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), k)
-  await page.goto(url)
+  await page.goto(url + '/?lernen')
   await open()
   await page.getByText('Erneut versuchen').waitFor()
   enabled = true

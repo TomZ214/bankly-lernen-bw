@@ -3,6 +3,7 @@
     "lf": "A",
     "lessons": [
       {
+        "id": "A-2",
         "title": "Erstes Gehalt in Mannheim",
         "note": "Rechne beim Kontovergleich mit dem tatsächlichen Nutzungsprofil. Verteile Jahreskosten für den Budgetplan auf zwölf Monate. Prüfe bei Sonderkonditionen, welche Geldeingänge die Bank berücksichtigt.",
         "q": [
@@ -44,6 +45,7 @@
         ]
       },
       {
+        "id": "A-3",
         "title": "Weiterbildung in Karlsruhe",
         "note": "Berechne zuerst den Kapitalbedarf zum Zahlungstermin. Ein späterer Zuschuss senkt die Gesamtbelastung, hilft aber am ersten Fälligkeitstag noch nicht. Vergleiche bei Ratenangeboten auch Schlusszahlung und Gebühren.",
         "q": [
@@ -91,6 +93,7 @@
     "lessons": [
       {
         "examField": 8,
+        "id": "B-2",
         "title": "Fondsabrechnung in Freiburg",
         "note": "Beim hier verwendeten Aufschlag auf den Anteilswert gilt Ausgabepreis = Anteilswert × (1 + Aufschlagssatz). Für den Anlageerfolg zählen der tatsächliche Kapitaleinsatz und alle Rückflüsse. Unterscheide laufende Ausschüttungen und wiederangelegte Beträge.",
         "q": [
@@ -133,6 +136,7 @@
       },
       {
         "examField": 13,
+        "id": "B-3",
         "title": "Betriebsmittel in Heilbronn",
         "note": "Ein Lieferantenskonto verkürzt die Zahlungsfrist. Stelle den Skontoertrag dem Zins für den vorfinanzierten Zahlbetrag gegenüber. Bei einer gemeinsamen Kreditlinie können auch Avale den freien Rahmen verringern, obwohl kein Geld ausgezahlt wurde.",
         "q": [

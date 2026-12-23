@@ -1,14 +1,39 @@
-import React, { useEffect, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Trophy, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { gameRounds } from './games'
 import { day } from './model'
 import { Dialog } from './session'
+import { useBack } from './back'
 import { parseInput } from './advanced'
 import { Fino } from './fino'
 import { Earned } from './pass'
 
+// If the code of the game cannot be loaded, only the game is missing and not the whole app.
+const Run = lazy(() => import('./run.jsx').catch(() => ({ default: RunMissing })))
+function RunWait({ exit, children }) {
+  useBack(true, exit)
+  useEffect(() => {
+    const press = (e) => e.key === 'Escape' && exit()
+    addEventListener('keydown', press)
+    return () => removeEventListener('keydown', press)
+  })
+  return (
+    <main className="run-wait">
+      {children || <strong role="status">Fino schnürt die Schuhe …</strong>}
+      <button className="secondary" onClick={() => exit()}>
+        <X size={18} /> Zurück
+      </button>
+    </main>
+  )
+}
+const RunMissing = ({ exit }) => (
+  <RunWait exit={exit}>
+    <strong role="alert">Das Spiel lädt nicht</strong>
+    <p>Prüfe deine Internetverbindung und lade die Seite neu. Die übrigen Spiele laufen weiter.</p>
+  </RunWait>
+)
 const names = { check: 'Beleg-Detektiv', order: 'Ablauf-Puzzle' }
 function Art({ detect }) {
   return (
@@ -66,6 +91,22 @@ function Art({ detect }) {
 export function Games({ begin, data }) {
   return (
     <div className="game-grid">
+      <button className="run-promo" onClick={() => begin({ game: 'run' })}>
+        <span>
+          <small>Neu · 3D-Laufspiel</small>
+          <strong>Fino rennt</strong>
+          <span>Lauf durch Baden-Württemberg und nimm das Tor mit der richtigen Antwort.</span>
+          <b>
+            Loslaufen <ArrowRight size={17} />
+          </b>
+          <em>
+            {data.arcade['run-' + data.gap]
+              ? 'Rekord ' + (data.runner.best || 0).toLocaleString('de-DE') + ' Münzen'
+              : '12 Tore · bis 15 XP'}
+          </em>
+        </span>
+        <img src="/lauf/karte.webp" alt="" />
+      </button>
       {Object.entries(names).map(([id, name]) => {
         const record = data.arcade[id + '-' + data.gap]
         return (
@@ -93,6 +134,12 @@ export function Games({ begin, data }) {
 export function Game(props) {
   if (props.session.game === 'counter') return <Counter {...props} />
   if (props.session.game === 'inbox') return <Inbox {...props} />
+  if (props.session.game === 'run')
+    return (
+      <Suspense fallback={<RunWait exit={props.exit} />}>
+        <Run {...props} />
+      </Suspense>
+    )
   return <Puzzle {...props} />
 }
 
@@ -113,6 +160,7 @@ function Puzzle({ session, data, update, exit, go }) {
     record = game + '-' + gap
   const number = parseInput(input, '€')
   const ready = detect ? chosen.length === 1 && number !== null : chosen.length === 4
+  useBack(true, () => (finished ? exit() : ask(true)))
   useEffect(() => {
     function escape(e) {
       if (e.key === 'Escape' && !finished && !quit) {

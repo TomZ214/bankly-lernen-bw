@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const url = process.env.APP_URL || 'http://127.0.0.1:3000'
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
 const films = JSON.parse(fs.readFileSync('src/films.json'))
 const solutions = {
   zins: (4800 * 0.03) / 2,
@@ -30,7 +30,7 @@ const solutions = {
 }
 const lessonIds = new Set()
 const fields = new Map()
-for (const file of ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis']) {
+for (const file of ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + file + '.json'))) {
     fields.set(lf, (fields.get(lf) || 0) + lessons.length)
   }

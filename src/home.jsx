@@ -26,6 +26,7 @@ import './home.css'
 const dateLabel = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
 const shortDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long' })
 const rotation = [
+  ['run', 'Fino rennt', '12 Tore'],
   ['inbox', 'Finos Postfach', '5 Briefe'],
   ['order', 'Ablauf-Puzzle', '3 Runden'],
   ['counter', 'Am Schalter', '3 Antworten'],
@@ -187,7 +188,7 @@ function DailyGoal({ data, setModal }) {
   )
 }
 
-function SeasonCard({ data, go }) {
+export function SeasonCard({ data, go }) {
   const { name, level, next, points, color } = season(data.days, day().slice(0, 7))
   return (
     <button className="home-pass" onClick={() => go(8)} style={{ '--season': color }}>
@@ -221,7 +222,7 @@ function suggested(data, f) {
   return { next, clip, film }
 }
 
-function Pick({ kind, type, title, info, Icon, children, onClick }) {
+export function Pick({ kind, type, title, info, Icon, children, onClick }) {
   return (
     <button className={'activity-pick ' + kind} onClick={onClick}>
       <span className="pick-art">{children}</span>

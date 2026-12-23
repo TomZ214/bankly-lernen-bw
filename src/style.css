@@ -63,7 +63,7 @@ button:disabled {
   transform: none;
 }
 :focus-visible {
-  outline: 3px solid #85bafa;
+  outline: 3px solid #2f7de1;
   outline-offset: 3px;
 }
 svg {
@@ -296,6 +296,7 @@ main {
   bottom: 0;
   right: 0;
   z-index: -2;
+  mask-image: linear-gradient(90deg, #0000, #000 26%);
 }
 .fox {
   height: auto;
@@ -941,6 +942,27 @@ body:has(dialog[open]) {
 }
 .dialogbody .field:first-of-type {
   margin-top: 12px;
+}
+.discard {
+  position: sticky;
+  bottom: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 6px 24px #1623332e;
+}
+.discard > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.discard button {
+  flex: 1 1 128px;
+  padding-inline: 8px;
+  hyphens: manual;
 }
 .dialogbody button + small {
   color: var(--muted);

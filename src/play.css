@@ -972,3 +972,117 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.run-wait {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: linear-gradient(#59b7f2, #dff4ff 62%, #8fcf8c 62.2%);
+  color: #16304a;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  font-size: 19px;
+}
+.run-wait p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+  color: #16304a;
+}
+.run-wait .secondary {
+  background: #fff;
+  color: #16304a;
+}
+.run-promo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  overflow: hidden;
+  border-radius: 22px;
+  text-align: left;
+  color: #12507f;
+  background: #dcf0ff;
+  box-shadow: 0 4px #b4d9f3;
+}
+.run-promo img {
+  width: 100%;
+  height: 100%;
+  min-height: 238px;
+  object-fit: cover;
+  object-position: 51% 50%;
+}
+.run-promo > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 20px 18px 20px 24px;
+}
+.run-promo small {
+  font-size: 14px;
+  font-weight: 900;
+}
+.run-promo strong {
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.run-promo span span {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.run-promo b {
+  margin: 7px 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  color: #fff;
+  background: #1d6fb0;
+  box-shadow: 0 3px #14527f;
+}
+.run-promo em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+[data-theme='dark'] .run-promo {
+  color: #a9d8ff;
+  background: #17354f;
+  box-shadow: 0 4px #0f263a;
+}
+@media (max-width: 760px) {
+  .run-promo {
+    grid-template-columns: 1fr;
+  }
+  .run-promo img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.74;
+    object-position: 50% 0;
+  }
+  .run-promo > span {
+    grid-row: 2;
+    padding: 14px 16px 16px;
+    gap: 5px;
+  }
+  .run-promo strong {
+    font-size: 25px;
+  }
+  .run-promo span span {
+    font-size: 15px;
+  }
+}
+@media (hover: hover) {
+  .run-promo:hover {
+    transform: translateY(-2px);
+  }
+}

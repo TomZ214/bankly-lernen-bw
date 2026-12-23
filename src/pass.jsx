@@ -11,7 +11,7 @@ import {
   PartyPopper,
   ChevronDown,
 } from 'lucide-react'
-import { day } from './model'
+import { day, plural } from './model'
 import { season, equipment, targets } from './season'
 import { Avatar, Scenery } from './art'
 import { CaseReward } from './month-case.jsx'
@@ -77,7 +77,7 @@ function Prize({ r }) {
     )
   if (r.style === 'burst' || r.style === 'trail')
     return (
-      <span className={'special-prize ' + r.style} style={{ '--badge': r.color }}>
+      <span className={'special-prize ' + (r.style === 'burst' ? 'burst' : 'stars')} style={{ '--badge': r.color }}>
         {r.style === 'burst' ? <PartyPopper /> : <Sparkles />}
       </span>
     )
@@ -169,7 +169,7 @@ export function Earned({ data, xp, go }) {
   )
 }
 
-function SeasonArt({ color }) {
+export function SeasonArt({ color }) {
   return (
     <div className="season-art" aria-hidden="true">
       <svg viewBox="0 0 640 240" preserveAspectRatio="xMaxYMid slice">
@@ -276,7 +276,7 @@ function Sample({ r, data }) {
 function condition(r, s) {
   return r.task
     ? r.task + ' (' + r.amount + '/' + r.goal + ' ' + r.unit + ')'
-    : 'Noch ' + (r.target - s.points) + ' Saisonpunkte bis zur Freischaltung.'
+    : 'Noch ' + plural(r.target - s.points, 'Saisonpunkt', 'Saisonpunkte') + ' bis zur Freischaltung.'
 }
 export function Pass({ data, go, update, passPanel }) {
   const current = day().slice(0, 7)
@@ -378,7 +378,7 @@ export function Pass({ data, go, update, passPanel }) {
               {!now
                 ? 'Saison beendet'
                 : next
-                  ? 'Noch ' + (next.target - s.points) + ' Punkte bis Stufe ' + (s.level + 1)
+                  ? 'Noch ' + plural(next.target - s.points, 'Punkt', 'Punkte') + ' bis Stufe ' + (s.level + 1)
                   : 'Alle sechs Stufen geschafft!'}
             </h3>
             <p>
@@ -386,7 +386,9 @@ export function Pass({ data, go, update, passPanel }) {
                 ? 'Deine verdienten Extras bleiben in der Sammlung.'
                 : next
                   ? 'Als Nächstes erhältst du „' + next.title + '“.'
-                  : 'Sieh bei den Missionen nach, welche Extras dich noch erwarten.'}
+                  : missionCount < 3
+                    ? 'Sieh bei den Missionen nach, welche Extras dich noch erwarten.'
+                    : 'Auch alle drei Missionen sind geschafft. Am Monatsersten startet der nächste Pass.'}
             </p>
           </>
         )}

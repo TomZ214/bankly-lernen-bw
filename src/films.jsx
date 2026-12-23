@@ -12,17 +12,17 @@ import {
 import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
 import { parseInput } from './advanced'
+import { askedField, normal } from './search'
 import films from './films.json'
+import { useBack } from './back'
 
 const entries = Object.entries(films)
 const nameOf = (lf) =>
   typeof lf === 'number' ? 'LF ' + lf : lf === 'W' ? 'WiSo BW' : 'Praxis BW · GAP ' + findField(lf).gap
-const norm = (s) =>
-  s.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss')
 const searchText = Object.fromEntries(
   entries.map(([id, f]) => [
     id,
-    norm(
+    normal(
       [
         nameOf(f.lf),
         label(f.lf),
@@ -56,7 +56,9 @@ export function FilmList({ data, begin, topics, videoView }) {
     if (mode === 'open' && data.clips[key]) return false
     if (mode === 'bw' && typeof f.lf === 'number') return false
     if ((mode === '1' || mode === '2') && findField(f.lf).gap !== Number(mode)) return false
-    return norm(query.trim())
+    const asked = askedField(query)
+    if (asked) return f.lf === asked
+    return normal(query.trim())
       .split(/\s+/)
       .every((word) => searchText[key].includes(word))
   })
@@ -169,6 +171,7 @@ export function Film({ session, data, update, exit, go }) {
   const [value, setValue] = useState(''),
     [result, setResult] = useState(null),
     [revealed, setRevealed] = useState(false)
+  useBack(true, () => exit())
   const input = useRef(null),
     feedback = useRef(null)
   const finished = result?.kind === 'correct' || result?.kind === 'solution'

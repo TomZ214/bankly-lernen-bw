@@ -12,11 +12,10 @@ import {
   X,
 } from 'lucide-react'
 import { fields, label, lessons, sample } from './model'
+import { askedField, normal } from './search'
 import { FilmList } from './films'
 import { guides } from './guides'
 
-const normal = (text) =>
-  text.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss')
 const searchIndex = Object.fromEntries(
   lessons.map((l) => [
     l.id,
@@ -35,7 +34,9 @@ export function schoolRound(selection, limit) {
 }
 function Group({ field, query, ids, change }) {
   const [expanded, toggle] = useState(false)
-  const fullMatch = normal(label(field.lf) + ' ' + field.title + ' ' + field.full).includes(query)
+  const fullMatch =
+    askedField(query) === field.lf ||
+    normal(label(field.lf) + ' ' + field.title + ' ' + field.full).includes(query)
   const visible = field.lessons.filter((l) => fullMatch || searchIndex[l.id].includes(query))
   if (!visible.length) return null
   const all = visible.every((l) => ids.has(l.id))
@@ -184,10 +185,12 @@ export function School({ data, update, begin, setModal }) {
   if (data.study && selection.length)
     return <Study {...{ data, selection, begin, setModal }} edit={() => view(false)} />
   const term = normal(query.trim())
-  const found = fields.filter(
-    (f) =>
-      normal(label(f.lf) + ' ' + f.title + ' ' + f.full).includes(term) ||
-      f.lessons.some((l) => searchIndex[l.id].includes(term)),
+  const asked = askedField(query)
+  const found = fields.filter((f) =>
+    asked
+      ? f.lf === asked
+      : normal(label(f.lf) + ' ' + f.title + ' ' + f.full).includes(term) ||
+        f.lessons.some((l) => searchIndex[l.id].includes(term)),
   )
   return (
     <div className="stack school-choose">

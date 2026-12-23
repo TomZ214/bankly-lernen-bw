@@ -5,11 +5,12 @@
     "full": "Marktmodelle anwenden",
     "lessons": [
       {
+        "id": "6-0",
         "title": "Bedarf und Marktformen",
         "note": "Aus einem Bedürfnis mit Kaufkraft wird Bedarf. Erst am Markt wird daraus Nachfrage. Die Zahl der Anbieter und Nachfrager bestimmt die Marktform.",
         "q": [
           [
-            "Nika möchte ein Rad und hat dafür 800 € gespart. Welchen Begriff trifft der mit Kaufkraft ausgestattete Wunsch?",
+            "Nika möchte ein Rad und hat dafür 800 € gespart. Welcher Begriff beschreibt den mit Kaufkraft ausgestatteten Wunsch?",
             "Bedarf",
             "Angebot",
             "Gleichgewicht",
@@ -46,6 +47,7 @@
         ]
       },
       {
+        "id": "6-1",
         "title": "Angebot und Nachfrage",
         "note": "Im Gleichgewicht stimmen angebotene und nachgefragte Menge überein. Für die Preiselastizität teilst du die relative Mengenänderung durch die relative Preisänderung.",
         "q": [
@@ -87,6 +89,7 @@
         ]
       },
       {
+        "id": "6-2",
         "title": "Wettbewerb und Eingriffe",
         "note": "Unternehmen können zusammenarbeiten oder sich zusammenschließen. Die Wettbewerbspolitik prüft Absprachen, Zusammenschlüsse und den Missbrauch von Marktmacht.",
         "q": [
@@ -128,6 +131,7 @@
         ]
       },
       {
+        "id": "6-3",
         "title": "Märkte im Bankalltag",
         "note": "In Fällen helfen drei Fragen. Was ändert sich zuerst? Betrifft es die ganze Kurve oder eine Bewegung auf ihr? Welche Reaktion folgt bei sonst gleichen Bedingungen?",
         "q": [
@@ -176,6 +180,7 @@
     "full": "Werteströme und Geschäftsprozesse erfassen und dokumentieren",
     "lessons": [
       {
+        "id": "7-0",
         "title": "Die Bankbilanz",
         "note": "Aktiva zeigen, wofür die Bank Mittel einsetzt. Passiva zeigen deren Herkunft. In der Bankbilanz sind Kundenguthaben Schulden und Kundenkredite Forderungen.",
         "q": [
@@ -217,6 +222,7 @@
         ]
       },
       {
+        "id": "7-1",
         "title": "Soll, Haben und Erfolg",
         "note": "Aktive Bestandskonten wachsen im Soll, passive im Haben. Aufwand buchst du im Soll und Ertrag im Haben. Die GuV ermittelt daraus den Periodenerfolg.",
         "q": [
@@ -258,6 +264,7 @@
         ]
       },
       {
+        "id": "7-2",
         "title": "Bewertung und Risikovorsorge",
         "note": "Eine Abschreibung verteilt Anschaffungskosten auf die Nutzungsdauer. Einzelwertberichtigungen erfassen erkennbare Ausfallrisiken. Für ungewisse Verbindlichkeiten bildest du Rückstellungen.",
         "q": [
@@ -299,6 +306,7 @@
         ]
       },
       {
+        "id": "7-3",
         "title": "Jahresabschluss und Kontrolle",
         "note": "Das Grundbuch der Buchführung erfasst Vorgänge zeitlich, das Hauptbuch nach Konten. Der Anhang ergänzt Bilanz und GuV. Der Lagebericht beschreibt unter anderem die wirtschaftliche Lage und künftige Risiken.",
         "q": [
@@ -347,6 +355,7 @@
     "full": "Kunden über die Anlage in Finanzinstrumenten beraten",
     "lessons": [
       {
+        "id": "8-0",
         "title": "Anleihen und Rendite",
         "note": "Anleihegläubiger verleihen Kapital. Der Kupon bezieht sich auf den Nennwert, die laufende Verzinsung auf den Kaufkurs. Zur Gesamtrendite gehören auch Kursgewinne oder Verluste.",
         "q": [
@@ -388,6 +397,7 @@
         ]
       },
       {
+        "id": "8-1",
         "title": "Aktien und Kennzahlen",
         "note": "Eine Aktie verbrieft eine Beteiligung am Unternehmen. KGV = Kurs ÷ Gewinn je Aktie. Dividendenrendite = Dividende je Aktie ÷ Kurs × 100. Beide Kennzahlen liefern nur einen Teil des Bildes.",
         "q": [
@@ -429,6 +439,7 @@
         ]
       },
       {
+        "id": "8-2",
         "title": "Fonds und Derivate",
         "note": "Fonds bündeln Vermögen und verteilen es je nach Strategie auf mehrere Anlagen. Bei Derivaten hängt der Wert von einem Basiswert ab. Ein Zertifikat trägt zusätzlich das Ausfallrisiko des Emittenten.",
         "q": [
@@ -470,6 +481,7 @@
         ]
       },
       {
+        "id": "8-3",
         "title": "Beratung und Börsenorder",
         "note": "Für eine geeignete Empfehlung zählen Kenntnisse, Erfahrung, finanzielle Verhältnisse, Verlusttragfähigkeit und Anlageziele einschließlich Risiko- und Nachhaltigkeitspräferenzen. Ein Limit setzt eine Preisgrenze.",
         "q": [
@@ -518,6 +530,7 @@
     "full": "Baufinanzierungen abschließen",
     "lessons": [
       {
+        "id": "9-0",
         "title": "Kosten und Kapitalbedarf",
         "note": "Zum Kaufpreis kommen Grunderwerbsteuer, Notar, Grundbuch und gegebenenfalls Makler oder Modernisierung. Ziehe nur tatsächlich einsetzbares Eigenkapital ab. Eine Reserve bleibt verfügbar.",
         "q": [
@@ -559,6 +572,7 @@
         ]
       },
       {
+        "id": "9-1",
         "title": "Grundbuch und Eigentum",
         "note": "Abteilung I nennt Eigentümer, II enthält etwa Wegerechte, III Grundpfandrechte. Ein Grundstückskauf verpflichtet zur Übertragung. Das Eigentum wechselt durch Auflassung und Eintragung.",
         "q": [
@@ -600,6 +614,7 @@
         ]
       },
       {
+        "id": "9-2",
         "title": "Sicherheiten und Bewertung",
         "note": "Der Beleihungswert soll langfristig erzielbar sein. Für den Beleihungsauslauf setzt du das Darlehen einschließlich anzurechnender Vorlasten ins Verhältnis zum Beleihungswert.",
         "q": [
@@ -641,6 +656,7 @@
         ]
       },
       {
+        "id": "9-3",
         "title": "Rate und Zinsbindung",
         "note": "Anfängliche Jahresannuität = Darlehen × (Sollzinssatz + anfänglicher Tilgungssatz). Bei gleichbleibender Rate sinkt der Zinsanteil mit der Restschuld und der Tilgungsanteil steigt.",
         "q": [
@@ -689,6 +705,7 @@
     "full": "Gesamtwirtschaftliche Einflüsse analysieren und beurteilen",
     "lessons": [
       {
+        "id": "10-0",
         "title": "Konjunktur und Ziele",
         "note": "Das magische Viereck umfasst stabile Preise, hohe Beschäftigung, außenwirtschaftliches Gleichgewicht sowie stetiges und angemessenes Wachstum. Umwelt- und Verteilungsziele erweitern es.",
         "q": [
@@ -730,6 +747,7 @@
         ]
       },
       {
+        "id": "10-1",
         "title": "Geldpolitik und Banken",
         "note": "Das Eurosystem strebt mittelfristig 2 % Inflation im Euroraum an. Leitzinsen beeinflussen die Finanzierungskosten, damit auch Kreditnachfrage, Investitionen und Preisentwicklung.",
         "q": [
@@ -771,6 +789,7 @@
         ]
       },
       {
+        "id": "10-2",
         "title": "Kaufkraft und Wechselkurse",
         "note": "Exakter Realzins = (1 + Nominalzins) ÷ (1 + Inflationsrate) − 1. Setze beide Raten als Dezimalzahlen ein. Beim Kurs in USD je EUR bedeutet ein steigender Kurs einen stärkeren Euro.",
         "q": [
@@ -812,6 +831,7 @@
         ]
       },
       {
+        "id": "10-3",
         "title": "Wirtschaftspolitik im Alltag",
         "note": "Achte auf Ursache und Wirkung. Ein Preisindex kann langsamer steigen, obwohl das Preisniveau weiterhin zunimmt. Wirtschaftspolitische Maßnahmen fördern manchmal ein Ziel und erschweren zugleich ein anderes.",
         "q": [
@@ -860,6 +880,7 @@
     "full": "Wertschöpfungsprozesse erfolgsorientiert steuern",
     "lessons": [
       {
+        "id": "11-0",
         "title": "Kosten und Erlöse",
         "note": "Die Finanzbuchhaltung zeigt den Gesamterfolg. Die interne Kosten- und Erlösrechnung fragt nach dem Betriebserfolg. Im Wertbereich geht es vor allem um Zinsen, im Betriebsbereich um die erbrachten Dienstleistungen.",
         "q": [
@@ -901,6 +922,7 @@
         ]
       },
       {
+        "id": "11-1",
         "title": "Marktzinsmethode",
         "note": "Vergleiche jedes Geschäft mit einer laufzeitgleichen Alternative am Markt. Aktivmarge = Kundenzins − Marktzins. Passivmarge = Marktzins − Kundenzins. Der Konditionsbeitrag in Euro ergibt sich bei konstantem Volumen für ein Jahr aus Marge als Dezimalzahl × Volumen.",
         "q": [
@@ -942,6 +964,7 @@
         ]
       },
       {
+        "id": "11-2",
         "title": "Stückkosten und Preisgrenzen",
         "note": "Rechne Bearbeitungszeit × Kostensatz und addiere direkte Sachkosten. Beziehe in Preisgrenzen alle geforderten Kosten, Risiken und Gewinnziele ein. Ein positiver Deckungsbeitrag hilft, verbleibende Gemeinkosten zu tragen.",
         "q": [
@@ -983,6 +1006,7 @@
         ]
       },
       {
+        "id": "11-3",
         "title": "Controlling und Entscheidungen",
         "note": "Im Controlling vergleichst du Plan- und Istwerte. Die Gewinnschwelle erreichst du, wenn die gesamten Deckungsbeiträge die Fixkosten decken. Für den Gewinnvergleich müssen auch Erlöse bekannt sein.",
         "q": [
@@ -1031,8 +1055,9 @@
     "full": "Kunden über Produkte der Vorsorge und Absicherung informieren",
     "lessons": [
       {
+        "id": "12-0",
         "title": "Rente und Versorgungslücke",
-        "note": "Zur ersten Schicht gehören gesetzliche Rente und Basisrente. Die zweite umfasst geförderte Zusatzvorsorge wie betriebliche Altersversorgung und Riester. Die dritte enthält ungeförderte private Vorsorge. Vergleiche bei der Lückenrechnung Beträge auf gleicher Basis.",
+        "note": "Zur ersten Schicht gehören gesetzliche Rente und Basisrente. Die zweite umfasst geförderte Zusatzvorsorge wie betriebliche Altersversorgung, bestehende Riester-Verträge und ab 2027 die neue geförderte private Altersvorsorge. Die dritte enthält ungeförderte private Vorsorge. Vergleiche bei der Lückenrechnung Beträge auf gleicher Basis.",
         "q": [
           [
             "Welches Paar gehört vollständig zur ersten Schicht des Altersvorsorgemodells?",
@@ -1072,18 +1097,19 @@
         ]
       },
       {
+        "id": "12-1",
         "title": "Förderung und Leistungen",
-        "note": "Bei einer Riester-Aufgabe ziehst du vom maßgeblichen Gesamtbeitrag die zustehenden Zulagen ab und prüfst Höchst- und Sockelbetrag. Bei Versicherungen trennst du garantierte Leistungen von möglichen Überschüssen.",
+        "note": "Bei einem Riester-Vertrag nach altem Recht (Abschluss bis Ende 2026) ziehst du vom maßgeblichen Gesamtbeitrag die zustehenden Zulagen ab und prüfst Höchst- und Sockelbetrag. Bei Versicherungen trennst du garantierte Leistungen von möglichen Überschüssen.",
         "q": [
           [
-            "Im Riester-Modell gelten 4 % vom rentenversicherungspflichtigen Vorjahreseinkommen von 32.000 €, abzüglich 175 € Zulage. Höchst- und Sockelbetrag greifen nicht. Wie hoch ist der eigene Jahresbeitrag für die volle Zulage?",
+            "Für einen Riester-Altvertrag in der bisherigen Förderung gelten 4 % vom rentenversicherungspflichtigen Vorjahreseinkommen von 32.000 €, abzüglich 175 € Zulage. Höchst- und Sockelbetrag greifen nicht. Wie hoch ist der eigene Jahresbeitrag für die volle Zulage?",
             "1.105 €",
             "1.280 €",
             "1.455 €",
             "32.000 € × 4 % = 1.280 € Gesamtbeitrag. Nach Abzug der Zulage bleiben 1.105 €."
           ],
           [
-            "Für einen Förderfall sind 4 % von 60.000 € anzusetzen, höchstens aber 2.100 € einschließlich Zulagen. Die Zulagen betragen insgesamt 475 €. Welcher Eigenbeitrag ergibt sich bei voller Förderung?",
+            "Für einen Riester-Altvertrag in der bisherigen Förderung sind 4 % von 60.000 € anzusetzen, höchstens aber 2.100 € einschließlich Zulagen. Die Zulagen betragen insgesamt 475 €. Welcher Eigenbeitrag ergibt sich bei voller Förderung?",
             "1.625 €",
             "1.925 €",
             "2.100 €",
@@ -1113,6 +1139,7 @@
         ]
       },
       {
+        "id": "12-2",
         "title": "Familie und Arbeitskraft",
         "note": "Eine Risikolebensversicherung schützt Hinterbliebene. Berufsunfähigkeit bezieht sich typischerweise auf den zuletzt ausgeübten Beruf, gesetzliche Erwerbsminderung auf den allgemeinen Arbeitsmarkt. Bei der Unfallversicherung zählt die vereinbarte Unfallfolge.",
         "q": [
@@ -1154,13 +1181,14 @@
         ]
       },
       {
+        "id": "12-3",
         "title": "Versicherungsverträge",
         "note": "Fragen des Versicherers zu bekannten Gefahrumständen sind vollständig und wahrheitsgemäß zu beantworten. Bei Zahlungsschwierigkeiten können vertragliche Anpassungen helfen. Prüfe dabei immer den verbleibenden Schutz.",
         "q": [
           [
             "Eine Kundin kennt eine frühere Behandlung, nach der der Versicherer in Textform ausdrücklich fragt. Was ist vor Vertragsschluss richtig?",
             "Die Behandlung zutreffend und vollständig angeben",
-            "Nur Behandlungen angeben, die der Kunde selbst für wichtig hält",
+            "Nur Behandlungen angeben, die sie selbst für wichtig hält",
             "Die Behandlung erst nach einem Leistungsfall melden",
             "§ 19 VVG betrifft bekannte gefahrerhebliche Umstände, nach denen in Textform gefragt wurde. Bei Unsicherheit können Behandlungsunterlagen helfen."
           ],
@@ -1202,6 +1230,7 @@
     "full": "Finanzierungen für Geschäfts- und Firmenkunden abschließen",
     "lessons": [
       {
+        "id": "13-0",
         "title": "Finanzierungsarten",
         "note": "Ordne Finanzierung nach Herkunft und Zweck. Einbehaltene Gewinne kommen von innen, neue Bankdarlehen von außen. Laufende Mittel und langfristige Investitionen benötigen unterschiedliche Laufzeiten.",
         "q": [
@@ -1243,6 +1272,7 @@
         ]
       },
       {
+        "id": "13-1",
         "title": "Rating und Kennzahlen",
         "note": "Im Rating zählen Abschlüsse und qualitative Faktoren wie die Führung. Setze Kennzahlen in Beziehung zu Branche und Vorjahren. Der Cashflow zeigt die Innenfinanzierungskraft, Gewinn allein sagt wenig über die Zahlungsfähigkeit.",
         "q": [
@@ -1284,6 +1314,7 @@
         ]
       },
       {
+        "id": "13-2",
         "title": "Sicherheiten und Avale",
         "note": "Ein Aval ist eine Haftungsübernahme der Bank. Die Sicherungsübereignung überträgt Eigentum an Sachen, die Zession überträgt Forderungen. Bei der Bürgschaft haftet eine weitere Person für die Hauptschuld.",
         "q": [
@@ -1325,6 +1356,7 @@
         ]
       },
       {
+        "id": "13-3",
         "title": "Kreditverlauf und Krisen",
         "note": "Prüfe Vertretungsrechte, Kapitaldienstfähigkeit und Sicherheiten. Nach der Auszahlung bleiben Mittelverwendung, Rating und Sicherheitenwert wichtig. Im Insolvenzverfahren hängt der Rückfluss auch vom Rang der Forderung ab.",
         "q": [

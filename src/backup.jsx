@@ -1,11 +1,11 @@
 import React, { useRef, useState } from 'react'
 import { Download, Upload } from 'lucide-react'
-import { day, defaults, lessons, paths, questions, sum } from './model'
+import { day, defaults, isDay, lessons, paths, questions, sum } from './model'
 import films from './films.json'
+import { hats } from './run-hats'
 import { Dialog } from './session'
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0
-const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d))
 const record = (obj, validate) =>
   obj !== null &&
   typeof obj === 'object' &&
@@ -16,16 +16,31 @@ const ids = (list, pool) =>
   new Set(list).size === list.length &&
   list.every((id) => pool.some((item) => item.id === id))
 
+const owns = (id) => Object.hasOwn(hats, id)
+const validRunner = (k, v) =>
+  ['mute', 'calm'].includes(k)
+    ? typeof v === 'boolean'
+    : ['best', 'coins'].includes(k)
+      ? count(v)
+      : k === 'hats'
+        ? Array.isArray(v) && new Set(v).size === v.length && v.every(owns)
+        : k === 'level'
+          ? [0, 1, 2, 3].includes(v)
+          : k === 'hat' && (v === '' || owns(v))
+
 export function decode(raw) {
   const { version, profile } = JSON.parse(raw)
   const p = {
     startAnimation: true,
+    started: true,
     cases: {},
     worn: {},
     hints: true,
     introduced: false,
     arcade: {},
     clips: {},
+    flash: {},
+    runner: {},
     ...profile,
   }
   if (
@@ -33,6 +48,7 @@ export function decode(raw) {
     typeof p.hints !== 'boolean' ||
     typeof p.startAnimation !== 'boolean' ||
     typeof p.introduced !== 'boolean' ||
+    typeof p.started !== 'boolean' ||
     !record(
       p.worn,
       (kind, id) =>
@@ -44,8 +60,10 @@ export function decode(raw) {
     !record(
       p.arcade,
       (k, v) =>
-        /^(check|order|inbox|counter)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
+        /^(check|order|inbox|counter|run)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
     ) ||
+    !record(p.flash, (id, n) => /^b([1-9]|1[0-3]|W)-\d+$/.test(id) && count(n) && n <= 3) ||
+    !record(p.runner, validRunner) ||
     !profile ||
     ![1, 2].includes(p.gap) ||
     ![1, 2].every((n) => paths[n].includes(p.view?.[n])) ||

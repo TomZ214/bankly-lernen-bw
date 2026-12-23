@@ -3,6 +3,7 @@
     "lf": 1,
     "lessons": [
       {
+        "id": "1-8",
         "title": "Datenschutz am Bankschalter",
         "note": "Für jeden Verarbeitungszweck braucht die Bank eine Rechtsgrundlage. Prüfe, welche Daten sie dafür wirklich benötigt. Einwilligung, Vertragserfüllung und gesetzliche Pflichten können unterschiedliche Verarbeitungen derselben Daten rechtfertigen.",
         "q": [
@@ -49,6 +50,7 @@
     "lf": 2,
     "lessons": [
       {
+        "id": "2-9",
         "title": "Kassensturz in der Filiale",
         "note": "Der Sollbestand ergibt sich aus dem Anfangsbestand und den gebuchten Bargeldbewegungen. Zähle für den Istbestand jede Stückelung gesondert. Eine positive Differenz aus Ist minus Soll ist ein Überschuss. Prüfe bei Abweichungen auch interne Geldtransporte.",
         "q": [
@@ -90,6 +92,7 @@
         ]
       },
       {
+        "id": "2-10",
         "title": "Karteneinsatz im Ausland",
         "note": "Bei der dynamischen Währungsumrechnung bietet der Händler oder Automatenbetreiber einen Eurobetrag an. Vergleiche ihn mit der Abrechnung in Landeswährung zum angegebenen Kartenkurs. Berücksichtige die jeweils geltenden Entgelte und achte darauf, wer sie erhebt.",
         "q": [
@@ -136,6 +139,7 @@
     "lf": 3,
     "lessons": [
       {
+        "id": "3-8",
         "title": "Liquiditätsplan einer GmbH",
         "note": "Stelle die verfügbaren Zahlungsmittel für jeden Stichtag auf. Ein Auftrag, eine Rechnung und ein Geldeingang können in unterschiedlichen Perioden liegen. Prüfe bei einer Kreditlinie den höchsten Zwischenbedarf und die gewünschte freie Reserve.",
         "q": [
@@ -177,6 +181,7 @@
         ]
       },
       {
+        "id": "3-9",
         "title": "Auslandsüberweisung mit Entgelten",
         "note": "Bei internationalen Zahlungen bestimmen Währung, Kurs, Entgeltmodell und beteiligte Banken den Endbetrag. In diesen Drittstaatenfällen sind die genannten Modelle zugelassen. Bei SHA trägt der Auftraggeber die Entgelte seiner Bank, bei OUR übernimmt er vereinbarungsgemäß auch die übrigen Kosten. Bei BEN gehen alle Entgelte zulasten des Empfängers.",
         "q": [
@@ -223,6 +228,7 @@
     "lf": 4,
     "lessons": [
       {
+        "id": "4-8",
         "title": "Festgeld mit gestaffelter Fälligkeit",
         "note": "Bei einer Festgeldleiter werden Teilbeträge zu verschiedenen Terminen fällig. Stelle zuerst sicher, dass jede geplante Ausgabe aus rechtzeitig verfügbaren Beträgen gedeckt ist. Vergleiche anschließend Zinserträge für denselben Zeitraum und beachte das Wiederanlagerisiko.",
         "q": [
@@ -241,7 +247,7 @@
             "210 + 360 + 750 = 1.320 € Jahreszins. 1.320 / 50.000 × 100 = 2,64 %. Die Teilbeträge haben verschiedene Gewichte."
           ],
           [
-            "Von 48.000 € müssen 8.000 € sofort verfügbar bleiben. Nach sechs Monaten werden 12.000 € benötigt, nach weiteren sechs Monaten nochmals 9.000 €. Es gibt passende Laufzeiten und keine vorzeitige Verfügung. Wie viel darf die Kundin heute höchstens für zwei Jahre gebunden werden, wenn Zinsen als Reserve bleiben?",
+            "Von 48.000 € müssen 8.000 € sofort verfügbar bleiben. Nach sechs Monaten werden 12.000 € benötigt, nach weiteren sechs Monaten nochmals 9.000 €. Es gibt passende Laufzeiten und keine vorzeitige Verfügung. Wie viel darf die Kundin heute höchstens für zwei Jahre binden, wenn Zinsen als Reserve bleiben?",
             "19.000 €",
             "28.000 €",
             "27.000 €",
@@ -264,6 +270,7 @@
         ]
       },
       {
+        "id": "4-9",
         "title": "Sparraten und Zinszeitpunkte",
         "note": "Bei einem Sparplan verzinst sich jede Einzahlung erst ab ihrer jeweiligen Wertstellung. Zeichne einen Zeitstrahl und zähle für jede Rate die verbleibenden Zinsperioden. Vorschüssige Raten fließen am Periodenanfang, nachschüssige am Periodenende.",
         "q": [
@@ -310,6 +317,7 @@
     "lf": 5,
     "lessons": [
       {
+        "id": "5-8",
         "title": "Raten und Tilgungspläne",
         "note": "Besteht die Rate aus einem gleichbleibenden Tilgungsbetrag und sinkenden Zinsen, fällt die Gesamtbelastung im Zeitverlauf. Bei gleichbleibender Annuität sinkt bei festem Zinssatz der Zinsanteil zugunsten der Tilgung. Berechne die Zinsen stets auf die Schuld zu Periodenbeginn.",
         "q": [
@@ -328,7 +336,7 @@
             "Die Anfangsschuld sinkt monatlich um 250 €. Dadurch fallen im Folgemonat 250 × 0,006 = 1,50 € weniger Zinsen an. Die Tilgung bleibt gleich."
           ],
           [
-            "Für einen Kredit über 6.000 € werden vier gleiche vierteljährliche Tilgungsbeträge zuzüglich 1,5 % Zinsen auf die jeweilige Anfangsschuld vereinbart. Wie hoch sind die gesamten Zinsen?",
+            "Für einen Kredit über 6.000 € werden vier gleiche vierteljährliche Tilgungsbeträge zuzüglich 1,5 % Zinsen je Quartal auf die jeweilige Anfangsschuld vereinbart. Wie hoch sind die gesamten Zinsen?",
             "225 €",
             "360 €",
             "180 €",
@@ -342,7 +350,7 @@
             "Im ersten Monat betragen die Zinsen 24 €, die Tilgung 300 €. Auf die verbleibenden 4.500 € fallen 22,50 € Zinsen an. Von der zweiten Rate dienen 301,50 € der Tilgung."
           ],
           [
-            "Vor der letzten Monatsrate beträgt die Restschuld 186 €. Die reguläre Rate wären 220 €. Es fallen noch 0,5 % Monatszins an, weitere Kosten gibt es keine. Welche Schlusszahlung gleicht den Kredit exakt aus?",
+            "Vor der letzten Monatsrate beträgt die Restschuld 186 €. Die reguläre Rate würde 220 € betragen. Es fallen noch 0,5 % Monatszins an, weitere Kosten gibt es keine. Welche Schlusszahlung gleicht den Kredit exakt aus?",
             "186,93 €",
             "187,10 €",
             "220,00 €",
@@ -351,6 +359,7 @@
         ]
       },
       {
+        "id": "5-9",
         "title": "Umschuldung im Kostenvergleich",
         "note": "Vergleiche bei einer Umschuldung die ab heute ausstehenden Zahlungen und alle zusätzlichen Kosten. Bereits geleistete Zahlungen verändern die heutige Entscheidung nicht mehr. Prüfe getrennt, wie sich Monatsrate, Laufzeit und Summe der künftigen Zahlungen entwickeln.",
         "q": [
@@ -397,6 +406,7 @@
     "lf": 6,
     "lessons": [
       {
+        "id": "6-6",
         "title": "Zahlungsbereitschaft und Marktrenten",
         "note": "Die Konsumentenrente ist die Differenz zwischen Zahlungsbereitschaft und Kaufpreis. Die Produzentenrente ergibt sich aus dem erzielten Preis abzüglich der Mindestforderung für die jeweilige Einheit. Addiere nur tatsächlich gehandelte Einheiten. Bei linearen Kurven entstehen im Standardmodell Dreiecksflächen.",
         "q": [
@@ -443,6 +453,7 @@
     "lf": 7,
     "lessons": [
       {
+        "id": "7-6",
         "title": "Periodengerechte Abgrenzung",
         "note": "Ordne Aufwand und Ertrag dem wirtschaftlich richtigen Jahr zu. Bei Zahlungen im Voraus für eine bestimmte Zeit nach dem Stichtag entstehen aktive oder passive Rechnungsabgrenzungsposten. Bei noch ausstehenden Zahlungen für bereits erbrachte Leistungen kommen Forderungen oder Verbindlichkeiten in Betracht.",
         "q": [
@@ -489,6 +500,7 @@
     "lf": 8,
     "lessons": [
       {
+        "id": "8-6",
         "title": "Nullkuponanleihen und Rendite",
         "note": "Eine Nullkuponanleihe zahlt während der Laufzeit keine Kupons. Im vereinfachten Modell erfolgt am Ende eine feste Rückzahlung. Die jährliche Rendite mit Zinseszins erhältst du aus der n-ten Wurzel des Quotienten aus Rückzahlung und Kapitaleinsatz abzüglich eins. Beachte Emittentenrisiko und Laufzeit.",
         "q": [
@@ -530,6 +542,7 @@
         ]
       },
       {
+        "id": "8-7",
         "title": "Kapitalmaßnahmen im Depot",
         "note": "Bei einem Aktiensplit ändert sich die Stückzahl, bei einem Rückkauf mit Einziehung die Zahl der insgesamt ausstehenden Aktien. Unterscheide Stückkurs, Gesamtwert, Gewinn je Aktie und Beteiligungsquote. Unterstelle in den folgenden Modellfällen keine zusätzlichen Marktreaktionen.",
         "q": [
@@ -576,6 +589,7 @@
     "lf": 9,
     "lessons": [
       {
+        "id": "9-6",
         "title": "Baufortschritt und Abrufkosten",
         "note": "Während der Bauphase zahlt die Bank oft in Teilbeträgen aus. Für ausgezahltes Kapital fallen Sollzinsen an. Auf noch nicht abgerufene Beträge können nach Ablauf einer vertraglichen Freistellung Bereitstellungszinsen anfallen. Teile den Zeitstrahl bei jedem Abruf und Fristwechsel.",
         "q": [
@@ -587,7 +601,7 @@
             "Im April und Mai bleiben jeweils 220.000 € ungenutzt. 220.000 × 0,002 × 2 = 880 €. Die Freistellung endet nach März."
           ],
           [
-            "Von einer Zusage über 400.000 € sind zu Monatsbeginn 250.000 € ausgezahlt. Für den ganzen Monat gelten 3,6 % Sollzins p. a. und 0,15 % Bereitstellungszins pro Monat auf den Rest. Wie hoch ist die Zinsbelastung insgesamt bei zwölf gleichen Monaten?",
+            "Von einer Zusage über 400.000 € sind zu Monatsbeginn 250.000 € ausgezahlt. Für den ganzen Monat gelten 3,6 % Sollzins p. a. und 0,15 % Bereitstellungszins pro Monat auf den Rest. Wie hoch ist die gesamte Zinsbelastung für diesen Monat? Rechne mit einem Zwölftel des Jahreszinses.",
             "975 €",
             "1.200 €",
             "750 €",
@@ -601,7 +615,7 @@
             "Unverbraucht bleiben im Juni 180.000 €, im Juli 120.000 € und im August 40.000 €. 340.000 × 0,0025 = 850 €."
           ],
           [
-            "Ein vertraglich zulässiger Abruf über 90.000 € wird um einen vollen Monat vorgezogen. Der Sollzins beträgt 4,2 % p. a. und der dadurch entfallende Bereitstellungszins 0,20 % im Monat. Welchen Unterschied macht das bei zwölf gleichen Monaten ohne Guthabenzins?",
+            "Ein vertraglich zulässiger Abruf über 90.000 € wird um einen vollen Monat vorgezogen. Der Sollzins beträgt 4,2 % p. a. und der dadurch entfallende Bereitstellungszins 0,20 % im Monat. Welchen Unterschied macht das für diesen Monat ohne Guthabenzins? Rechne mit einem Zwölftel des Jahreszinses.",
             "135 € Mehrkosten",
             "180 € Mehrkosten",
             "135 € Ersparnis",
@@ -617,6 +631,7 @@
         ]
       },
       {
+        "id": "9-7",
         "title": "Anschlussfinanzierung und Zinsrisiko",
         "note": "Für eine Anschlussfinanzierung ist die Restschuld zum Ende der bisherigen Zinsbindung maßgeblich. Vergleiche Angebote bei gleicher Tilgung oder gleicher Monatsrate. Bei einem Forward-Darlehen kann ein Aufschlag für die Vorlaufzeit vereinbart sein. Der zukünftige Marktzins bleibt ungewiss.",
         "q": [
@@ -663,6 +678,7 @@
     "lf": 10,
     "lessons": [
       {
+        "id": "10-6",
         "title": "Wertschöpfung und Inlandsprodukt",
         "note": "Die Bruttowertschöpfung folgt aus Produktionswert minus Vorleistungen. Für das Bruttoinlandsprodukt zu Marktpreisen addierst du zu den Bruttowertschöpfungen die Gütersteuern und ziehst die Gütersubventionen ab. Der Übergang vom Inland zum Nationaleinkommen berücksichtigt die grenzüberschreitenden Primäreinkommen.",
         "q": [
@@ -709,6 +725,7 @@
     "lf": 11,
     "lessons": [
       {
+        "id": "11-6",
         "title": "Kennzahlen im Filialvergleich",
         "note": "Die Cost-Income-Ratio setzt im hier verwendeten Schema Verwaltungsaufwand ins Verhältnis zu operativen Erträgen vor Risikovorsorge. Ein niedrigerer Wert steht für weniger Aufwand je Ertragseinheit. Eine fundierte Beurteilung braucht außerdem absolute Ergebnisse, Risiken und die jeweilige Bezugsgröße.",
         "q": [
@@ -755,6 +772,7 @@
     "lf": 12,
     "lessons": [
       {
+        "id": "12-6",
         "title": "Rentenfaktor und Kapitalverzehr",
         "note": "Bei privater Altersvorsorge kann ein Rentenfaktor die monatliche Rente je 10.000 € Vertragskapital angeben. Unterscheide zugesagte Mindestleistungen und unverbindliche Hochrechnungen. Ein Auszahlplan mit Kapitalverzehr hat im Gegensatz zu einer lebenslangen Rente einen begrenzten finanzierten Zeitraum.",
         "q": [
@@ -801,6 +819,7 @@
     "lf": 13,
     "lessons": [
       {
+        "id": "13-6",
         "title": "Factoring und Forderungsausfall",
         "note": "Beim Factoring verkauft ein Unternehmen Forderungen. Unterscheide den sofort ausgezahlten Vorschuss, den später abgerechneten Einbehalt und die endgültigen Kosten. Beim echten Factoring trägt der Factor im vereinbarten Rahmen das Ausfallrisiko des Schuldners. Einwendungen gegen die Forderung sind gesondert zu prüfen.",
         "q": [
@@ -842,6 +861,7 @@
         ]
       },
       {
+        "id": "13-7",
         "title": "Investitionsrechnung für Maschinen",
         "note": "Die statische Amortisationsdauer setzt den anfänglichen Kapitaleinsatz ins Verhältnis zum jährlichen Rückfluss. Bei einem Kostenvergleich trennst du fixe und mengenabhängige Kosten. Beurteile zusätzlich, ob die erwarteten Zahlungsüberschüsse den Kapitaldienst und den vereinbarten Sicherheitspuffer tragen.",
         "q": [
