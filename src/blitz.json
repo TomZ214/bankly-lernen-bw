@@ -141,19 +141,8 @@
    "18,6 %",
    "6,2 %",
    "Betrieb und Beschäftigte teilen sich den Beitrag je zur Hälfte. 18,6 % : 2 = 9,3 %."
-  ]
- },
- {
-  "id": "b1-13",
-  "lf": 1,
-  "lesson": "1-9",
-  "q": [
-   "1.200 € brutto, 20 % Sozialabgaben: Wie hoch ist der Abzug?",
-   "240 €",
-   "24 €",
-   "120 €",
-   "10 % von 1.200 € sind 120 €. Das Doppelte davon sind 240 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b1-14",
@@ -204,15 +193,27 @@
   ]
  },
  {
-  "id": "b1-18",
+  "id": "b1-19",
   "lf": 1,
-  "lesson": "1-7",
+  "lesson": "1-9",
   "q": [
-   "Von 40 % auf 44 %: Wie hoch ist der relative Anstieg?",
-   "10 %",
-   "4 %",
-   "44 %",
-   "4 Prozentpunkte bezogen auf den alten Wert 40 sind 10 %."
+   "Welchen Versicherungs­zweig zahlt der Betrieb ganz allein?",
+   "Unfall­versicherung",
+   "Pflege­versicherung",
+   "Renten­versicherung",
+   "Die gesetzliche Unfall­versicherung trägt nur der Betrieb. Die anderen Beiträge teilen sich beide."
+  ]
+ },
+ {
+  "id": "b1-20",
+  "lf": 1,
+  "lesson": "1-10",
+  "q": [
+   "Haustarif­vertrag: Wer unterschreibt neben der Gewerkschaft?",
+   "Einzelner Arbeitgeber",
+   "Arbeitgeber­verband",
+   "Betriebsrat",
+   "Ein Haustarif gilt nur für ein Unternehmen. Der Betriebsrat schließt Betriebs­vereinbarungen, keine Tarifverträge."
   ]
  },
  {
@@ -300,18 +301,6 @@
   ]
  },
  {
-  "id": "b2-8",
-  "lf": 2,
-  "lesson": "2-8",
-  "q": [
-   "Dispo 1.200 €, 10 % p. a., 30 von 360 Tagen: Zinsen?",
-   "10 €",
-   "12 €",
-   "120 €",
-   "Ein Jahr kostet 120 €. 30 von 360 Tagen sind ein Zwölftel, also 10 €."
-  ]
- },
- {
   "id": "b2-9",
   "lf": 2,
   "lesson": "2-6",
@@ -393,7 +382,8 @@
    "20 € Überschuss",
    "120 € Fehlbetrag",
    "Ist minus Soll ergibt 4.980 € − 5.000 € = −20 €. In der Kasse fehlen 20 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b2-16",
@@ -420,15 +410,27 @@
   ]
  },
  {
-  "id": "b2-18",
+  "id": "b2-19",
   "lf": 2,
-  "lesson": "2-8",
+  "lesson": "2-7",
   "q": [
-   "Saldo 300 €, Gehalt 1.900 €, Miete 800 €: Neuer Saldo?",
-   "1.400 €",
-   "3.000 €",
-   "1.100 €",
-   "300 € + 1.900 € − 800 € = 1.400 €."
+   "Lastschrift ganz ohne Mandat: Wie lange kannst du sie zurückholen?",
+   "13 Monate",
+   "8 Wochen",
+   "14 Tage",
+   "Ohne Mandat ist die Zahlung nicht autorisiert, dann gelten 13 Monate. Die 8 Wochen gelten mit Mandat."
+  ]
+ },
+ {
+  "id": "b2-20",
+  "lf": 2,
+  "lesson": "2-6",
+  "q": [
+   "Oder-Konto mit Vollmacht: Wer darf die Vollmacht widerrufen?",
+   "Jeder Inhaber allein",
+   "Nur beide gemeinsam",
+   "Nur die Bank",
+   "Erteilen müssen sie beide zusammen. Für den Widerruf reicht ein Inhaber allein."
   ]
  },
  {
@@ -489,18 +491,6 @@
    "Kommanditist",
    "Aufsichtsrat",
    "Der Komplementär haftet unbeschränkt und vertritt die KG. Kommanditisten sind davon ausgeschlossen (§ 170 HGB)."
-  ]
- },
- {
-  "id": "b3-6",
-  "lf": 3,
-  "lesson": "3-3",
-  "q": [
-   "600 USD beim Kurs 1 € = 1,20 USD: Wie viel Euro?",
-   "500 €",
-   "720 €",
-   "480 €",
-   "Fremdwährung geteilt durch Kurs ergibt Euro. 600 : 1,20 = 500 €."
   ]
  },
  {
@@ -612,18 +602,6 @@
   ]
  },
  {
-  "id": "b3-16",
-  "lf": 3,
-  "lesson": "3-6",
-  "q": [
-   "Kartenumsatz 10.000 €, Entgelt 0,8 %: Was kostet das?",
-   "80 €",
-   "8 €",
-   "800 €",
-   "1 % von 10.000 € sind 100 €. 0,8 % sind 80 €."
-  ]
- },
- {
   "id": "b3-17",
   "lf": 3,
   "lesson": "3-8",
@@ -633,7 +611,8 @@
    "20.000 €",
    "15.000 €",
    "Zum Guthaben kommt die volle Kreditlinie hinzu. 5.000 € + 20.000 € = 25.000 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b3-18",
@@ -645,6 +624,30 @@
    "8 Wochen lang",
    "13 Monate lang",
    "Anders als bei der Basislastschrift gibt es nach der Einlösung keine Erstattung ohne Grund."
+  ]
+ },
+ {
+  "id": "b3-19",
+  "lf": 3,
+  "lesson": "3-0",
+  "q": [
+   "Wer haftet in der KG nur bis zu einem festen Betrag?",
+   "Kommanditist",
+   "Komplementär",
+   "Prokurist",
+   "Der Kommanditist haftet bis zu seiner Haftsumme, der Komplementär auch mit seinem Privat­vermögen."
+  ]
+ },
+ {
+  "id": "b3-20",
+  "lf": 3,
+  "lesson": "3-1",
+  "q": [
+   "Was darf ein Prokurist nur mit besonderer Befugnis?",
+   "Grundstücke verkaufen",
+   "Kredite aufnehmen",
+   "Personal einstellen",
+   "Für den Verkauf und die Belastung von Grundstücken braucht die Prokura eine ausdrückliche Erweiterung."
   ]
  },
  {
@@ -669,19 +672,8 @@
    "Nach 33 Jahren",
    "Nach 72 Jahren",
    "72 ÷ 3 = 24. Die Faustregel gilt mit Zinses­zins und ist fast genau."
-  ]
- },
- {
-  "id": "b4-3",
-  "lf": 4,
-  "lesson": "4-2",
-  "q": [
-   "1.200 € zu 3 % pro Jahr: Zinsen für ein halbes Jahr?",
-   "18 €",
-   "36 €",
-   "9 €",
-   "Ein ganzes Jahr bringt 36 €. Für die Hälfte der Zeit gibt es die Hälfte."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b4-4",
@@ -732,15 +724,15 @@
   ]
  },
  {
-  "id": "b4-8",
+  "id": "b4-22",
   "lf": 4,
   "lesson": "4-10",
   "q": [
-   "Gemein­schafts­konto zu zweit: gesetzlich geschützt bis?",
-   "200.000 €",
+   "Zwei Konten, eine Person, eine Bank: gesetzlich geschützt bis?",
    "100.000 €",
-   "400.000 €",
-   "Jede Person hat bei der Bank eigene 100.000 € Schutz, zu zweit sind das 200.000 €."
+   "200.000 €",
+   "50.000 €",
+   "Der Schutz gilt je Person und Bank, nicht je Konto. Beide Guthaben zählen zusammen."
   ]
  },
  {
@@ -816,30 +808,6 @@
   ]
  },
  {
-  "id": "b4-15",
-  "lf": 4,
-  "lesson": "4-7",
-  "q": [
-   "Bauspar­summe 50.000 €, Gebühr 1 %. Wie viel ist das?",
-   "500 €",
-   "50 €",
-   "5.000 €",
-   "1 % von 50.000 € sind 500 €. Die Abschluss­gebühr bezieht sich auf die Bauspar­summe."
-  ]
- },
- {
-  "id": "b4-16",
-  "lf": 4,
-  "lesson": "4-2",
-  "q": [
-   "1.000 € zu 10 % mit Zinses­zins: Stand nach 2 Jahren?",
-   "1.210 €",
-   "1.200 €",
-   "1.100 €",
-   "Im zweiten Jahr gibt es 10 % auf 1.100 €, also 110 € statt 100 €."
-  ]
- },
- {
   "id": "b4-17",
   "lf": 4,
   "lesson": "4-6",
@@ -861,6 +829,42 @@
    "3 Jahre",
    "12 Jahre",
    "Erst nach sieben Jahren kannst du ohne Verlust der Spar­zulage an das Geld."
+  ]
+ },
+ {
+  "id": "b4-19",
+  "lf": 4,
+  "lesson": "4-1",
+  "q": [
+   "Sparkonto, 3 Monate Frist: Wie viel ist je Monat sofort frei?",
+   "2.000 €",
+   "1.000 €",
+   "3.000 €",
+   "Bis 2.000 € im Kalendermonat gehen ohne Kündigung. Darüber fallen meist Vorschuss­zinsen an."
+  ]
+ },
+ {
+  "id": "b4-20",
+  "lf": 4,
+  "lesson": "4-6",
+  "q": [
+   "Frei­stellungs­auftrag vergessen: Wie kommt die Steuer später zurück?",
+   "Per Steuer­erklärung",
+   "Über die Bundesbank",
+   "Gar nicht mehr",
+   "Die Bank führt die Steuer ab. Über die Steuer­erklärung holst du dir zu viel gezahlte Steuer zurück."
+  ]
+ },
+ {
+  "id": "b4-21",
+  "lf": 4,
+  "lesson": "4-7",
+  "q": [
+   "Bausparen: Was darf die Kasse vorab nicht fest versprechen?",
+   "Den Zuteilungs­termin",
+   "Den Darlehenszins",
+   "Die Bauspar­summe",
+   "Die Zuteilung hängt davon ab, wie viel Geld alle Sparer zusammen einzahlen. Darum gibt es keinen festen Termin."
   ]
  },
  {
@@ -924,18 +928,6 @@
   ]
  },
  {
-  "id": "b5-6",
-  "lf": 5,
-  "lesson": "5-2",
-  "q": [
-   "6.000 € Kredit, 6 % Sollzins. Zinsen im ersten Monat?",
-   "30 €",
-   "360 €",
-   "60 €",
-   "6 % im Jahr sind 0,5 % im Monat. 0,5 % von 6.000 € sind 30 €."
-  ]
- },
- {
   "id": "b5-7",
   "lf": 5,
   "lesson": "5-8",
@@ -945,7 +937,8 @@
    "340 €",
    "300 €",
    "Rate = Zins + Tilgung. 300 € − 40 € = 260 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b5-8",
@@ -1014,9 +1007,9 @@
   "q": [
    "Womit belegt ein Kunde der Bank sein Einkommen?",
    "Gehalts­nachweis",
-   "Schufa-Score",
-   "Personal­ausweis",
-   "Das Einkommen steht nicht in der Schufa. Deshalb verlangt die Bank Nachweise."
+   "Selbst­auskunft",
+   "Schufa-Auskunft",
+   "In der Selbstauskunft gibt der Kunde sein Einkommen nur an, die Schufa kennt es nicht. Der Gehaltsnachweis belegt es."
   ]
  },
  {
@@ -1056,27 +1049,39 @@
   ]
  },
  {
-  "id": "b5-17",
-  "lf": 5,
-  "lesson": "5-1",
-  "q": [
-   "Netto 2.000 €, Ausgaben 1.650 €, Puffer 100 €. Rate maximal?",
-   "250 €",
-   "350 €",
-   "450 €",
-   "2.000 € − 1.650 € − 100 € = 250 €. Der Puffer bleibt für Unerwartetes."
-  ]
- },
- {
   "id": "b5-18",
   "lf": 5,
   "lesson": "5-10",
   "q": [
    "Pflicht­hinweis in der Werbung: Kredit­aufnahme kostet …?",
    "Geld",
-   "Zeit",
-   "Nerven",
+   "Zinsen",
+   "Vertrauen",
    "Seit November 2026 muss Kredit­werbung davor warnen, dass eine Kredit­aufnahme Geld kostet."
+  ]
+ },
+ {
+  "id": "b5-19",
+  "lf": 5,
+  "lesson": "5-8",
+  "q": [
+   "Annuitäten­darlehen: Was bleibt jeden Monat gleich?",
+   "Die Rate",
+   "Die Tilgung",
+   "Der Zinsanteil",
+   "Die Rate bleibt gleich. In ihr sinkt der Zinsanteil, und die Tilgung wächst."
+  ]
+ },
+ {
+  "id": "b5-20",
+  "lf": 5,
+  "lesson": "5-11",
+  "q": [
+   "Welche Sicherheit hängt fest an der Kreditschuld?",
+   "Bürgschaft",
+   "Grundschuld",
+   "Sicherungs­übereignung",
+   "Die Bürgschaft ist akzessorisch: Ist der Kredit bezahlt, erlischt sie. Die Grundschuld bleibt bestehen."
   ]
  },
  {
@@ -1101,18 +1106,6 @@
    "Polypol",
    "Monopol",
    "Wenige Anbieter beobachten einander genau. Darum bewegen sich die Preise oft gemeinsam."
-  ]
- },
- {
-  "id": "b6-3",
-  "lf": 6,
-  "lesson": "6-1",
-  "q": [
-   "Preis +10 %, Menge −5 %. Betrag der Elastizität?",
-   "0,5",
-   "2",
-   "5",
-   "5 % ÷ 10 % = 0,5. Die Nachfrage reagiert schwächer als der Preis."
   ]
  },
  {
@@ -1209,7 +1202,8 @@
    "190 Stück",
    "80 Stück",
    "110 − 80 = 30. Es fehlen 30 Stück, also ein Nachfrage­überhang."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b6-12",
@@ -1221,19 +1215,8 @@
    "45 €",
    "105 €",
    "Die Rente ist dein Vorteil beim Kauf. 60 € − 45 € = 15 €."
-  ]
- },
- {
-  "id": "b6-13",
-  "lf": 6,
-  "lesson": "6-3",
-  "q": [
-   "200 Karten zu je 12 €. Wie hoch ist der Umsatz?",
-   "2.400 €",
-   "212 €",
-   "1.200 €",
-   "Umsatz = Preis × Menge. 12 € × 200 = 2.400 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b6-14",
@@ -1293,6 +1276,30 @@
    "Finanzamt",
    "Ordnungsamt",
    "In Deutschland macht das das Bundes­kartell­amt, bei sehr großen Fällen die EU-Kommission."
+  ]
+ },
+ {
+  "id": "b6-19",
+  "lf": 6,
+  "lesson": "6-7",
+  "q": [
+   "Benzin wird teurer, fast alle tanken gleich viel. Wie ist die Nachfrage?",
+   "Unelastisch",
+   "Elastisch",
+   "Voll elastisch",
+   "Die Menge reagiert kaum auf den Preis. Darum ist die Nachfrage unelastisch."
+  ]
+ },
+ {
+  "id": "b6-20",
+  "lf": 6,
+  "lesson": "6-8",
+  "q": [
+   "Höchstpreis unter dem Gleich­gewicht. Was entsteht?",
+   "Nachfrage­überhang",
+   "Angebots­überhang",
+   "Gar nichts",
+   "Zum niedrigen Preis wollen viele kaufen, aber weniger Anbieter verkaufen. Die Ware wird knapp."
   ]
  },
  {
@@ -1365,19 +1372,8 @@
    "50 €",
    "1.000 €",
    "Die Anschaffungskosten verteilen sich gleichmäßig, also 5.000 € ÷ 10 = 500 €."
-  ]
- },
- {
-  "id": "b7-7",
-  "lf": 7,
-  "lesson": "7-2",
-  "q": [
-   "Abschreibung 1.200 € im Jahr, Kauf am 1. Juli. Und im Kaufjahr?",
-   "600 €",
-   "1.200 €",
-   "500 €",
-   "Im Kaufjahr zählen nur die 6 Monate von Juli bis Dezember, also die Hälfte."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b7-8",
@@ -1413,18 +1409,6 @@
    "Eine Schuld",
    "Einen Aufwand",
    "Der Kunde schuldet der Bank Geld, also steht der Betrag bei den Forderungen an Kunden."
-  ]
- },
- {
-  "id": "b7-11",
-  "lf": 7,
-  "lesson": "7-5",
-  "q": [
-   "Kredit 10.000 €, erwartet werden noch 7.000 €. Wert­berichtigung?",
-   "3.000 €",
-   "7.000 €",
-   "10.000 €",
-   "Berichtigt wird nur der erwartete Ausfall, also 10.000 € minus 7.000 €."
   ]
  },
  {
@@ -1473,7 +1457,8 @@
    "14 Mio. €",
    "9 Mio. €",
    "Der Zinsüberschuss ist Zinsertrag minus Zinsaufwand, also 9 − 5 = 4 Mio. €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b7-16",
@@ -1512,6 +1497,30 @@
   ]
  },
  {
+  "id": "b7-19",
+  "lf": 7,
+  "lesson": "7-2",
+  "q": [
+   "Ein Prozess droht, die Höhe ist noch unklar. Was bildet die Bank?",
+   "Rück­stellung",
+   "Rücklage",
+   "Rechnungs­abgrenzung",
+   "Rück­stellungen sind für ungewisse Schulden da. Rücklagen gehören zum Eigen­kapital."
+  ]
+ },
+ {
+  "id": "b7-20",
+  "lf": 7,
+  "lesson": "7-6",
+  "q": [
+   "Kunde zahlt Schließfach­miete fürs neue Jahr. Posten der Bank?",
+   "Passive Abgrenzung",
+   "Aktive Abgrenzung",
+   "Rück­stellung",
+   "Das Geld ist schon da, der Ertrag gehört aber ins nächste Jahr. Das ist eine passive Abgrenzung."
+  ]
+ },
+ {
   "id": "b8-1",
   "lf": 8,
   "lesson": "8-0",
@@ -1533,19 +1542,8 @@
    "80",
    "38",
    "KGV = Kurs ÷ Gewinn je Aktie. 40 ÷ 2 = 20."
-  ]
- },
- {
-  "id": "b8-3",
-  "lf": 8,
-  "lesson": "8-1",
-  "q": [
-   "2 € Dividende bei 50 € Kurs. Dividenden­rendite?",
-   "4 %",
-   "2 %",
-   "25 %",
-   "Dividende ÷ Kurs: 2 ÷ 50 = 0,04, also 4 %."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b8-4",
@@ -1632,18 +1630,6 @@
   ]
  },
  {
-  "id": "b8-11",
-  "lf": 8,
-  "lesson": "8-10",
-  "q": [
-   "Hebel 5, Aktie steigt um 2 %. Wie stark steigt der Schein?",
-   "Etwa 10 %",
-   "Etwa 7 %",
-   "Etwa 2,5 %",
-   "Kursänderung × Hebel: 2 % × 5 = 10 %. Bei fallenden Kursen wirkt der Hebel genauso."
-  ]
- },
- {
   "id": "b8-12",
   "lf": 8,
   "lesson": "8-5",
@@ -1680,39 +1666,15 @@
   ]
  },
  {
-  "id": "b8-15",
-  "lf": 8,
-  "lesson": "8-8",
-  "q": [
-   "25 % Steuer auf 400 € Kursgewinn, ohne Zuschläge?",
-   "100 €",
-   "25 €",
-   "300 €",
-   "Ein Viertel von 400 € sind 100 €. Die 300 € wären der Rest nach Steuer."
-  ]
- },
- {
-  "id": "b8-16",
-  "lf": 8,
-  "lesson": "8-8",
-  "q": [
-   "Aktienfonds, 30 % steuerfrei: Was ist von 200 € steuer­pflichtig?",
-   "140 €",
-   "60 €",
-   "170 €",
-   "Die Teilfreistellung nimmt 30 % heraus, also 60 €. Steuerpflichtig bleiben 140 €."
-  ]
- },
- {
   "id": "b8-17",
   "lf": 8,
   "lesson": "8-3",
   "q": [
    "Kundin braucht ihr Geld sicher in 6 Monaten. Was passt?",
    "Festgeld",
-   "Aktienfonds",
-   "Options­schein",
-   "Bei so kurzer Zeit lassen sich Kursverluste nicht aussitzen. Festgeld hat Zins und Rückzahlung fest vereinbart."
+   "Offener Immobilien­fonds",
+   "30-jährige Bundes­anleihe",
+   "Beim offenen Immobilienfonds dauert die Rückgabe mindestens ein Jahr. Eine lange Anleihe kann bis dahin im Kurs fallen."
   ]
  },
  {
@@ -1725,6 +1687,54 @@
    "Wertpapier­abrechnung",
    "Depotauszug",
    "Das Basisinformationsblatt zeigt auf höchstens drei Seiten Ziele, Risiken und Kosten. Abrechnung und Auszug kommen erst danach."
+  ]
+ },
+ {
+  "id": "b8-19",
+  "lf": 8,
+  "lesson": "8-0",
+  "q": [
+   "Der Marktzins fällt. Was macht der Kurs alter Festzins­anleihen?",
+   "Er steigt",
+   "Er sinkt",
+   "Er bleibt gleich",
+   "Die alten Anleihen zahlen mehr als neue. Darum sind sie begehrter, und ihr Kurs steigt."
+  ]
+ },
+ {
+  "id": "b8-20",
+  "lf": 8,
+  "lesson": "8-10",
+  "q": [
+   "Du kaufst eine Option. Was hast du damit?",
+   "Ein Recht, keine Pflicht",
+   "Eine Pflicht, kein Recht",
+   "Ein Recht und eine Pflicht",
+   "Der Käufer darf ausüben, muss aber nicht. Verpflichtet ist nur der Verkäufer."
+  ]
+ },
+ {
+  "id": "b8-21",
+  "lf": 8,
+  "lesson": "8-2",
+  "q": [
+   "Fonds­gesellschaft pleite: Was ist mit deinen Fonds­anteilen?",
+   "Sie sind geschützt",
+   "Sie sind wertlos",
+   "Sie werden zu Aktien",
+   "Fondsgeld ist Sonder­vermögen und getrennt vom Geld der Gesellschaft. Kurs­verluste sind trotzdem möglich."
+  ]
+ },
+ {
+  "id": "b8-22",
+  "lf": 8,
+  "lesson": "8-8",
+  "q": [
+   "Verlust aus Aktien­verkauf: Womit darf die Bank ihn verrechnen?",
+   "Nur mit Aktien­gewinnen",
+   "Mit Dividenden",
+   "Mit Zinsen",
+   "Dafür gibt es einen eigenen Topf. Das gilt vorerst weiter, bis Ende 2027 muss aber eine neue Regel her."
   ]
  },
  {
@@ -1749,30 +1759,6 @@
    "Beim Rathaus",
    "Beim Finanzamt",
    "Die Grundbuchämter im Land sind bei bestimmten Amtsgerichten zusammengefasst."
-  ]
- },
- {
-  "id": "b9-3",
-  "lf": 9,
-  "lesson": "9-0",
-  "q": [
-   "5 % Grunderwerb­steuer auf 200.000 €. Wie viel ist das?",
-   "10.000 €",
-   "1.000 €",
-   "40.000 €",
-   "10 % von 200.000 € sind 20.000 €. Die Hälfte davon sind 10.000 €."
-  ]
- },
- {
-  "id": "b9-4",
-  "lf": 9,
-  "lesson": "9-0",
-  "q": [
-   "Kosten 300.000 €, eigenes Geld 60.000 €. Eigen­kapitalquote?",
-   "20 %",
-   "25 %",
-   "5 %",
-   "60.000 ÷ 300.000 = 0,2, also 20 %. Bezugsgröße sind die gesamten Kosten."
   ]
  },
  {
@@ -1833,19 +1819,8 @@
    "4.000 €",
    "2.000 €",
    "Zins und Tilgung zusammen sind 6 % von 100.000 €, also 6.000 € im Jahr."
-  ]
- },
- {
-  "id": "b9-10",
-  "lf": 9,
-  "lesson": "9-3",
-  "q": [
-   "120.000 € Restschuld, 3 % Zins im Jahr. Zinsen pro Monat?",
-   "300 €",
-   "3.600 €",
-   "360 €",
-   "3 % von 120.000 € sind 3.600 € im Jahr. Geteilt durch zwölf sind das 300 €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b9-11",
@@ -1881,18 +1856,6 @@
    "Kosten des Notars",
    "Verspätete Raten",
    "Zahlt jemand vor Ende der Zinsbindung zurück, fehlen der Bank Zinsen. Diesen Schaden darf sie verlangen."
-  ]
- },
- {
-  "id": "b9-14",
-  "lf": 9,
-  "lesson": "9-2",
-  "q": [
-   "Kredit 160.000 €, Beleihungs­wert 200.000 €. Auslauf?",
-   "80 %",
-   "125 %",
-   "40 %",
-   "Beleihungsauslauf = Kredit ÷ Beleihungswert. 160.000 ÷ 200.000 = 80 %."
   ]
  },
  {
@@ -1944,15 +1907,51 @@
   ]
  },
  {
-  "id": "b10-1",
-  "lf": 10,
-  "lesson": "10-0",
+  "id": "b9-19",
+  "lf": 9,
+  "lesson": "9-1",
   "q": [
-   "50 Arbeitslose bei 1.000 Erwerbs­personen. Welche Quote?",
-   "5 %",
-   "0,5 %",
-   "20 %",
-   "Du teilst die Arbeitslosen durch alle Erwerbspersonen, also 50 ÷ 1.000 = 5 %."
+   "Welche Form braucht der Kaufvertrag für ein Haus?",
+   "Notarielle Beurkundung",
+   "Einfache Schriftform",
+   "Notarielle Beglaubigung",
+   "Der Notar beurkundet den ganzen Vertrag. Eine Beglaubigung bestätigt nur die Unterschrift."
+  ]
+ },
+ {
+  "id": "b9-20",
+  "lf": 9,
+  "lesson": "9-1",
+  "q": [
+   "Was sichert den Hauskäufer bis zum Eintrag als Eigentümer ab?",
+   "Auflassungs­vormerkung",
+   "Grundschuld",
+   "Vorkaufsrecht",
+   "Die Vormerkung im Grundbuch schützt davor, dass das Haus noch an jemand anderen geht."
+  ]
+ },
+ {
+  "id": "b9-21",
+  "lf": 9,
+  "lesson": "9-2",
+  "q": [
+   "Baukredit: Welchen Wert setzt die Bank am vorsichtigsten an?",
+   "Beleihungs­wert",
+   "Verkehrswert",
+   "Kaufpreis",
+   "Der Beleihungs­wert soll auf Dauer erzielbar sein. Er liegt darum meist unter dem Verkehrswert."
+  ]
+ },
+ {
+  "id": "b9-22",
+  "lf": 9,
+  "lesson": "9-5",
+  "q": [
+   "Sonder­tilgung gezahlt, die Rate bleibt gleich. Was ändert sich?",
+   "Kürzere Laufzeit",
+   "Niedrigerer Sollzins",
+   "Längere Zinsbindung",
+   "Weniger Restschuld heißt weniger Zinsen und mehr Tilgung in jeder Rate. So bist du früher fertig."
   ]
  },
  {
@@ -2028,18 +2027,6 @@
   ]
  },
  {
-  "id": "b10-8",
-  "lf": 10,
-  "lesson": "10-2",
-  "q": [
-   "Der Preisindex steigt von 200 auf 210. Inflations­rate?",
-   "5 %",
-   "10 %",
-   "2,1 %",
-   "Der Anstieg von 10 Punkten zählt im Verhältnis zum alten Wert, also 10 ÷ 200 = 5 %."
-  ]
- },
- {
   "id": "b10-9",
   "lf": 10,
   "lesson": "10-2",
@@ -2085,7 +2072,8 @@
    "5 %",
    "6 %",
    "Näherungsweise ziehst du die Inflation vom Zins ab, also 3 % − 2 % = 1 %."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b10-13",
@@ -2097,7 +2085,8 @@
    "−20 Mrd. €",
    "160 Mrd. €",
    "Der Außenbeitrag ist Exporte minus Importe, also 90 − 70 = 20 Mrd. €."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b10-14",
@@ -2109,18 +2098,6 @@
    "3 % des BIP",
    "60 % des BIP",
    "Im Grundgesetz stehen 0,35 % des BIP, für Verteidigung gilt seit 2025 eine Ausnahme."
-  ]
- },
- {
-  "id": "b10-15",
-  "lf": 10,
-  "lesson": "10-7",
-  "q": [
-   "Schulden 600 Mrd. €, BIP 1.000 Mrd. €. Schuldenquote?",
-   "60 %",
-   "40 %",
-   "6 %",
-   "Du teilst den Schuldenstand durch das BIP, also 600 ÷ 1.000 = 60 %. Genau dort liegt die EU-Grenze."
   ]
  },
  {
@@ -2160,6 +2137,42 @@
   ]
  },
  {
+  "id": "b10-19",
+  "lf": 10,
+  "lesson": "10-2",
+  "q": [
+   "Der Euro wertet auf. Wer in Deutschland hat es dadurch schwerer?",
+   "Exporteure",
+   "Importeure",
+   "Urlauber in den USA",
+   "Deutsche Waren werden im Ausland teurer. Importe und Reisen in die USA werden billiger."
+  ]
+ },
+ {
+  "id": "b10-20",
+  "lf": 10,
+  "lesson": "10-3",
+  "q": [
+   "Die Preise steigen, die Wirtschaft wächst nicht. Wie heißt das?",
+   "Stagflation",
+   "Deflation",
+   "Disinflation",
+   "Das Wort verbindet Stagnation und Inflation. Bei Disinflation steigen die Preise nur langsamer."
+  ]
+ },
+ {
+  "id": "b10-21",
+  "lf": 10,
+  "lesson": "10-0",
+  "q": [
+   "Magisches Viereck: Was gehört nicht dazu?",
+   "Gerechte Verteilung",
+   "Stabile Preise",
+   "Stetiges Wachstum",
+   "Zum Viereck gehören auch hohe Beschäftigung und außen­wirtschaft­liches Gleich­gewicht. Gerechte Verteilung ist eine Erweiterung."
+  ]
+ },
+ {
   "id": "b11-1",
   "lf": 11,
   "lesson": "11-0",
@@ -2193,43 +2206,8 @@
    "8 Prozent­punkte",
    "3 Prozent­punkte",
    "Beim Kredit rechnest du Kundenzins minus Marktzins, also 5 − 3 = 2."
-  ]
- },
- {
-  "id": "b11-4",
-  "lf": 11,
-  "lesson": "11-1",
-  "q": [
-   "Kredit 100.000 €, Marge 1,5 %. Konditions­beitrag im Jahr?",
-   "1.500 €",
-   "15.000 €",
-   "150 €",
-   "1 % sind 1.000 €, dazu kommt die Hälfte davon, macht 1.500 €."
-  ]
- },
- {
-  "id": "b11-5",
-  "lf": 11,
-  "lesson": "11-2",
-  "q": [
-   "30 Minuten Beratung, Stundensatz 60 €. Personal­kosten?",
-   "30 €",
-   "60 €",
-   "20 €",
-   "Eine halbe Stunde kostet die Hälfte des Stundensatzes, also 30 €."
-  ]
- },
- {
-  "id": "b11-6",
-  "lf": 11,
-  "lesson": "11-2",
-  "q": [
-   "Markt 3 %, Risiko 0,5 %, Kosten 1 %. Welcher Zins deckt alles?",
-   "4,5 %",
-   "3,5 %",
-   "4 %",
-   "Der Kundenzins muss alle drei Teile tragen, also 3 + 0,5 + 1 = 4,5 %."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b11-7",
@@ -2256,30 +2234,6 @@
   ]
  },
  {
-  "id": "b11-9",
-  "lf": 11,
-  "lesson": "11-3",
-  "q": [
-   "Fixkosten 1.000 €, Deckungs­beitrag 5 € je Stück. Gewinn­schwelle?",
-   "200 Stück",
-   "5.000 Stück",
-   "500 Stück",
-   "Die Fixkosten sind gedeckt nach 1.000 ÷ 5 = 200 Stück."
-  ]
- },
- {
-  "id": "b11-10",
-  "lf": 11,
-  "lesson": "11-3",
-  "q": [
-   "Geplant 200 Beratungen, geschafft 210. Abweichung in Prozent?",
-   "+5 %",
-   "+10 %",
-   "−5 %",
-   "10 Beratungen mehr bezogen auf den Plan von 200 sind 5 %."
-  ]
- },
- {
   "id": "b11-11",
   "lf": 11,
   "lesson": "11-3",
@@ -2301,19 +2255,8 @@
    "Nein, es fehlen 20 €",
    "Nein, wegen der Fixkosten",
    "Die Fixkosten fallen ohnehin an, deshalb hilft jeder positive Deckungsbeitrag."
-  ]
- },
- {
-  "id": "b11-13",
-  "lf": 11,
-  "lesson": "11-6",
-  "q": [
-   "Aufwand 60 Mio. €, Erträge 100 Mio. €. Cost-Income-Ratio?",
-   "60 %",
-   "40 %",
-   "167 %",
-   "Du teilst den Verwaltungsaufwand durch die Erträge, also 60 ÷ 100 = 60 %."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b11-14",
@@ -2325,30 +2268,6 @@
    "Bank wird teurer",
    "Bank macht Verlust",
    "Für jeden Euro Ertrag braucht die Bank nur noch 60 statt 70 Cent Aufwand."
-  ]
- },
- {
-  "id": "b11-15",
-  "lf": 11,
-  "lesson": "11-6",
-  "q": [
-   "Gewinn 5 Mio. €, Eigen­kapital 50 Mio. €. Eigen­kapital­rendite?",
-   "10 %",
-   "1 %",
-   "5 %",
-   "Du teilst den Gewinn durch das Eigenkapital, also 5 ÷ 50 = 10 %."
-  ]
- },
- {
-  "id": "b11-16",
-  "lf": 11,
-  "lesson": "11-7",
-  "q": [
-   "Zins­überschuss 20 Mio. €, Bilanzsumme 1.000 Mio. €. Zinsspanne?",
-   "2 %",
-   "5 %",
-   "20 %",
-   "Die Zinsspanne ist der Zinsüberschuss geteilt durch die Bilanzsumme, also 20 ÷ 1.000 = 2 %."
   ]
  },
  {
@@ -2373,6 +2292,102 @@
    "Fallende Zinsen",
    "Stabile Zinsen",
    "Das kurze Geld wird teurer, während die langen Festzinskredite nicht mehr einbringen."
+  ]
+ },
+ {
+  "id": "b11-19",
+  "lf": 11,
+  "lesson": "11-0",
+  "q": [
+   "Zinsen für Spareinlagen: Was sind sie für die Bank?",
+   "Wertkosten",
+   "Betriebs­kosten",
+   "Neutraler Aufwand",
+   "Zinsen gehören zum Wertbereich. Betriebskosten sind zum Beispiel Personal und Miete."
+  ]
+ },
+ {
+  "id": "b11-20",
+  "lf": 11,
+  "lesson": "11-1",
+  "q": [
+   "Marktzins­methode: Womit vergleicht die Bank den Kundenzins?",
+   "Zins am Kapitalmarkt",
+   "Zins der Konkurrenz",
+   "Durchschnitts­zins",
+   "Verglichen wird mit einem Geschäft gleicher Laufzeit am Geld- oder Kapitalmarkt."
+  ]
+ },
+ {
+  "id": "b11-21",
+  "lf": 11,
+  "lesson": "11-2",
+  "q": [
+   "Kurzfristige Preis­unter­grenze: Was muss der Preis decken?",
+   "Nur variable Kosten",
+   "Nur die Fixkosten",
+   "Alle Kosten",
+   "Die Fixkosten fallen kurzfristig sowieso an. Auf Dauer muss der Preis alles decken."
+  ]
+ },
+ {
+  "id": "b11-22",
+  "lf": 11,
+  "lesson": "11-2",
+  "q": [
+   "Kreditzins: Was muss außer dem Marktzins mindestens drin sein?",
+   "Risiko- und Betriebs­kosten",
+   "Nur die Risikokosten",
+   "Nur ein Gewinn­zuschlag",
+   "Marktzins, Risiko und Bearbeitung muss der Zins decken. Gewinn kommt erst obendrauf."
+  ]
+ },
+ {
+  "id": "b11-23",
+  "lf": 11,
+  "lesson": "11-3",
+  "q": [
+   "Deckungs­beitrag: Was ziehst du vom Erlös ab?",
+   "Variable Kosten",
+   "Fixkosten",
+   "Alle Kosten",
+   "Was nach den variablen Kosten bleibt, deckt erst die Fixkosten. Der Rest ist Gewinn."
+  ]
+ },
+ {
+  "id": "b11-24",
+  "lf": 11,
+  "lesson": "11-5",
+  "q": [
+   "Beratungs­zeit ist knapp: Was sollte pro Produkt möglichst hoch sein?",
+   "Deckungs­beitrag je Minute",
+   "Deckungs­beitrag je Stück",
+   "Umsatz je Stück",
+   "Bei einem Engpass zählt, was jede knappe Minute einbringt. Ein hoher Wert je Stück kann zu viel Zeit kosten."
+  ]
+ },
+ {
+  "id": "b11-25",
+  "lf": 11,
+  "lesson": "11-3",
+  "q": [
+   "Mehr Verträge, gleiche Fixkosten: Was machen die Fixkosten je Stück?",
+   "Sie sinken",
+   "Sie steigen",
+   "Sie bleiben gleich",
+   "Die gleiche Summe verteilt sich auf mehr Verträge. Insgesamt bleiben die Fixkosten gleich."
+  ]
+ },
+ {
+  "id": "b11-26",
+  "lf": 11,
+  "lesson": "11-4",
+  "q": [
+   "Die Bank spendet an ein Tierheim. Welcher Aufwand ist das?",
+   "Neutraler Aufwand",
+   "Betriebs­aufwand",
+   "Wertaufwand",
+   "Eine Spende gehört nicht zum eigentlichen Bankgeschäft. Darum bleibt sie in der Kosten­rechnung außen vor."
   ]
  },
  {
@@ -2436,18 +2451,6 @@
   ]
  },
  {
-  "id": "b12-6",
-  "lf": 12,
-  "lesson": "12-8",
-  "q": [
-   "10 Monate früher in Rente, je Monat 0,3 %. Abschlag?",
-   "3 %",
-   "0,3 %",
-   "30 %",
-   "10 × 0,3 % = 3 %. Der Abschlag bleibt für die gesamte Rentenzeit."
-  ]
- },
- {
   "id": "b12-7",
   "lf": 12,
   "lesson": "12-8",
@@ -2457,18 +2460,6 @@
    "65 Jahre",
    "63 Jahre",
    "Wer 1964 geboren ist, erreicht die Regelaltersgrenze mit 67 Jahren."
-  ]
- },
- {
-  "id": "b12-8",
-  "lf": 12,
-  "lesson": "12-9",
-  "q": [
-   "100 € umgewandelt, der Betrieb gibt 15 % dazu. Beitrag gesamt?",
-   "115 €",
-   "85 €",
-   "150 €",
-   "15 % von 100 € sind 15 €. Sie kommen zum umgewandelten Betrag dazu."
   ]
  },
  {
@@ -2505,7 +2496,8 @@
    "800 €",
    "4.300 €",
    "2.500 − 1.800 = 700 €. So viel sollte die zusätzliche Vorsorge im Monat bringen."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b12-12",
@@ -2548,23 +2540,11 @@
   "lf": 12,
   "lesson": "12-2",
   "q": [
-   "Vater braucht auf Dauer Pflege. Wer nimmt den Antrag an?",
+   "Vater braucht dauerhaft Hilfe beim Waschen. Wo stellt er den Antrag?",
    "Pflegekasse",
-   "Rentenkasse",
-   "Finanzamt",
-   "Die Pflegekasse sitzt bei der Krankenkasse. Leistungen gibt es frühestens ab dem Monat des Antrags, deshalb früh stellen."
-  ]
- },
- {
-  "id": "b12-16",
-  "lf": 12,
-  "lesson": "12-5",
-  "q": [
-   "50.000 € Unfallschutz ohne Progression, 20 % Invalidität: Zahlung?",
-   "10.000 €",
-   "40.000 €",
-   "2.500 €",
-   "50.000 € × 20 % = 10.000 €. Ohne Progression wird einfach anteilig gerechnet."
+   "Medizinischer Dienst",
+   "Renten­versicherung",
+   "Die Pflegekasse sitzt bei der Krankenkasse. Der Medizinische Dienst begutachtet nur. Früh stellen: Geld gibt es erst ab dem Antragsmonat."
   ]
  },
  {
@@ -2572,35 +2552,59 @@
   "lf": 12,
   "lesson": "12-1",
   "q": [
-   "Welche Auszahlung reicht sicher bis zum Lebensende?",
-   "Lebenslange Rente",
+   "Welche Auszahlung läuft auch mit 95 Jahren sicher weiter?",
+   "Leibrente",
+   "Zeitrente",
    "Einmal­zahlung",
-   "Plan bis Alter 85",
-   "Eine lebenslange Rente fließt, egal wie alt man wird. Einmalzahlung und Plan können vorher aufgebraucht sein."
+   "Eine Leibrente fließt lebenslang. Eine Zeitrente endet nach der vereinbarten Dauer, eine Einmalzahlung kann aufgebraucht sein."
   ]
  },
  {
-  "id": "b12-18",
+  "id": "b12-19",
   "lf": 12,
-  "lesson": "12-6",
+  "lesson": "12-5",
   "q": [
-   "Monatlich 30 € je 10.000 € Kapital. Rente bei 50.000 €?",
-   "150 €",
-   "1.500 €",
-   "300 €",
-   "50.000 € sind fünfmal 10.000 €. 5 × 30 € = 150 € Rente im Monat."
+   "Lebens­versicherung: Wer bekommt nach dem Tod das Geld?",
+   "Bezugs­berechtigte",
+   "Immer die Erben",
+   "Immer der Ehepartner",
+   "Es zählt, wer im Vertrag steht. Nur wenn niemand eingetragen ist, fällt das Geld in den Nachlass."
   ]
  },
  {
-  "id": "b13-1",
-  "lf": 13,
-  "lesson": "13-1",
+  "id": "b12-20",
+  "lf": 12,
+  "lesson": "12-9",
   "q": [
-   "Eigen­kapital 200.000 €, Bilanzsumme 1 Mio. €. Eigen­kapital­quote?",
-   "20 %",
-   "25 %",
-   "80 %",
-   "Du teilst das Eigenkapital durch die Bilanzsumme, also 200.000 ÷ 1.000.000 = 20 %."
+   "Eigener Lohn für die Betriebs­rente: Wann ist er dir sicher?",
+   "Sofort",
+   "Nach 3 Jahren",
+   "Nach 5 Jahren",
+   "Umgewandeltes Gehalt ist sofort unverfallbar. Die 3 Jahre gelten für Zusagen, die der Betrieb bezahlt."
+  ]
+ },
+ {
+  "id": "b12-21",
+  "lf": 12,
+  "lesson": "12-2",
+  "q": [
+   "Risikolebens­versicherung endet, du lebst noch. Was bekommst du?",
+   "Nichts",
+   "Alle Beiträge zurück",
+   "Die volle Summe",
+   "Sie zahlt nur bei Tod während der Laufzeit. Gespart wird dabei nichts, darum ist sie günstig."
+  ]
+ },
+ {
+  "id": "b12-22",
+  "lf": 12,
+  "lesson": "12-8",
+  "q": [
+   "Kind ab 1992 geboren: Wie viel Erziehungs­zeit zählt für die Rente?",
+   "3 Jahre",
+   "1 Jahr",
+   "6 Jahre",
+   "Pro Kind zählen drei Jahre. Das bringt ungefähr drei Entgelt­punkte."
   ]
  },
  {
@@ -2613,19 +2617,8 @@
    "40.000 €",
    "50.000 €",
    "Abschreibungen mindern den Gewinn, kosten aber kein Geld, deshalb zählst du sie dazu."
-  ]
- },
- {
-  "id": "b13-3",
-  "lf": 13,
-  "lesson": "13-1",
-  "q": [
-   "Umsatz 1 Mio. €, Gewinn 30.000 €. Umsatz­rendite?",
-   "3 %",
-   "30 %",
-   "0,3 %",
-   "Du teilst den Gewinn durch den Umsatz, also 30.000 ÷ 1.000.000 = 3 %."
-  ]
+  ],
+  "calc": true
  },
  {
   "id": "b13-4",
@@ -2652,18 +2645,6 @@
   ]
  },
  {
-  "id": "b13-6",
-  "lf": 13,
-  "lesson": "13-2",
-  "q": [
-   "Aval 50.000 €, 2 % Provision im Jahr. Was kostet es?",
-   "1.000 €",
-   "100 €",
-   "2.500 €",
-   "Die Provision beträgt 2 % von 50.000 €, also 1.000 € im Jahr."
-  ]
- },
- {
   "id": "b13-7",
   "lf": 13,
   "lesson": "13-2",
@@ -2676,39 +2657,15 @@
   ]
  },
  {
-  "id": "b13-8",
-  "lf": 13,
-  "lesson": "13-3",
-  "q": [
-   "Forderung 40.000 €, Insolvenz­quote 5 %. Was bekommt die Bank?",
-   "2.000 €",
-   "38.000 €",
-   "200 €",
-   "10 % wären 4.000 €, bei 5 % ist es die Hälfte, also 2.000 €."
-  ]
- },
- {
   "id": "b13-9",
   "lf": 13,
   "lesson": "13-3",
   "q": [
    "Monats­zahlen aus der Buchhaltung für die Bank: Wie heißen sie?",
    "BWA",
-   "AGB",
-   "SCHUFA",
+   "Lagebericht",
+   "Inventar",
    "Die betriebswirtschaftliche Auswertung zeigt der Bank unterjährig, wie das Geschäft läuft."
-  ]
- },
- {
-  "id": "b13-10",
-  "lf": 13,
-  "lesson": "13-5",
-  "q": [
-   "Kredit 1 Mio. €, Risiko­gewicht 100 %, 8 % Eigen­mittel. Betrag?",
-   "80.000 €",
-   "8.000 €",
-   "800.000 €",
-   "Die Bank unterlegt das risikogewichtete Volumen mit 8 %, also 1.000.000 × 0,08 = 80.000 €."
   ]
  },
  {
@@ -2730,8 +2687,8 @@
   "q": [
    "KfW-Kredit für die Firma: Wo stellt sie den Antrag?",
    "Bei der Hausbank",
-   "Beim Finanzamt",
-   "Bei der Bundesbank",
+   "Direkt bei der KfW",
+   "Bei der L-Bank",
    "Die Hausbank prüft das Vorhaben und leitet den Antrag an die KfW weiter."
   ]
  },
@@ -2764,23 +2721,11 @@
   "lf": 13,
   "lesson": "13-8",
   "q": [
-   "Guter Plan, zu wenig Sicher­heiten: Wer kann bürgen?",
+   "Guter Plan, zu wenig Sicher­heiten: Wer springt für die Firma ein?",
    "Bürgschafts­bank",
-   "Bundesbank",
-   "BaFin",
+   "Einlagen­sicherung",
+   "Die IHK",
    "Die Bürgschaftsbank steht gegenüber der Hausbank für einen großen Teil des Ausfalls ein."
-  ]
- },
- {
-  "id": "b13-16",
-  "lf": 13,
-  "lesson": "13-8",
-  "q": [
-   "Kredit 120.000 €, 10 Jahre, 2 tilgungsfrei. Tilgung im Jahr?",
-   "15.000 €",
-   "12.000 €",
-   "10.000 €",
-   "Getilgt wird gleichmäßig in nur 8 Jahren, also 120.000 ÷ 8 = 15.000 €."
   ]
  },
  {
@@ -2805,6 +2750,78 @@
    "Disagio",
    "Indossament",
    "Mit Covenants vereinbart die Bank zum Beispiel eine Mindestquote für das Eigenkapital."
+  ]
+ },
+ {
+  "id": "b13-19",
+  "lf": 13,
+  "lesson": "13-0",
+  "q": [
+   "Ein Gesellschafter zahlt neues Geld ein. Welche Finanzierung ist das?",
+   "Beteiligungs­finanzierung",
+   "Selbst­finanzierung",
+   "Fremd­finanzierung",
+   "Das Eigen­kapital kommt von außen. Bei der Selbst­finanzierung bleibt eigener Gewinn im Betrieb."
+  ]
+ },
+ {
+  "id": "b13-20",
+  "lf": 13,
+  "lesson": "13-0",
+  "q": [
+   "Was ist Innen­finanzierung?",
+   "Gewinn im Betrieb lassen",
+   "Neue Gesell­schafter holen",
+   "Bankkredit aufnehmen",
+   "Das Geld stammt aus dem Betrieb selbst. Gesellschafter und Bank bringen Geld von außen."
+  ]
+ },
+ {
+  "id": "b13-21",
+  "lf": 13,
+  "lesson": "13-6",
+  "q": [
+   "Echtes Factoring: Wer trägt den Verlust, wenn der Kunde pleitegeht?",
+   "Der Factor",
+   "Der Verkäufer",
+   "Die Hausbank",
+   "Beim echten Factoring geht das Ausfall­risiko mit über. Beim unechten bleibt es beim Verkäufer."
+  ]
+ },
+ {
+  "id": "b13-22",
+  "lf": 13,
+  "lesson": "13-3",
+  "q": [
+   "Zahlungs­unfähige GmbH: Höchstfrist für den Insolvenz­antrag?",
+   "3 Wochen",
+   "6 Wochen",
+   "3 Monate",
+   "Der Antrag muss ohne Zögern kommen, spätestens nach drei Wochen. Sechs Wochen gelten bei Überschuldung."
+  ]
+ },
+ {
+  "id": "b13-23",
+  "lf": 13,
+  "lesson": "13-2",
+  "q": [
+   "Global­zession: Was tritt die Firma der Bank ab?",
+   "Kunden­forderungen",
+   "Das Warenlager",
+   "Alle Maschinen",
+   "Abgetreten werden Forderungen, auch künftige. Lager und Maschinen werden übereignet."
+  ]
+ },
+ {
+  "id": "b13-24",
+  "lf": 13,
+  "lesson": "13-1",
+  "q": [
+   "Goldene Bilanzregel: Womit bezahlt man eine teure Maschine?",
+   "Langfristiges Kapital",
+   "Lieferanten­kredit",
+   "Kontokorrent­kredit",
+   "Was lange im Betrieb bleibt, soll auch lange finanziert sein."
   ]
  },
  {
@@ -2844,18 +2861,6 @@
   ]
  },
  {
-  "id": "bW-4",
-  "lf": "W",
-  "lesson": "W-3",
-  "q": [
-   "Rentenbeitrag 18,6 %: Wie viel zahlst du als Azubi?",
-   "9,3 %",
-   "18,6 %",
-   "0 %",
-   "Betrieb und Azubi teilen sich den Beitrag zur Renten­versicherung je zur Hälfte."
-  ]
- },
- {
   "id": "bW-5",
   "lf": "W",
   "lesson": "W-3",
@@ -2877,6 +2882,18 @@
    "6 Monate",
    "2 Monate",
    "Nach dem BBiG dauert sie mindestens einen und höchstens vier Monate."
+  ]
+ },
+ {
+  "id": "bW-7",
+  "lf": "W",
+  "lesson": "W-3",
+  "q": [
+   "Höheres Einkommen, höherer Steuersatz: Wie heißt das Prinzip?",
+   "Progression",
+   "Proportion",
+   "Degression",
+   "Bei der Lohn- und Einkommen­steuer steigt der Satz mit dem Einkommen bis zum Spitzen­steuersatz."
   ]
  }
 ]

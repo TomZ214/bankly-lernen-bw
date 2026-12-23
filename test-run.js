@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
+import { deal, maths, MATHS, RUN } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
 import { called, guess, SHARP, Tuner } from './src/run-tune.js'
 
@@ -28,6 +29,27 @@ function content() {
     for (const answer of q.slice(1, 4)) {
       assert(answer.replaceAll('\u00ad', '').length <= 27, answer)
       assert(answer.split(/[\s\u00ad-]/).every((word) => word.length <= 13), answer)
+    }
+  }
+}
+
+// Questions have to be answered while running, so only a few may ask for sums or percentages.
+function balance() {
+  const all = blitz.map(({ q, calc, ...rest }) => ({ ...rest, calc, options: q.slice(1, 4) }))
+  const gaps = [[1, 2, 3, 4, 5, 'W'], [6, 7, 8, 9, 10, 11, 12, 13, 'W']]
+  for (const lf of new Set(all.map((q) => q.lf))) assert(all.filter((q) => q.lf === lf && q.calc).length <= 2, 'LF ' + lf)
+  assert(all.filter(maths).length <= all.length * 0.12)
+  const pools = [...gaps.map((g) => all.filter((q) => g.includes(q.lf))), ...Array.from({ length: 13 }, (_, i) => all.filter((q) => q.lf === i + 1))]
+  for (const pool of pools) {
+    for (let n = 0; n < 60; n++) {
+      const flash = Object.fromEntries(pool.filter(() => Math.random() < 0.6).map((q) => [q.id, Math.floor(Math.random() * 4)]))
+      const cards = deal(pool, flash)
+      assert.equal(new Set(cards).size, pool.length)
+      const run = cards.slice(0, RUN)
+      assert(run.filter(maths).length <= MATHS)
+      assert(run.every((q, i) => !maths(q) || !i || !maths(run[i - 1])))
+      const missed = pool.filter((q) => flash[q.id] === 0 && !maths(q))
+      assert(missed.filter((q) => run.includes(q)).length >= Math.min(2, missed.length))
     }
   }
 }
@@ -489,28 +511,33 @@ async function offline(browser) {
 }
 
 content()
+balance()
 rules()
 tuning()
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-})
+const launch = () =>
+  chromium.launch({
+    executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+    args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  })
+// Two games at a time: without a graphics chip the processor draws them. Each has a browser of its own, because pages of
+// one browser share the drawing process, and a test that draws without a break would hold up the other one.
+const browsers = await Promise.all([launch(), launch()])
 try {
-  const tests = { win, lose, leave, lost, early, steady, offline, shaders }
-  // Two games at a time: without a graphics chip the processor draws them.
-  const names = Object.keys(tests)
+  const all = { win, lose, leave, lost, early, steady, offline, shaders }
+  // node test-run.js lose offline: only these
+  const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []
-  const line = async () => {
+  const line = async (browser) => {
     for (let i = done.length; names[i]; i = done.length) {
       done.push(null)
-      done[i] = (await Promise.allSettled([tests[names[i]](browser)]))[0]
+      done[i] = (await Promise.allSettled([all[names[i]](browser)]))[0]
     }
   }
-  await Promise.all([line(), line()])
-  done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(tests)[i], r.reason))
+  await Promise.all(browsers.map(line))
+  done.forEach((r, i) => r.status === 'rejected' && console.error(names[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   for (const { value: p } of done) assert.deepEqual(p.errors, [])
   console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht und fehlende Verbindung')
 } finally {
-  await browser.close()
+  await Promise.all(browsers.map((b) => b.close()))
 }
