@@ -429,10 +429,10 @@ export function Stats({ data, show, go }) {
     </div>
   )
 }
-export function SettingsPage({ account, data, update, setModal, go, setLaunching }) {
+export function SettingsPage({ account, data, update, replaceProfile, hasDamage, setModal, go, setLaunching }) {
   return (
     <div className="stack">
-      <Account {...{ account, data, update }} />
+      <Account {...{ account, data }} update={replaceProfile} />
       <article className="box">
         <h3>Darstellung</h3>
         <div className="goals themes" role="group" aria-label="Farbschema">
@@ -499,11 +499,11 @@ export function SettingsPage({ account, data, update, setModal, go, setLaunching
       <article className="box">
         <h3>Lokaler Speicher</h3>
         <p>
-          Bankly speichert deinen Lernstand automatisch in diesem Browser. Andere Geräte, andere Webadressen
-          und private Fenster haben einen eigenen Lernstand. Mit einer Sicherungsdatei kannst du deinen Stand
-          übertragen.
+          {hasDamage
+            ? '„Lernstand sichern“ speichert deine aktuelle Sitzung als Datei. Durch das Übernehmen einer Sicherung oder das Zurücksetzen ersetzt du die beschädigten Daten.'
+            : 'Bankly speichert deinen Lernstand automatisch in diesem Browser. Andere Geräte, andere Webadressen und private Fenster haben einen eigenen Lernstand. Mit einer Sicherungsdatei kannst du deinen Stand übertragen.'}
         </p>
-        <Backup data={data} update={update} />
+        <Backup data={data} update={replaceProfile} />
         <button className="secondary" onClick={() => setModal('reset')}>
           Lernstand zurücksetzen
         </button>
@@ -855,7 +855,7 @@ export function Modal(ctx) {
         <button
           className="primary wide danger"
           onClick={() => {
-            update(defaults)
+            ctx.replaceProfile(defaults)
             go(0)
           }}
         >

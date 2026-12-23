@@ -76,15 +76,20 @@ function repair(saved) {
   if (data.date && !isDay(data.date)) data.date = ''
   return data
 }
-export function read(storageKey = key) {
+// An unreadable profile must be kept separate from an empty browser.
+export function readProfile(storageKey = key) {
+  let raw
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey))
-    return kind(saved) === 'object' ? repair(saved) : null
+    raw = localStorage.getItem(storageKey)
+    if (raw === null) return null
+    const saved = JSON.parse(raw)
+    if (kind(saved) === 'object') return { data: repair(saved), damaged: null }
   } catch {
-    return null
+    if (raw === undefined) return null
   }
+  return { data: defaults, damaged: raw }
 }
-export const restore = (storageKey = key) => read(storageKey) || defaults
+export const restore = (storageKey = key) => readProfile(storageKey)?.data || defaults
 export function day(offset = 0) {
   const d = new Date()
   d.setDate(d.getDate() + offset)

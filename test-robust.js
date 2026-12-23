@@ -162,6 +162,50 @@ async function damaged() {
   }
 }
 
+async function unreadable() {
+  const c = await context()
+  const raw = '{"total":5,"correct":3,"days":{"2026-03-16":15}'
+  await c.addInitScript(([k, broken]) => {
+    if (localStorage.getItem(k) === null) localStorage.setItem(k, broken)
+    localStorage.setItem(k + ':account:other', '{"total":42}')
+  }, [key, raw])
+  const page = await open(c)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.emulateMedia({ colorScheme: 'dark' })
+  const current = () => page.evaluate((k) => localStorage.getItem(k), key)
+  const warning = page.getByText('Dein lokaler Lernstand ist beschädigt')
+  await warning.waitFor()
+  await page.locator('.switch button', { hasText: 'GAP 2' }).first().click()
+  assert.equal(await current(), raw)
+  await page.reload()
+  await page.locator('.skip-launch').click()
+  await warning.waitFor()
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
+  const [original] = await Promise.all([page.waitForEvent('download'), click('Rohdaten herunterladen')])
+  assert.equal(fs.readFileSync(await original.path(), 'utf8'), raw)
+  await click('Zu den Einstellungen')
+  await click('Lernstand zurücksetzen')
+  await page.getByRole('dialog').getByText('Abbrechen').click()
+  assert.equal(await current(), raw)
+  const [download] = await Promise.all([page.waitForEvent('download'), click('Lernstand sichern')])
+  const file = JSON.parse(fs.readFileSync(await download.path(), 'utf8'))
+  file.profile.days = { '2026-03-16': 15 }
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'test.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)),
+  })
+  await page.getByText('Lernstand übernehmen?').waitFor()
+  assert.equal(await current(), raw)
+  await click('Lernstand übernehmen')
+  await warning.waitFor({ state: 'detached' })
+  await page.reload()
+  await page.locator('.skip-launch').click()
+  assert.deepEqual((await state(page)).days, file.profile.days)
+  assert.equal(await page.evaluate((k) => localStorage.getItem(k + ':account:other'), key), '{"total":42}')
+  assert.deepEqual(page.errors, [])
+  await c.close()
+}
+
 function ids() {
   const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
   const all = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr'].flatMap((n) =>
@@ -179,6 +223,8 @@ try {
   const done = await Promise.allSettled(Object.values(names).map((run) => run()))
   done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(names)[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
+  await unreadable()
+  console.log('Unlesbares Profil, Rohdatenexport, Abbruch und Wiederherstellung OK')
   console.log('Mehrere Tabs, Zurück-Taste, Notizen, Prüfungsdatum, beschädigter Lernstand und Lektions-IDs OK')
 } finally {
   await browser.close()

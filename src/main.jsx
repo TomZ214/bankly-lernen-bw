@@ -24,7 +24,7 @@ import {
   Play,
 } from 'lucide-react'
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
-import { questions, paths, findField, label, sample, day, streak, sum, restore, read, key, score, plural } from './model'
+import { questions, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
 import { School } from './school'
@@ -43,7 +43,7 @@ import { Vault, VaultTeaser } from './vault'
 
 import { useAccount } from './account'
 import { useBack } from './back'
-import { Rescue } from './rescue'
+import { Rescue, DamagedProgress } from './rescue'
 import { Landing, shouldWelcome } from './landing'
 import './account.css'
 import './season.css'
@@ -432,8 +432,13 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
 }
 function App({ account }) {
   const storageKey = account.user ? key + ':account:' + account.user.id : key
-  const [{ data, prior }, setProfile] = useState(() => ({ data: restore(storageKey), prior: {} })),
-    [page, setPage] = useState(account.open ? 5 : HOME),
+  const [{ data, prior, damaged }, setProfile] = useState(() => ({
+    data: defaults,
+    prior: {},
+    damaged: null,
+    ...readProfile(storageKey),
+  }))
+  const [page, setPage] = useState(account.open ? 5 : HOME),
     [session, start] = useState(null),
     [passPanel, setPanel] = useState(0),
     [menu, setMenu] = useState(false),
@@ -443,7 +448,7 @@ function App({ account }) {
   const videoView = React.useRef(null)
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
-  const [landing, showLanding] = useState(() => shouldWelcome(data, account))
+  const [landing, showLanding] = useState(() => damaged === null && shouldWelcome(data, account))
   const leaveLanding = () => {
     showLanding(false)
     // Fino has already said hello.
@@ -469,21 +474,29 @@ function App({ account }) {
   }, [data.theme, launching])
   const failed = React.useRef(false)
   useEffect(() => {
+    if (damaged !== null) return
     try {
       localStorage.setItem(storageKey, JSON.stringify(data))
       failed.current = false
+      warn(false)
     } catch {
       failed.current = true
       warn(true)
     }
-  }, [data, storageKey])
+  }, [data, storageKey, damaged])
   useEffect(() => {
     // Another tab may have saved progress. Adopt it, or the next change here would overwrite it.
     const adopt = () => {
       if (failed.current) return
-      const saved = read(storageKey)
-      if (saved)
-        setProfile((p) => (JSON.stringify(p.data) === JSON.stringify(saved) ? p : { data: saved, prior: {} }))
+      const saved = readProfile(storageKey)
+      if (!saved) return
+      setProfile((p) => {
+        if (saved.damaged !== null)
+          return p.damaged === saved.damaged ? p : { ...p, damaged: saved.damaged }
+        return p.damaged === null && JSON.stringify(p.data) === JSON.stringify(saved.data)
+          ? p
+          : { ...saved, prior: {} }
+      })
     }
     const changed = (e) => {
       if (e.key === storageKey) adopt()
@@ -513,7 +526,9 @@ function App({ account }) {
     }
   }, [])
   const update = (values) =>
-    setProfile((p) => ({ data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
+    setProfile((p) => ({ ...p, data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
+  // Only a confirmed restore or reset may replace an unreadable local profile.
+  const replaceProfile = (data) => setProfile({ data, prior: {}, damaged: null })
   const go = (i, panel = 0) => {
     setJustOpened(false)
     if (i === 8) setPanel(panel)
@@ -561,6 +576,8 @@ function App({ account }) {
     lesson,
     quick,
     update,
+    replaceProfile,
+    hasDamage: damaged !== null,
     begin,
     modal,
     setModal,
@@ -605,6 +622,7 @@ function App({ account }) {
         )}
         <div className="layout">
           <main key={page} className="page-enter">
+            {damaged !== null && <DamagedProgress raw={damaged} settings={page === 5 ? null : () => go(5)} />}
             {!onHome && (
               <div className="heading between">
                 <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
