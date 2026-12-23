@@ -339,5 +339,21 @@
       ["Was steht im Kontoabschluss?", "Sollzinsen für 15 Tage", "9 € + 5 €", "= 14 € insgesamt", "Zusammen sind das 14 €. Jeder Euro im Minus wurde genau einmal verzinst.", "Zusammen sind das vierzehn Euro. Jeder Euro im Minus wurde genau einmal verzinst."],
       ["Jetzt ändert sich die Grenze", "Dein Kontoabschluss", "3.750 € im Soll", "3.000 € Dispolimit", "Jetzt liegt das Limit bei 3.000 €. Für welchen Teil gilt diesmal der höhere Satz?", "Jetzt liegt das Limit bei dreitausend Euro. Für welchen Teil gilt diesmal der höhere Satz?"]
     ]
+  },
+  "miete": {
+    "chapter": "GAP 2    /    RECHNUNGSABGRENZUNG",
+    "symbol": "€",
+    "kind": "rent",
+    "graph": [4800, ["Nov", "Dez"], ["Jan", "Feb", "Mär", "Apr"]],
+    "revealAt": [3.3, 3.7, 3.4, 4.2, 4.45, 6.1, 3.7],
+    "scenes": [
+      ["Die Miete ist schon da", "Eine Bank in Ulm vermietet ein Büro", "4.800 € auf dem Konto", "Alles schon Ertrag?", "Die Bank erhält 4.800 € Büromiete im Voraus. Ist das alles schon Ertrag dieses Jahres?", "Die Bank erhält viertausendachthundert Euro Büromiete im Voraus. Ist das alles schon Ertrag dieses Jahres?"],
+      ["Wo endet das Jahr?", "Zahlung am 1. November", "November bis April", "Stichtag 31.12.", "Die Miete gilt von November bis Ende April. Zieh am letzten Dezembertag eine Grenze."],
+      ["Eine Miete pro Monat", "Sechs gleich hohe Monatsmieten", "4.800 € ÷ 6", "= 800 € je Monat", "Verteile die Zahlung gleichmäßig auf sechs Monate. Das sind 800 € pro Monat.", "Verteile die Zahlung gleichmäßig auf sechs Monate. Das sind achthundert Euro pro Monat."],
+      ["Was hat die Bank verdient?", "November und Dezember", "2 × 800 €", "1.600 € Ertrag", "Bis zum Stichtag sind zwei Monate vergangen. Die Bank hat also 1.600 € verdient.", "Bis zum Stichtag sind zwei Monate vergangen. Die Bank hat also eintausendsechshundert Euro verdient."],
+      ["Vier Monate bleiben übrig", "Januar bis April", "4 × 800 €", "3.200 € abgrenzen", "Für Januar bis April hat die Bank das Geld schon erhalten. Diese 3.200 € grenzt sie passiv ab.", "Für Januar bis April hat die Bank das Geld schon erhalten. Diese dreitausendzweihundert Euro grenzt sie passiv ab."],
+      ["Was passiert im Januar?", "Passiver Rechnungsabgrenzungsposten", "3.200 € − 800 €", "2.400 € verbleiben", "Im Januar werden 800 € zu Mietertrag. Der passive Rechnungsabgrenzungsposten sinkt auf 2.400 €.", "Im Januar werden achthundert Euro zu Mietertrag. Der passive Rechnungsabgrenzungsposten sinkt auf zweitausendvierhundert Euro."],
+      ["Dein Mietvertrag", "Zwei Beträge auf dem Konto", "Miete und Kaution", "Was zählt als Miete?", "Jetzt kommt eine Kaution dazu. Die Bank muss sie zurückzahlen. Welchen Betrag verteilst du auf die Monate?"]
+    ]
   }
 }

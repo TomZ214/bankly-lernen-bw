@@ -246,6 +246,15 @@ export function Film({ session, data, update, exit, go }) {
       if (n === 405) return 'Das sind die Zinsen für ein ganzes Jahr. Hier zählen nur 18 von 360 Tagen.'
       if (n === 14) return '14 € passen zum Video. Rechne hier mit dem neuen Limit und 18 Zinstagen.'
     }
+    if (key === 'miete') {
+      if (n === 2940)
+        return 'Das ist der Ertrag für September bis Dezember. Gesucht ist der Anteil für die Monate im Folgejahr.'
+      if (n === 5130 || n === 5610 || n === 8550)
+        return 'Prüfe die Kaution. Die Bank muss sie zurückzahlen. Verteile nur die 7.350 € Miete auf die Monate.'
+      if (n === 735) return 'Die Monatsmiete stimmt. Zähle jetzt die Monate von Januar bis einschließlich Juni.'
+      if (n === 7350) return 'Die Miete für September bis Dezember hat die Bank am Stichtag schon verdient. Ziehe sie ab.'
+      if (n === 3200) return '3.200 € passen zum Video. Hier beginnt der Vertrag im September und läuft bis Ende Juni.'
+    }
     return f.hint
   }
   const check = (e) => {

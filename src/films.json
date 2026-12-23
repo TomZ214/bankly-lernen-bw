@@ -334,5 +334,19 @@
     "hint": "Teile den Sollbetrag am Dispolimit auf. Multipliziere jeden Teil mit seinem eigenen Jahreszinssatz und mit 18 ÷ 360. Addiere dann beide Zinsbeträge.",
     "why": "Im Dispo fallen 3.000 € × 0,10 × 18 ÷ 360 = 15 € an. Über dem Limit liegen 3.750 € − 3.000 € = 750 €. Dafür kommen 750 € × 0,14 × 18 ÷ 360 = 5,25 € hinzu. Zusammen sind das 20,25 €.",
     "transcript": "Das Freiburger Girokonto steht 15 Zinstage lang mit 3.200 € im Soll. Bis zum Dispolimit von 2.400 € gelten 9 % pro Jahr. Die Bank duldet die Überziehung und berechnet nur auf die übrigen 800 € den höheren Jahreszins von 15 %. Bei 360 Zinstagen im Jahr ergeben sich für den Dispo 2.400 € × 0,09 × 15 ÷ 360 = 9 €. Für die Überziehung kommen 800 € × 0,15 × 15 ÷ 360 = 5 € dazu. Die Bank belastet insgesamt 14 € Sollzinsen."
+  },
+  "miete": {
+    "title": "Die Miete ist schon da",
+    "duration": "0:50",
+    "topic": "Passive Rechnungsabgrenzung",
+    "lf": 7,
+    "lessons": [
+      "7-6"
+    ],
+    "question": "Eine Bank vermietet ein Büro. Am 1. September erhält sie 7.350 € Miete im Voraus für September bis einschließlich Juni des Folgejahres. Die Monatsmieten sind gleich hoch. Hinzu kommt eine vollständig rückzahlbare Kaution von 1.200 €. Wie hoch ist am 31. Dezember der passive Rechnungsabgrenzungsposten für diesen Vertrag? Lass die Umsatzsteuer außer Betracht.",
+    "answer": 4410,
+    "hint": "Verteile nur die Miete auf alle Monate von September bis einschließlich Juni. Wie viele dieser Monate liegen nach dem 31. Dezember?",
+    "why": "Die rückzahlbare Kaution ist eine eigene Verbindlichkeit. Zehn Monatsmieten ergeben 7.350 €, also 735 € je Monat. September bis Dezember ergeben 4 × 735 € = 2.940 € Ertrag. Für Januar bis Juni grenzt die Bank 6 × 735 € = 4.410 € passiv ab.",
+    "transcript": "Eine Bank in Ulm vermietet ein Büro. Am 1. November erhält sie 4.800 € im Voraus für November bis April. Bei sechs gleichen Monatsmieten sind das 800 € pro Monat. Bis zum 31. Dezember hat die Bank 1.600 € verdient. Die 3.200 € für Januar bis April gehören als passiver Rechnungsabgrenzungsposten auf die Passivseite der Bilanz (§ 250 Abs. 2 HGB). Im Januar löst die Bank davon 800 € als Mietertrag auf. Für Februar bis April verbleiben 2.400 €."
   }
 }

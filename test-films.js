@@ -27,6 +27,8 @@ const solutions = {
   kasse: 2000 + 820 - 690 + 200 - (2300 + 18.5),
   // Equivalent calculation: base rate on the whole balance plus the rate difference on the excess.
   dispo: ((3750 * 10 + (3750 - 3000) * (14 - 10)) * 18) / 36000,
+  // Subtract the earned share of rent; the refundable deposit is a separate liability.
+  miete: 7350 - (7350 * 4) / 10,
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -181,12 +183,12 @@ try {
       await check('6', /passen zum Video/)
       assert.equal((await state()).clips.bezug, undefined)
     }
-    if (key === 'dispo') {
-      await snap('dispo-caption', '.film video')
+    if (key === 'dispo' || key === 'miete') {
+      await snap(key + '-caption', '.film video')
       const captions = await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues, (c) => [c.startTime, c.endTime, c.text]),
       )
-      const chapter = JSON.parse(fs.readFileSync('media/chapters.json')).dispo
+      const chapter = JSON.parse(fs.readFileSync('media/chapters.json'))[key]
       assert.equal(
         captions.map((c) => c[2]).join(' ').replace(/\s+/g, ' '),
         chapter.scenes.map((s) => s[4]).join(' ').replace(/\s+/g, ' '),
@@ -195,6 +197,18 @@ try {
         assert(start >= (captions[j - 1]?.[1] || 0) && end > start && end <= seconds)
         assert(lines.split('\n').length <= 2)
       }
+    }
+    if (key === 'miete') {
+      await check('2.940,00 €', /zu niedrig.*Ertrag für September bis Dezember/)
+      await check('5.130', /zu hoch.*Kaution/)
+      await check('5610', /Kaution/)
+      await check('8550', /Kaution/)
+      await check('735', /Monatsmiete stimmt/)
+      await check('7350', /schon verdient/)
+      await check('3200', /passen zum Video/)
+      assert.equal((await state()).clips.miete, undefined)
+    }
+    if (key === 'dispo') {
       await check('18,75', /10 % auf den gesamten Sollbetrag/)
       await check('26.25', /14 % auf den gesamten Sollbetrag/)
       await check('24', /doppelt verzinst/)
@@ -244,6 +258,7 @@ try {
     'Import aus den USA',
     'Bezugsrechte und Depotabrechnung',
     'Rechnungsabschluss mit Wertstellung',
+    'Periodengerechte Abgrenzung',
   ]) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
@@ -252,13 +267,17 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['bezug', 'dispo', 'import', 'konto'],
+    ['bezug', 'dispo', 'import', 'konto', 'miete'],
   )
   await play('bezug')
   await check('4,50', /Richtig!.*Wiederholung.*Ohne XP/)
   await text('Fertig')
   await play('dispo')
   await check('20.25 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
+  await text('Fertig')
+  await play('miete')
+  await check('4 410 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
+  await fit()
   await text('Fertig')
   assert.deepEqual((await state()).days, data.days)
   await play('import')

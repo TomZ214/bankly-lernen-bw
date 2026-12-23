@@ -17,6 +17,7 @@ function draw({ t, marks, name, chapter }) {
           cash: '#71f3d0',
           rights: '#8eeaff',
           overdraft: '#71e9d6',
+          rent: '#99eaff',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -72,6 +73,7 @@ function draw({ t, marks, name, chapter }) {
           cash: '#164359',
           rights: '#323663',
           overdraft: '#164963',
+          rent: '#323962',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -133,7 +135,69 @@ function draw({ t, marks, name, chapter }) {
       if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
     const intro = ease(t / 1.05)
-    if (phase === 6 && kind !== 'market' && kind !== 'overdraft') {
+    if (kind === 'rent') {
+      const [amount, current, next] = graph
+      const monthly = amount / (current.length + next.length)
+      if (phase === 0) {
+        animate(0.1, () => {
+          rect(left, 302, 432, 319, 27, '#ecf7ff')
+          rect(left, 302, 432, 84, [27, 27, 0, 0], accent)
+          text('Gutschrift', 95, 347, 35, navy, 'left')
+          text('01.11.', 464, 347, 32, navy, 'right')
+          text('Büromiete', mid, 558, 36, navy)
+          for (let i = 0; i < 13; i++) rect(92 + i * 30, 511, 16, 4, 2, pen)
+        })
+        animate(0.95, () => text('+ ' + euro(amount), mid, 455, 64, '#007256'))
+      } else if (phase === 6) {
+        for (const [i, title] of ['Miete', 'Kaution'].entries()) {
+          animate(0.2 + i * 0.85, () => {
+            const y = 301 + 185 * i
+            rect(left, y, 432, 153, 22, soft)
+            rect(left, y + 12, 10, 129, 5, i ? amber : accent)
+            text(title, left + 36, y + 47, 41, i ? amber : accent, 'left')
+            text(i ? 'Rückzahlung' : 'Büronutzung', left + 36, y + 104, 34, '#fff', 'left')
+          })
+        }
+      } else {
+        const january = phase === 5
+        const moved = january ? reveal(0.8, 1.7) : 0
+        // Move the January rent from the deferred balance to earned income.
+        function month(name, x, y, color, paid) {
+          rect(x, y, 99, 112, 15, color)
+          rect(x + 5, y + 43, 89, 64, 10, navy)
+          text(name, x + 50, y + 24, 29, navy)
+          fit(paid ? euro(monthly) : '?', x + 50, y + 77, 31, '#fff', 'center', 81)
+        }
+        const priced = phase > 2 || (phase === 2 && time >= wait)
+        const top = january ? 'Ertrag im Januar' : 'Laufendes Jahr'
+        text(top, left, 290, 32, accent, 'left')
+        if (!january) current.forEach((name, i) => {
+          animate(phase === 1 ? 0.3 + i * 0.27 : 0, () =>
+            month(name, left + i * 111, 320, phase === 4 ? pen : accent, priced),
+          )
+        })
+        if (phase === 3 || phase === 4)
+          animate(phase === 3 ? wait : 0.4, () => text(euro(current.length * monthly), 494, 378, 43, accent, 'right'))
+        if (january) animate(2.5, () => text('+ ' + euro(monthly), 494, 378, 43, accent, 'right'))
+        const cut = phase === 1 ? reveal(3, 0.9) : 1
+        if (cut > 0) {
+          rect(left, 467, 432 * cut, 4, 2, dim)
+          if (!january) {
+            rect(215, 446, 130, 45, 12, '#172642')
+            text('31.12.', mid, 470, 31)
+          }
+        }
+        text(january ? 'Noch passiv abgegrenzt' : 'Folgejahr', left, 653, 31, amber, 'left')
+        if (phase === 4) animate(wait, () => text(euro(next.length * monthly), 494, 653, 37, amber, 'right'))
+        next.forEach((name, i) => {
+          const part = i === 0 ? moved : 0
+          const color = part === 1 ? accent : phase === 3 ? pen : amber
+          animate(phase === 1 ? 0.9 + i * 0.32 : 0, () =>
+            month(name, left + i * 111, 504 - 184 * part, color, priced),
+          )
+        })
+      }
+    } else if (phase === 6 && kind !== 'market' && kind !== 'overdraft') {
       const a = reveal(0, 1.3)
       arc(mid, 465, 157, 25, soft)
       arc(mid, 465, 157, 25, accent, 0, a * 0.75)
