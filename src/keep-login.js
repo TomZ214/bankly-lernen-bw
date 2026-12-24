@@ -57,41 +57,58 @@ function revive(saved) {
 }
 
 let running = null
+let generation = 0
 // Makes sure that the session is valid for the next request. Returns the user, null if the server ended the session, or
-// undefined if it cannot be reached right now.
-export const renewLogin = () => (running ??= renew().finally(() => (running = null)))
-async function renew() {
+// undefined if it cannot be reached right now or the request is no longer relevant.
+export function renewLogin() {
+  if (running) return running
+  const started = generation
+  running = renew(started).finally(() => {
+    if (started === generation) running = null
+  })
+  return running
+}
+async function renew(started) {
+  let saved = read(COPY)
+  if (!saved) return null
   if (read(LIVE)) {
     // Does nothing while the session is still valid.
     await refreshSession()
+    const current = read(COPY)
+    if (started !== generation || current?.id !== saved.id) return
+    saved = current
     const live = read(LIVE)
+    if (live && live.id !== saved.id) return
     if (live && fresh(live)) {
       keepLogin()
       return getUser()
     }
   }
-  const saved = read(COPY)
-  if (!saved) return null
   if (fresh(saved)) return revive(saved)
-  let res
+  let token
   try {
-    res = await fetch('/.netlify/identity/token', {
+    const res = await fetch('/.netlify/identity/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: saved.token.refresh_token }),
       signal: AbortSignal.timeout?.(15000),
     })
     if (res.ok) {
-      const token = await res.json()
-      return revive({ ...saved, token: { ...token, expires_at: expiry(token.access_token) } })
-    }
+      token = await res.json()
+      if (!token?.access_token || !token.refresh_token) return
+    } else if (res.status !== 400 && res.status !== 401) return
   } catch {
     return undefined
   }
-  if (res.status !== 400 && res.status !== 401) return undefined
-  // Another tab may have renewed the session in the meantime.
+  // An old response must neither restore a signed-out user nor clear a newer session in another tab.
   const now = read(COPY)
-  if (now && now.token.refresh_token !== saved.token.refresh_token) return fresh(now) ? revive(now) : undefined
+  if (
+    started !== generation ||
+    now?.id !== saved.id ||
+    now.token.refresh_token !== saved.token.refresh_token ||
+    now.token.access_token !== saved.token.access_token
+  ) return
+  if (token) return revive({ ...saved, token: { ...token, expires_at: expiry(token.access_token) } })
   forget()
   return null
 }
@@ -106,13 +123,15 @@ export async function lastLogin() {
 }
 export async function endLogin() {
   const copy = localStorage.getItem(COPY)
+  generation++
+  running = null
   // Before the SDK reports the end, so that nobody mistakes it for a lost connection.
   localStorage.removeItem(COPY)
   try {
     await logout()
     forget()
   } catch (error) {
-    if (copy) localStorage.setItem(COPY, copy)
+    if (copy && !isKept()) localStorage.setItem(COPY, copy)
     throw error
   }
 }

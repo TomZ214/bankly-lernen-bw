@@ -47,6 +47,8 @@ export function useAccount() {
       keepLogin()
       set({ ready: true, open: !!callback || !!error, user, error, callback })
       off = onAuthChange((event, user) => {
+        // Logging out can itself trigger a final SDK refresh. It isn't a new sign-in.
+        if (event === 'token_refresh' && !isKept()) return
         keepLogin()
         // The SDK also says "logout" when only the network was missing.
         if (event === 'logout' && isKept()) return

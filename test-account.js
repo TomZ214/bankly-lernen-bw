@@ -286,9 +286,68 @@ try {
   await wait('.cloud-section .primary')
   assert.equal(new URL(page.url()).hash, '')
   assert.deepEqual((await read(accountKey)).days, result.days)
+
+  // A phone reconnects while the profile is open. Hold the renewal until after logout.
+  const other = { ...user, id: 'other-fixture', email: 'other@example.invalid' }
+  for (const switchAccount of [false, true]) {
+    await inHours(9)
+    await forgetful()
+    tokens = 'offline'
+    await page.reload()
+    await signedIn()
+    assert.equal(await read('gotrue.user'), null)
+    const release = Promise.withResolvers()
+    const tokenUrl = '**/.netlify/identity/token'
+    await page.route(
+      tokenUrl,
+      async (route) => {
+        await release.promise
+        await route.fulfill({ json: session })
+      },
+      { times: 1 },
+    )
+    const pending = page.waitForRequest(tokenUrl)
+    await page.evaluate(() => dispatchEvent(new Event('online')))
+    const renewal = await pending
+    await text('Abmelden')
+    await wait('.login-tabs')
+    tokens = 'ok'
+    if (switchAccount) {
+      const claims = Buffer.from(JSON.stringify({ sub: other.id, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url')
+      const second = { ...session, access_token: 'test.' + claims + '.fixture', refresh_token: 'other' }
+      await page.route(tokenUrl, (route) => route.fulfill({ json: second }))
+      await page.route('**/.netlify/identity/user', (route) => route.fulfill({ json: other }))
+      await page.route('**/.netlify/functions/lernstand', (route) =>
+        route.fulfill({ json: { revision: null } }),
+      )
+      await page.locator('input[name=email]').fill(other.email)
+      await fill()
+      await hit('.account form .primary')
+      await page.getByText(other.email).waitFor()
+      await wait('.cloud-section .primary')
+    }
+    const response = page.waitForResponse((r) => r.request() === renewal)
+    release.resolve()
+    await (await response).finished()
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    for (const key of ['bankly.sitzung', 'gotrue.user'])
+      assert.equal((await read(key))?.id, switchAccount ? other.id : undefined, key)
+    const cookies = await page.context().cookies(origin)
+    assert.equal(cookies.find((c) => c.name === 'nf_refresh')?.value, switchAccount ? 'other' : undefined)
+    assert.equal(cookies.some((c) => c.name === 'nf_jwt'), switchAccount)
+    await page.reload()
+    await open()
+    if (switchAccount) await page.getByText(other.email).waitFor()
+    else {
+      await wait('.login-tabs')
+      await text('Mit Google fortfahren')
+      await wait('.cloud-section .primary')
+    }
+    assert.deepEqual((await read(accountKey)).days, result.days)
+  }
   assert.deepEqual(errors, [])
   console.log(
-    'SDK mit Testantworten, Anmeldung, dauerhafte Sitzung, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
+    'SDK mit Testantworten, Anmeldung, verspätete Erneuerung nach Abmeldung und Kontowechsel, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
   )
 } finally {
   await browser.close()
