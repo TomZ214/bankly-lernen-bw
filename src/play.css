@@ -334,11 +334,11 @@
 .hero.prize-scene.day .amount {
   color: #20304f;
 }
-.hero.prize-scene .scene {
+.hero.prize-scene .scene-land {
   opacity: 0.6;
 }
-.hero.prize-scene .scene g path,
-.hero.prize-scene .scene > path:nth-last-child(2) {
+.hero.prize-scene .tint path[fill],
+.hero.prize-scene .tint g[fill] path {
   fill: var(--badge);
 }
 .hero.prize-scene.night,
@@ -504,7 +504,7 @@
   margin-bottom: 18px;
 }
 .check .game-title {
-  background: var(--gold-wash);
+  background-color: var(--gold-wash);
   color: var(--gold);
 }
 .game-title .game-art {

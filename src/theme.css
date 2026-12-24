@@ -11,28 +11,51 @@
   --danger: #b63836;
   --mist: #fff0eb;
   --gold: #925610;
-  --gold-wash: #fff7d9;
+  --gold-wash: #fff4cf;
+  /* The lower edge gives everything that can be tapped its height. */
+  --edge: #dbe3eb;
+  --pale-edge: #b3e8d9;
+  --gold-edge: #f6dc94;
+  --violet-edge: #d8ccfb;
+  --mist-edge: #f9cfc6;
+  --blue-wash: #e5f1ff;
+  --blue-edge: #c3dcf9;
+  --sheen: linear-gradient(#ffffff80, #fff0 90px);
+  --action: linear-gradient(#00866f, #007b68);
+  --action-edge: #005c4e;
+  --on-action: #fff;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --canvas: #0f1929;
-  --card: #19283b;
-  --soft: #26374c;
-  --hover: #22354b;
+  --card: #1a2a40;
+  --soft: #283a53;
+  --hover: #22364f;
   --ink: #f2f7ff;
   --copy: #c4d2e4;
   --muted: #a9bbd1;
-  --line: #31435a;
+  --line: #2f4460;
   --teal: #58e5c1;
   --strong: #20d6a9;
-  --pale: #133b38;
+  --pale: #0f4442;
   --success: #7df1c8;
   --danger: #ffaca7;
-  --mist: #43282f;
-  --violet: #c4b4ff;
-  --violet-wash: #302951;
+  --mist: #50232f;
+  --violet: #cabcff;
+  --violet-wash: #362b69;
   --gold: #ffe191;
-  --gold-wash: #453923;
+  --gold-wash: #533b12;
+  --edge: #2f4460;
+  --pale-edge: #1a6a61;
+  --gold-edge: #7d5a1c;
+  --violet-edge: #5342a0;
+  --mist-edge: #803646;
+  --blue-wash: #17375f;
+  --blue-edge: #2a5a94;
+  --sheen: linear-gradient(#ffffff12, #fff0 90px);
+  --action: linear-gradient(#4fe8c1, #2ccda4);
+  --action-edge: #128468;
+  --on-action: #06302a;
 }
 :root,
 body {
@@ -94,18 +117,23 @@ textarea::placeholder {
   color: var(--muted);
   opacity: 1;
 }
-nav button:hover,
-.iconbtn:hover,
-.fieldrow:hover,
-.secondary:hover,
-.filters button:hover,
-.goals button:hover,
-.choice:hover:not(:disabled) {
-  background: var(--hover);
+/* A finger leaves the hover state behind after a tap. */
+@media (hover: hover) {
+  nav button:hover,
+  .iconbtn:hover,
+  .fieldrow:hover,
+  .secondary:hover,
+  .filters button:hover,
+  .goals button:hover,
+  .choice:hover:not(:disabled) {
+    background-color: var(--hover);
+  }
+}
+.figures > div {
+  background: var(--tone-wash);
 }
 nav button[aria-current],
 .today span,
-.figures div,
 .tip,
 .choice.picked,
 .choice.picked:hover,
@@ -129,8 +157,10 @@ nav button[aria-current],
 .bad {
   color: var(--danger);
 }
-.line:hover {
-  color: var(--teal);
+@media (hover: hover) {
+  .line:hover {
+    color: var(--teal);
+  }
 }
 .feedback p {
   color: inherit;
@@ -171,8 +201,11 @@ nav button[aria-current],
   :focus-visible {
     outline-color: #85bafa;
   }
-  .scene {
+  .scene-land {
     opacity: 0.42;
+  }
+  .scene .stars {
+    opacity: 0.6;
   }
   .hero h2,
   .tip h3,
@@ -197,16 +230,19 @@ nav button[aria-current],
   .coins {
     filter: brightness(0.91);
   }
-  .trail path {
-    stroke: #3d516b;
+  .trail > path {
+    stroke: #34485f;
+  }
+  .trail .walked {
+    stroke: #0d7f6b;
   }
   .later .disc,
   .final:not(.won) .disc {
-    background: #2b3f58;
+    background: linear-gradient(#34495f, #293d55);
     color: #a6bad2;
     box-shadow:
-      0 7px #203047,
-      inset 0 3px #ffffff18;
+      0 7px #1d2d42,
+      inset 0 3px #ffffff1c;
   }
   .now .disc:before {
     border-color: #1d6e63;
@@ -219,13 +255,13 @@ nav button[aria-current],
   }
   .now .disc,
   .done .disc {
-    background: #00ae8d;
+    background: linear-gradient(#0cc29c, #01a081);
     box-shadow:
-      0 8px #007864,
+      0 8px #006f5b,
       inset 0 3px #ffffff42;
   }
   .rail .quick {
-    background: var(--violet-wash);
+    background-color: var(--violet-wash);
     color: #e5dcff;
   }
   .quick p {
@@ -236,17 +272,14 @@ nav button[aria-current],
     opacity: 0.25;
   }
   .primary:disabled {
-    background: #293b51;
+    background: #26384f;
     color: #9eb0c8;
-    box-shadow: 0 3px #1c2b40;
+    box-shadow: 0 4px #1b2a3e;
   }
-  .primary:not(:disabled):not(.danger),
-  .switch button[aria-pressed='true'] {
-    color: #082e2a;
-    background: #40dbb5;
-  }
-  .primary:not(:disabled):not(.danger):hover {
-    background: #75eccf;
+  /* Also wins over the buttons in the banner and on the welcome page. */
+  .primary:not(:disabled):not(.danger) {
+    color: var(--on-action);
+    background: var(--action);
   }
   .choice {
     background: var(--card);

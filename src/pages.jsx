@@ -15,6 +15,9 @@ import {
   Layers,
   Lightbulb,
   Play,
+  MapPin,
+  Scale,
+  Shuffle,
 } from 'lucide-react'
 import {
   fields,
@@ -33,8 +36,10 @@ import {
   isDay,
   pace,
   plural,
+  glue,
 } from './model'
 import { askedField, normal } from './search'
+import { Bolt, Flame } from './art'
 import { Account } from './account'
 import { Games } from './games.jsx'
 import { FilmList, LessonFilms } from './films'
@@ -51,6 +56,7 @@ import { CaseDialog } from './exam'
 import { grades } from './run-grades'
 import { measured } from './run-tune'
 export { Exam } from './exam'
+const month = new Intl.DateTimeFormat('de-DE', { month: 'short' })
 const compactDate = (d) => d.split('-').reverse().join('.')
 const goals = [15, 30, 50, 100]
 function Goals({ data, update }) {
@@ -64,6 +70,16 @@ function Goals({ data, update }) {
     </div>
   )
 }
+const tones = ['teal', 'violet', 'blue', 'amber', 'coral']
+export function FieldTile({ lf }) {
+  const Icon = lf === 'W' ? Scale : MapPin
+  const at = typeof lf === 'number' ? lf - 1 : lf === 'A' ? 3 : lf === 'B' ? 4 : 2
+  return (
+    <i className={'icon-tile tone-' + tones[at % 5]} aria-hidden="true">
+      {typeof lf === 'number' ? lf : <Icon size={22} strokeWidth={2.5} />}
+    </i>
+  )
+}
 function Field({ f, data, show, details = false, lesson, setModal }) {
   const [expanded, toggle] = useState(false)
   return (
@@ -73,11 +89,13 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
         onClick={() => (details ? toggle(!expanded) : show(f))}
         aria-expanded={details ? expanded : undefined}
       >
+        <FieldTile lf={f.lf} />
         <span>
           <small className="eyebrow">
             {label(f.lf)} · GAP {f.gap}
           </small>
           <strong>{f.title}</strong>
+          <progress max={f.lessons.length} value={score(f, data)} aria-hidden="true" />
         </span>
         <b>
           {score(f, data)}/{f.lessons.length}
@@ -225,9 +243,10 @@ export function Practice({ data, begin, setModal, videoView }) {
         : 'Keine offenen Fehler in GAP ' + data.gap,
       errors,
       10,
+      'coral',
     ],
-    [Calculator, 'Rechentraining', 'Übe mit Zahlen und Rechenwegen.', numbers, 5],
-    [Layers, 'Gemischte Runde', 'Themenmix aus GAP ' + data.gap, pool, 10],
+    [Calculator, 'Rechentraining', 'Übe mit Zahlen und Rechenwegen.', numbers, 5, 'blue'],
+    [Shuffle, 'Gemischte Runde', 'Themenmix aus GAP ' + data.gap, pool, 10, 'amber'],
   ]
   return (
     <div className="stack">
@@ -235,8 +254,11 @@ export function Practice({ data, begin, setModal, videoView }) {
       <VaultTeaser data={data} begin={begin} />
       <FilmList {...{ data, begin, videoView }} />
       <AdvancedPicker data={data} setModal={setModal} />
-      <article className="box">
-        <h3>Ein Thema üben</h3>
+      <article className="box tone-blue">
+        <h3 className="withicon">
+          <BookOpen />
+          Ein Thema üben
+        </h3>
         <select
           aria-label="Thema wählen"
           value={f.lf}
@@ -264,7 +286,7 @@ export function Practice({ data, begin, setModal, videoView }) {
           <Play size={16} />
         </button>
       </article>
-      <article className="box">
+      <article className="box tone-violet">
         <h3 className="withicon">
           <Layers />
           Karteikarten
@@ -297,8 +319,8 @@ export function Practice({ data, begin, setModal, videoView }) {
           </button>
         </div>
       </article>
-      {modes.map(([Icon, title, sub, qs, n]) => (
-        <article key={title} className="box">
+      {modes.map(([Icon, title, sub, qs, n, tone]) => (
+        <article key={title} className={'box tone-' + tone}>
           <h3 className="withicon">
             <Icon />
             {title}
@@ -325,35 +347,42 @@ export function Stats({ data, show, go }) {
       <PassLink {...{ go, data }} />
       <div className="figures">
         {[
-          [sum(data.days), 'XP gesamt'],
-          [streak(data.days), streak(data.days) === 1 ? 'Tag in Folge' : 'Tage in Folge'],
-          [pct(data.correct, data.total) + ' %', 'Richtig'],
-          [data.mistakes.length, 'Offene Fehler'],
-        ].map(([n, t]) => (
-          <div key={t}>
+          [sum(data.days), 'XP gesamt', 'amber', <Bolt size={24} />],
+          [streak(data.days), streak(data.days) === 1 ? 'Tag in Folge' : 'Tage in Folge', 'coral', <Flame size={24} />],
+          [pct(data.correct, data.total) + ' %', 'Richtig', 'teal', <Check size={24} strokeWidth={3.4} />],
+          [data.mistakes.length, 'Offene Fehler', 'violet', <RotateCcw size={22} strokeWidth={3} />],
+        ].map(([n, t, tone, icon]) => (
+          <div key={t} className={'tone-' + tone}>
+            <i aria-hidden="true">{icon}</i>
             <b>{n}</b>
             {t}
           </div>
         ))}
       </div>
       {data.date && (
-        <article className="tip">
-          <h3>Dein Prüfungstermin</h3>
-          <p>
-            {compactDate(data.date)} ·{' '}
-            {data.date === day()
-              ? 'Heute'
-              : data.date < day()
-                ? 'Vergangen'
-                : plural(Math.round((Date.parse(data.date) - Date.parse(day())) / 86400000), 'Tag', 'Tage') +
-                  ' verbleibend'}
-          </p>
-          {plan?.open > 0 && (
+        <article className="tip exam-date">
+          <span className="sheet" aria-hidden="true">
+            <small>{month.format(new Date(data.date + 'T12:00'))}</small>
+            <b>{Number(data.date.slice(8))}</b>
+          </span>
+          <div>
+            <h3>Dein Prüfungstermin</h3>
             <p>
-              Mit {plan.perWeek} {plan.perWeek === 1 ? 'Lektion' : 'Lektionen'} pro Woche schaffst du die offenen{' '}
-              {plan.open} in GAP {data.gap} bis dahin.
+              {compactDate(data.date)} ·{' '}
+              {data.date === day()
+                ? 'Heute'
+                : data.date < day()
+                  ? 'Vergangen'
+                  : plural(Math.round((Date.parse(data.date) - Date.parse(day())) / 86400000), 'Tag', 'Tage') +
+                    ' verbleibend'}
             </p>
-          )}
+            {plan?.open > 0 && (
+              <p>
+                Mit {plan.perWeek} {plan.perWeek === 1 ? 'Lektion' : 'Lektionen'} pro Woche schaffst du die offenen{' '}
+                {plan.open} in GAP {data.gap} bis dahin.
+              </p>
+            )}
+          </div>
         </article>
       )}
       <article className="box">
@@ -414,7 +443,7 @@ export function Stats({ data, show, go }) {
                   {r.exam && r.title !== 'Klassenarbeit auf Probe' ? ' · Kurztest' : ''}
                 </small>
               </span>
-              <b>
+              <b className={'score tone-' + (r.correct >= r.total * 0.8 ? 'teal' : 'amber')}>
                 {r.correct} / {r.total}
               </b>
             </div>
@@ -819,23 +848,23 @@ export function Modal(ctx) {
       <Dialog close={close}>
         <small className="eyebrow">{label(m.guide)} · Lernzettel</small>
         <h2 id="dialogtitle">{g.title}</h2>
-        <p>{g.intro}</p>
-        <div className="tip">{g.rule}</div>
+        <p>{glue(g.intro)}</p>
+        <div className="tip">{glue(g.rule)}</div>
         <h3 className="example">Beispiel</h3>
-        <p>{g.example}</p>
+        <p>{glue(g.example)}</p>
         <ol className="steps">
           {g.steps.map((step) => (
-            <li key={step}>{step}</li>
+            <li key={step}>{glue(step)}</li>
           ))}
         </ol>
         <p className="trap">
           <strong>Häufiger Fehler</strong>
           <br />
-          {g.trap}
+          {glue(g.trap)}
         </p>
         <details className="selfcheck">
           <summary>{g.check}</summary>
-          <p>{g.answer}</p>
+          <p>{glue(g.answer)}</p>
         </details>
         <button className="primary wide" onClick={() => setModal({ challenge: m.guide })}>
           Profi-Fall ausprobieren <ArrowRight size={17} />
@@ -920,7 +949,7 @@ export function Modal(ctx) {
             <Lightbulb size={21} />
             Merke dir
           </h3>
-          <p>{m.note}</p>
+          <p>{glue(m.note)}</p>
         </div>
         {preview && (
           <p>Im Lernpfad ist „{first.title}“ als Nächstes dran. Du kannst diese Lektion auch direkt üben.</p>

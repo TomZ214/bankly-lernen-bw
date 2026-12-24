@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, X, Clock3, ArrowRight, Trophy, Lightbulb, RotateCcw } from 'lucide-react'
-import { sample, day, pct, label, findField } from './model'
+import { Check, X, Clock3, ArrowRight, Lightbulb, RotateCcw } from 'lucide-react'
+import { sample, day, label, findField, glue } from './model'
 import { Fino } from './fino'
 import { Earned } from './pass'
-import { Bolt } from './art'
+import { Cheer, DayGoal, Tally } from './reward'
 import { useBack } from './back'
 
 // Pass a question as "unsaved" while the dialog holds input that would be lost on closing.
@@ -80,7 +80,7 @@ function Review({ qs, answers }) {
           </strong>
           {q.answer !== answers[i] && <p className="bad">Deine Antwort · {answers[i] || 'Keine Antwort'}</p>}
           <p className="good">Richtig · {q.answer}</p>
-          <p>{q.explanation}</p>
+          <p>{glue(q.explanation)}</p>
         </div>
       ))}
     </div>
@@ -98,12 +98,11 @@ export function Session({ data, update, session, exit, go, show, begin }) {
     [time, tick] = useState(minutes * 60)
   const [result, display] = useState(null)
   const sent = useRef(false)
-  const feedback = useRef(null),
-    proceed = useRef(null)
+  const feedback = useRef(null)
   useEffect(() => {
     if (!checked) return
-    // Keep the explanation and the button visible on small screens. A long text wins over the button.
-    proceed.current.scrollIntoView({ block: 'nearest' })
+    // The scroll margin of the explanation leaves room for the button below. A long text wins over the button.
+    feedback.current.scrollIntoView({ block: 'nearest' })
     if (feedback.current.getBoundingClientRect().top < 0) feedback.current.scrollIntoView({ block: 'start' })
   }, [checked])
   const q = qs[idx],
@@ -195,7 +194,7 @@ export function Session({ data, update, session, exit, go, show, begin }) {
     return (
       <main className="session results">
         <div className="center">
-          <Trophy size={58} color="#f0aa00" />
+          <Cheer win={pass} />
           <small>{title}</small>
           <h1>
             {time === 0
@@ -208,12 +207,8 @@ export function Session({ data, update, session, exit, go, show, begin }) {
                     ? 'Bleib dran!'
                     : 'Runde beendet'}
           </h1>
-          <h2>
-            {correct} von {qs.length} richtig · {pct(correct, qs.length)} %
-          </h2>
-          <b className="xp">
-            <Bolt />+{xp} XP
-          </b>
+          <Tally {...{ data, xp, correct }} total={qs.length} />
+          <DayGoal {...{ data, xp }} />
           <Earned {...{ data, xp, go }} />
           <Fino data={data}>
             {correct === qs.length
@@ -324,13 +319,15 @@ export function Session({ data, update, session, exit, go, show, begin }) {
             {right ? <Check /> : <Lightbulb />}
             {right ? 'Richtig! +5 XP' : 'Fast! So geht’s'}
           </h3>
-          <p>{q.explanation}</p>
+          <p>{glue(q.explanation)}</p>
         </div>
       )}
-      <button ref={proceed} className="primary wide next" onClick={advance} disabled={!answer}>
-        {checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
-        <ArrowRight size={20} />
-      </button>
+      <div className="dock">
+        <button className="primary wide next" onClick={advance} disabled={!answer}>
+          {checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
+          <ArrowRight size={20} />
+        </button>
+      </div>
       {quit && (
         <Dialog close={() => ask(false)}>
           <h2 id="dialogtitle">Runde verlassen?</h2>

@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useState } from 'react'
 import { ArrowRight, RotateCcw, Check, X, Sparkles, Trophy } from 'lucide-react'
 import { Earned } from './pass'
+import { DayGoal } from './reward'
 import { day, plural } from './model'
 import { makeVault } from './vault-data'
 import { Dialog } from './session'
@@ -169,7 +170,7 @@ export function Vault({ data, update, exit, go }) {
   if (result)
     return (
       <main className="session vault">
-        <div className="center">
+        <div className="center finish">
           <Safe open />
           <h1>Tresor geöffnet!</h1>
           <h3>12 Paare · {errors === 0 ? 'Fehlerfrei' : plural(errors, 'Fehlversuch', 'Fehlversuche')}</h3>
@@ -182,6 +183,7 @@ export function Vault({ data, update, exit, go }) {
           <b className="xp">
             <Sparkles size={20} />+{result.xp} XP
           </b>
+          <DayGoal data={data} xp={result.xp} />
           <Earned {...{ data, xp: result.xp, go }} />
           <div className="actions">
             <button className="primary" onClick={exit}>

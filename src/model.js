@@ -117,4 +117,6 @@ export function pace(gap, date, data) {
 export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many)
 export const sum = (days) => Object.values(days).reduce((a, b) => a + b, 0)
 export const score = (f, data) => f.lessons.filter((l) => data.done[l.id]).length
+// Keeps a number and its unit on one line.
+export const glue = (text) => text.replace(/(\d) (?=[€%]|XP)/g, '$1\u00a0')
 export const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0)

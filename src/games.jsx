@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
-import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Trophy, Undo2 } from 'lucide-react'
+import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { gameRounds } from './games'
@@ -9,6 +9,7 @@ import { useBack } from './back'
 import { parseInput } from './advanced'
 import { Fino } from './fino'
 import { Earned } from './pass'
+import { Cheer, DayGoal } from './reward'
 
 // If the code of the game cannot be loaded, only the game is missing and not the whole app.
 const Run = lazy(() => import('./run.jsx').catch(() => ({ default: RunMissing })))
@@ -221,13 +222,14 @@ function Puzzle({ session, data, update, exit, go }) {
   if (finished)
     return (
       <main className="session arcade">
-        <div className="center">
-          <Trophy size={58} color="#f0aa00" />
+        <div className="center finish">
+          <Cheer win={total >= 10} />
           <small>
             {names[game]} · GAP {gap}
           </small>
           <h1>{total === 15 ? 'Alles gelöst!' : 'Spiel beendet'}</h1>
           <b className="xp">+{total} XP</b>
+          <DayGoal data={data} xp={total} />
           <Earned {...{ data, go, xp: total }} />
           <Fino data={data}>
             {total === 15

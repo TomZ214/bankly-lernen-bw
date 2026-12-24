@@ -27,6 +27,9 @@ html.running body {
   --gold: #925610;
   --gold-wash: #fff7d9;
   --run-edge: #dbe5ee;
+  --edge: #dbe3eb;
+  --gold-edge: #f6dc94;
+  --sheen: linear-gradient(#ffffff80, #fff0 90px);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;

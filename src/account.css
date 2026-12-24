@@ -79,7 +79,7 @@
 }
 .login-tabs button[aria-pressed='true'],
 .season-tabs button[aria-pressed='true'] {
-  color: var(--teal);
-  background: var(--card);
-  box-shadow: 0 2px 6px #0f24451a;
+  color: #fff;
+  background: #007e69;
+  box-shadow: 0 2px 4px #0b2f2b2e;
 }

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { Bolt, Target } from './art'
 import { PadArt, Riverside, ScreenArt } from './home-art'
+import { LiveFino } from './fino-live'
 import { GapSwitch, Pick, SeasonCard, Week } from './home'
 import { fields, findField, lessons, day, isDay, pace, plural } from './model'
 import { FinoVoice } from './fino'
@@ -305,7 +306,7 @@ function FieldMap({ open, test }) {
 const faq = [
   [
     PiggyBank,
-    'gold',
+    'amber',
     'Was kostet Bankly?',
     'Nichts. Es gibt keine Werbung und keine Käufe. Ohne Konto bleibt dein Lernstand in diesem Browser gespeichert.',
   ],
@@ -364,7 +365,7 @@ export function Landing({ data, update, go, close, show, setModal }) {
       <main className="landing-wrap home">
         <section className="welcome-land">
           <Riverside />
-          <img className={'welcome-fox' + (happy ? ' happy' : '')} src="/fox.webp" alt="" />
+          <LiveFino className={'welcome-fox' + (happy ? ' happy' : '')} />
           <div className="hello">
             <div className="home-date">
               <GraduationCap size={18} strokeWidth={2.5} />
@@ -435,8 +436,8 @@ export function Landing({ data, update, go, close, show, setModal }) {
             {faq.map(([Icon, tone, q, a]) => (
               <details key={q}>
                 <summary>
-                  <span className={'link-symbol ' + tone}>
-                    <Icon size={22} strokeWidth={2.3} />
+                  <span className={'link-symbol tone-' + tone}>
+                    <Icon size={22} strokeWidth={2.5} />
                   </span>
                   <b>{q}</b>
                   <ChevronDown size={19} />

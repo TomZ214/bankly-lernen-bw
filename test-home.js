@@ -27,6 +27,67 @@ try {
     await p.reload()
     await loc('.home').waitFor()
   }
+  // Both banners: everything moves, but only in ways that the graphics chip can do alone. Fino is glad when he is tapped,
+  // and nothing moves out of sight.
+  async function moving() {
+    const m = await browser.newPage({ viewport: { width: 390, height: 600 } })
+    m.on('pageerror', (e) => errors.push(e.message))
+    m.setDefaultTimeout(7500)
+    await m.addInitScript((data) => localStorage.setItem('bankly.de.v1', data), JSON.stringify({ ...(await profile()), startAnimation: false }))
+    await m.goto(process.env.APP_URL || 'http://127.0.0.1:3000/?lernen')
+    // Names of animations are global: a second one with the same name would silently replace the first.
+    const names = await m.evaluate(() => {
+      const all = []
+      const read = (rules) => [...rules].forEach((r) => (r instanceof CSSKeyframesRule ? all.push(r.name) : r.cssRules && read(r.cssRules)))
+      for (const sheet of document.styleSheets) read(sheet.cssRules)
+      return all
+    })
+    assert(names.length > 30)
+    assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [])
+    for (const banner of ['.welcome-land', '.hero']) {
+      if (banner === '.hero') await m.getByText('Lernpfad', { exact: true }).filter({ visible: true }).first().click()
+      const fino = m.locator(banner + ' .fino-live')
+      await fino.locator('.fino-whole').waitFor()
+      const list = await m.evaluate((banner) => {
+        const running = document.querySelector(banner).getAnimations({ subtree: true }).filter((a) => a.playState === 'running')
+        const props = running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k)))
+        return { count: running.length, props: [...new Set(props)].filter((k) => !/offset|easing|composite/i.test(k)).sort() }
+      }, banner)
+      assert(list.count > 20, banner + ': ' + list.count)
+      assert.deepEqual(list.props, ['opacity', 'transform'])
+      const box = await fino.boundingBox()
+      await m.mouse.click(box.x + box.width / 2, box.y + box.height * 0.6)
+      await m.locator(banner + ' .fino-live.glad').waitFor()
+      await m.locator(banner + ' .fino-live:not(.glad)').waitFor()
+      await m.evaluate(() => scrollTo(0, 9999))
+      await m.locator(banner + '.asleep').waitFor({ state: 'attached' })
+      assert.equal(await m.evaluate((banner) => document.querySelector(banner).getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length, banner), 0)
+      await m.evaluate(() => scrollTo(0, 0))
+      await m.locator(banner + ':not(.asleep)').waitFor()
+    }
+    // The coins never fly behind the writing.
+    for (const width of [320, 360, 402, 480, 600, 900, 1280]) {
+      await m.setViewportSize({ width, height: 700 })
+      const covered = await m.evaluate(() => {
+        const hero = document.querySelector('.hero')
+        const h = hero.querySelector('h2')
+        const own = h.textContent
+        const coins = [...hero.querySelectorAll('.coin')].map((c) => c.getBoundingClientRect()).filter((c) => c.width)
+        const out = coins.length ? [] : ['no coins']
+        for (const title of [own, 'Firmenkundenfinanzierung', 'Verbraucherdarlehen', 'Buchführung und Bilanz', 'Sparen & Geldanlage']) {
+          h.textContent = title
+          const text = document.createRange()
+          text.selectNodeContents(h)
+          const rects = [...text.getClientRects(), ...[...hero.querySelectorAll('.fieldtools button, .amount span')].map((e) => e.getBoundingClientRect())]
+          if (rects.some((r) => coins.some((c) => r.right > c.left && r.left < c.right && r.bottom - 5 > c.top && r.top + 5 < c.bottom))) out.push(title)
+        }
+        h.textContent = own
+        return out
+      })
+      assert.deepEqual(covered, [], 'Coins at ' + width)
+    }
+    await m.close()
+  }
   async function fit(width) {
     await p.setViewportSize({ width, height: 812 })
     await p.evaluate(() => document.fonts.ready)
@@ -146,9 +207,14 @@ try {
   await restore({ hints: false, worn: { ...worn, scene: '2026-06-2' } })
   await loc('.landscape-day').waitFor()
   assert.equal(await loc('.home-voice').count(), 0)
+  // Without movement the still picture stays.
+  assert.equal(await loc('.fino-whole').count(), 0)
+  assert(await loc('.fino-still').isVisible())
+  assert.equal(await p.evaluate(() => document.querySelector('.welcome-land').getAnimations({ subtree: true }).length), 0)
+  await moving()
   assert.deepEqual(errors, [])
   console.log(
-    'Startseite OK: 15 Breiten, hell/dunkel, Tagesziel, GAP-Wechsel, Video, Lernspiel, Lektion, Schnellzugriffe, Fehlerkorrektur, Saisonpass, Tag/Nacht und Sternenspur',
+    'Startseite OK: 15 Breiten, hell/dunkel, Tagesziel, GAP-Wechsel, Video, Lernspiel, Lektion, Schnellzugriffe, Fehlerkorrektur, Saisonpass, Tag/Nacht, Sternenspur und bewegte Banner',
   )
 } finally {
   await browser.close()

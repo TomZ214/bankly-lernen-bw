@@ -6,12 +6,12 @@
   --deep: #264caa;
   position: relative;
   border: none;
-  background: var(--sky);
+  background-color: var(--sky);
   color: var(--text);
   isolation: isolate;
 }
 [data-theme='dark'] .vault-teaser {
-  --sky: #1b3555;
+  --sky: var(--blue-wash);
   --text: #daeaff;
   --bright: #3364c4;
   --deep: #214894;
@@ -108,7 +108,7 @@
   color: #133b72;
 }
 [data-theme='dark'] .vault-header {
-  background: #1b3555;
+  background: var(--blue-wash);
   color: #daeaff;
 }
 .vault-header .safe {

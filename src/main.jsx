@@ -24,6 +24,7 @@ import {
   Play,
 } from 'lucide-react'
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
+import { LiveFino } from './fino-live'
 import { questions, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
@@ -48,6 +49,8 @@ import { Landing, shouldWelcome } from './landing'
 import './account.css'
 import './season.css'
 import { Home, Week, GapSwitch } from './home'
+import './depth.css'
+import './reward.css'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -244,6 +247,29 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   const currentStop = stops.findIndex((s) => s.i === current)
   const coords = Array.from({ length: length + 1 }, (_, i) => [42, 26, 34, 52, 65, 58][i % 6])
   const spaced = 128
+  const walked = currentStop < 0 ? length : currentStop
+  // The curve from the first stop down to stop n
+  const route = (n) =>
+    'M ' +
+    coords[0] +
+    ' 0 ' +
+    stops
+      .slice(0, n)
+      .map((_, i) => {
+        const y = i * spaced,
+          x = coords[i],
+          x2 = coords[i + 1]
+        return [
+          'C',
+          x + (x2 - (coords[i - 1] ?? x)) / 5,
+          y + 48,
+          x2 - ((coords[i + 2] ?? x2) - x) / 5,
+          y + spaced - 48,
+          x2,
+          y + spaced,
+        ].join(' ')
+      })
+      .join(' ')
   return (
     <>
       <div
@@ -251,7 +277,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
         style={scene ? { '--badge': scene.color } : undefined}
       >
         <Scenery />
-        <img className="fox" src="/fox.webp" alt="" />
+        <LiveFino className="fox" />
         <div className="fieldtools">
           <button className="fieldselect" onClick={() => setModal('fields')}>
             {label(f.lf)} <ChevronDown size={16} strokeWidth={3} />
@@ -284,40 +310,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
           style={{ height: spaced * length }}
           aria-hidden="true"
         >
-          <path
-            d={
-              'M ' +
-              coords[0] +
-              ' 0 ' +
-              stops
-                .map((_, i) => {
-                  const y = i * spaced,
-                    x = coords[i],
-                    x2 = coords[i + 1]
-                  return (
-                    'C ' +
-                    (x + (coords[i + 1] - (coords[i - 1] ?? x)) / 5) +
-                    ' ' +
-                    (y + 48) +
-                    ' ' +
-                    (x2 - ((coords[i + 2] ?? x2) - coords[i]) / 5) +
-                    ' ' +
-                    (y + spaced - 48) +
-                    ' ' +
-                    x2 +
-                    ' ' +
-                    (y + spaced)
-                  )
-                })
-                .join(' ')
-            }
-            fill="none"
-            stroke="#dce4ea"
-            strokeLinecap="round"
-            strokeWidth="7"
-            strokeDasharray="9 16"
-            vectorEffect="non-scaling-stroke"
-          />
+          <path d={route(length)} stroke="#dce4ea" />
+          {!trail && <path className="walked" d={route(walked)} />}
         </svg>
         {trail && (
           <div className="trail track-stars" aria-hidden="true">

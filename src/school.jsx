@@ -15,6 +15,7 @@ import { fields, label, lessons, sample } from './model'
 import { askedField, normal } from './search'
 import { FilmList } from './films'
 import { guides } from './guides'
+import { FieldTile } from './pages'
 
 const searchIndex = Object.fromEntries(
   lessons.map((l) => [
@@ -45,6 +46,7 @@ function Group({ field, query, ids, change }) {
   return (
     <article className="box field">
       <button className="fieldrow" aria-expanded={open} onClick={() => toggle(!expanded)} disabled={!!query}>
+        <FieldTile lf={field.lf} />
         <span>
           <small className="eyebrow">
             {label(field.lf)}

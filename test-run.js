@@ -456,6 +456,12 @@ async function choice(browser) {
   }
   await box.getByRole('button', { name: 'Auto' }).click()
   assert.equal(await level(), undefined)
+  for (const width of [320, 360, 768, 1280]) {
+    await p.setViewportSize({ width, height: 844 })
+    const rows = await box.locator('button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)))
+    assert.equal(new Set(rows).size, 2, 'Grafikwahl bei ' + width)
+  }
+  await p.setViewportSize({ width: 390, height: 844 })
   await box.getByRole('button', { name: 'Mittel' }).click()
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
   await p.locator('.run-promo').click()

@@ -88,7 +88,7 @@
   .sunlight {
     display: none;
   }
-  .river-clouds {
+  .clouds {
     opacity: 0.12;
   }
   .home-date,
@@ -214,10 +214,6 @@
   font-size: 14px;
   border-radius: 10px;
 }
-.home-title .switch button[aria-pressed='true'] {
-  background: #007e69;
-  color: white;
-}
 .home-today {
   grid-area: today;
 }
@@ -234,7 +230,7 @@
   color: var(--ink);
   border-radius: 21px;
   padding: 17px clamp(13px, 1.76cqw, 20px) 18px;
-  background: var(--wash);
+  background-color: var(--wash);
   box-shadow: 0 4px var(--edge);
   text-align: left;
   position: relative;
@@ -273,20 +269,20 @@
 }
 [data-theme='dark'] {
   .activity-pick {
-    --wash: #153b3b;
-    --edge: #1a544d;
+    --wash: #0f4540;
+    --edge: #1a6a5e;
     --accent: #78ecca;
   }
   .activity-pick.watch {
-    --wash: #322c54;
-    --edge: #493b7a;
+    --wash: #382d6c;
+    --edge: #5745a6;
     --accent: #cdbbff;
   }
   .activity-pick.game,
   .activity-pick.review {
-    --wash: #443024;
-    --edge: #694330;
-    --accent: #ffbe72;
+    --wash: #5a3517;
+    --edge: #8a5320;
+    --accent: #ffc27a;
   }
   .pick-next {
     background: #ffffff16;
@@ -467,28 +463,10 @@
 .home-links button {
   padding: 13px;
   text-align: left;
-  border: 1.5px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 18px;
-  gap: 11px;
+  gap: 13px;
   justify-content: start;
-}
-.link-symbol {
-  display: grid;
-  place-items: center;
-  color: #ac5d08;
-  background: var(--gold-wash);
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  flex-shrink: 0;
-}
-.home-links button:nth-child(2) .link-symbol {
-  color: var(--teal);
-  background: var(--pale);
-}
-.home-links button:nth-child(3) .link-symbol {
-  color: var(--violet);
-  background: var(--violet-wash);
 }
 .home-links button :is(b, small) {
   display: block;
@@ -519,28 +497,12 @@
   }
   .home-links button:hover,
   .goal-today:hover {
-    background: var(--hover);
+    background-color: var(--hover);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .river-clouds {
-    animation: drift 20s ease-in-out infinite alternate;
-  }
-  .sky-shine {
-    animation: twinkle 4s ease-in-out infinite alternate;
-  }
   .hello h1 span {
     animation: wave-hand 1.35s 0.25s ease-in-out;
-  }
-  @keyframes drift {
-    to {
-      transform: translateX(15px);
-    }
-  }
-  @keyframes twinkle {
-    to {
-      opacity: 0.42;
-    }
   }
   @keyframes wave-hand {
     25%,
@@ -612,16 +574,24 @@
   }
   .home-progress .week {
     margin: 0;
-    border: 1.5px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: 20px;
+    background-image: var(--sheen);
     padding: 17px 20px;
   }
   .goal-today {
     grid-area: goal;
     padding: 10px 15px;
-    border: 1.5px solid var(--line);
+    border: 2px solid var(--line);
     border-radius: 18px;
+    background: var(--sheen) var(--card);
+    box-shadow: 0 4px var(--edge);
     gap: 13px;
+  }
+  .goal-today.reached {
+    --edge: color-mix(in srgb, var(--strong) 60%, var(--card));
+    border-color: var(--edge);
+    background-color: var(--pale);
   }
   .goal-today span:nth-child(2) {
     display: flex;
@@ -782,7 +752,7 @@
     left: 42%;
   }
   .moonlight {
-    transform: translateX(-104px);
+    margin-left: -14.4%;
   }
   .speech.home-voice {
     font-size: 12px;
@@ -825,7 +795,6 @@
     align-items: center;
     gap: 12px;
     padding: 14px 14px 14px 8px;
-    box-shadow: 0 3px var(--edge);
     border-radius: 18px;
   }
   .pick-art {

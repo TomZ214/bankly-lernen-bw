@@ -24,6 +24,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 Neue Gäste sehen beim ersten Öffnen eine Begrüßungsseite aus `src/landing.jsx` mit einer kleinen Kassenaufgabe, dem Prüfungsplaner und einer Übersicht aller 13 Lernfelder. Angemeldete und alle mit gespeichertem Fortschritt überspringen sie, ebenso die installierte App und die Adresse `/?lernen`. Unter „Hilfe & Quellen“ lässt sie sich erneut ansehen.
 
+Auf der Startseite, im Lernpfad und auf der Begrüßungsseite bewegen sich Fino und die Landschaft hinter ihm. Fino ist die Zeichnung `public/fox.webp`, von `media/fino_teile.py` in Teile zerlegt (`public/fino/*.webp`), `src/fino-live.jsx` setzt sie wieder zusammen. Alle Bewegungen stehen in `src/lively.css` und ändern nur Lage, Größe und Deckkraft, das schont den Akku. Außerhalb des Bildes steht alles still, bei reduzierter Bewegung bleibt das ruhige Bild.
+
 Die Startseite zeigt das Tagesziel, die aktuelle Woche und den Saisonpass mit der nächsten Belohnung. „Heute für dich“ schlägt für den gewählten Prüfungsteil eine offene Lektion und ein Lernvideo vor. Offene Fehler im Prüfungsteil haben Vorrang vor dem täglich wechselnden Spiel. Freigeschaltete Szenen und die Sternenspur erscheinen nach dem Ausrüsten auch auf der Startseite. Über „Start“ oder das Bankly-Logo gelangst du jederzeit zurück.
 
 Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp auf den Bildschirm oder die Escape-Taste überspringt die Animation. Unter „Einstellungen“ im Abschnitt „Fino“ kannst du sie erneut ansehen oder abschalten. Wenn das Gerät reduzierte Bewegung vorgibt, entfallen der animierte Start und die Seitenübergänge.

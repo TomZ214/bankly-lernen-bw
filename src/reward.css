@@ -1,0 +1,353 @@
+/* The moment after a round and the answer to a question */
+.cheer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 148px;
+}
+/* The burst may fly past the edge of a narrow screen. */
+.session:has(.cheer) {
+  overflow-x: clip;
+}
+.cheer .cup {
+  width: 158px;
+}
+.cheer .bullseye {
+  width: 128px;
+  margin: 0;
+}
+.cheer-rays {
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  margin: -150px;
+  background: repeating-conic-gradient(#ffc83d4d 0 13deg, #ffc83d00 14deg 29deg, #ffc83d4d 30deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 22%, transparent);
+  mask-image: radial-gradient(closest-side, #000 22%, transparent);
+}
+.cheer > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 14px;
+  margin: -7px -5px;
+  border-radius: 3px;
+  opacity: 0;
+}
+.cheer > i:nth-of-type(3n) {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.results .center,
+.finish {
+  gap: 13px;
+}
+.results .center > small + h1,
+.finish > small + h1 {
+  margin-top: -8px;
+}
+.center h1 {
+  font-size: clamp(29px, 7.6vw, 36px);
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 470px;
+}
+.tally > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 82px;
+  padding: 10px 4px;
+  border: 2px solid var(--tone-line);
+  border-radius: 18px;
+  background: var(--sheen) var(--tone-wash);
+}
+.tally b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tone-text);
+  font-size: 23px;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.center .tally small {
+  color: var(--copy);
+  font-size: 13px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.day-goal {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  max-width: 470px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--sheen) var(--card);
+  text-align: left;
+}
+.day-goal .icon-tile {
+  background: linear-gradient(165deg, #3a5475, #2a405d);
+  box-shadow: 0 3px #1c2e46;
+}
+.day-goal > div {
+  flex: 1;
+  min-width: 0;
+}
+.day-goal b {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.center .day-goal small {
+  color: var(--copy);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.day-goal .between {
+  gap: 8px;
+}
+.goal-bar {
+  display: block;
+  height: 11px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.goal-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background:
+    linear-gradient(#ffffff47 45%, #fff0 45%),
+    var(--strong);
+  /* Moving the bar instead of stretching it keeps its round end. */
+  transform: translateX(calc((var(--to) - 1) * 100%));
+}
+.day-goal.reached {
+  border-color: color-mix(in srgb, var(--strong) 62%, var(--card));
+  background: var(--sheen) var(--pale);
+}
+.day-goal.reached .icon-tile {
+  background: linear-gradient(165deg, var(--tone-top), var(--tone));
+  box-shadow: 0 3px var(--tone-edge);
+}
+.day-goal.reached b {
+  color: var(--success);
+}
+.day-goal.reached .goal-bar {
+  background: color-mix(in srgb, var(--strong) 26%, var(--card));
+}
+
+.center .unlocked-prize {
+  margin: 3px auto;
+}
+.center .fino-comment {
+  margin-block: 3px;
+}
+
+/* Question */
+.sessionbar progress {
+  height: 14px;
+}
+.sessionbar b {
+  font-variant-numeric: tabular-nums;
+}
+.choice span {
+  flex: none;
+  font-weight: 900;
+}
+.choice:disabled:not(.right, .wrong) {
+  opacity: 0.55;
+}
+.session .feedback {
+  padding: 17px 19px 18px;
+  scroll-margin: 12px 0 116px;
+  border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+  background-image: var(--sheen);
+}
+.feedback h3 svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--tone);
+  stroke-width: 3.2;
+}
+.feedback.wrong h3 svg {
+  background: #d94a45;
+}
+.feedback p {
+  font-size: 15.5px;
+}
+[data-theme='dark'] .session .feedback p {
+  color: var(--ink);
+}
+.session .actions {
+  gap: 13px;
+  width: 100%;
+}
+@media (max-width: 660px) {
+  .session .center .actions > * {
+    flex: 1 1 100%;
+    min-height: 52px;
+    font-size: 16px;
+  }
+  .session {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+  /* The button waits where the thumb is, however long the question gets. */
+  .session:has(> .dock) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+  .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: auto -5.5% 0;
+    padding: 24px 5.5% max(20px, calc(env(safe-area-inset-bottom) + 8px));
+    background: linear-gradient(transparent, var(--canvas) 22px);
+  }
+  .dock .next {
+    min-height: 54px;
+    margin: 0;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cheer.win .cup {
+    animation: cup-in 0.62s cubic-bezier(0.25, 1.5, 0.45, 1) backwards;
+  }
+  .cheer .bullseye {
+    animation: pop-in 0.4s cubic-bezier(0.25, 1.4, 0.45, 1) backwards;
+  }
+  .cheer-rays {
+    animation:
+      fade-in 0.5s 0.2s backwards,
+      turn 40s linear infinite;
+  }
+  .cheer > i {
+    animation: burst 1.25s 0.16s cubic-bezier(0.12, 0.7, 0.3, 1) backwards;
+  }
+  .tally > span {
+    animation: pop-in 0.4s 0.24s cubic-bezier(0.25, 1.4, 0.45, 1) backwards;
+  }
+  .tally > span:nth-child(2) {
+    animation-delay: 0.34s;
+  }
+  .tally > span:nth-child(3) {
+    animation-delay: 0.44s;
+  }
+  .day-goal {
+    animation: page-in 0.3s 0.5s backwards;
+  }
+  .goal-bar i {
+    animation: goal-fill 0.9s 0.7s cubic-bezier(0.3, 0.9, 0.35, 1) backwards;
+  }
+  .day-goal.reached .icon-tile {
+    animation: pop-in 0.45s 1.35s cubic-bezier(0.25, 1.6, 0.45, 1) backwards;
+  }
+  .session .choice {
+    animation: page-in 0.24s ease-out backwards;
+  }
+  .session .choice:nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .session .choice:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .session .choice.right {
+    animation: choice-right 0.36s ease-out;
+  }
+  .session .choice.wrong {
+    animation: choice-wrong 0.38s ease-out;
+  }
+  .session .feedback {
+    animation: feedback-in 0.3s cubic-bezier(0.2, 1.2, 0.4, 1);
+  }
+  .feedback h3 svg {
+    animation: pop-in 0.38s 0.08s cubic-bezier(0.25, 1.7, 0.45, 1) backwards;
+  }
+  @keyframes cup-in {
+    from {
+      opacity: 0;
+      transform: translateY(34px) scale(0.4) rotate(-10deg);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes burst {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    12% {
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) rotate(calc(var(--turn) * 0.7));
+    }
+    to {
+      opacity: 0;
+      transform: translate(calc(var(--x) * 1.08), calc(var(--y) + 46px)) rotate(var(--turn)) scale(0.7);
+    }
+  }
+  @keyframes goal-fill {
+    from {
+      transform: translateX(calc((var(--from) - 1) * 100%));
+    }
+  }
+  @keyframes choice-right {
+    40% {
+      transform: scale(1.025);
+    }
+  }
+  @keyframes choice-wrong {
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes feedback-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+    }
+  }
+}

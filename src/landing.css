@@ -61,6 +61,9 @@
   transform-origin: 50% 100%;
   animation: landing-breathe 3.6s ease-in-out infinite;
 }
+.landing .welcome-fox.ready {
+  animation: none;
+}
 .landing .welcome-fox.happy {
   animation: landing-cheer 0.9s;
 }
@@ -271,6 +274,7 @@
   border: none;
   border-top: 1.5px solid var(--line);
   border-radius: 0;
+  background: none;
   box-shadow: none;
 }
 .landing-plan .week h3 {
@@ -464,18 +468,6 @@
   padding: 2px 18px 17px 65px;
   font-size: 15px;
 }
-.link-symbol.teal {
-  color: var(--teal);
-  background: var(--pale);
-}
-.link-symbol.violet {
-  color: var(--violet);
-  background: var(--violet-wash);
-}
-.link-symbol.blue {
-  color: #2f62c4;
-  background: #e5f1ff;
-}
 .landing footer {
   display: flex;
   flex-wrap: wrap;
@@ -570,10 +562,6 @@
   }
   .field-map .goal[aria-pressed='true'] .disc::before {
     border-color: #8a6a25;
-  }
-  .link-symbol.blue {
-    color: #9cc4ff;
-    background: #1b3555;
   }
 }
 @container (max-width: 810px) {

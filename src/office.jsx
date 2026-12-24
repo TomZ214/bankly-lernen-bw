@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, Folder, Mail, RotateCcw, Trophy, X } from 'lucide-react'
+import { ArrowRight, Check, Folder, Mail, RotateCcw, X } from 'lucide-react'
 import { day } from './model'
 import { Earned } from './pass'
+import { Cheer, DayGoal } from './reward'
 import { Dialog } from './session'
 import { useBack } from './back'
 import { mailRound } from './inbox'
@@ -98,13 +99,14 @@ export function OfficeRound({ session, data, update, exit, go, build, name, chil
   if (finished)
     return (
       <main className="session arcade office">
-        <div className="center">
-          <Trophy size={58} color="#f0aa00" />
+        <div className="center finish">
+          <Cheer win={total >= 10} />
           <small>
             {name} · GAP {data.gap}
           </small>
           <h1>{total === 15 ? 'Alles geschafft!' : 'Runde beendet'}</h1>
           <b className="xp">+{total} XP</b>
+          <DayGoal data={data} xp={total} />
           <Earned {...{ data, go, xp: total }} />
           <div className="office-review">
             {history.map((item, i) => (

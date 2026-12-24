@@ -162,6 +162,7 @@ try {
   await wait('.welcome-stars svg')
   await text('Lernpfad')
   await wait('.star-path .track-stars svg')
+  assert.equal(await page.locator('.track-stars path').first().evaluate((e) => getComputedStyle(e).fill), 'rgb(255, 218, 84)')
   await open()
   await page.locator('input[name=email]').fill(user.email)
   await fill()

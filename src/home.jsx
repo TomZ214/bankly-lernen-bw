@@ -19,6 +19,7 @@ import { equipment, season, targets } from './season'
 import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
 import { HomeGreeting } from './fino'
+import { LiveFino } from './fino-live'
 import { PadArt, Riverside, ScreenArt } from './home-art'
 import films from './films.json'
 import './home.css'
@@ -133,7 +134,7 @@ function Banner({ data, go, justOpened }) {
           ))}
         </svg>
       )}
-      <img className="welcome-fox" src="/fox.webp" alt="Fino" fetchPriority="high" />
+      <LiveFino className="welcome-fox" alt="Fino" />
       <div className="hello">
         <div className="home-date">
           <CalendarDays size={17} strokeWidth={2.5} />
@@ -158,7 +159,7 @@ function DailyGoal({ data, setModal }) {
   const xp = data.days[day()] || 0,
     pct = Math.min(100, (xp / data.goal) * 100)
   return (
-    <button className="goal-today" onClick={() => setModal('goal')}>
+    <button className={'goal-today' + (pct === 100 ? ' reached' : '')} onClick={() => setModal('goal')}>
       <span className="goal-circle">
         <svg viewBox="0 0 72 72" aria-hidden="true">
           <circle cx="36" cy="36" r="31" stroke="var(--soft)" />
@@ -318,23 +319,24 @@ function Shortcuts({ data, quick, go }) {
           ? 'Noch ' + days + ' Tage'
           : 'Prüfung simulieren'
   const links = [
-    [Zap, 'Schnellübung', '5 Fragen aus GAP ' + data.gap, quick],
+    [Zap, 'Schnellübung', '5 Fragen aus GAP ' + data.gap, quick, 'amber'],
     [
       GraduationCap,
       'Klassenarbeit',
       n ? n + (n === 1 ? ' Thema' : ' Themen') + ' gewählt' : 'Themen auswählen',
       () => go(7),
+      'teal',
     ],
-    [ClipboardCheck, 'Prüfung', exam, () => go(3)],
+    [ClipboardCheck, 'Prüfung', exam, () => go(3), 'violet'],
   ]
   return (
     <section className="home-links">
       <h2>Schnellzugriff</h2>
       <div>
-        {links.map(([Icon, title, detail, run]) => (
+        {links.map(([Icon, title, detail, run, tone]) => (
           <button onClick={run} key={title}>
-            <span className="link-symbol">
-              <Icon size={23} strokeWidth={2.3} />
+            <span className={'link-symbol tone-' + tone}>
+              <Icon size={23} strokeWidth={2.5} />
             </span>
             <span>
               <b>{title}</b>

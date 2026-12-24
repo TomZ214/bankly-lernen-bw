@@ -235,7 +235,7 @@
 .pass dialog .hero h2 {
   font-size: clamp(18px, 5vw, 24px);
 }
-.star-path .trail path {
+.star-path .trail > path {
   stroke: var(--track);
   stroke-dasharray: 3 13;
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--track) 35%, transparent));

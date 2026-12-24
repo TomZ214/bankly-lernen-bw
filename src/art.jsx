@@ -1,4 +1,5 @@
 import React from 'react'
+import { Layer } from './layer'
 
 export function Flame({ size = 25 }) {
   return (
@@ -40,32 +41,78 @@ export function Avatar() {
     </svg>
   )
 }
+const hills = [410, 190]
+// Where no writing can be: beside Fino, and to his left only in wide banners.
+const coins = [
+  [393, 34, 6.5, ''],
+  [287, 27, 7.5, ' coin-top'],
+  [150, 49, 9, ' coin-side'],
+  [106, 28, 6.5, ' coin-side'],
+  [387, 98, 7.5, ' coin-side'],
+]
+// Far things move more than near ones, as if somebody walked slowly around Fino.
 export function Scenery() {
   return (
-    <svg className="scene" viewBox="0 0 410 190" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <path
-        fill="#fff"
-        opacity=".8"
-        d="M43 69q2-9 13-9c2-20 35-20 36-2q14-1 17 11M317 53q3-10 15-10c6-26 40-20 42-1q14-2 16 11"
-      />
-      <g fill="#91dfc6" opacity=".53">
-        <path d="M0 190L0 164H20V135H39V147H48V95H74V129H97V80H125V155H175V190M265 190V127H302V98H325V124H345V71H372V108H399V88H410V190" />
-        <path d="M79 151V91L75 86V82L79 81L81 23L83 81L87 82V86L83 91V151" />
-      </g>
-      <g stroke="#c5f6e5" strokeWidth="5" strokeDasharray="5 6" opacity=".75">
-        <path d="M56 103v31m10-31v31m39-46v55m11-55v55M353 79v57m11-57v57m16-21v24m10-24v24" />
-      </g>
-      <path fill="#97e2bc" d="M0 190Q53 139 117 151T222 180Q350 140 410 152V190" />
-      <path
-        fill="#5ed5a5"
-        opacity=".65"
-        d="M12 190Q16 176 38 179Q38 161 55 163Q64 137 84 150Q87 131 107 136L139 190M287 190L309 150Q326 129 347 157Q364 119 390 141Q393 124 410 126V190"
-      />
-      <path
-        fill="white"
-        d="M137 35q2 9 9 10-7 1-9 10-1-8-9-10 8-2 9-10M336 81q3 13 12 14-10 2-12 14-2-12-12-14 10-2 12-14M382 60q1 7 7 8-6 2-7 8-1-6-7-8 6-1 7-8"
-      />
-    </svg>
+    <div className="scene" aria-hidden="true">
+      <div className="scene-cover">
+        <div className="scene-land">
+          <Layer of={hills} name="clouds slow" box={[0, 10, 820, 62]}>
+            {[0, 410].map((x) => (
+              <path
+                key={x}
+                transform={`translate(${x} 0)`}
+                fill="#fff"
+                opacity=".8"
+                d="M43 69q2-9 13-9c2-20 35-20 36-2q14-1 17 11M317 53q3-10 15-10c6-26 40-20 42-1q14-2 16 11"
+              />
+            ))}
+          </Layer>
+          <div className="depth far tint">
+            <Layer of={hills} box={[-10, 18, 430, 172]}>
+              <g fill="#91dfc6" opacity=".53">
+                <path d="M-10 190V164H20V135H39V147H48V95H74V129H97V80H125V155H175V190M265 190V127H302V98H325V124H345V71H372V108H399V88H420V190" />
+                <path d="M79 151V91L75 86V82L79 81L81 23L83 81L87 82V86L83 91V151" />
+                <path d="M160 190Q205 131 262 146T340 190Z" />
+              </g>
+              <g stroke="#c5f6e5" strokeWidth="5" strokeDasharray="5 6" opacity=".75">
+                <path d="M56 103v31m10-31v31m39-46v55m11-55v55M353 79v57m11-57v57m16-21v24m10-24v24M311 106v18m7-18v18" />
+              </g>
+            </Layer>
+          </div>
+          <div className="depth shore tint">
+            <Layer of={hills} box={[-10, 108, 430, 82]}>
+              <path
+                fill="#5ed5a5"
+                opacity=".65"
+                d="M12 190Q16 176 38 179Q38 161 55 163Q64 137 84 150Q87 131 107 136L139 190M176 190Q174 170 189 169Q191 153 205 158Q214 143 227 156Q242 151 244 168Q258 168 259 190ZM287 190L309 150Q326 129 347 157Q364 119 390 141Q393 124 420 126V190"
+              />
+              <path fill="#97e2bc" d="M-10 199L0 190Q53 139 117 151T222 172Q350 140 410 152L420 153V190Z" />
+            </Layer>
+          </div>
+        </div>
+        <Layer of={hills} name="beacon" box={[74, 15, 14, 14]}>
+          <circle cx="81" cy="22" r="7" fill="#ff6d5e" opacity=".3" />
+          <circle cx="81" cy="22" r="2.6" fill="#ff6d5e" />
+        </Layer>
+        <Layer of={hills} name="stars one" box={[120, 28, 290, 90]}>
+          <path fill="white" d="M137 35q2 9 9 10-7 1-9 10-1-8-9-10 8-2 9-10M382 60q1 7 7 8-6 2-7 8-1-6-7-8 6-1 7-8" />
+        </Layer>
+        <Layer of={hills} name="stars two" box={[120, 10, 290, 100]}>
+          <path fill="white" d="M336 81q3 13 12 14-10 2-12 14-2-12-12-14 10-2 12-14M322 12q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" />
+        </Layer>
+        {coins.map(([x, y, r, place], i) => (
+          <div key={x} className={'coin' + place} style={{ left: ((x - r) / 410) * 100 + '%', top: ((y - r) / 190) * 100 + '%', width: (r / 205) * 100 + '%', '--late': i * -2.7 + 's' }}>
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="19" fill="#e79a12" />
+              <circle cx="20" cy="18.5" r="17.5" fill="#ffc93c" />
+              <circle cx="20" cy="18.5" r="13" fill="#ffda6b" />
+              <path d="M26 12.5A8 8 0 1 0 26 24.5M10.5 16.5H20.5M10.5 20.5H20.5" fill="none" stroke="#c07a08" strokeWidth="3" strokeLinecap="round" />
+              <path d="M9 13Q12 7 18 6" fill="none" stroke="#fff6d0" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 export function Target() {

@@ -113,10 +113,12 @@ async function widths() {
     await page.setViewportSize({ width, height: 844 })
     const over = await page.evaluate(() =>
       [...document.querySelectorAll('.landing *')]
-        .filter((e) => !e.closest('svg') && e.getBoundingClientRect().right > innerWidth + 1)
+        // The landscape is wider than its banner, which cuts it off.
+        .filter((e) => !e.closest('svg, .riverside') && e.getBoundingClientRect().right > innerWidth + 1)
         .map((e) => e.className || e.tagName),
     )
     assert.deepEqual(over, [], 'Overflow at ' + width)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Scrolls sideways at ' + width)
   }
 }
 try {

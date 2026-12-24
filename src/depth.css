@@ -1,0 +1,616 @@
+/* One treatment for surfaces, icon tiles and pressing. Loaded last, so it applies to every page
+   except the running game (.lauf), which has its own controls.
+   Panels lie flat. Everything that can be tapped has a lower edge and sinks onto it. */
+button,
+a,
+label,
+summary,
+select {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* Fino can be tapped here, but the banner itself is no button. */
+.welcome-land,
+.hero {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+main:not(.lauf),
+dialog {
+  /* No "ei-nen" or "Un-ter". Only long words are divided, and never close to their ends. */
+  hyphenate-limit-chars: 11 4 4;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+}
+.session h2,
+.dialogbody h2,
+.box h3,
+.fieldrow strong,
+.pick-content strong {
+  text-wrap: balance;
+}
+p:where(:not(.lauf *)) {
+  text-wrap: pretty;
+}
+
+/* Surfaces catch a little light from above. */
+.box:not(.vault-teaser, .quick, .landing-plan .week, .home-progress .week),
+.home-links button,
+.school-action,
+.secondary,
+.choice,
+.tile,
+.activity-pick,
+.pass-small,
+.unlocked-prize,
+.game-card,
+.vault-teaser,
+.quick,
+.tip,
+.figures > div,
+.case-reward,
+.game-title,
+.vault-header {
+  background-image: var(--sheen);
+}
+.box:not(.vault-teaser, .quick, .progress-box, .landing-plan .week),
+.school-action,
+.home-links button {
+  background-color: var(--card);
+}
+
+/* Depth */
+.box.field,
+.home-links button,
+.pass-small,
+.unlocked-prize,
+.game-card,
+.case-reward,
+.reply,
+.piece,
+.post-bins button {
+  --tap-edge: var(--edge);
+  box-shadow: 0 4px var(--tap-edge);
+}
+.pass-small,
+.unlocked-prize,
+.game-card {
+  --tap-edge: var(--gold-edge);
+}
+.game-card.order,
+.case-reward {
+  --tap-edge: var(--violet-edge);
+}
+.game-card.inbox {
+  --tap-edge: var(--pale-edge);
+}
+.game-card.counter {
+  --tap-edge: var(--mist-edge);
+}
+:is(.reply, .piece, .post-bins button):not(.hit, .miss, .hovered, .correct, .missed, [aria-pressed='true']) {
+  background: var(--sheen) var(--card);
+}
+.post-bins :is(.hit, .hovered),
+.piece.correct {
+  --tap-edge: var(--strong);
+}
+.post-bins .miss,
+.piece.missed {
+  --tap-edge: var(--danger);
+}
+.home-links button {
+  border-width: 2px;
+}
+.activity-pick,
+.run-promo {
+  transition: transform 0.16s;
+}
+
+/* Pressing: the surface sinks at once and springs back. Its lower edge stays where it was. */
+button:not(:disabled):where(:not(.lauf *)) {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    transform 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+button:active:not(:disabled):where(:not(.lauf *)) {
+  transition-duration: 0s;
+}
+.primary:active:not(:disabled):where(:not(.lauf *)),
+.secondary:active:not(:disabled):where(:not(.lauf *)),
+.choice:active:not(:disabled),
+.home-links button:active,
+.activity-pick:active,
+.pass-small:active,
+.unlocked-prize:active,
+.game-card:active,
+.run-promo:active,
+.case-reward:active:not(:disabled),
+.reply:active:not(:disabled),
+.piece:active:not(:disabled),
+.tile:active:not(:disabled),
+.post-bins button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px var(--tap-edge, var(--press-edge, var(--edge)));
+}
+.primary {
+  --press-edge: var(--action-edge);
+}
+.primary.danger {
+  --press-edge: #8c2a26;
+}
+.activity-pick {
+  --press-edge: var(--edge);
+}
+.home-pass:active,
+.film-grid button:active,
+.goal-today:active {
+  transform: scale(0.98);
+}
+.step:active .disc {
+  transform: translateY(5px);
+}
+.step:active {
+  transform: translate(-50%, -50%);
+}
+@media (hover: hover) {
+  .primary:hover:not(:disabled):where(:not(.lauf *)) {
+    filter: brightness(1.06);
+  }
+}
+
+/* Small controls keep their size, but react to a whole fingertip. */
+.iconbtn:not(.x),
+.speech:not(.home-voice) .close-tip,
+.switch button,
+.tip-link,
+.backlink,
+.selectall,
+.chips button,
+.learn-link,
+.fieldselect,
+.wear,
+.season-tabs button {
+  isolation: isolate;
+}
+.iconbtn:not(.x),
+.switch button,
+.tip-link,
+.backlink,
+.selectall,
+.chips button,
+.learn-link,
+.fieldselect,
+.wear {
+  position: relative;
+}
+:is(
+    .iconbtn,
+    .speech:not(.home-voice) .close-tip,
+    .switch button,
+    .tip-link,
+    .backlink,
+    .selectall,
+    .chips button,
+    .learn-link,
+    .fieldselect
+  )::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+  z-index: -1;
+}
+.iconbtn::after,
+.close-tip::after {
+  inset: -6px;
+}
+
+.speech:not(.home-voice) button:not(.close-tip) {
+  position: relative;
+  isolation: isolate;
+}
+.speech:not(.home-voice) button:not(.close-tip)::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+  z-index: -1;
+}
+.quick button,
+.vault-teaser button,
+.line {
+  min-height: 44px;
+}
+
+.tip > p + .secondary {
+  margin-top: 14px;
+}
+
+/* Icon tiles */
+:root,
+.tone-teal {
+  --tone-top: #14b795;
+  --tone: #06977b;
+  --tone-edge: #046e5a;
+  --tone-text: #00725e;
+  --tone-wash: var(--pale);
+  --tone-line: var(--pale-edge);
+}
+.tone-violet {
+  --tone-top: #9a7bff;
+  --tone: #7650e0;
+  --tone-edge: #5532b1;
+  --tone-text: #6840b8;
+  --tone-wash: var(--violet-wash);
+  --tone-line: var(--violet-edge);
+}
+.tone-blue {
+  --tone-top: #4aa2f5;
+  --tone: #2878d8;
+  --tone-edge: #1a58a8;
+  --tone-text: #1f64b4;
+  --tone-wash: var(--blue-wash);
+  --tone-line: var(--blue-edge);
+}
+.tone-amber {
+  --tone-top: #f7a52c;
+  --tone: #d97706;
+  --tone-edge: #a55204;
+  --tone-text: #9a520a;
+  --tone-wash: var(--gold-wash);
+  --tone-line: var(--gold-edge);
+}
+.tone-coral {
+  --tone-top: #ff8476;
+  --tone: #df4c47;
+  --tone-edge: #ab302f;
+  --tone-text: #b63836;
+  --tone-wash: var(--mist);
+  --tone-line: var(--mist-edge);
+}
+[data-theme='dark'] {
+  &,
+  .tone-teal {
+    --tone-text: #6ee9c8;
+  }
+  .tone-violet {
+    --tone-text: #c9baff;
+  }
+  .tone-blue {
+    --tone-text: #9ccbff;
+  }
+  .tone-amber {
+    --tone-text: #ffc569;
+  }
+  .tone-coral {
+    --tone-text: #ffaca7;
+  }
+}
+.icon-tile,
+.link-symbol,
+.box .withicon > svg:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font-style: normal;
+  color: #fff;
+  background: linear-gradient(165deg, var(--tone-top), var(--tone));
+  box-shadow:
+    0 3px var(--tone-edge),
+    inset 0 1.5px #ffffff57;
+}
+.link-symbol {
+  width: 40px;
+  height: 40px;
+}
+.box .withicon > svg:first-child {
+  width: 36px;
+  height: 36px;
+  padding: 7.5px;
+  border-radius: 11px;
+}
+
+/* Fields: the number is the landmark, the bar shows how far you are. */
+.fieldrow .icon-tile {
+  flex: none;
+  font-size: 19px;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  /* A digit needs more contrast than a symbol. */
+  background: var(--tone-edge);
+}
+.fieldrow progress {
+  height: 7px;
+  margin-top: 9px;
+}
+.fieldrow b {
+  font-variant-numeric: tabular-nums;
+}
+.stack .fieldrow {
+  padding: 15px 16px;
+  gap: 14px;
+}
+.drawer {
+  padding-top: 4px;
+}
+
+/* Days learned */
+.calendar span.activeDay {
+  background-image: linear-gradient(#ffffff2e, #fff0);
+  box-shadow: 0 2px #00604f;
+}
+/* Bottom navigation */
+@media (max-width: 1130px) {
+  .mobileNav {
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top-width: 2px;
+  }
+  .mobileNav button {
+    min-height: 62px;
+    gap: 3px;
+    padding: 5px 0;
+    font-weight: 800;
+  }
+  .mobileNav button svg {
+    box-sizing: content-box;
+    padding: 4px clamp(6px, 3vw, 15px);
+    border-radius: 13px;
+  }
+  .mobileNav [aria-current] {
+    font-weight: 900;
+  }
+  .mobileNav [aria-current] svg {
+    background: var(--pale);
+  }
+}
+nav [aria-current] svg,
+.mobileNav [aria-current] svg {
+  fill: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* Forms */
+.search,
+select:where(:not(.lauf *)),
+.input input,
+textarea,
+.wear {
+  border: 2px solid var(--line);
+  border-radius: 15px;
+}
+.season-choice select {
+  border-radius: 13px;
+}
+select:where(:not(.lauf *)) {
+  appearance: none;
+  padding-right: 42px;
+  text-overflow: ellipsis;
+  background: var(--card)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f95af' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 13px center / 18px no-repeat;
+}
+.season-choice select {
+  background-image: none;
+}
+.film-filters select {
+  padding-right: 34px;
+  background-position: right 9px center;
+}
+.season-choice {
+  white-space: nowrap;
+}
+.season-choice select {
+  flex: 1;
+  width: auto;
+}
+input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 9px;
+  cursor: pointer;
+}
+input[type='checkbox']::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  clip-path: polygon(20% 48%, 32% 36%, 45% 50%, 70% 23%, 82% 35%, 45% 74%);
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+input[type='checkbox']:checked {
+  border-color: transparent;
+  background: linear-gradient(165deg, #14b795, #06977b) border-box;
+}
+input[type='checkbox']:checked::before {
+  transform: scale(1.15);
+}
+.companion input[type='checkbox'] {
+  order: 1;
+  width: 52px;
+  height: 32px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 20px;
+  background: var(--muted);
+  place-items: center start;
+}
+.companion input[type='checkbox']::before {
+  width: 26px;
+  height: 26px;
+  margin: 3px;
+  border-radius: 50%;
+  clip-path: none;
+  transform: none;
+  box-shadow: 0 2px 4px #04182c40;
+}
+.companion input[type='checkbox']:checked {
+  background: linear-gradient(#0bac8c, #06977b);
+}
+.companion input[type='checkbox']:checked::before {
+  transform: translateX(20px);
+}
+.topic-option {
+  min-height: 52px;
+}
+.companion .topic-option {
+  color: var(--ink);
+  font-weight: 800;
+}
+.goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+}
+.goals.grades {
+  grid-template-columns: repeat(4, 1fr);
+}
+.goals button {
+  padding-inline: 6px;
+}
+.goals.grades button {
+  padding-inline: 2px;
+}
+@media (max-width: 359px) {
+  .goals.grades {
+    column-gap: 5px;
+  }
+}
+
+/* The answer in a game looks like the answer to a question. */
+.judgement {
+  border: 2px solid var(--line);
+  border-radius: 20px;
+}
+.judgement:has(> .good) {
+  border-color: var(--pale-edge);
+  background: var(--sheen) var(--pale);
+}
+.judgement:has(> .bad) {
+  border-color: var(--mist-edge);
+  background: var(--sheen) var(--mist);
+}
+.office-review summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+.office-review summary::-webkit-details-marker {
+  display: none;
+}
+.office-review summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 4px;
+  border: solid var(--muted);
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.office-review [open] summary::after {
+  transform: translateY(4px) rotate(225deg);
+}
+
+/* Dialogs */
+dialog:not(.bankly-launch) {
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  background: var(--sheen) no-repeat 0 0 / 100% 220px var(--card);
+}
+.dialogbody .x {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 50%;
+  color: var(--copy);
+  background: var(--soft);
+}
+.dialogbody .eyebrow {
+  margin: 0 0 7px;
+  color: var(--teal);
+}
+.dialogbody h2 {
+  padding-right: 34px;
+}
+.dialogbody .wide + .wide {
+  margin-top: 13px;
+}
+
+/* Progress bars are glossy, like the discs on the path. */
+progress::-webkit-progress-value {
+  background-image: linear-gradient(#ffffff47 45%, #fff0 45%);
+}
+.hero progress::-webkit-progress-value {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:not(.bankly-launch) {
+    animation: dialog-in 0.26s cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  dialog[open]:not(.bankly-launch)::backdrop {
+    animation: fade-in 0.2s;
+  }
+  aside {
+    transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .backdrop {
+    animation: fade-in 0.2s;
+  }
+  .drawer {
+    animation: page-in 0.22s ease-out;
+  }
+  .now .disc::before {
+    animation: next-stop 1.9s ease-in-out infinite;
+  }
+  @keyframes next-stop {
+    50% {
+      transform: scale(1.07);
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.95);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 660px) {
+  .stack .fieldrow {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
+/* Softer colours where they can be mixed (iPhone: from iOS 16.2). */
+@supports (color: color-mix(in srgb, red, red)) {
+  .fieldrow .icon-tile {
+    background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 34%, var(--tone-edge)), var(--tone-edge));
+    box-shadow:
+      0 3px color-mix(in srgb, var(--tone-edge) 72%, #000),
+      inset 0 1.5px #ffffff57;
+  }
+  input[type='checkbox']:not(:checked) {
+    border-color: color-mix(in srgb, var(--muted) 70%, transparent);
+  }
+  .companion input[type='checkbox']:not(:checked) {
+    background: color-mix(in srgb, var(--muted) 62%, var(--card));
+  }
+}
