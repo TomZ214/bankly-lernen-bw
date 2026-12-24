@@ -46,8 +46,10 @@
   border-radius: 10px;
   color: var(--muted);
 }
-.close-tip:hover {
-  background: var(--soft);
+@media (hover: hover) {
+  .close-tip:hover {
+    background: var(--soft);
+  }
 }
 .tour-actions {
   margin-top: 7px;
@@ -84,6 +86,9 @@
 .reopen-fino {
   display: flex;
   margin: 8px 8px -20px auto;
+  /* The path begins below it and would catch the taps. */
+  position: relative;
+  z-index: 1;
 }
 .fino-comment {
   display: flex;
@@ -126,10 +131,12 @@
   padding: 17px 18px;
   font-size: 16px;
 }
-.pass-small:hover,
-.game-card:hover,
-.film-grid button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .pass-small:hover,
+  .game-card:hover,
+  .film-grid button:hover {
+    transform: translateY(-2px);
+  }
 }
 .pass-small .crest {
   width: clamp(54px, 21%, 72px);
@@ -231,6 +238,7 @@
 }
 .profile-link {
   display: flex;
+  min-height: 44px;
   flex-wrap: wrap;
   margin-top: 12px;
   gap: 11px;
@@ -482,6 +490,7 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 800;
+  padding-block: 12px;
 }
 .film p,
 .judgement p {
@@ -920,8 +929,10 @@
   border-radius: 13px;
   font-size: 15px;
 }
-.video-more:hover {
-  filter: brightness(0.96);
+@media (hover: hover) {
+  .video-more:hover {
+    filter: brightness(0.96);
+  }
 }
 @media (max-width: 390px) {
   .film-filters .search {
@@ -968,9 +979,11 @@
 .clip-step.solved .caption small {
   color: var(--teal);
 }
-.clip-step:hover .caption strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (hover: hover) {
+  .clip-step:hover .caption strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 .run-wait {
   position: fixed;

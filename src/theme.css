@@ -293,7 +293,7 @@ nav button[aria-current],
   }
   .choice.right span,
   .choice.picked span {
-    background: #04896f;
+    background: #047f67;
   }
   .choice.wrong span {
     background: #b04242;

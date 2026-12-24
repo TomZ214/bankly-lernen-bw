@@ -17,8 +17,9 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
 - 78 durchsuchbare Karteikarten, davon 62 Begriffskarten und 16 Rechenkarten mit freier Eingabe, Hinweisen und Rechenweg
-- Kurztests, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
+- Kurztests, Probeprüfungen mit 30 Fragen und Note nach dem IHK-Schlüssel, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
+- Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
 
 ## Start und Begrüßung
 
@@ -45,6 +46,12 @@ Unter „Lernfelder“ zeigt „Neu“ die 32 zuletzt ergänzten Lektionen. „�
 Die XP oben öffnen den Saisonpass. Die Saisonpunkte ergeben sich aus den im jeweiligen Kalendermonat verdienten XP und fünf Bonuspunkten für jeden Lerntag, auf den am Vortag ebenfalls eine Lernaktivität entfiel. Die erste Stufe ist mit 20 Punkten erreicht. Weitere Stufen folgen bei 60, 120, 200, 300 und 450 Punkten. Ein Monatswechsel oder eine Pause löscht keine verdienten Extras. Frühere Monate lassen sich auf der Passseite auswählen. Die lokale Sicherung enthält den XP-Verlauf und die angelegten Extras. Auch Sicherungen aus Version 1 können geladen werden.
 
 Die Missionen belohnen 50 XP an einem Tag, drei Lerntage und fünf Tage mit je mindestens 20 XP. Die Vorschau zeigt gesperrte und verdiente Extras. Für die Sternenspur und den Sternenregen gibt es eigene Plätze, die sich mit Profilbild, Titel und Lernpfadmotiv kombinieren lassen. Ab der zweiten Stufe öffnet sich Finos Monatsfall. Vier Falltypen wechseln sich mit unterschiedlichen Beträgen ab. Jede Monatsakte bringt einmalig 15 XP. Abgeschlossene Fälle sind in der Sicherung enthalten.
+
+## Auffrischen und Fortsetzen
+
+Jede beantwortete Quizfrage bekommt einen Termin (`memo` im Lernstand, `src/memory.js`). Wer sie an ihrem Tag noch weiß, sieht sie nach 1, 3, 7, 14, 30, 60 und 120 Tagen wieder. Eine falsche Antwort setzt sie auf den nächsten Tag zurück. Mehrfaches Üben am selben Tag verschiebt nichts. Offene Fehler und fällige Fragen stehen zusammen auf der Startseite und oben unter „Üben“, höchstens zehn je Runde. Die Statistik zeigt, wie viele Fragen frisch, gefestigt oder sicher sind.
+
+Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufende Runde unter `bankly.runde:<Konto>` fest, getrennt vom Lernstand. Beim nächsten Öffnen steht sie bis zu 36 Stunden lang auf der Startseite. Bei Kurztests und Probeprüfungen läuft die Zeit weiter. Ist sie abgelaufen, öffnet die Karte die Auswertung. Ein bewusster Abbruch verwirft die Runde.
 
 ## Fino rennt
 
@@ -94,7 +101,7 @@ Wer angemeldet ist, bleibt es, bis er sich abmeldet oder der Server die Sitzung 
 
 In Safari auf dem iPhone über „Teilen“ und „Zum Home-Bildschirm“ hinzufügen. In Chrome auf Android „Zum Startbildschirm hinzufügen“ wählen. Das Webmanifest liefert PNGs mit 192 und 512 Pixeln, Safari bekommt ein Apple-Touch-Icon mit 180 Pixeln. Bei älteren Verknüpfungen kann das alte Symbol zwischengespeichert sein. Vor dem erneuten Hinzufügen in den Einstellungen den Lernstand als JSON-Datei sichern. Die installierte App kann einen eigenen Speicher verwenden. Das Laden einer Sicherung ersetzt nach Bestätigung den dortigen Lernstand. Die Datei enthält auch Einstellungen und gegebenenfalls das Prüfungsdatum.
 
-Der automatische Dunkelmodus folgt der Geräteeinstellung. Unter „Darstellung“ lässt sich das Farbschema fest einstellen. Die App benötigt beim Laden eine Internetverbindung.
+Der automatische Dunkelmodus folgt der Geräteeinstellung. Unter „Darstellung“ lässt sich das Farbschema fest einstellen. Nach dem ersten Besuch startet Bankly auch ohne Internetverbindung (`public/sw.js`, angemeldet in `src/offline.js`, nur unter HTTPS). Lektionen, Tests, Karten und die kleinen Spiele funktionieren dann vollständig, „Fino rennt“ nur nach einem früheren Lauf auf dem Gerät. Videos und Konto brauchen das Netz. Mit Verbindung kommt die Seite immer vom Server, eine neue Version ist also sofort da. Dateien unter `/assets` tragen ihren Inhalt im Namen und kommen danach aus dem Speicher des Geräts. `/sw.js` darf deshalb nie einfach fehlen: Eine Version ohne Offline-Start braucht eine `sw.js`, die alle Caches leert und `registration.unregister()` aufruft.
 
 ## Lokal starten
 

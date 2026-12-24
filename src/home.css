@@ -147,8 +147,10 @@
   box-shadow: 0 4px #006658;
   border-radius: 15px;
 }
-.hello .primary:hover:not(:disabled) {
-  background: #007864;
+@media (hover: hover) {
+  .hello .primary:hover:not(:disabled) {
+    background: #007864;
+  }
 }
 .speech.home-voice {
   position: absolute;
@@ -261,6 +263,11 @@
   --edge: #dbd1fb;
   --accent: #6740b6;
 }
+.activity-pick.resume {
+  --wash: #e5f1ff;
+  --edge: #c3dcf9;
+  --accent: #1f62b4;
+}
 .activity-pick.game,
 .activity-pick.review {
   --wash: #fff2db;
@@ -277,6 +284,11 @@
     --wash: #382d6c;
     --edge: #5745a6;
     --accent: #cdbbff;
+  }
+  .activity-pick.resume {
+    --wash: #17375f;
+    --edge: #2a5a94;
+    --accent: #9accff;
   }
   .activity-pick.game,
   .activity-pick.review {
@@ -918,4 +930,32 @@
   .layout:has(.home) {
     padding-top: 16px;
   }
+}
+/* One line of its own, on every width */
+.activity-pick.wide {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 10px;
+  .pick-art {
+    width: 74px;
+    height: 62px;
+    flex-shrink: 0;
+  }
+  .pick-next {
+    position: static;
+    flex-shrink: 0;
+  }
+  .pick-content strong {
+    font-size: 17px;
+    margin: 4px 0;
+  }
+  .pick-content > span {
+    min-height: 0;
+    padding: 0;
+  }
+}
+.home-today .wide {
+  margin-bottom: clamp(13px, 1.6cqw, 19px);
 }

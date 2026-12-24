@@ -44,6 +44,8 @@ import { Vault, VaultTeaser } from './vault'
 
 import { useAccount } from './account'
 import { useBack } from './back'
+import { prepareOffline } from './offline'
+import { dropRound, keptRound } from './round'
 import { Rescue, DamagedProgress } from './rescue'
 import { Landing, shouldWelcome } from './landing'
 import './account.css'
@@ -190,7 +192,10 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   const path = React.useRef(null)
   useLayoutEffect(() => {
     if (!pathReturn.current) return
-    const node = path.current.querySelector('[data-clip="' + pathReturn.current + '"]')
+    const node =
+      pathReturn.current === 'now'
+        ? path.current.querySelector('.step.now')
+        : path.current.querySelector('[data-clip="' + pathReturn.current + '"]')
     pathReturn.current = null
     node?.scrollIntoView({ block: 'center' })
     node?.focus({ preventScroll: true })
@@ -438,8 +443,22 @@ function App({ account }) {
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
     [warning, warn] = useState(false)
+  // A round that was cut off when the app was closed
+  const [kept, setKept] = useState(null)
+  useLayoutEffect(() => {
+    if (!session) setKept(keptRound(account.user))
+  }, [session])
   const pathReturn = React.useRef(null)
   const videoView = React.useRef(null)
+  const view = React.useRef({})
+  // Where the page was when a round began
+  const place = React.useRef(0)
+  const back = React.useRef(null)
+  useLayoutEffect(() => {
+    if (session || back.current === null) return
+    window.scrollTo(0, back.current)
+    back.current = null
+  }, [session])
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
   const [landing, showLanding] = useState(() => damaged === null && shouldWelcome(data, account))
@@ -494,7 +513,7 @@ function App({ account }) {
           return p.damaged === saved.damaged ? p : { ...p, damaged: saved.damaged }
         return p.damaged === null && JSON.stringify(p.data) === JSON.stringify(saved.data)
           ? p
-          : { ...saved, prior: {} }
+          : { ...saved, prior: p.prior }
       })
     }
     const changed = (e) => {
@@ -502,7 +521,10 @@ function App({ account }) {
     }
     // Suspended tabs can miss storage events.
     const visible = () => {
-      if (!document.hidden) adopt()
+      if (document.hidden) return
+      adopt()
+      // The night may have passed.
+      setDate(currentHour())
     }
     window.addEventListener('storage', changed)
     window.addEventListener('pageshow', adopt)
@@ -527,10 +549,15 @@ function App({ account }) {
   const update = (values) =>
     setProfile((p) => ({ ...p, data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
   // Only a confirmed restore or reset may replace an unreadable local profile.
-  const replaceProfile = (data) => setProfile({ data, prior: {}, damaged: null })
+  const replaceProfile = (data) => {
+    dropRound(account.user)
+    setKept(null)
+    setProfile({ data, prior: {}, damaged: null })
+  }
   const go = (i, panel = 0) => {
     setJustOpened(false)
     if (i === 8) setPanel(panel)
+    if (i !== page) view.current = {}
     setPage(i)
     setMenu(false)
     setModal(null)
@@ -539,8 +566,11 @@ function App({ account }) {
   }
   useBack(page !== HOME, () => go(HOME), true)
   useBack(menu, () => setMenu(false))
+  // Opened from the help page
+  useBack(landing && page !== HOME, () => showLanding(false))
   const f = findField(data.view[data.gap])
   const show = (field) => {
+    if (session) pathReturn.current = 'now'
     update({ gap: field.gap, view: { ...data.view, [field.gap]: field.lf } })
     go(0)
   }
@@ -548,8 +578,15 @@ function App({ account }) {
     setJustOpened(false)
     if (!data.introduced) update({ introduced: true })
     setModal(null)
+    if (!session) place.current = window.scrollY
     start((prev) => ({ ...cfg, seq: (prev?.seq || 0) + 1 }))
     window.scrollTo(0, 0)
+  }
+  // Another tab may have finished it.
+  const resume = () => {
+    const round = keptRound(account.user)
+    if (round) begin(round)
+    else setKept(null)
   }
   const lesson = (l) => setModal(l)
   const quick = () =>
@@ -564,6 +601,7 @@ function App({ account }) {
     account,
     justOpened,
     videoView,
+    view,
     pathReturn,
     setLaunching,
     showLanding,
@@ -576,6 +614,8 @@ function App({ account }) {
     quick,
     update,
     replaceProfile,
+    kept,
+    resume,
     hasDamage: damaged !== null,
     begin,
     modal,
@@ -594,6 +634,8 @@ function App({ account }) {
           exit={(next) => {
             if (session.pathLesson) pathReturn.current = session.film
             go(page)
+            // Videos find their own way back.
+            if (!session.film) back.current = place.current
             if (session.pathLesson && next === 'lesson') setModal(session.pathLesson)
             if (session.lessonVideo) setModal(session.lessonVideo)
           }}
@@ -665,6 +707,7 @@ function Bankly() {
     )
   return <App key={account.user?.id || 'guest'} account={account} />
 }
+prepareOffline()
 createRoot(document.getElementById('root')).render(
   <Rescue>
     <Bankly />

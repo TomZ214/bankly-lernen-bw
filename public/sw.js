@@ -1,0 +1,143 @@
+// Lets Bankly start without a connection. Online the page always comes from the server, so a new version shows up at once.
+// Videos and everything that belongs to the account never pass through here.
+const STORE = 'bankly-1'
+const PAGE = '/'
+const PICTURES = [
+  '/mark.svg',
+  '/fox.webp',
+  '/bank.webp',
+  '/app.webmanifest',
+  '/icons/fox-32.png',
+  ...['aermel', 'arm', 'kopf', 'ohrL', 'ohrR', 'rumpf', 'schweif'].map((part) => '/fino/' + part + '.webp'),
+]
+const SLOW = 4000
+const linked = (text) => text.match(/\/assets\/[\w.-]+/g) || []
+
+// Filters in company networks and hotels like to answer everything with a page of their own.
+const good = (answer) => answer.status === 200 && !/html/.test(answer.headers.get('content-type'))
+// A failure may come from the memory of the browser, so the second attempt goes past it.
+async function load(what) {
+  const answer = await fetch(what)
+  return good(answer) ? answer : fetch(what, { cache: 'reload' })
+}
+async function get(store, path) {
+  const saved = await store.match(path)
+  if (saved) return saved
+  const answer = await load(path)
+  if (!good(answer)) throw new Error(path)
+  await store.put(path, answer.clone())
+  return answer
+}
+// The page is only replaced once everything it needs is here.
+async function fill() {
+  const store = await caches.open(STORE)
+  const page = await fetch(PAGE, { cache: 'no-cache' })
+  if (page.status !== 200 || page.redirected) return
+  const html = await page.clone().text()
+  const files = linked(html)
+  if (!files.length) return
+  // Whoever has played the game gets its new version as well.
+  const played = (await store.keys()).some((request) => request.url.includes('/assets/run-'))
+  for (const path of [...files]) {
+    const text = await (await get(store, path)).text()
+    if (path.endsWith('.css')) files.push(...linked(text))
+    else if (played) files.push(...new Set((text.match(/\brun-[\w-]+\.(js|css)/g) || []).map((name) => '/assets/' + name)))
+  }
+  await Promise.all([...files, ...PICTURES].map((path) => get(store, path)))
+  const old = await (await store.match(PAGE))?.text()
+  await store.put(PAGE, page)
+  if (old === html) return
+  // Leftovers of the previous version
+  for (const request of await store.keys()) {
+    const { pathname } = new URL(request.url)
+    if (pathname.startsWith('/assets/') && !files.includes(pathname) && !(await belongs(store, files, pathname)))
+      await store.delete(request)
+  }
+}
+// The game is a file of its own that only the program mentions.
+async function belongs(store, files, pathname) {
+  const name = pathname.split('/').at(-1)
+  for (const path of files)
+    if (path.endsWith('.js') && (await (await store.match(path)).text()).includes(name)) return true
+  return false
+}
+
+self.addEventListener('install', (e) => {
+  self.skipWaiting()
+  e.waitUntil(fill())
+})
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((names) => Promise.all(names.filter((name) => name !== STORE).map((name) => caches.delete(name))))
+      .then(() => self.clients.claim()),
+  ),
+)
+self.addEventListener('message', (e) => {
+  if (e.data === 'fill') e.waitUntil(fill().catch(() => {}))
+})
+
+async function open(e) {
+  const saved = caches.open(STORE).then((store) => store.match(PAGE))
+  const online = fetch(e.request)
+  let slow = false
+  const late = new Promise((done) => setTimeout(done, SLOW)).then(() => {
+    slow = true
+    return saved
+  })
+  // Otherwise somebody with a slow connection could stay on an old version for good.
+  e.waitUntil(online.then(() => slow && fill()).catch(() => {}))
+  try {
+    const answer = (await Promise.race([online, late])) || (await online)
+    // The host has a problem of its own.
+    return answer.status >= 500 ? (await saved) || answer : answer
+  } catch {
+    return (await saved) || Response.error()
+  }
+}
+// Names of these files change with their contents.
+async function fixed(request) {
+  const store = await caches.open(STORE)
+  const saved = await store.match(request)
+  if (saved) return saved
+  const answer = await load(request)
+  if (good(answer)) store.put(request, answer.clone()).catch(() => {})
+  return answer
+}
+// Pictures are shown at once and renewed for the next time.
+async function picture(e) {
+  const store = await caches.open(STORE)
+  const online = fetch(e.request).then((answer) => {
+    if (good(answer)) store.put(e.request, answer.clone()).catch(() => {})
+    return answer
+  })
+  const saved = await store.match(e.request)
+  if (!saved) return online
+  e.waitUntil(online.catch(() => {}))
+  return saved
+}
+// The world of the game has to fit its program.
+async function newest(request) {
+  const store = await caches.open(STORE)
+  try {
+    const answer = await fetch(request)
+    if (good(answer)) store.put(request, answer.clone()).catch(() => {})
+    return answer
+  } catch (error) {
+    const saved = await store.match(request)
+    if (saved) return saved
+    throw error
+  }
+}
+self.addEventListener('fetch', (e) => {
+  const { request } = e
+  const { origin, pathname } = new URL(request.url)
+  if (request.method !== 'GET' || origin !== location.origin || request.headers.has('range')) return
+  if (pathname.startsWith('/.netlify') || pathname === '/sw.js') return
+  if (request.mode === 'navigate') {
+    if (pathname === PAGE || pathname === '/index.html') e.respondWith(open(e))
+  } else if (pathname.startsWith('/assets/')) e.respondWith(fixed(request))
+  else if (pathname.startsWith('/lauf/')) e.respondWith(newest(request))
+  else if (/\.(webp|png|svg|ico|webmanifest)$/.test(pathname)) e.respondWith(picture(e))
+})

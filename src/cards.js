@@ -239,7 +239,7 @@ export const concepts = {
   12: [
     [
       'Was sind die drei Schichten der Altersvorsorge?',
-      'Basisversorgung mit gesetzlicher Rente und Basisrente, geförderte Zusatzversorgung etwa durch betriebliche Direktversicherung und klassische Riester-Verträge, weitere private Vorsorge etwa über private Rentenversicherungen. Förderjahr beachten.',
+      'Basisversorgung mit gesetzlicher Rente und Basisrente, geförderte Zusatzversorgung etwa durch betriebliche Direktversicherung, bestehende Riester-Verträge und ab 2027 die neue geförderte private Altersvorsorge, weitere private Vorsorge etwa über private Rentenversicherungen. Förderjahr beachten.',
     ],
     [
       'Welche Versorgungslücken gibt es?',

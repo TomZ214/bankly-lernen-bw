@@ -230,8 +230,10 @@
   background: #00836f;
   box-shadow: 0 4px #006658;
 }
-.landing main .primary:hover:not(:disabled) {
-  background: #007864;
+@media (hover: hover) {
+  .landing main .primary:hover:not(:disabled) {
+    background: #007864;
+  }
 }
 .landing .cash-note .primary {
   min-width: 136px;
@@ -373,8 +375,10 @@
     0 6px #e19512,
     inset 0 3px #ffffff42;
 }
-.field-map button:hover .disc {
-  filter: brightness(1.07);
+@media (hover: hover) {
+  .field-map button:hover .disc {
+    filter: brightness(1.07);
+  }
 }
 .field-map [aria-pressed='true'] .disc::before {
   content: '';
@@ -447,8 +451,10 @@
 .landing-faq summary::-webkit-details-marker {
   display: none;
 }
-.landing-faq summary:hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .landing-faq summary:hover {
+    background: var(--hover);
+  }
 }
 .landing-faq b {
   font-weight: 900;

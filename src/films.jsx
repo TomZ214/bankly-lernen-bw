@@ -12,7 +12,7 @@ import {
 import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
 import { parseInput } from './advanced'
-import { askedField, normal } from './search'
+import { askedField, normal, searchKeys } from './search'
 import films from './films.json'
 import { useBack } from './back'
 
@@ -92,6 +92,7 @@ export function FilmList({ data, begin, topics, videoView }) {
             <input
               aria-label="Lernvideos durchsuchen"
               type="search"
+              {...searchKeys}
               placeholder="Thema oder Lernfeld"
               value={query}
               onChange={(e) => setView({ ...view, query: e.target.value })}
@@ -121,7 +122,7 @@ export function FilmList({ data, begin, topics, videoView }) {
             }}
           >
             <span className="poster">
-              <img src={'/filme/' + key + '.jpg'} alt="" loading="lazy" />
+              <img src={'/filme/' + key + '-klein.webp'} alt="" loading="lazy" />
               <span>
                 <CirclePlay size={18} />
                 {f.duration}

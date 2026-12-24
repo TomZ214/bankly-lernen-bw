@@ -77,7 +77,8 @@
 }
 .season-choice select {
   margin-top: 0;
-  font-size: 14px;
+  /* Below 16 px an iPhone zooms in. */
+  font-size: 16px;
   min-width: 0;
   padding: 8px 29px 8px 12px;
   appearance: none;
@@ -123,8 +124,10 @@
   color: var(--teal);
   font-size: 13px;
 }
-.try-prize:hover .prize-label > span {
-  text-decoration: underline;
+@media (hover: hover) {
+  .try-prize:hover .prize-label > span {
+    text-decoration: underline;
+  }
 }
 .prizes .up-next {
   background: color-mix(in srgb, var(--season) 8%, var(--card));

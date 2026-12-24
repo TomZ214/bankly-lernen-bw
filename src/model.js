@@ -6,6 +6,13 @@ import extra2 from './extra2.json'
 import extraBW from './extraBW.json'
 import praxis from './praxis.json'
 import mehr from './mehr.json'
+// Questions with numbers in them that have nothing to calculate
+const noted = new Set(
+  (
+    '1-2-3 1-6-2 1-10-2 2-4-2 2-7-3 2-12-1 2-12-2 3-10-4 4-10-0 4-10-1 4-10-2 4-11-4 5-10-2 5-11-3 5-12-3 ' +
+    '6-1-0 7-7-1 7-7-2 8-3-2 8-10-2 9-9-2 12-1-2 12-5-2 12-7-3 W-0-2 B-0-3'
+  ).split(' '),
+)
 const extra = [...extra1, ...extra2, ...extraBW, ...praxis, ...mehr]
 const recent = new Set(mehr.flatMap((f) => f.lessons))
 // Saved progress refers to the lesson IDs in the content files. Never change or reuse an ID.
@@ -24,6 +31,7 @@ export const fields = [...early, ...late, ...bw].map((f) => ({
       options: [answer, b, c],
       explanation,
       id: l.id + '-' + n,
+      calc: /\d/.test(prompt) && /\d/.test(answer) && !noted.has(l.id + '-' + n),
       lf: f.lf,
       title: l.title,
     })),
@@ -56,6 +64,7 @@ export const defaults = {
   view: { 1: 2, 2: 8 },
   done: {},
   mistakes: [],
+  memo: {},
   days: {},
   goal: 30,
   results: [],

@@ -1,0 +1,72 @@
+import { lessons, questions } from './model'
+
+// A round in progress. iPhones close web apps in the background, and the answers would be gone.
+const name = (user) => 'bankly.runde:' + (user?.id || 'gast')
+const LIFE = 36 * 3600000
+
+const read = (user) => JSON.parse(localStorage.getItem(name(user)))
+const isOver = (user, id) => localStorage.getItem(name(user) + ':fertig') === id
+
+export function keepRound(user, { title, qs, lesson, minutes, school }, state) {
+  try {
+    if (isOver(user, state.id)) return
+    localStorage.setItem(
+      name(user),
+      JSON.stringify({ title, ids: qs.map((q) => q.id), lesson: lesson?.id, minutes, school, at: Date.now(), ...state }),
+    )
+  } catch {
+    // Without storage the round only lasts as long as the page.
+  }
+}
+export function dropRound(user) {
+  try {
+    localStorage.removeItem(name(user))
+  } catch {
+    // Nothing has been kept.
+  }
+}
+// Closes a round. Returns false if it already counts because another tab has finished it.
+export function bookRound(user, id) {
+  try {
+    if (isOver(user, id)) return false
+    localStorage.setItem(name(user) + ':fertig', id)
+    if (read(user)?.id === id) dropRound(user)
+  } catch {
+    // Without storage there is no second copy.
+  }
+  return true
+}
+const same = (a, b) => a.length === b.length && a.every((text) => b.includes(text))
+// Returns the session with the state to resume, or null. New content must not meet old answers.
+export function keptRound(user) {
+  try {
+    const { ids, lesson, title, minutes, school, at, id, order, idx, answers, checked, end } = read(user)
+    const qs = ids.map((id) => questions.find((q) => q.id === id))
+    const now = Date.now()
+    if (
+      typeof title !== 'string' ||
+      typeof id !== 'string' ||
+      isOver(user, id) ||
+      !qs.length ||
+      now - at > LIFE ||
+      now < at - LIFE ||
+      // A test whose time has run out in the meantime is evaluated as it is.
+      (minutes && !(end <= now + minutes * 60000)) ||
+      !(idx >= 0 && idx < qs.length) ||
+      !(answers.length === idx || answers.length === idx + 1) ||
+      !qs.every((q, i) => same(order[i], q.options)) ||
+      !answers.every((text, i) => order[i].includes(text))
+    )
+      return null
+    return {
+      title,
+      qs,
+      lesson: lesson && lessons.find((l) => l.id === lesson),
+      minutes: minutes || undefined,
+      school: !!school,
+      resume: { id, order, idx, answers, checked: !!checked && answers.length > idx, end },
+    }
+  } catch {
+    return null
+  }
+}

@@ -12,17 +12,11 @@ import {
   X,
 } from 'lucide-react'
 import { fields, label, lessons, sample } from './model'
-import { askedField, normal } from './search'
+import { askedField, normal, searchKeys, teaches } from './search'
 import { FilmList } from './films'
+import { useKept } from './view'
 import { guides } from './guides'
 import { FieldTile } from './pages'
-
-const searchIndex = Object.fromEntries(
-  lessons.map((l) => [
-    l.id,
-    normal([l.title, l.note, ...l.qs.map((q) => q.prompt + ' ' + q.answer)].join(' ')),
-  ]),
-)
 
 // Mix one question per selected topic before drawing the next one from the same topic.
 export function schoolRound(selection, limit) {
@@ -38,7 +32,7 @@ function Group({ field, query, ids, change }) {
   const fullMatch =
     askedField(query) === field.lf ||
     normal(label(field.lf) + ' ' + field.title + ' ' + field.full).includes(query)
-  const visible = field.lessons.filter((l) => fullMatch || searchIndex[l.id].includes(query))
+  const visible = field.lessons.filter((l) => fullMatch || teaches(l, query))
   if (!visible.length) return null
   const all = visible.every((l) => ids.has(l.id))
   const count = field.lessons.filter((l) => ids.has(l.id)).length
@@ -77,11 +71,12 @@ function Group({ field, query, ids, change }) {
     </article>
   )
 }
-function Study({ data, selection, setModal, begin, edit }) {
+function Study({ data, selection, setModal, begin, edit, view }) {
   const pool = selection.flatMap((l) => l.qs)
   const errors = pool.filter((q) => data.mistakes.includes(q.id))
   const choices = [...new Set([5, 10, 20, pool.length])].filter((n) => n <= pool.length)
-  const [count, choose] = useState(Math.min(10, pool.length))
+  const [wanted, choose] = useKept(view, 'count', 10)
+  const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)
   const minutes = Math.ceil(count * 1.5)
   const byField = [...new Set(selection.map((l) => l.lf))]
   function run(timed = false) {
@@ -171,8 +166,8 @@ function Study({ data, selection, setModal, begin, edit }) {
     </div>
   )
 }
-export function School({ data, update, begin, setModal }) {
-  const [query, search] = useState('')
+export function School({ data, update, begin, setModal, view }) {
+  const [query, search] = useKept(view, 'query', '')
   const ids = new Set(data.subjects)
   const selection = lessons.filter((l) => ids.has(l.id))
   const change = (group, add) => {
@@ -180,19 +175,19 @@ export function School({ data, update, begin, setModal }) {
     group.forEach((l) => (add ? next.add(l.id) : next.delete(l.id)))
     update({ subjects: [...next] })
   }
-  const view = (study) => {
+  const plan = (study) => {
     update({ study })
     window.scrollTo(0, 0)
   }
   if (data.study && selection.length)
-    return <Study {...{ data, selection, begin, setModal }} edit={() => view(false)} />
+    return <Study {...{ data, selection, begin, setModal, view }} edit={() => plan(false)} />
   const term = normal(query.trim())
   const asked = askedField(query)
   const found = fields.filter((f) =>
     asked
       ? f.lf === asked
       : normal(label(f.lf) + ' ' + f.title + ' ' + f.full).includes(term) ||
-        f.lessons.some((l) => searchIndex[l.id].includes(term)),
+        f.lessons.some((l) => teaches(l, term)),
   )
   return (
     <div className="stack school-choose">
@@ -211,7 +206,7 @@ export function School({ data, update, begin, setModal }) {
           <strong>{selection.length === 1 ? '1 Thema' : selection.length + ' Themen'}</strong>
           {selection.length > 0 && <button onClick={() => update({ subjects: [] })}>Auswahl leeren</button>}
         </div>
-        <button disabled={!selection.length} className="primary" onClick={() => view(true)}>
+        <button disabled={!selection.length} className="primary" onClick={() => plan(true)}>
           Lernen <ArrowRight size={18} />
         </button>
       </div>
@@ -230,6 +225,7 @@ export function School({ data, update, begin, setModal }) {
         <input
           aria-label="Schulthema suchen"
           type="search"
+          {...searchKeys}
           placeholder="z. B. Zinsen oder Vollmacht"
           value={query}
           onChange={(e) => search(e.target.value)}

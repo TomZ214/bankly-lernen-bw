@@ -146,7 +146,7 @@ try {
   await text('Verstanden')
   await text('Fertig')
   await search.fill('Meistausführungsprinzip')
-  await loc('main .line').first().click()
+  await loc('main .box:last-child .line').first().click()
   await text('Antwort zeigen')
   await text('Gewusst')
   await text('Fertig')

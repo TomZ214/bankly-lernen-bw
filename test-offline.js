@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import http from 'node:http'
+import path from 'node:path'
+import { chromium } from 'playwright-core'
+
+// Serves the finished build itself, because the connection has to break and a new version has to appear.
+const types = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' }
+let mode = 'on',
+  version = 1,
+  codes = 0,
+  delay = 0
+const main = fs.readdirSync('dist/assets').find((name) => /^index-.*\.js$/.test(name))
+const second = 'index-NeueVer2.js'
+const server = http.createServer(async (req, res) => {
+  const { pathname } = new URL(req.url, 'http://x')
+  if (delay && pathname === '/') await new Promise((done) => setTimeout(done, delay))
+  if (mode === 'off') return req.socket.destroy()
+  if (mode === 'stuck') return
+  if (mode === 'broken') return res.writeHead(503).end('kaputt')
+  // Signing in with Google comes back to such an address with a code that is valid once.
+  if (pathname === '/.netlify/identity/callback') {
+    codes++
+    return res.writeHead(200, { 'Content-Type': 'text/html' }).end('zurück')
+  }
+  // A filter in between answers everything but the page with a page of its own.
+  if (mode === 'filter' && pathname !== '/') return res.writeHead(200, { 'Content-Type': 'text/html' }).end('gesperrt')
+  let file = pathname === '/' ? 'index.html' : pathname.slice(1)
+  if (version === 2 && file === 'assets/' + main) return res.writeHead(404).end()
+  if (version === 2 && file === 'assets/' + second) file = 'assets/' + main
+  if (!fs.existsSync(path.join('dist', file))) return res.writeHead(404).end()
+  let body = fs.readFileSync(path.join('dist', file))
+  if (file === 'index.html' && version === 2) body = body.toString().replaceAll(main, second)
+  res.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
+})
+await new Promise((done) => server.listen(0, '127.0.0.1', done))
+const url = 'http://127.0.0.1:' + server.address().port + '/?lernen'
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+try {
+  const context = await browser.newContext({ viewport: { width: 402, height: 874 } })
+  await context.addInitScript(() => {
+    if (location.protocol !== 'about:' && !localStorage.getItem('bankly.de.v1'))
+      localStorage.setItem('bankly.de.v1', '{"started":true,"introduced":true,"startAnimation":false}')
+  })
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto(url)
+  await page.locator('.home').waitFor()
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register('/sw.js')
+    await navigator.serviceWorker.ready
+    if (!navigator.serviceWorker.controller)
+      await new Promise((done) => navigator.serviceWorker.addEventListener('controllerchange', done, { once: true }))
+  })
+  const stored = () =>
+    page.evaluate(async () => {
+      const store = await caches.open('bankly-1')
+      return (await store.keys()).map((r) => new URL(r.url).pathname)
+    })
+  const storedPage = () => page.evaluate(async () => (await (await caches.open('bankly-1')).match('/')).text())
+  const until = async (check, message) => {
+    for (let i = 0; i < 80; i++) {
+      if (await check()) return
+      await page.waitForTimeout(100)
+    }
+    assert.fail(message)
+  }
+  const complete = async () => {
+    await page.locator('.home').waitFor()
+    await page.evaluate(() => document.fonts.ready)
+    assert(await page.evaluate(() => [...document.fonts].some((font) => font.status === 'loaded')))
+    const missing = await page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src))
+    assert.deepEqual(missing, [])
+  }
+  assert((await stored()).includes('/'))
+
+  // No connection: the page, the font and the pictures are there, and a whole lesson works.
+  mode = 'off'
+  await page.reload()
+  await complete()
+  await page.locator('.activity-pick.learn').click()
+  await page.locator('dialog .primary').click()
+  for (let i = 0; i < 5; i++) {
+    await page.locator('.choice').first().click()
+    await page.locator('.next').click()
+    await page.locator('.next').click()
+  }
+  await page.locator('.results').waitFor()
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).total), 5)
+  // The server is down, or the connection never answers.
+  mode = 'broken'
+  await page.reload()
+  await complete()
+  mode = 'stuck'
+  const from = Date.now()
+  await page.reload({ waitUntil: 'commit' })
+  await complete()
+  assert(Date.now() - from < 8000)
+
+  // Every address of the account reaches the server exactly once.
+  mode = 'on'
+  server.closeAllConnections()
+  await page.goto(url.replace('/?lernen', '/.netlify/identity/callback?code=1'))
+  assert.equal(codes, 1)
+  await page.goto(url)
+  await complete()
+
+  // A wrong answer for the new program must not stay.
+  version = 2
+  mode = 'filter'
+  await page.reload()
+  await page.waitForTimeout(500)
+  assert(!(await stored()).includes('/assets/' + second))
+  version = 1
+  mode = 'on'
+  await page.goto(url)
+  await complete()
+
+  // On a slow connection the stored page opens first, and the new one is there the next time.
+  version = 2
+  delay = 4600
+  await page.reload({ waitUntil: 'commit' })
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + main)
+  delay = 0
+  await until(async () => (await storedPage()).includes(second), 'The slow version was not stored')
+  await page.goto(url)
+  await complete()
+
+  // Online a new version shows up at once. The old program goes as soon as the new one is stored.
+  mode = 'on'
+  version = 2
+  await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + second)
+  await page.evaluate(() => navigator.serviceWorker.controller.postMessage('fill'))
+  await until(async () => !(await stored()).includes('/assets/' + main), 'The old program is still there')
+  const names = await stored()
+  assert(names.includes('/assets/' + second))
+  assert.equal(names.filter((name) => /^\/assets\/index-.*js$/.test(name)).length, 1)
+  assert(!names.some((name) => name.startsWith('/.netlify') || name.startsWith('/filme')))
+  mode = 'off'
+  await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + second)
+  assert.deepEqual(errors, [])
+  console.log('Start ohne Netz, bei Serverfehler und hängender Verbindung sowie neue Version OK')
+} finally {
+  await browser.close()
+  server.closeAllConnections()
+  server.close()
+}

@@ -20,7 +20,7 @@ import {
   ArrowRight,
   RefreshCw,
 } from 'lucide-react'
-import { restore, sum } from './model'
+import { plural, restore, sum } from './model'
 import { decode } from './backup'
 import { Dialog } from './session'
 import { endLogin, isKept, keepLogin, lastLogin, renewLogin } from './keep-login'
@@ -246,7 +246,7 @@ function Login({ account }) {
 }
 
 function describe(data) {
-  return sum(data.days) + ' XP · ' + Object.keys(data.done).length + ' Lektionen'
+  return sum(data.days) + ' XP · ' + plural(Object.keys(data.done).length, 'Lektion', 'Lektionen')
 }
 async function request(user, method, revision, data) {
   await renewLogin().catch(() => undefined)

@@ -38,10 +38,13 @@ import {
   plural,
   glue,
 } from './model'
-import { askedField, normal } from './search'
+import { askedField, normal, searchKeys, teaches } from './search'
+import { useKept } from './view'
 import { Bolt, Flame } from './art'
 import { Account } from './account'
 import { Games } from './games.jsx'
+import { Review } from './home'
+import { dueQuestions, strengths } from './memory'
 import { FilmList, LessonFilms } from './films'
 import { PassLink, Profile } from './pass'
 import { CompanionSettings } from './fino'
@@ -80,8 +83,11 @@ export function FieldTile({ lf }) {
     </i>
   )
 }
-function Field({ f, data, show, details = false, lesson, setModal }) {
-  const [expanded, toggle] = useState(false)
+// found: only these lessons match the search
+function Field({ f, data, show, details = false, lesson, setModal, view, found, term }) {
+  // What has been closed in one search is open again in the next.
+  const [open, toggle] = useKept(view, 'field-' + f.lf + (found ? ':' + term : ''), null)
+  const expanded = details && (open ?? !!found)
   return (
     <article className={details ? 'box field' : 'field'}>
       <button
@@ -102,7 +108,18 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
         </b>
         {details ? <ChevronDown className={expanded ? 'rotate' : ''} /> : <ChevronRight />}
       </button>
-      {expanded && (
+      {expanded && found && (
+        <div className="drawer">
+          {found.map((l) => (
+            <button key={l.id} className="line" onClick={() => lesson(l)}>
+              {data.done[l.id] ? <Check color="#00a383" /> : <span>{f.lessons.indexOf(l) + 1}</span>}
+              {l.title}
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
+      )}
+      {expanded && !found && (
         <div className="drawer">
           <p>{f.full}</p>
           {guides[f.lf] && (
@@ -143,20 +160,19 @@ function Field({ f, data, show, details = false, lesson, setModal }) {
   )
 }
 export function Pages(ctx) {
-  const [query, search] = useState(''),
-    [filter, change] = useState(0)
+  const [query, search] = useKept(ctx.view, 'query', ''),
+    [filter, change] = useKept(ctx.view, 'filter', 0)
   const term = normal(query.trim()),
     asked = askedField(query)
-  const matches = (lf, texts) =>
-    asked ? lf === asked : normal([label(lf), ...texts].join(' ')).includes(term)
-  const fresh =
-    filter === 3
-      ? lessons.filter((l) => l.recent && matches(l.lf, [l.title, l.note, findField(l.lf).title]))
-      : []
-  const hits = fields.filter(
-    (f) =>
-      (!filter || f.gap === filter) && matches(f.lf, [f.title, f.full, ...f.lessons.map((l) => l.title)]),
-  )
+  const named = (f) =>
+    asked ? f.lf === asked : normal([label(f.lf), f.title, f.full].join(' ')).includes(term)
+  // Two letters occur everywhere in the questions.
+  const matches = (l) => !asked && (term.length > 2 ? teaches(l, term) : normal(l.title).includes(term))
+  const fresh = filter === 3 ? lessons.filter((l) => l.recent && (named(findField(l.lf)) || matches(l))) : []
+  const hits = fields
+    .filter((f) => !filter || f.gap === filter)
+    .map((f) => [f, named(f) ? null : f.lessons.filter(matches)])
+    .filter(([, found]) => !found || found.length)
   const foundCards = term
     ? fields
         .filter((f) => (!filter || f.gap === filter) && cards[f.lf])
@@ -173,6 +189,7 @@ export function Pages(ctx) {
         <input
           aria-label="Lernfelder und Lektionen suchen"
           type="search"
+          {...searchKeys}
           placeholder="Thema suchen …"
           value={query}
           onChange={(e) => search(e.target.value)}
@@ -204,8 +221,8 @@ export function Pages(ctx) {
       {!fresh.length && !foundCards.length && hits.length === 0 && (
         <p>Kein Treffer. Versuche ein anderes Thema.</p>
       )}
-      {hits.map((f) => (
-        <Field key={f.lf} {...ctx} f={f} details />
+      {hits.map(([f, found]) => (
+        <Field key={f.lf + (found ? ':' + term : '')} {...ctx} {...{ f, found, term }} details />
       ))}
       {foundCards.length > 0 && (
         <article className="box">
@@ -226,30 +243,20 @@ export function Pages(ctx) {
     </div>
   )
 }
-export function Practice({ data, begin, setModal, videoView }) {
+export function Practice({ data, begin, setModal, videoView, view }) {
   const pool = questions.filter((q) => findField(q.lf).gap === data.gap)
-  const errors = pool.filter((q) => data.mistakes.includes(q.id))
-  const numbers = pool.filter((q) => /\d/.test(q.prompt) && /[0-9]/.test(q.answer))
-  const [field, select] = useState(null)
+  const numbers = pool.filter((q) => q.calc)
+  const [field, select] = useKept(view, 'topic-' + data.gap, null)
   const f = field || findField(data.view[data.gap])
   const pick = paths[data.gap].map(findField)
   const mathCards = pick.flatMap((m) => cards[m.lf] || []).filter((pair) => pair[2])
   const modes = [
-    [
-      RotateCcw,
-      'Fehler wiederholen',
-      errors.length
-        ? errors.length + ' offene Fragen in GAP ' + data.gap
-        : 'Keine offenen Fehler in GAP ' + data.gap,
-      errors,
-      10,
-      'coral',
-    ],
     [Calculator, 'Rechentraining', 'Übe mit Zahlen und Rechenwegen.', numbers, 5, 'blue'],
     [Shuffle, 'Gemischte Runde', 'Themenmix aus GAP ' + data.gap, pool, 10, 'amber'],
   ]
   return (
     <div className="stack">
+      <Review {...{ data, begin }} wide />
       <Games {...{ data, begin }} />
       <VaultTeaser data={data} begin={begin} />
       <FilmList {...{ data, begin, videoView }} />
@@ -326,22 +333,54 @@ export function Practice({ data, begin, setModal, videoView }) {
             {title}
           </h3>
           <p>{sub}</p>
-          {qs.length > 0 && (
-            <button className="secondary" onClick={() => begin({ title, qs: sample(qs, n) })}>
-              {Math.min(qs.length, n)} {qs.length === 1 ? 'Frage' : 'Fragen'} starten <ArrowRight size={18} />
-            </button>
-          )}
+          <button className="secondary" onClick={() => begin({ title, qs: sample(qs, n) })}>
+            {n} Fragen starten <ArrowRight size={18} />
+          </button>
         </article>
       ))}
       <p>
-        Richtige Antworten entfernen Fragen aus deiner Fehlerliste. Lektionen schließt du über den Lernpfad
-        oder die Lernfelder ab.
+        Richtige Antworten entfernen Fragen aus deiner Fehlerliste. Was du gelernt hast, kommt nach 1, 3, 7 und
+        mehr Tagen noch einmal zum Auffrischen. Lektionen schließt du über den Lernpfad oder die Lernfelder ab.
       </p>
     </div>
   )
 }
+function Memory({ data }) {
+  const parts = strengths(data, questions)
+  const known = parts[0] + parts[1] + parts[2]
+  if (!known) return null
+  const soon = dueQuestions(data, questions, day(1)).length
+  return (
+    <article className="box memory">
+      <h3>Dein Gedächtnis</h3>
+      <p>
+        Bankly fragt Gelerntes in immer größeren Abständen noch einmal ab.{' '}
+        {soon === 0
+          ? 'Bis morgen ist nichts fällig.'
+          : soon === 1
+            ? 'Bis morgen ist eine Frage fällig.'
+            : 'Bis morgen sind ' + soon + ' Fragen fällig.'}
+      </p>
+      <div className="strength" aria-hidden="true">
+        {parts.map((n, i) => n > 0 && <i key={i} className={'s' + i} style={{ flexGrow: n }} />)}
+      </div>
+      <dl>
+        {['Frisch', 'Gefestigt', 'Sitzt'].map((name, i) => (
+          <div key={name}>
+            <dt>
+              <i className={'s' + i} aria-hidden="true" />
+              {name}
+            </dt>
+            <dd>{parts[i]}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  )
+}
 export function Stats({ data, show, go }) {
   const plan = pace(data.gap, data.date, data)
+  const [all, showAll] = useState(false)
   return (
     <div className="stack">
       <PassLink {...{ go, data }} />
@@ -350,7 +389,7 @@ export function Stats({ data, show, go }) {
           [sum(data.days), 'XP gesamt', 'amber', <Bolt size={24} />],
           [streak(data.days), streak(data.days) === 1 ? 'Tag in Folge' : 'Tage in Folge', 'coral', <Flame size={24} />],
           [pct(data.correct, data.total) + ' %', 'Richtig', 'teal', <Check size={24} strokeWidth={3.4} />],
-          [data.mistakes.length, 'Offene Fehler', 'violet', <RotateCcw size={22} strokeWidth={3} />],
+          [data.mistakes.length, data.mistakes.length === 1 ? 'Offener Fehler' : 'Offene Fehler', 'violet', <RotateCcw size={22} strokeWidth={3} />],
         ].map(([n, t, tone, icon]) => (
           <div key={t} className={'tone-' + tone}>
             <i aria-hidden="true">{icon}</i>
@@ -378,8 +417,19 @@ export function Stats({ data, show, go }) {
             </p>
             {plan?.open > 0 && (
               <p>
-                Mit {plan.perWeek} {plan.perWeek === 1 ? 'Lektion' : 'Lektionen'} pro Woche schaffst du die offenen{' '}
-                {plan.open} in GAP {data.gap} bis dahin.
+                {plan.days < 7
+                  ? 'In GAP ' +
+                    data.gap +
+                    (plan.open === 1 ? ' ist noch eine Lektion' : ' sind noch ' + plan.open + ' Lektionen') +
+                    ' offen. Übe jetzt vor allem mit den Kurztests und deinen offenen Fehlern.'
+                  : 'Mit ' +
+                    plural(plan.perWeek, 'Lektion', 'Lektionen') +
+                    ' pro Woche schaffst du ' +
+                    (plan.open === 1 ? 'die letzte offene' : 'die offenen ' + plan.open) +
+                    ' in GAP ' +
+                    data.gap +
+                    ' bis dahin.' +
+                    (plan.tight ? ' Das wird knapp, starte mit den Kurztests.' : '')}
               </p>
             )}
           </div>
@@ -411,6 +461,7 @@ export function Stats({ data, show, go }) {
           <ChevronRight size={18} />
         </button>
       </article>
+      <Memory data={data} />
       <article className="box">
         <h3>Profi-Fälle & Tresore</h3>
         <p>{Object.keys(data.solved).length} von 13 Profi-Fällen gelöst</p>
@@ -434,13 +485,13 @@ export function Stats({ data, show, go }) {
       <article className="box">
         <h3>Letzte Runden</h3>
         {data.results.length ? (
-          data.results.map((r, i) => (
+          data.results.slice(0, all ? 40 : 6).map((r, i) => (
             <div className="log between" key={i}>
               <span>
                 {r.title}
                 <small>
                   {compactDate(r.day)}
-                  {r.exam && r.title !== 'Klassenarbeit auf Probe' ? ' · Kurztest' : ''}
+                  {r.exam && r.title !== 'Klassenarbeit auf Probe' ? (r.total > 10 ? ' · Probeprüfung' : ' · Kurztest') : ''}
                 </small>
               </span>
               <b className={'score tone-' + (r.correct >= r.total * 0.8 ? 'teal' : 'amber')}>
@@ -455,6 +506,11 @@ export function Stats({ data, show, go }) {
               Zum Lernpfad
             </button>
           </>
+        )}
+        {data.results.length > 6 && !all && (
+          <button className="secondary" onClick={() => showAll(true)}>
+            Alle {data.results.length} anzeigen <ChevronDown size={18} />
+          </button>
         )}
       </article>
     </div>
@@ -607,7 +663,8 @@ export function Help({ showLanding }) {
         <h3>So lernst du mit Bankly</h3>
         <p>
           Auf „Start“ findest du die nächste offene Lektion und ein Lernvideo für deinen Prüfungsteil. Hast du
-          noch Fehler, kannst du sie dort direkt üben. Sonst wartet ein täglich wechselndes Spiel.
+          noch Fehler oder ist Gelerntes zum Auffrischen dran, kannst du es dort direkt üben. Sonst wartet ein
+          täglich wechselndes Spiel. Eine abgebrochene Runde kannst du dort fortsetzen.
         </p>
         <p>
           Der Lernpfad beginnt mit dem Privatkonto in Lernfeld 2. Mit vier von fünf richtigen Antworten

@@ -3,6 +3,7 @@ import { Download, Upload } from 'lucide-react'
 import { day, defaults, isDay, lessons, paths, questions, sum } from './model'
 import films from './films.json'
 import { hats } from './run-hats'
+import { isNote } from './memory'
 import { Dialog } from './session'
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0
@@ -16,6 +17,7 @@ const ids = (list, pool) =>
   new Set(list).size === list.length &&
   list.every((id) => pool.some((item) => item.id === id))
 
+const known = new Set(questions.map((q) => q.id))
 const owns = (id) => Object.hasOwn(hats, id)
 const validRunner = (k, v) =>
   ['mute', 'calm'].includes(k)
@@ -41,8 +43,11 @@ export function decode(raw) {
     clips: {},
     flash: {},
     runner: {},
+    memo: {},
     ...profile,
   }
+  // Only appointments: a damaged one is no reason to refuse the rest.
+  p.memo = Object.fromEntries(Object.entries(p.memo || {}).filter(([id, note]) => known.has(id) && isNote(note)))
   if (
     ![1, 2].includes(version) ||
     typeof p.hints !== 'boolean' ||

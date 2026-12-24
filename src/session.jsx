@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Check, X, Clock3, ArrowRight, Lightbulb, RotateCcw } from 'lucide-react'
-import { sample, day, label, findField, glue } from './model'
+import { sample, day, label, findField, glue, paths } from './model'
+import { remember } from './memory'
+import { bookRound, dropRound, keepRound } from './round'
 import { Fino } from './fino'
 import { Earned } from './pass'
 import { Cheer, DayGoal, Tally } from './reward'
@@ -26,7 +28,8 @@ export function Dialog({ children, close, unsaved }) {
     }
   }, [])
   const leave = () => (unsaved ? ask(true) : close())
-  useBack(true, leave)
+  // Pressed again, it leads back like "Weitermachen".
+  useBack(true, () => (confirming ? ask(false) : leave()))
   return (
     <dialog
       ref={ref}
@@ -86,25 +89,58 @@ function Review({ qs, answers }) {
     </div>
   )
 }
+// The key used by the chambers of commerce, with whole points out of 100
+const marks = [
+  [92, 'sehr gut'],
+  [81, 'gut'],
+  [67, 'befriedigend'],
+  [50, 'ausreichend'],
+  [30, 'mangelhaft'],
+  [0, 'ungenügend'],
+]
+export function mark(points) {
+  const i = marks.findIndex(([from]) => points >= from)
+  return i + 1 + ' (' + marks[i][1] + ')'
+}
 export const clock = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
-export function Session({ data, update, session, exit, go, show, begin }) {
-  const { title, qs, lesson, minutes } = session
-  const [shuffled] = useState(() => qs.map((q) => sample(q.options)))
-  const [idx, at] = useState(0),
-    [answers, save] = useState([]),
-    [checked, check] = useState(false),
+// The next open lesson of the field, then of the exam part.
+function following(lesson, data) {
+  const field = findField(lesson.lf)
+  const from = field.lessons.findIndex((l) => l.id === lesson.id)
+  const rest = [...field.lessons.slice(from + 1), ...field.lessons.slice(0, from)]
+  const others = paths[field.gap].filter((lf) => lf !== field.lf).flatMap((lf) => findField(lf).lessons)
+  return [...rest, ...others].find((l) => !data.done[l.id])
+}
+export function Session({ account, data, update, session, exit, go, show, begin, lesson: open }) {
+  const { title, qs, lesson, minutes, resume } = session
+  const [shuffled] = useState(() => resume?.order || qs.map((q) => sample(q.options)))
+  const [idx, at] = useState(resume?.idx || 0),
+    [answers, save] = useState(resume?.answers || []),
+    [checked, check] = useState(resume?.checked || false),
     [quit, ask] = useState(false)
-  const [end] = useState(() => Date.now() + minutes * 60000),
-    [time, tick] = useState(minutes * 60)
+  const [end] = useState(() => resume?.end || Date.now() + minutes * 60000),
+    [time, tick] = useState(() => (resume?.end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : minutes * 60))
   const [result, display] = useState(null)
   const sent = useRef(false)
   const feedback = useRef(null)
+  const heading = useRef(null)
+  // A screen reader goes on with the new question instead of starting over.
+  const shown = useRef(idx)
+  useEffect(() => {
+    if (shown.current !== idx) heading.current?.focus({ preventScroll: true })
+    shown.current = idx
+  }, [idx])
   useEffect(() => {
     if (!checked) return
     // The scroll margin of the explanation leaves room for the button below. A long text wins over the button.
     feedback.current.scrollIntoView({ block: 'nearest' })
     if (feedback.current.getBoundingClientRect().top < 0) feedback.current.scrollIntoView({ block: 'start' })
   }, [checked])
+  const [id] = useState(() => resume?.id || String(Math.random()).slice(2))
+  useEffect(() => {
+    if (answers.length && !result)
+      keepRound(account.user, session, { id, order: shuffled, idx, answers, checked, end: minutes ? end : undefined })
+  }, [idx, answers, checked])
   const q = qs[idx],
     answer = answers[idx],
     right = answer === q.answer,
@@ -120,7 +156,9 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         wrong.delete(question.id)
       } else wrong.add(question.id)
     })
-    const xp = correct * 5,
+    // Another tab may have finished the same round.
+    const first = bookRound(account.user, id)
+    const xp = first ? correct * 5 : 0,
       now = day(),
       pass = correct >= qs.length * 0.8
     const done = { ...data.done }
@@ -129,14 +167,17 @@ export function Session({ data, update, session, exit, go, show, begin }) {
       0,
       40,
     )
-    update({
-      days: { ...data.days, [now]: (data.days[now] || 0) + xp },
-      correct: data.correct + correct,
-      total: data.total + qs.length,
-      mistakes: [...wrong],
-      done,
-      results,
-    })
+    if (first)
+      update({
+        days: { ...data.days, [now]: (data.days[now] || 0) + xp },
+        correct: data.correct + correct,
+        total: data.total + qs.length,
+        mistakes: [...wrong],
+        memo: remember(data.memo, qs, (question, i) => question.answer === answers[i]),
+        done,
+        results,
+      })
+    tap.current.at = performance.now()
     display({ correct, xp, pass })
     window.scrollTo(0, 0)
   }
@@ -152,10 +193,15 @@ export function Session({ data, update, session, exit, go, show, begin }) {
   useEffect(() => {
     if (minutes && time === 0 && !result) finish()
   }, [time])
+  // The buttons follow each other in the same place. A double tap must neither skip the explanation nor the result.
+  const tap = useRef({ touch: false, at: 0 })
+  const hasty = () => tap.current.touch && performance.now() - tap.current.at < 400
   function advance() {
     if (minutes && Date.now() >= end) return tick(0)
     if (!answer || result) return
+    if (checked && hasty()) return
     if (!minutes && !checked) {
+      tap.current.at = performance.now()
       check(true)
       return
     }
@@ -177,17 +223,19 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         e.preventDefault()
         ask(true)
       }
-      if (e.key === 'Enter' && e.target === document.body) advance()
+      if (e.key === 'Enter' && [document.body, heading.current].includes(e.target)) advance()
     }
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
   })
   if (result) {
     const { correct, xp, pass } = result
+    const next = lesson && pass && following(lesson, data)
+    const toPath = () => show(findField(lesson.lf))
     const breakdown = {}
-    if (session.school)
+    if (session.school || minutes)
       qs.forEach((question, i) => {
-        const unit = (breakdown[question.title] ??= { right: 0, total: 0 })
+        const unit = (breakdown[session.school ? question.title : label(question.lf) + ' · ' + findField(question.lf).title] ??= { right: 0, total: 0 })
         unit.total++
         if (answers[i] === question.answer) unit.right++
       })
@@ -207,6 +255,11 @@ export function Session({ data, update, session, exit, go, show, begin }) {
                     ? 'Bleib dran!'
                     : 'Runde beendet'}
           </h1>
+          {minutes && !session.school && (
+            <p className="mark">
+              Note <b>{mark(Math.round((correct / qs.length) * 100))}</b> nach dem IHK-Schlüssel
+            </p>
+          )}
           <Tally {...{ data, xp, correct }} total={qs.length} />
           <DayGoal {...{ data, xp }} />
           <Earned {...{ data, xp, go }} />
@@ -223,15 +276,46 @@ export function Session({ data, update, session, exit, go, show, begin }) {
                     qs.find((q, i) => answers[i] !== q.answer).title +
                     '“ noch mal an. Unten findest du die Erklärung.'}
           </Fino>
-          {lesson && !pass && <p>Ab 4 richtigen Antworten schließt du die Lektion ab.</p>}
-          {correct < qs.length && (
-            <p>Deine offenen Fragen findest du unter {session.school ? '„Klassenarbeit“.' : '„Üben“.'}</p>
+          {lesson && !pass && (
+            <p>
+              {data.done[lesson.id]
+                ? 'Die Lektion bleibt geschafft. Dein bestes Ergebnis zählt.'
+                : 'Ab 4 richtigen Antworten schließt du die Lektion ab.'}
+            </p>
           )}
-          <div className="actions">
-            <button className="primary" onClick={() => (lesson ? show(findField(lesson.lf)) : exit())}>
-              {lesson ? 'Zum Lernpfad' : session.school ? 'Zu meinen Themen' : 'Fertig'}
-              <ArrowRight size={19} />
-            </button>
+          {correct < qs.length && (
+            <p>
+              Deine offenen Fragen findest du unter{' '}
+              {session.school
+                ? '„Klassenarbeit“.'
+                : findField(qs[0].lf).gap === data.gap
+                  ? '„Üben“.'
+                  : '„Üben“, wenn du dort GAP ' + findField(qs[0].lf).gap + ' wählst.'}
+            </p>
+          )}
+          <div className="actions" onClickCapture={(e) => hasty() && e.stopPropagation()}>
+            {next ? (
+              <button
+                className="primary"
+                onClick={() => {
+                  show(findField(next.lf))
+                  open(next)
+                }}
+              >
+                Nächste Lektion
+                <ArrowRight size={19} />
+              </button>
+            ) : lesson && !pass ? (
+              <button className="primary" onClick={() => begin({ title, lesson, qs: sample(qs) })}>
+                Lektion wiederholen
+                <RotateCcw size={18} />
+              </button>
+            ) : (
+              <button className="primary" onClick={() => (lesson ? toPath() : session.school && resume ? go(7) : exit())}>
+                {lesson ? 'Zum Lernpfad' : session.school ? 'Zu meinen Themen' : 'Fertig'}
+                <ArrowRight size={19} />
+              </button>
+            )}
             {!session.school && correct < qs.length && (
               <button
                 className="secondary"
@@ -246,12 +330,20 @@ export function Session({ data, update, session, exit, go, show, begin }) {
                 Fehler üben
               </button>
             )}
+            {lesson && (next || !pass) && (
+              <button className="secondary" onClick={toPath}>
+                Zum Lernpfad
+              </button>
+            )}
           </div>
         </div>
-        {session.school && (
+        {(session.school || minutes) && (
           <article className="box">
-            <h3>Ergebnis nach Thema</h3>
-            {Object.entries(breakdown).map(([name, value]) => (
+            <h3>Ergebnis nach {session.school ? 'Thema' : 'Lernfeld'}</h3>
+            {/* The weakest first: that is where learning pays off most. */}
+            {Object.entries(breakdown)
+              .sort(([, a], [, b]) => a.right / a.total - b.right / b.total)
+              .map(([name, value]) => (
               <div className="log between" key={name}>
                 <span>{name}</span>
                 <b>
@@ -286,7 +378,9 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         )}
       </div>
       <small className="eyebrow">{minutes ? title : label(q.lf) + ' · ' + q.title}</small>
-      <h2>{q.prompt}</h2>
+      <h2 ref={heading} tabIndex={-1}>
+        {q.prompt}
+      </h2>
       <div className="stack">
         {shuffled[idx].map((opt, i) => (
           <button
@@ -309,7 +403,12 @@ export function Session({ data, update, session, exit, go, show, begin }) {
           >
             <span>{i + 1}</span>
             {opt}
-            {checked && (opt === q.answer ? <Check /> : opt === answer ? <X /> : null)}
+            {checked &&
+              (opt === q.answer ? (
+                <Check role="img" aria-label="Richtige Antwort" />
+              ) : opt === answer ? (
+                <X role="img" aria-label="Deine Antwort, falsch" />
+              ) : null)}
           </button>
         ))}
       </div>
@@ -323,7 +422,12 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         </div>
       )}
       <div className="dock">
-        <button className="primary wide next" onClick={advance} disabled={!answer}>
+        <button
+          className="primary wide next"
+          onPointerDown={(e) => (tap.current.touch = e.pointerType === 'touch')}
+          onClick={advance}
+          disabled={!answer}
+        >
           {checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
           <ArrowRight size={20} />
         </button>
@@ -332,12 +436,20 @@ export function Session({ data, update, session, exit, go, show, begin }) {
         <Dialog close={() => ask(false)}>
           <h2 id="dialogtitle">Runde verlassen?</h2>
           <p>
-            Die laufende Runde wird erst beim Abschluss gespeichert.{minutes ? ' Die Zeit läuft weiter.' : ''}
+            {answers.length ? 'Die Antworten dieser Runde gehen dabei verloren.' : 'Du hast noch keine Frage beantwortet.'}
+            {minutes ? ' Die Zeit läuft weiter.' : ''}
           </p>
           <button className="primary wide" onClick={() => ask(false)}>
             Weiterlernen
           </button>
-          <button className="secondary wide" onClick={exit}>
+          <button
+            className="secondary wide"
+            onClick={() => {
+              // Without an answer, the place still belongs to an earlier round.
+              if (answers.length) dropRound(account.user)
+              exit()
+            }}
+          >
             Runde abbrechen
           </button>
         </Dialog>

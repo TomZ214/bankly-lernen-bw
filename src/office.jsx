@@ -53,9 +53,11 @@ export function InboxCard({ begin, data }) {
 }
 
 export function OfficeRound({ session, data, update, exit, go, build, name, children }) {
-  const id = session.game + '-' + data.gap
+  // Another tab may switch it in the meantime.
+  const [gap] = useState(data.gap)
+  const id = session.game + '-' + gap
   const record = data.arcade[id]
-  const [round, change] = useState(() => build(data.gap, record?.count || 0))
+  const [round, change] = useState(() => build(gap, record?.count || 0))
   const [history, save] = useState([])
   const [result, mark] = useState(null)
   const [quit, ask] = useState(false)
@@ -102,7 +104,7 @@ export function OfficeRound({ session, data, update, exit, go, build, name, chil
         <div className="center finish">
           <Cheer win={total >= 10} />
           <small>
-            {name} · GAP {data.gap}
+            {name} · GAP {gap}
           </small>
           <h1>{total === 15 ? 'Alles geschafft!' : 'Runde beendet'}</h1>
           <b className="xp">+{total} XP</b>
@@ -125,7 +127,7 @@ export function OfficeRound({ session, data, update, exit, go, build, name, chil
             <button
               className="secondary"
               onClick={() => {
-                change(build(data.gap, record.count))
+                change(build(gap, record.count))
                 save([])
                 window.scrollTo(0, 0)
               }}
@@ -150,7 +152,7 @@ export function OfficeRound({ session, data, update, exit, go, build, name, chil
       </div>
       <div className="office-heading">
         <span>
-          {name} · GAP {data.gap}
+          {name} · GAP {gap}
         </span>
         <b>{total + (result?.points || 0)} XP</b>
       </div>

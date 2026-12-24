@@ -19,6 +19,10 @@
   --pad: clamp(28px, 4vw, 70px);
   --wrap: calc(1080px + 2 * var(--pad));
 }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 * {
   box-sizing: border-box;
 }
@@ -305,7 +309,7 @@ main {
   z-index: -1;
 }
 .fieldselect {
-  color: #00765f;
+  color: #00654f;
   font-size: 13px;
   font-weight: 950;
   letter-spacing: 0.065em;
@@ -315,8 +319,10 @@ main {
   padding: 6px 10px 6px 12px;
   background: #a5edd7;
 }
-.fieldselect:hover {
-  background: #87e5c7;
+@media (hover: hover) {
+  .fieldselect:hover {
+    background: #87e5c7;
+  }
 }
 .hero h2 {
   color: #113f3d;
@@ -462,8 +468,10 @@ progress::-moz-progress-bar {
   font-size: 15px;
   color: white;
 }
-.quick button:hover {
-  background: #7247e6;
+@media (hover: hover) {
+  .quick button:hover {
+    background: #7247e6;
+  }
 }
 .weights {
   position: absolute;
@@ -655,8 +663,10 @@ progress::-moz-progress-bar {
   flex-shrink: 0;
   padding-left: 2px;
 }
-.now:hover .play {
-  background: var(--teal);
+@media (hover: hover) {
+  .now:hover .play {
+    background: var(--teal);
+  }
 }
 .won .disc {
   background: linear-gradient(#ffd453, #ffb21f);
@@ -1089,10 +1099,10 @@ body:has(dialog[open]) {
 .choice.picked span,
 .choice.right span {
   color: white;
-  background: #00ac8a;
+  background: #007e69;
 }
 .choice.wrong span {
-  background: #f26a60;
+  background: #c94a45;
   color: white;
 }
 .session .feedback {
@@ -1411,11 +1421,9 @@ body:has(dialog[open]) {
   :root {
     --pad: 18px;
   }
+  /* The start page already shows all of this. */
   .rail {
-    display: flex;
-  }
-  .rail .quick {
-    order: -1;
+    display: none;
   }
   .top {
     height: 65px;

@@ -98,7 +98,8 @@ export function VaultTeaser({ begin, data, compact = false }) {
 }
 
 export function Vault({ data, update, exit, go }) {
-  const gap = data.gap
+  // Another tab may switch it in the meantime.
+  const [gap] = useState(data.gap)
   const [rounds, setRounds] = useState(() => makeVault(gap))
   const [index, at] = useState(0),
     [selected, select] = useState(null),

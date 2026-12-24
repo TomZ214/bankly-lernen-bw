@@ -38,8 +38,10 @@
   border-radius: 12px;
   margin-top: 18px;
 }
-.vault-teaser button:hover {
-  background: var(--deep);
+@media (hover: hover) {
+  .vault-teaser button:hover {
+    background: var(--deep);
+  }
 }
 .vault-teaser p {
   max-width: 61%;
@@ -164,8 +166,10 @@
   overflow-wrap: anywhere;
   hyphens: auto;
 }
-.tile:not(:disabled):hover {
-  background: var(--hover);
+@media (hover: hover) {
+  .tile:not(:disabled, .paired, .unpaired):hover {
+    background: var(--hover);
+  }
 }
 .tile.chosen,
 .tile.chosen:not(:disabled):hover {
@@ -360,8 +364,10 @@
 [data-theme='dark'] .learn-link {
   color: #c4f6e8;
 }
-.learn-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .learn-link:hover {
+    text-decoration: underline;
+  }
 }
 .example {
   margin-top: 22px;
@@ -446,4 +452,80 @@
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--mist);
+}
+
+/* Statistics: how well the questions are remembered */
+.memory {
+  --s0: #e0a23a;
+  --s1: #3f83dd;
+  --s2: #00997c;
+}
+[data-theme='dark'] .memory {
+  --s0: #f2b84b;
+  --s1: #6aa9ff;
+  --s2: #20d6a9;
+}
+.memory :is(.s0, .s1, .s2) {
+  background: var(--s0);
+}
+.memory .s1 {
+  background: var(--s1);
+}
+.memory .s2 {
+  background: var(--s2);
+}
+.strength {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 18px 0 16px;
+}
+.strength i {
+  min-width: 8px;
+  border-radius: 5px;
+  flex-basis: 0;
+}
+.memory dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.memory dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--copy);
+}
+.memory dt i {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+}
+.memory dd {
+  margin: 2px 0 0 18px;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.exam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 16px;
+}
+@media (max-width: 660px) {
+  .exam-actions button {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}
+.results .mark {
+  margin: -4px 0 2px;
+}
+/* Only receives the focus so that a screen reader reads it. */
+.session h2[tabindex] {
+  outline: none;
 }

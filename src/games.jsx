@@ -156,8 +156,9 @@ export function Game(props) {
 
 function Puzzle({ session, data, update, exit, go }) {
   const { game } = session,
-    detect = game === 'check',
-    gap = data.gap
+    detect = game === 'check'
+  // Another tab may switch it in the meantime.
+  const [gap] = useState(data.gap)
   const [rounds, setRounds] = useState(() => gameRounds(gap, game))
   const [index, at] = useState(0),
     [chosen, pick] = useState([]),

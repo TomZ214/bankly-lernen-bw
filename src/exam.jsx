@@ -150,15 +150,14 @@ export function CaseDialog({ modal, close }) {
 }
 export function Exam({ data, begin, setModal, go }) {
   const gap = data.gap
-  function test([title, , , numbers]) {
-    const groups = numbers.map((n) =>
-      sample(
-        questions.filter((q) => q.lf === n && (!q.examField || numbers.includes(q.examField))),
-        5,
-      ),
+  // Every field contributes the same number of questions as long as it has some.
+  function test([title, , , numbers], size, minutes) {
+    const groups = sample(numbers).map((n) =>
+      sample(questions.filter((q) => q.lf === n && (!q.examField || numbers.includes(q.examField)))),
     )
-    const qs = sample(Array.from({ length: 10 }, (_, i) => groups[i % groups.length].pop()))
-    begin({ title, qs, minutes: 12 })
+    const qs = []
+    while (qs.length < size) for (const g of groups) if (g.length && qs.length < size) qs.push(g.pop())
+    begin({ title, qs: sample(qs), minutes })
   }
   return (
     <div className="stack">
@@ -167,8 +166,8 @@ export function Exam({ data, begin, setModal, go }) {
           GAP {gap} · {gap === 1 ? 20 : 80} % der Gesamtnote
         </h3>
         <p>
-          Die Angaben je Bereich beziehen sich auf die echte Prüfung. Im Kurztest hast du 12 Minuten für 10
-          Auswahlfragen. Die Auswertung kommt am Ende.
+          Die Angaben je Bereich beziehen sich auf die echte Prüfung. Der Kurztest hat 10 Auswahlfragen in 12
+          Minuten, die Probeprüfung 30 in 35 Minuten. Die Auswertung mit Note kommt am Ende.
         </p>
       </div>
       {menu
@@ -179,10 +178,16 @@ export function Exam({ data, begin, setModal, go }) {
               Schriftlich · {m[2]} Min. · {m[1]} %
             </small>
             <h3>{m[0]}</h3>
-            <button className="primary" onClick={() => test(m)}>
-              <ClipboardCheck size={18} />
-              Kurztest starten
-            </button>
+            <div className="exam-actions">
+              <button className="primary" onClick={() => test(m, 10, 12)}>
+                <ClipboardCheck size={18} />
+                Kurztest starten
+              </button>
+              <button className="secondary" onClick={() => test(m, 30, 35)}>
+                <Clock3 size={18} />
+                Probeprüfung
+              </button>
+            </div>
           </article>
         ))}
       {gap === 2 && (

@@ -11,10 +11,12 @@ import {
   GraduationCap,
   ListRestart,
   Pencil,
+  RotateCcw,
   Star,
   Zap,
 } from 'lucide-react'
-import { day, findField, label, paths, questions, sample, streak } from './model'
+import { day, findField, label, paths, questions, streak } from './model'
+import { review } from './memory'
 import { equipment, season, targets } from './season'
 import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
@@ -242,16 +244,82 @@ export function Pick({ kind, type, title, info, Icon, children, onClick }) {
   )
 }
 
-function Today({ data, f, update, begin, lesson }) {
+// Leads back into a round that was cut off when the app was closed.
+function Resume({ kept, resume }) {
+  const { idx, answers } = kept.resume
+  const over = kept.minutes && kept.resume.end <= Date.now()
+  const at = Math.min(idx + (kept.resume.checked ? 2 : 1), kept.qs.length)
+  return (
+    <Pick
+      kind="resume wide"
+      Icon={RotateCcw}
+      type="Angefangene Runde"
+      title={kept.title}
+      info={
+        over
+          ? 'Zeit abgelaufen · Auswertung ansehen'
+          : 'Weiter bei Frage ' + at + ' von ' + kept.qs.length + (kept.minutes ? ' · Die Zeit läuft' : '')
+      }
+      onClick={resume}
+    >
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r="29" stroke="var(--edge)" strokeWidth="8" fill="none" />
+        <circle
+          cx="36"
+          cy="36"
+          r="29"
+          pathLength="100"
+          strokeDasharray={Math.max(4, (answers.length / kept.qs.length) * 100) + ' 100'}
+          stroke="var(--accent)"
+          strokeWidth="8"
+          strokeLinecap="round"
+          fill="none"
+          transform="rotate(-90 36 36)"
+        />
+        <path
+          d="M31 26.5 46 36 31 45.5Z"
+          fill="var(--accent)"
+          stroke="var(--accent)"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Pick>
+  )
+}
+
+export function Review({ data, begin, wide }) {
+  const round = review(
+    data,
+    questions.filter((q) => findField(q.lf).gap === data.gap),
+  )
+  return (
+    round && (
+      <Pick
+        kind={'review' + (wide ? ' wide' : '')}
+        Icon={ListRestart}
+        type="Wiederholen"
+        title={round.title}
+        info={round.info}
+        onClick={() => begin({ title: round.title, qs: round.qs })}
+      >
+        <Weights />
+      </Pick>
+    )
+  )
+}
+
+function Today({ data, f, update, begin, lesson, kept, resume }) {
   const { next, clip, film } = suggested(data, f)
   const [game, title, meta] = rotation[Math.floor(Date.parse(day()) / 86400000) % rotation.length]
-  const errors = questions.filter((q) => data.mistakes.includes(q.id) && findField(q.lf).gap === data.gap)
+  const again = Review({ data, begin })
   return (
     <section className="home-today">
       <div className="home-title">
         <h2>Heute für dich</h2>
         <GapSwitch gap={data.gap} change={(gap) => update({ gap })} />
       </div>
+      {kept && <Resume {...{ kept, resume }} />}
       <div className="picks">
         <Pick
           kind="learn"
@@ -273,24 +341,7 @@ function Today({ data, f, update, begin, lesson }) {
         >
           <ScreenArt />
         </Pick>
-        {errors.length ? (
-          <Pick
-            kind="review"
-            Icon={ListRestart}
-            type="Fehlertraining"
-            title="Fehler wiederholen"
-            info={
-              errors.length === 1
-                ? '1 offene Frage'
-                : errors.length > 10
-                  ? '10 von ' + errors.length + ' Fragen'
-                  : errors.length + ' offene Fragen'
-            }
-            onClick={() => begin({ title: 'Fehler wiederholen', qs: sample(errors, 10) })}
-          >
-            <Weights />
-          </Pick>
-        ) : (
+        {again || (
           <Pick
             kind="game"
             Icon={Gamepad2}

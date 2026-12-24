@@ -51,7 +51,7 @@ try {
   // Open a GAP 2 unit while GAP 1 is active. The first 0-XP session earns a streak bonus.
   await click('Lernfelder')
   await page.getByRole('searchbox').fill(lesson.title)
-  await page.locator('main .fieldrow').first().click()
+  // The search opens the field with the matching lessons.
   await page.getByRole('button', { name: '1 ' + lesson.title, exact: true }).click()
   await page.locator('dialog .primary').click()
   for (let i = 0; i < 5; i++) await answer(false)

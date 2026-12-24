@@ -268,9 +268,15 @@
   border-radius: 11px;
   font-weight: 900;
 }
-.reply:is(:hover, :focus-visible) {
+.reply:focus-visible {
   border-color: var(--violet);
   background: var(--violet-wash);
+}
+@media (hover: hover) {
+  .reply:hover {
+    border-color: var(--violet);
+    background: var(--violet-wash);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .talk .client-line,

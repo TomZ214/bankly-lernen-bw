@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node test.js && node test-play.js && node test-bugs.js && node test-account.js && node test-launch.js && node test-films.js && node test-office.js && node test-path.js && node test-home.js && node test-cards.js && node test-landing.js && node test-robust.js && node test-details.js && node test-run.js",
+    "test": "node test.js && node test-play.js && node test-bugs.js && node test-account.js && node test-launch.js && node test-films.js && node test-office.js && node test-path.js && node test-home.js && node test-cards.js && node test-landing.js && node test-robust.js && node test-details.js && node test-memory.js && node test-return.js && node test-offline.js && node test-run.js",
     "preview": "vite preview"
   },
   "keywords": [],

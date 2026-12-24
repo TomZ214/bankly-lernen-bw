@@ -48,3 +48,5 @@ python3 boden.py
 `PYTHON` und `GLTF` können auf eigene Installationen von Python und gltf-transform zeigen. Neue Teile brauchen in Blender denselben Namen, den die Dateien `src/run-*.js` verwenden. Kleidungsstücke stehen zusätzlich mit Preis in `src/run-hats.js`. Ihre Symbole rendert `symbole.cjs` aus dem laufenden Spiel. Bäume, Gras, Wolken und Fell entstehen erst im Browser.
 
 Das Vorschaubild `public/lauf/karte.webp` ist mit einer Bild-KI nach einem Screenshot aus dem Spiel erstellt.
+
+Die Übersicht zeigt je Video eine kleine Fassung des Vorschaubilds (`<name>-klein.webp`, 640 Pixel breit). Nach einer Änderung am JPEG: `ffmpeg -i <name>.jpg -vf scale=640:-1 -quality 80 <name>-klein.webp`.
