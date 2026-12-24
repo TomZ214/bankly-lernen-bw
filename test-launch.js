@@ -41,26 +41,19 @@ try {
     assert(timing[i][1] < timing[i - 1][1], 'Letters must exit right to left')
   }
   // Everything that moves behind the launch costs it pictures, and the letters would pop up all at once.
-  const behind = () =>
-    page.evaluate(
-      () =>
-        document
-          .getAnimations()
-          .filter((a) => a.effect.target.closest('.covered') && a.playState === 'running').length,
-    )
-  assert.equal(await page.locator('.covered').count(), 1, 'The banner must know that it is covered')
-  assert.equal(await behind(), 0, 'Nothing may move behind the launch')
-  assert.equal(await page.locator('.fino-whole').count(), 0, 'The parts of Fino load after the launch')
-  const hidden = await dialog.locator('.brand-glyph').evaluateAll((nodes) =>
-    nodes.map((node) => {
-      const anims = node.getAnimations()
-      anims.forEach((a) => a.cancel())
-      return getComputedStyle(node).opacity
-    }),
+  assert.equal(
+    await page.evaluate(() => document.querySelector('.riverside').getAnimations({ subtree: true }).length),
+    0,
+    'Nothing may move behind the launch',
   )
-  assert.deepEqual(hidden, Array(6).fill('0'), 'A letter without its animation must stay hidden')
+  assert.equal(await page.locator('.fino-whole').count(), 0, 'The parts of Fino load after the launch')
   await dialog.waitFor({ state: 'detached', timeout: 3650 })
   assert(await page.evaluate(() => window.transitions.includes('brand-fade')))
+  await page.locator('.welcome-land .fino-whole').waitFor()
+  assert(
+    await page.evaluate(() => document.querySelector('.welcome-land').getAnimations({ subtree: true }).length > 10),
+    'The banner moves after the launch',
+  )
   assert.equal(await theme(), '#ffffff')
   assert.equal(await speaker.textContent(), 'Hi, ich bin Fino!')
   assert(await page.locator('.speech audio').evaluate((audio) => audio.paused && audio.currentTime === 0))

@@ -194,19 +194,13 @@ dialog.bankly-launch::backdrop {
   .brand-glint {
     animation: brand-glint 660ms ease-in-out both;
   }
-  /* Hidden without the animation, so that no letter can show before its turn. */
   .brand-glyph {
-    opacity: 0;
     animation:
-      letter-rise 390ms var(--in) both,
+      letter-rise 390ms var(--in) backwards,
       letter-fall 285ms var(--out) forwards;
   }
   .brand-skip {
     animation: skip-in 0.5s 0.65s backwards;
-  }
-  .bankly-launch:not(.running),
-  .bankly-launch:not(.running) * {
-    animation-play-state: paused;
   }
   @keyframes brand-slide {
     0%,
@@ -271,7 +265,6 @@ dialog.bankly-launch::backdrop {
     }
     100% {
       transform: none;
-      opacity: 1;
       color: #f8feff;
     }
   }

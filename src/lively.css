@@ -115,10 +115,6 @@
 .asleep * {
   animation-play-state: paused !important;
 }
-/* The launch lies above the banner: everything waits at its first picture, so nothing jumps when the launch leaves. */
-.covered * {
-  animation-play-state: paused !important;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .depth {
@@ -260,6 +256,37 @@
   }
   .glad .fino-lids:not(.joy) {
     animation: none;
+  }
+
+  /* Behind the launch there are no animations at all, they would cost it its pictures. Everything already stands where
+     its animation begins, so nothing jumps when the launch leaves. */
+  .launching :is(.scene, .riverside) * {
+    animation: none !important;
+  }
+  .launching .depth {
+    transform: translateX(calc(var(--by) * -1));
+  }
+  .launching .sunlight,
+  .launching .glow {
+    transform: scale(0.94);
+    opacity: 0.75;
+  }
+  .launching .glitter {
+    transform: translateX(-2.5%);
+    opacity: 0.25;
+  }
+  .launching .glitter.back {
+    transform: translateX(2.5%);
+    opacity: 0.8;
+  }
+  .launching .boat {
+    transform: translateX(-20%);
+  }
+  .launching .layer.stars {
+    opacity: 0.95;
+  }
+  .launching .layer.stars:is(.two, .three) {
+    opacity: 0.65;
   }
 
   @keyframes around {

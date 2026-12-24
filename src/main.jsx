@@ -24,7 +24,7 @@ import {
   Play,
 } from 'lucide-react'
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
-import { LiveFino } from './fino-live'
+import { Covered, LiveFino } from './fino-live'
 import { questions, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
@@ -38,7 +38,7 @@ import { Game } from './games.jsx'
 import { Film } from './films'
 import films from './films.json'
 import { Welcome } from './fino'
-import { BrandLaunch, Covered, shouldLaunch } from './launch'
+import { BrandLaunch, shouldLaunch } from './launch'
 import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
@@ -466,6 +466,11 @@ function App({ account }) {
     device.addEventListener('change', sync)
     return () => device.removeEventListener('change', sync)
   }, [data.theme, launching])
+  // Before the first picture, so that the banner does not even begin to move behind the launch (see lively.css)
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('launching', launching)
+    return () => document.documentElement.classList.remove('launching')
+  }, [launching])
   const failed = React.useRef(false)
   useEffect(() => {
     if (damaged !== null) return

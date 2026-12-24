@@ -1,6 +1,8 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
-import { Covered } from './launch'
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import './lively.css'
+
+// True while the launch covers the app. The banner waits until it is over, or it would cost the launch its pictures.
+export const Covered = createContext(false)
 
 // Fino's picture in parts, see media/fino_teile.py. The still picture is there at once and stays for people who do not
 // want movement, the parts take over as soon as all of them have arrived.
@@ -75,7 +77,6 @@ export function LiveFino({ className, alt = '' }) {
   // Nothing moves while the banner is out of sight.
   useEffect(() => {
     const banner = box.current.parentElement
-    banner.classList.toggle('covered', covered)
     if (covered) return
     const seen = new IntersectionObserver(([e]) => banner.classList.toggle('asleep', !e.isIntersecting))
     seen.observe(banner)
