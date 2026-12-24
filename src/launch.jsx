@@ -51,6 +51,8 @@ export function BrandLaunch({ close }) {
             <span className="brand-emblem">
               <span className="brand-wave" />
               <span className="brand-wave echo" />
+              <span className="brand-wave late" />
+              <span className="brand-wave echo late" />
               {Array.from({ length: 10 }, (_, i) => (
                 <i
                   key={i}
@@ -66,7 +68,7 @@ export function BrandLaunch({ close }) {
               key={letter}
               style={{ '--in': 538 + i * 65 + 'ms', '--out': 1440 + (5 - i) * 54 + 'ms' }}
             >
-              {letter}
+              <span>{letter}</span>
             </span>
           ))}
           <Glint x="-1%" y="-8%" size=".29em" delay={655} />

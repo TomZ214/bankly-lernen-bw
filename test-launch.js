@@ -33,13 +33,19 @@ try {
   const timing = await dialog
     .locator('.brand-glyph')
     .evaluateAll((nodes) =>
-      nodes.map((node) => node.getAnimations().map((anim) => anim.effect.getTiming().delay)),
+      nodes.map((node) => node.getAnimations({ subtree: true }).map((anim) => anim.effect.getTiming().delay)),
     )
   assert.equal(timing.length, 6)
   for (let i = 1; i < timing.length; i++) {
     assert(timing[i][0] > timing[i - 1][0], 'Letters must enter left to right')
     assert(timing[i][1] < timing[i - 1][1], 'Letters must exit right to left')
   }
+  // iPhones show only the last of several animations on one element. The word stood there from the start because of that.
+  const doubled = await dialog.evaluate((node) => {
+    const targets = node.getAnimations({ subtree: true }).map((anim) => anim.effect.target)
+    return targets.filter((t, i) => targets.indexOf(t) !== i).map((t) => t.className || t.parentNode.className)
+  })
+  assert.deepEqual(doubled, [], 'Only one animation for each element of the launch')
   // Everything that moves behind the launch costs it pictures, and the letters would pop up all at once.
   assert.equal(
     await page.evaluate(() => document.querySelector('.riverside').getAnimations({ subtree: true }).length),
