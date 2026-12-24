@@ -1,7 +1,6 @@
 import { BufferAttribute, BufferGeometry } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
-import { parts } from './run-cast'
 
 // Skeleton of Fino (written by media/3d/fino.py): name, parent, joint in the same axes as three.js. He looks towards +z.
 export const bones = [
@@ -53,8 +52,6 @@ export async function loadModels(names = ['fino', 'welt', 'huete', 'reise']) {
     scene.updateMatrixWorld(true)
     scene.traverse((o) => {
       if (!o.isMesh) return
-      // People and animals stay small: they are put together in run-cast.js.
-      if (o.name === 'leute') return void (shape.leute = parts(o))
       // The compressed files store small integers, so unpack them before moving the origin.
       const g = new BufferGeometry()
       for (const [name, size] of [['position', 3], ['normal', 3], ['color', 3], ['uv', 2], ['_mat', 4], ['_bone', 4], ['_weight', 4], ['_tone', 4], ['_comb', 4], ['_karte', 2]]) {

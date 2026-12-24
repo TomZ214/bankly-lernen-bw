@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
+import { Covered } from './launch'
 import './lively.css'
 
 // Fino's picture in parts, see media/fino_teile.py. The still picture is there at once and stays for people who do not
@@ -48,12 +49,13 @@ export function LiveFino({ className, alt = '' }) {
   const box = useRef(null)
   const [ready, setReady] = useState(false)
   const [glad, cheer] = useState(0)
+  const covered = useContext(Covered)
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (covered || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let active = true
     load().then((all) => active && all && setReady(true))
     return () => (active = false)
-  }, [])
+  }, [covered])
   // He is glad when somebody taps him. The text of the banner lies above him, so the banner listens.
   useEffect(() => {
     if (!ready) return
@@ -73,10 +75,12 @@ export function LiveFino({ className, alt = '' }) {
   // Nothing moves while the banner is out of sight.
   useEffect(() => {
     const banner = box.current.parentElement
+    banner.classList.toggle('covered', covered)
+    if (covered) return
     const seen = new IntersectionObserver(([e]) => banner.classList.toggle('asleep', !e.isIntersecting))
     seen.observe(banner)
     return () => seen.disconnect()
-  }, [])
+  }, [covered])
   return (
     <div ref={box} className={className + ' fino-live' + (ready ? ' ready' : '') + (glad ? ' glad' : '')}>
       <img className="fino-still" src="/fox.webp" alt={alt} fetchPriority="high" />

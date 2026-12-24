@@ -38,7 +38,7 @@ import { Game } from './games.jsx'
 import { Film } from './films'
 import films from './films.json'
 import { Welcome } from './fino'
-import { BrandLaunch, shouldLaunch } from './launch'
+import { BrandLaunch, Covered, shouldLaunch } from './launch'
 import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
@@ -598,13 +598,13 @@ function App({ account }) {
   }
   if (landing)
     return (
-      <>
+      <Covered value={launching}>
         {launching && <BrandLaunch close={closeLaunch} />}
         <Landing {...{ data, update, go, show, setModal }} close={leaveLanding} />
-      </>
+      </Covered>
     )
   return (
-    <>
+    <Covered value={launching}>
       {launching && <BrandLaunch close={closeLaunch} />}
       <Sidebar {...{ page, go, menu, setMenu }} />
       <div className="shell" inert={menu}>
@@ -646,7 +646,7 @@ function App({ account }) {
           <Modal {...ctx} />
         </PriorDays.Provider>
       )}
-    </>
+    </Covered>
   )
 }
 function Bankly() {

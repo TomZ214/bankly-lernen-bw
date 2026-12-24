@@ -1,13 +1,28 @@
 import { Color, Object3D } from 'three'
-import { scene } from './run-cast'
 import { hash, Row } from './run-row'
 import { colours, Town } from './run-town'
 
 const white = new Color('#fff')
 const dummy = new Object3D()
 dummy.rotation.order = 'YXZ'
-// What stands between the scenes with people, one list for each stage. The lists are walked through one after the other, so
-// the same thing comes back only after a while.
+// The big things, drawn by lot for each slot of 5.4 m and each side: weight and name, one list for each stage
+const big = [
+  [[1, '']],
+  [[8, ''], [2, 'cafe'], [2, 'bench'], [6, '']],
+  [[3, 'stall'], [2, 'cafe'], [4, ''], [2, 'fountain'], [8, '']],
+  [[5, ''], [2, 'cafe'], [6, '']],
+  // The quay
+  [[9, ''], [2, 'bench'], [3, '']],
+]
+const sums = big.map((p) => p.reduce((n, [w]) => n + w, 0))
+function draw(k, side, stage) {
+  const i = stage === 3 && side > 0 ? 4 : stage
+  let left = hash(k * 2.31 + 3, side * 5 + stage) * sums[i]
+  for (const [weight, name] of big[i]) if ((left -= weight) < 0) return name
+  return ''
+}
+// What stands between them. The lists are walked through one after the other, so the same thing comes back only after a
+// while.
 const fill = [
   ['wegweiser', '', 'trog', '', 'holzstapel', ''],
   ['litfass', 'kuebel', 'haltestelle', 'fahrrad', 'mast', 'uhr', 'kuebel', 'buecher'],
@@ -27,7 +42,7 @@ export class Props extends Town {
     this.paint = this.ctx.town.paint
     // So far ahead the wet street mirrors them, see run-row.js.
     this.reflect = 42
-    const count = { cafe: 12, sonnenschirm: 8, marktstand: 8, sitzbank: 12, litfass: 8, uhr: 8, drehschild: 8, mast: 8, haltestelle: 6, waesche: 12, fahne: 22, brunnen: 6, trog: 5, wegweiser: 6, holzstapel: 5, kuebel: 18, fischkisten: 10, fahrrad: 12, buecher: 6, zeiger: 32 }
+    const count = { cafe: 12, sonnenschirm: 8, marktstand: 8, sitzbank: 12, litfass: 8, uhr: 8, drehschild: 8, mast: 8, haltestelle: 6, waesche: 12, fahne: 22, brunnen: 6, trog: 10, wegweiser: 10, holzstapel: 10, kuebel: 18, fischkisten: 10, fahrrad: 12, buecher: 8, zeiger: 32 }
     for (const [name, n] of Object.entries(count)) this.props[name] = this.stock(shape[name], n, false, 2)
     this.measure()
     // These turn in every picture, so they are not laid out with the rest.
@@ -49,27 +64,24 @@ export class Props extends Town {
       this.signs.length = this.clocks.length = 0
     }
     if (over || at < 6 || at - this.course.z > REACH[this.level]) return
-    const what = scene(k, side, stage)
+    const what = draw(k, side, stage)
     const quay = stage === 3 && side > 0
     if (what === 'cafe') {
       this.layout('cafe', side, at, 0, k, 5.75, 1)
       if (stage === 2) this.layout('sonnenschirm', side, at, 0, k, 6.3, 0.94)
     } else if (what === 'stall') this.layout('marktstand', side, at, 0, k, 6.05, 0.96)
-    else if (what === 'paper' || what === 'bench') this.layout('sitzbank', side, at, 0.08, k, quay ? 5.6 : 6.1, 1)
+    else if (what === 'bench') this.layout('sitzbank', side, at, 0.08, k, quay ? 5.6 : 6.1, 1)
     else if (what === 'fountain') this.layout('brunnen', side, at, 0, k, 6.0, 0.84)
     else {
       const list = fill[quay ? 4 : stage]
       const name = list[(((k * 2 + (side > 0 ? 1 : 0) + Math.floor(k / list.length)) % list.length) + list.length) % list.length]
-      // Next to the angler there is only his box.
-      if (name && (what !== 'angler' || r > 0.5)) {
-        const free = ['hikers', 'umbrellas', 'shopping', 'lanterns', 'bike', ''].includes(what)
+      if (name) {
         // The tram stop stands in the row of the lanterns, but not where one of them is.
-        const off = name === 'haltestelle' ? 1 : between.has(name) ? 2.7 : free ? (q - 0.5) * 1.2 : 2.0
-        if (between.has(name) || free || name === 'kuebel' || name === 'fahrrad') {
-          this.layout(name, side, at, off, k)
-          if (name === 'mast') this.signs.push([side * 6.25, 2.76, -at - off, k])
-          if (name === 'uhr') this.clocks.push([side * 6.25, 2.95 + 0.17, -at - off])
-        }
+        // The half-timbered houses have their doors in the middle, so there everything stands beside them.
+        const off = name === 'haltestelle' ? 1 : between.has(name) ? 2.7 : stage > 1 && !quay ? 1.8 + q * 0.4 : (q - 0.5) * 1.2
+        this.layout(name, side, at, off, k)
+        if (name === 'mast') this.signs.push([side * 6.25, 2.76, -at - off, k])
+        if (name === 'uhr') this.clocks.push([side * 6.25, 2.95 + 0.17, -at - off])
       }
     }
     if (stage && !quay) {

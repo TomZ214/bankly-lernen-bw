@@ -40,6 +40,25 @@ try {
     assert(timing[i][0] > timing[i - 1][0], 'Letters must enter left to right')
     assert(timing[i][1] < timing[i - 1][1], 'Letters must exit right to left')
   }
+  // Everything that moves behind the launch costs it pictures, and the letters would pop up all at once.
+  const behind = () =>
+    page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter((a) => a.effect.target.closest('.covered') && a.playState === 'running').length,
+    )
+  assert.equal(await page.locator('.covered').count(), 1, 'The banner must know that it is covered')
+  assert.equal(await behind(), 0, 'Nothing may move behind the launch')
+  assert.equal(await page.locator('.fino-whole').count(), 0, 'The parts of Fino load after the launch')
+  const hidden = await dialog.locator('.brand-glyph').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const anims = node.getAnimations()
+      anims.forEach((a) => a.cancel())
+      return getComputedStyle(node).opacity
+    }),
+  )
+  assert.deepEqual(hidden, Array(6).fill('0'), 'A letter without its animation must stay hidden')
   await dialog.waitFor({ state: 'detached', timeout: 3650 })
   assert(await page.evaluate(() => window.transitions.includes('brand-fade')))
   assert.equal(await theme(), '#ffffff')

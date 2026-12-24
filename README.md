@@ -66,11 +66,9 @@ Die Regeln stehen ohne Grafik in `src/run-course.js`, die Oberfläche in `src/ru
 - `run-town.js`, `run-window.js`, `run-glow.js` Häuser, Zimmer hinter den Fenstern, Lampen
 - `run-track.js`, `run-gates.js` Hindernisse, Münzen, Bank und Antworttore, `run-portal.js` die Orte in den Toren, `run-coin.js` das Gold der Münzen
 - `run-break.js` Hindernisse zerbrechen in Teile mit Schwerkraft
-- `run-life.js` lädt Bewohner, Tiere und Straßenmöbel nach, ab Stufe 2
-- `run-people.js`, `run-cast.js` Bewohner auf den Gehwegen: Verhalten, Figuren und Szenen
-- `run-animals.js` Tauben, Katzen, Dackel, Schwäne, Falter und andere Tiere
+- `run-life.js` lädt die Straßenmöbel nach, ab Stufe 2. Bewohner und Tiere gibt es bewusst nicht mehr, sie kosteten nur Leistung
 - `run-props.js` Cafés, Marktstände, Uhren mit echter Zeit, Fahnen und Wäsche
-- `run-rig.js` Knochen für viele bewegte Figuren in einem Zeichenaufruf
+- `run-rig.js` Knochen für viele bewegte Teile in einem Zeichenaufruf
 - `run-fino.js`, `run-fur.js` Bewegung, Fell und Kleidung, `run-locks.js` einzelne Haarbüschel, `run-moves.js` Kunststücke und Tanz, `run-steps.js` Fußspuren, `run-trace.js` Wellen und Wind um Fino
 - `run-shield.js` die Glaskugel der Einlagensicherung, `run-glass.js` Lichtbrechung, `run-jewel.js` die Bonus-Schmuckstücke
 - `run-effects.js`, `run-particles.js`, `run-weather.js` Partikel, Lichtspur, Feuerwerk, Regen, Blätter und Glühwürmchen

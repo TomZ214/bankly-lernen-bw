@@ -33,7 +33,7 @@ python3 media/greetings.py /pfad/zu/de_DE-thorsten-medium.onnx
 Alle Modelle und Oberflächen sind in Python beschrieben. Es werden keine fremden Modelle oder Texturen verwendet. Benötigt werden `bpy`, `numpy`, `scipy`, `scikit-image`, `fast-simplification` und `pillow`.
 
 - `fino.py` baut Fino mit Skelett, `huete.py` die Kleidungsstücke
-- `leute.py` und `tiere.py` bauen Bewohner und Tiere (`leute.glb`), `strasse.py` alles, was auf den Gehwegen steht (`strasse.glb`)
+- `strasse.py` baut alles, was auf den Gehwegen steht (`strasse.glb`)
 - `welt.py` sammelt Häuser aus `stadt.py`, Fahrzeuge und Hindernisse aus `fuhrpark.py`, Bauwerke aus `bauwerke.py`, dazu die Münzen. Die feinen Hindernisse kommen in `fuhrpark.glb`, das nur die beiden guten Stufen laden, ihre einfachen Fassungen aus `fuhrpark_leicht.py` in `welt.glb`
 - `reise.py` baut Tunnel, Talbrücke, Stadttor, Holzbrücke und die Schwellen zwischen den Etappen (`reise.glb`)
 - `boden.py`, `laub.py` und `himmel-berge.py` erzeugen Pflaster, Blätter und Bergketten als WebP. Die Pflaster gibt es auch klein (`-klein`) für die beiden einfachen Stufen
@@ -41,7 +41,7 @@ Alle Modelle und Oberflächen sind in Python beschrieben. Es werden keine fremde
 
 ```sh
 cd media/3d
-./bauen.sh fino welt huete leute strasse reise
+./bauen.sh fino welt huete strasse reise
 python3 boden.py
 ```
 

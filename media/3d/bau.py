@@ -241,7 +241,7 @@ def glb(path, dinge, extras=None):
     hoch = lambda v: np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1).astype('<f4')
     for name, (P, N, C, X, I, *G) in dinge.items():
         at = dict(POSITION=daten(hoch(P), 5126, 'VEC3', 34962, True), NORMAL=daten(hoch(N), 5126, 'VEC3', 34962), COLOR_0=daten(np.c_[C, np.full(len(C), 255, np.uint8)].astype(np.uint8), 5121, 'VEC4', 34962, norm=True), _MAT=daten(np.round(np.clip(X, 0, 1) * 255).astype(np.uint8), 5121, 'VEC4', 34962, norm=True))
-        if G: at['_BONE'] = daten(np.round(np.clip(G[0], 0, 1) * 255).astype(np.uint8), 5121, 'VEC4', 34962, norm=True)  # nur bewegte Figuren, siehe leute.py
+        if G: at['_BONE'] = daten(np.round(np.clip(G[0], 0, 1) * 255).astype(np.uint8), 5121, 'VEC4', 34962, norm=True)  # nur bewegte Figuren
         meshes.append(dict(name=name, primitives=[dict(attributes=at, indices=daten(I.astype('<u4'), 5125, 'SCALAR', 34963))])); nodes.append(dict(name=name, mesh=len(meshes) - 1, **(dict(extras=extras) if extras else {})))
     while len(bin_) % 4: bin_.append(0)
     j = json.dumps(dict(asset=dict(version='2.0', generator='bankly'), scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=meshes, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(bin_))])).encode(); j += b' ' * (-len(j) % 4)

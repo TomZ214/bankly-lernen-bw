@@ -84,8 +84,8 @@ export class Warm {
     // Now each of them can be drawn once into the hidden pixel.
     if (!this.early) this.fresh = true
   }
-  // The inhabitants come with a file of their own and nobody waits for them. They enter the street when their shaders
-  // are ready.
+  // The furniture of the street comes with a file of its own and nobody waits for it. It appears when its shaders are
+  // ready.
   guests() {
     const { stage } = this
     const { renderer, scene, camera, post, life } = stage

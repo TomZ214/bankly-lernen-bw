@@ -1,8 +1,7 @@
 import { BufferAttribute, BufferGeometry, DataTexture, FloatType, InstancedBufferAttribute, InstancedMesh, Matrix4, MeshDepthMaterial, NearestFilter, RGBAFormat } from 'three'
 import { shorten } from './run-row'
-import { solid } from './run-surface'
 
-// Moving figures: people, animals and pieces of broken things. The processor works out all bones and writes them into one
+// Moving figures, above all the pieces of broken things. The processor works out all bones and writes them into one
 // small picture, one row for each figure: 4 points with its colours and mood, then 3 points (rows of a matrix) per bone.
 // So any number of figures with the same shape needs one draw call.
 export const BONES = 20
@@ -237,111 +236,6 @@ export function rigShade(rig) {
   return m
 }
 
-// Skin of people and animals. Kinds in _mat.w: 0.25 fur, 0.375 balloon, 0.5 eye, 0.75 cloth, 1 lantern. _mat.z picks the
-// colour of the cloth: 0.5 first, 1 second.
-export function folkPaint(look, rig) {
-  return solid(look, { vertexColors: true, roughness: 1 }, {
-    name: 'folk',
-    mats: true,
-    head: riggedHead + 'varying vec4 vMood, vLid; varying vec3 vRest, vSide;\n',
-    move: rigged + /* glsl */ `
-      int row0 = int(_row + 0.5);
-      vMood = texelFetch(uRig, ivec2(0, row0), 0);
-      vec4 first = texelFetch(uRig, ivec2(1, row0), 0), second = texelFetch(uRig, ivec2(2, row0), 0);
-      vLid = texelFetch(uRig, ivec2(3, row0), 0);
-      vRest = position;
-      vSide = normal;
-      float kind0 = vMat.w;
-      if (kind0 < 0.45 || kind0 > 0.55) {
-        vColor.rgb *= vMat.z > 0.75 ? second.rgb : vMat.z > 0.25 ? first.rgb : vec3(1.0);
-        // The pattern belongs to the first cloth, everything else is plain.
-        vLid.w = vMat.z > 0.25 && vMat.z < 0.75 ? first.w : 0.0;
-        if (kind0 > 0.2 && kind0 < 0.3) vColor.rgb *= second.w;
-      }
-      vMat.z = 0.0;`,
-    headFragment: 'varying vec4 vMood, vLid; varying vec3 vRest, vSide;\n#ifdef RICH\nuniform highp sampler2DArray uStuff;\n#endif',
-    color: /* glsl */ `
-      vec2 gloss0 = vec2(0.8, 0.0);
-      float kind = vMat.w, seen = length(vWorld - uEye);
-      vec3 ray0 = (vWorld - uEye) / max(seen, 0.01);
-      float close0 = smoothstep(16.0, 5.0, seen);
-      // Height of folds, threads and tufts in metres
-      float fold0 = 0.0;
-      #ifdef RICH
-        vec3 side0 = vSide * vSide + 0.001;
-        side0 /= side0.x + side0.y + side0.z;
-      #endif
-      if (kind > 0.45 && kind < 0.55) {
-        // Eye: white, iris, pupil and two highlights; the lid comes down over it.
-        vec2 e = (diffuseColor.rg - 0.5) * 2.0;
-        float s = diffuseColor.b > 0.5 ? 1.0 : -1.0;
-        float px = fwidth(e.y) + 0.004;
-        vec2 q = (e - vMood.xy) * vec2(1.0, 0.86);
-        float r = length(q);
-        vec3 iris = mix(vec3(0.05, 0.018, 0.012), vec3(0.34, 0.13, 0.04), smoothstep(0.1, -0.5, q.y));
-        vec3 c = mix(iris, vec3(0.93, 0.92, 0.9), smoothstep(0.60 - px, 0.60 + px, r));
-        c = mix(vec3(0.006, 0.004, 0.005), c, smoothstep(0.40 - px, 0.40 + px, r));
-        c *= 0.62 + 0.38 * smoothstep(1.02, 0.55, e.y);
-        float shine0 = smoothstep(0.20 + px, 0.20 - px, length(q - vec2(-0.20, 0.26))) + 0.6 * smoothstep(0.10 + px, 0.10 - px, length(q - vec2(0.22, -0.24)));
-        float rim = mix(1.16, -1.05, vMood.z) - 0.20 * e.x * e.x + 0.10 * e.x * s;
-        float low = mix(-1.3, -0.55, vMood.w) - 0.1 * e.x * e.x;
-        float skin = max(smoothstep(rim - px, rim + px, e.y), smoothstep(low + px, low - px, e.y));
-        float lash = smoothstep(0.17, 0.05, abs(e.y - rim + 0.04)) + smoothstep(0.90, 1.0, length(e));
-        diffuseColor.rgb = mix(mix(c, vec3(1.6), min(shine0, 1.0)), vLid.rgb, skin);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.012, 0.008, 0.01), min(lash, 1.0) * step(0.0, 1.25 - rim * 0.3));
-        gloss0 = vec2(mix(0.08, 0.8, skin), min(shine0, 1.0) * (1.0 - skin));
-      } else if (kind > 0.2 && kind < 0.3) {
-        // Short fur: fine strands and soft patches
-        vec2 round0 = vec2(atan(vRest.x, vRest.z + 0.001) * 0.2, vRest.y + abs(vRest.x) * 0.5);
-        float hair = noise2(round0 * vec2(330.0, 62.0)) * 0.6 + noise2(round0 * vec2(170.0, 34.0) + 9.0) * 0.4;
-        diffuseColor.rgb *= mix(1.0, 0.8 + 0.4 * hair, close0) * (0.93 + 0.14 * noise2(vRest.xy * 9.0 + vRest.z * 7.0));
-        #ifdef RICH
-          // Tufts: deep between them, paler at their tips
-          float tuft = noise2(round0 * vec2(120.0, 26.0) + noise2(vRest.xy * 21.0) * 2.0);
-          fold0 = (tuft * 0.006 + hair * 0.0022) * close0;
-          diffuseColor.rgb *= mix(1.0, 0.68 + 0.56 * tuft, close0);
-        #endif
-      } else if (kind > 0.7 && kind < 0.8) {
-        float p0 = vLid.w;
-        vec2 w0 = vec2(vRest.x + vRest.z * 0.4, vRest.y);
-        float small = smoothstep(34.0, 18.0, seen);
-        if (p0 > 0.5 && p0 < 1.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.86, 0.78), 0.86 * smoothstep(0.42, 0.5, abs(fract(w0.y * 13.0) - 0.5) * 2.0 - 0.02) * small);
-        else if (p0 > 1.5 && p0 < 2.5) { vec2 k0 = step(0.5, fract(w0 * 11.0)); diffuseColor.rgb *= mix(1.0, mix(1.35, 0.42, (k0.x + k0.y) * 0.5), small); }
-        else if (p0 > 2.5) { vec2 k0 = fract(w0 * 10.0 + vec2(0.5 * step(0.5, fract(w0.y * 5.0)), 0.0)) - 0.5; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.92, 0.85), smoothstep(0.24, 0.18, length(k0)) * small); }
-        #ifdef RICH
-          // Woven threads, and folds where the cloth hangs
-          vec4 weave = texture(uStuff, vec3(vRest.zy / 0.2, 5.0)) * side0.x + texture(uStuff, vec3(vRest.xz / 0.2, 5.0)) * side0.y + texture(uStuff, vec3(vRest.xy / 0.2, 5.0)) * side0.z;
-          float hang = noise2(vec2(atan(vRest.x, vRest.z + 0.001) * 3.4, vRest.y * 5.0 + 3.0));
-          fold0 = hang * 0.016 + weave.b * 0.0018 * close0;
-          diffuseColor.rgb *= mix(1.0, 0.7 + 0.6 * weave.b, close0) * (0.76 + 0.42 * hang);
-        #else
-          diffuseColor.rgb *= mix(1.0, 0.86 + 0.28 * noise2(vRest.xy * 240.0 + vRest.zz * 170.0), close0);
-        #endif
-      }`,
-    shade: 'if (kind > 0.45 && kind < 0.55) { roughnessFactor = gloss0.x; }',
-    relief: /* glsl */ `
-      #ifdef RICH
-        vec3 px0 = dFdx(vWorld), py0 = dFdy(vWorld), rx0 = cross(py0, worldNormal), ry0 = cross(worldNormal, px0);
-        float area0 = dot(px0, rx0);
-        vec3 bent0 = abs(area0) * worldNormal - sign(area0) * (dFdx(fold0) * rx0 + dFdy(fold0) * ry0);
-        if (seen < 22.0 && dot(bent0, bent0) > 1e-20) normal = normalize((viewMatrix * vec4(mix(worldNormal, normalize(bent0), 0.75), 0.0)).xyz);
-      #endif`,
-    glow: /* glsl */ `
-      // By night the lanterns and windows around them brighten everybody a little.
-      totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.68, 0.4) * 0.09 * uAir.z;
-      if (kind > 0.95) totalEmissiveRadiance += diffuseColor.rgb * (0.35 + 2.6 * uAir.z) * (0.75 + 0.25 * abs(dot(ray0, worldNormal)));
-      else if (kind > 0.45 && kind < 0.55) totalEmissiveRadiance += vec3(0.5) * gloss0.y;
-      else if (kind > 0.3 && kind < 0.45) totalEmissiveRadiance += diffuseColor.rgb * uSunColor * 0.07 * pow(max(dot(ray0, uSunDir) * 0.5 + 0.5, 0.0), 3.0);`,
-    // Fur and cloth catch the light at their edge, most of all when the sun stands behind them.
-    finish: /* glsl */ `
-      if (kind > 0.2 && kind < 0.3 || kind > 0.7 && kind < 0.8) {
-        float edge = 1.0 - max(dot(-ray0, worldNormal), 0.0);
-        float fuzz = edge * edge * edge * (kind < 0.3 ? 1.0 : 0.5);
-        outgoingLight += (diffuseColor.rgb * 0.8 + 0.06) * fuzz * (skyLight(normalize(worldNormal + vec3(0.0, 0.5, 0.0)), 1.0) * uSky.w * 0.7 + uSunColor * 0.16 * pow(max(dot(ray0, uSunDir), 0.0), 2.0));
-      }`,
-    uniforms: { ...rig.uniforms, uHazy: { value: 1 } },
-  })
-}
 // A geometry whose points keep the small numbers of the file: less memory, less to upload
 export function packed(lists, index) {
   const g = new BufferGeometry()

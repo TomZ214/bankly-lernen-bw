@@ -1,5 +1,8 @@
-import React, { useLayoutEffect, useRef } from 'react'
+import React, { createContext, useLayoutEffect, useRef, useState } from 'react'
 import './launch.css'
+
+// True while the launch covers the app. Whatever moves behind it would only cost the launch its pictures.
+export const Covered = createContext(false)
 
 export function shouldLaunch(data, account) {
   return (
@@ -21,14 +24,25 @@ function Glint({ x, y, delay, size }) {
 
 export function BrandLaunch({ close }) {
   const ref = useRef(null)
+  const [running, run] = useState(false)
   useLayoutEffect(() => {
     const dialog = ref.current
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     dialog.showModal()
     // CSS controls the timing. A timeout also releases the dialog if animations are interrupted.
-    const timer = setTimeout(close, motion.matches ? 1400 : 2900)
+    const time = motion.matches ? 1400 : 2900
+    let timer = setTimeout(close, 2 * time)
+    // The first picture of the app is the slowest one. Only then does the clock start, or the beginning would be lost.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        clearTimeout(timer)
+        timer = setTimeout(close, time)
+        run(true)
+      })
+    })
     motion.addEventListener('change', close)
     return () => {
+      cancelAnimationFrame(frame)
       motion.removeEventListener('change', close)
       clearTimeout(timer)
       dialog.close()
@@ -37,7 +51,7 @@ export function BrandLaunch({ close }) {
   return (
     <dialog
       ref={ref}
-      className="bankly-launch"
+      className={'bankly-launch' + (running ? ' running' : '')}
       aria-label="Bankly"
       onCancel={close}
       onAnimationEnd={(e) => {

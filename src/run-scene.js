@@ -180,7 +180,6 @@ export class Stage {
     this.fino.react(e)
     this.effects.react(e)
     this.track.react(e)
-    this.life.react(e)
     if (e.type === 'right' && !this.calm) {
       this.kick = 1
       this.hold = 0.42

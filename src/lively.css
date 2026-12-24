@@ -115,6 +115,10 @@
 .asleep * {
   animation-play-state: paused !important;
 }
+/* The launch lies above the banner: everything waits at its first picture, so nothing jumps when the launch leaves. */
+.covered * {
+  animation-play-state: paused !important;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .depth {
