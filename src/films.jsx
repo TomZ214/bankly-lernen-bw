@@ -256,6 +256,18 @@ export function Film({ session, data, update, exit, go }) {
       if (n === 7350) return 'Die Miete für September bis Dezember hat die Bank am Stichtag schon verdient. Ziehe sie ab.'
       if (n === 3200) return '3.200 € passen zum Video. Hier beginnt der Vertrag im September und läuft bis Ende Juni.'
     }
+    if (key === 'schutz') {
+      if (n === 200000)
+        return 'Die Summe der Einlagen stimmt. Prüfe die Grenze für Ben separat. Miras freier Spielraum lässt sich nicht übertragen.'
+      if (n === 198000 || n === 210000)
+        return 'Die Fondsanteile im Depot sind keine Einlagen. Rechne nur mit den Kontoguthaben und prüfe die Grenze pro Person.'
+      if (n === 160000)
+        return 'Das sind hier die beiden Einzelkonten. Rechne Mira und Ben noch je die Hälfte des Gemeinschaftskontos zu.'
+      if (n === 88000) return 'Miras Anteil stimmt. Wie viel von Bens Guthaben ist gesetzlich gedeckt?'
+      if (n === 112000) return 'Das ist Bens Guthaben. Wende die Grenze an und addiere Miras gedeckten Betrag.'
+      if (n === 100000) return 'Diese Grenze gilt je Person. Addiere noch den gedeckten Betrag von Mira.'
+      if (n === 12000) return 'So viel liegt bei Ben über der Grenze. Ziehe den Betrag von der Summe aller Einlagen ab.'
+    }
     return f.hint
   }
   const check = (e) => {

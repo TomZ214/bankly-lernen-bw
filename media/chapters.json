@@ -355,5 +355,22 @@
       ["Was passiert im Januar?", "Passiver Rechnungsabgrenzungsposten", "3.200 € − 800 €", "2.400 € verbleiben", "Im Januar werden 800 € zu Mietertrag. Der passive Rechnungsabgrenzungsposten sinkt auf 2.400 €.", "Im Januar werden achthundert Euro zu Mietertrag. Der passive Rechnungsabgrenzungsposten sinkt auf zweitausendvierhundert Euro."],
       ["Dein Mietvertrag", "Zwei Beträge auf dem Konto", "Miete und Kaution", "Was zählt als Miete?", "Jetzt kommt eine Kaution dazu. Die Bank muss sie zurückzahlen. Welchen Betrag verteilst du auf die Monate?"]
     ]
+  },
+  "schutz": {
+    "chapter": "GAP 1    /    EINLAGENSICHERUNG",
+    "symbol": "§",
+    "kind": "deposits",
+    "captionLine": 66,
+    "graph": [85000, 30000, 60000, 100000],
+    "revealAt": [3.8, 3.8, 3.6, 4.8, 3.7, 4.5, 3.2],
+    "scenes": [
+      ["Drei Konten bei einer Bank", "Lea und Tim in Mannheim", "175.000 € Guthaben", "Alles geschützt?", "Lea und Tim haben zusammen 175.000 € bei einer Bank. Wenn die Bank ausfällt, ist dann alles gesetzlich geschützt?", "Lea und Tim haben zusammen hundertfünfundsiebzigtausend Euro bei einer Bank. Wenn die Bank ausfällt, ist dann alles gesetzlich geschützt?"],
+      ["Für wen gilt die Grenze?", "Gesetzliche Einlagensicherung", "Im Regelfall bis 100.000 €", "je Person und Bank", "Im Regelfall sind bis zu 100.000 € je Person und Bank geschützt. Wie viele Konten du dort hast, spielt keine Rolle.", "Im Regelfall sind bis zu hunderttausend Euro je Person und Bank geschützt. Wie viele Konten du dort hast, spielt keine Rolle."],
+      ["Wem gehört welcher Anteil?", "Gemeinschaftskonto", "60.000 € ÷ 2", "Je 30.000 €", "Das gemeinsame Guthaben gehört beiden zur Hälfte. Rechne also jedem 30.000 € zu.", "Das gemeinsame Guthaben gehört beiden zur Hälfte. Rechne also jedem dreißigtausend Euro zu."],
+      ["Lea liegt über der Grenze", "Einzelkonto plus Anteil", "85.000 € + 30.000 €", "15.000 € darüber", "Lea kommt mit ihrem Anteil auf 115.000 €. Davon liegen 15.000 € über der Grenze.", "Lea kommt mit ihrem Anteil auf hundertfünfzehntausend Euro. Davon liegen fünfzehntausend Euro über der Grenze."],
+      ["Tim bleibt darunter", "Einzelkonto plus Anteil", "30.000 € + 30.000 €", "60.000 € gedeckt", "Tims 60.000 € sind vollständig gedeckt. Seinen freien Spielraum kann er nicht auf Lea übertragen.", "Tims sechzigtausend Euro sind vollständig gedeckt. Seinen freien Spielraum kann er nicht auf Lea übertragen."],
+      ["Wie viel ist zusammen geschützt?", "Nur die gedeckten Beträge zählen", "100.000 € + 60.000 €", "= 160.000 €", "Für Lea zählen 100.000 €, für Tim 60.000 €. Zusammen sind also 160.000 € geschützt.", "Für Lea zählen hunderttausend Euro, für Tim sechzigtausend Euro. Zusammen sind also hundertsechzigtausend Euro geschützt."],
+      ["Jetzt kommt ein Depot dazu", "Mira und Ben bei einer Bank", "Konten und Fondsanteile", "Was zählt mit?", "Mira und Ben haben auch Fondsanteile im Depot. Welche Beträge zählen für die Einlagensicherung?"]
+    ]
   }
 }

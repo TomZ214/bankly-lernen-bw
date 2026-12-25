@@ -58,6 +58,8 @@ def caption_blocks(text, start, end, samples, hz):
 
 def subtitles(name, cues, audio, hz):
     captions = ['WEBVTT','']
+    line = chapters.get(name, {}).get('captionLine')
+    position = f' line:{line}%' if line is not None else ''
     samples=np.frombuffer(audio,dtype='<i2').astype('float32')
     pairs=scripts[name]
     for i,(text,_) in enumerate(pairs):
@@ -65,7 +67,7 @@ def subtitles(name, cues, audio, hz):
         end = cues[i+1]-(1.15 if i in (0,len(pairs)-1) else .28)
         blocks = caption_blocks(text,start,end,samples,hz) if name in chapters else [(start,end,fill(text,width=45))]
         for a,b,lines in blocks:
-            captions.extend([f'{timestamp(a)} --> {timestamp(b)} size:94%',lines,''])
+            captions.extend([f'{timestamp(a)} --> {timestamp(b)} size:94%{position}',lines,''])
     Path('public/filme',name+'.vtt').write_text('\n'.join(captions))
 
 if __name__ == '__main__':

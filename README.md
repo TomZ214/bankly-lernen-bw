@@ -13,7 +13,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
 - Am Schalter mit vier verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Immobilienfinanzierung und Anleihen
-- 22 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
+- 23 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
 - 78 durchsuchbare Karteikarten, davon 62 Begriffskarten und 16 Rechenkarten mit freier Eingabe, Hinweisen und Rechenweg
@@ -35,7 +35,7 @@ Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab.
 
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 54 der 152 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 56 der 152 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Ergebnisse gibt es Hinweise zum Rechenweg. Die erste selbstständige Lösung bringt 10 XP. Wer die Lösung einblendet, kann im selben Durchgang ohne XP weiterüben. Der Fortschritt wird in der Lernstandsicherung mitgeführt.
 

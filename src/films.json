@@ -348,5 +348,19 @@
     "hint": "Verteile nur die Miete auf alle Monate von September bis einschließlich Juni. Wie viele dieser Monate liegen nach dem 31. Dezember?",
     "why": "Die rückzahlbare Kaution ist eine eigene Verbindlichkeit. Zehn Monatsmieten ergeben 7.350 €, also 735 € je Monat. September bis Dezember ergeben 4 × 735 € = 2.940 € Ertrag. Für Januar bis Juni grenzt die Bank 6 × 735 € = 4.410 € passiv ab.",
     "transcript": "Eine Bank in Ulm vermietet ein Büro. Am 1. November erhält sie 4.800 € im Voraus für November bis April. Bei sechs gleichen Monatsmieten sind das 800 € pro Monat. Bis zum 31. Dezember hat die Bank 1.600 € verdient. Die 3.200 € für Januar bis April gehören als passiver Rechnungsabgrenzungsposten auf die Passivseite der Bilanz (§ 250 Abs. 2 HGB). Im Januar löst die Bank davon 800 € als Mietertrag auf. Für Februar bis April verbleiben 2.400 €."
+  },
+  "schutz": {
+    "title": "Drei Konten bei einer Bank",
+    "duration": "0:53",
+    "topic": "Einlagensicherung beim Gemeinschaftskonto",
+    "lf": 4,
+    "lessons": [
+      "4-10"
+    ],
+    "question": "Bei einer deutschen Bank tritt der Entschädigungsfall ein. Mira hat 68.000 € auf ihrem Einzelkonto, Ben 92.000 € auf seinem. Die 40.000 € auf dem Gemeinschaftskonto gehören beiden je zur Hälfte. Alle Beträge enthalten bereits die Zinsen. Mira hat dort außerdem Fondsanteile im Wert von 10.000 € im Depot. Wie viel deckt die gesetzliche Einlagensicherung im Regelfall für beide zusammen?",
+    "answer": 188000,
+    "hint": "Teile das Gemeinschaftsguthaben auf. Addiere für jede Person ihren Anteil zum eigenen Kontostand und prüfe die Grenze von 100.000 € für beide getrennt. Fondsanteile sind keine Einlagen.",
+    "why": "Mira kommt auf 68.000 € + 20.000 € = 88.000 €. Dieser Betrag ist ganz gedeckt. Ben kommt auf 92.000 € + 20.000 € = 112.000 €. Davon sind 100.000 € gedeckt. Miras Fondsanteile sind keine Einlagen. Zusammen ergibt das 88.000 € + 100.000 € = 188.000 €.",
+    "transcript": "Lea und Tim haben bei derselben Bank in Mannheim insgesamt 175.000 € einschließlich Zinsen. Die 60.000 € auf dem Gemeinschaftskonto gehören ihnen je zur Hälfte. Lea hat damit 85.000 € + 30.000 € = 115.000 €, Tim hat 30.000 € + 30.000 € = 60.000 €. Die gesetzliche Einlagensicherung deckt im Regelfall bis zu 100.000 € je Person und Institut (§ 7 Abs. 2–4 und § 8 Abs. 1 EinSiG). Tim kann seinen freien Spielraum nicht auf Lea übertragen. Von Leas Guthaben liegen 15.000 € über der Grenze. Geschützt sind zusammen 100.000 € + 60.000 € = 160.000 €."
   }
 }

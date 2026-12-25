@@ -29,6 +29,7 @@ const solutions = {
   dispo: ((3750 * 10 + (3750 - 3000) * (14 - 10)) * 18) / 36000,
   // Subtract the earned share of rent; the refundable deposit is a separate liability.
   miete: 7350 - (7350 * 4) / 10,
+  schutz: [68000, 92000].reduce((sum, own) => sum + Math.min(100000, own + 40000 / 2), 0),
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -183,7 +184,7 @@ try {
       await check('6', /passen zum Video/)
       assert.equal((await state()).clips.bezug, undefined)
     }
-    if (key === 'dispo' || key === 'miete') {
+    if (key === 'dispo' || key === 'miete' || key === 'schutz') {
       await snap(key + '-caption', '.film video')
       const captions = await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues, (c) => [c.startTime, c.endTime, c.text]),
@@ -197,6 +198,20 @@ try {
         assert(start >= (captions[j - 1]?.[1] || 0) && end > start && end <= seconds)
         assert(lines.split('\n').length <= 2)
       }
+    }
+    if (key === 'schutz') {
+      assert(await loc('video').evaluate((v) =>
+        Array.from(v.textTracks[0].cues).every((cue) => !cue.snapToLines && cue.line === 66),
+      ), 'Untertitel unter dem Diagramm')
+      await check('200.000,00 €', /zu hoch.*nicht übertragen/)
+      await check('210000', /Fondsanteile/)
+      await check('198 000 Euro', /Fondsanteile/)
+      await check('160000', /Gemeinschaftskonto/)
+      await check('88.000', /Miras Anteil stimmt/)
+      await check('112000', /Bens Guthaben/)
+      await check('100000', /je Person/)
+      await check('12000', /über der Grenze/)
+      assert.equal((await state()).clips.schutz, undefined)
     }
     if (key === 'miete') {
       await check('2.940,00 €', /zu niedrig.*Ertrag für September bis Dezember/)
@@ -259,6 +274,7 @@ try {
     'Bezugsrechte und Depotabrechnung',
     'Rechnungsabschluss mit Wertstellung',
     'Periodengerechte Abgrenzung',
+    'Einlagensicherung im Ernstfall',
   ]) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
@@ -267,8 +283,12 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['bezug', 'dispo', 'import', 'konto', 'miete'],
+    ['bezug', 'dispo', 'import', 'konto', 'miete', 'schutz'],
   )
+  await play('schutz')
+  await check('188 000 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
+  await fit()
+  await text('Fertig')
   await play('bezug')
   await check('4,50', /Richtig!.*Wiederholung.*Ohne XP/)
   await text('Fertig')

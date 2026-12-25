@@ -83,24 +83,27 @@ try {
     await p.reload()
     await text('Lernpfad')
     await loc('.step.now').waitFor()
-    if (lf === 7) {
+    if (lf === 4 || lf === 7) {
       await p.setViewportSize({ width: 320, height: 700 })
       await p.emulateMedia({ colorScheme: 'dark' })
-      const rent = loc('[data-clip=miete]')
-      await rent.click()
-      await input.fill('5.130')
+      const [key, wrong, hint, right, lesson] = lf === 4
+        ? ['schutz', '200.000', /zu hoch.*Spielraum/, '188.000,00', 'Einlagensicherung im Ernstfall']
+        : ['miete', '5.130', /zu hoch.*Kaution/, '4.410,00', 'Periodengerechte Abgrenzung']
+      const station = loc('[data-clip=' + key + ']')
+      await station.click()
+      await input.fill(wrong)
       await input.press('Enter')
-      assert.match(await loc('#film-feedback').textContent(), /zu hoch.*Kaution/)
+      assert.match(await loc('#film-feedback').textContent(), hint)
       await text('Eingabe ändern')
       await p.waitForFunction(() => document.activeElement === document.querySelector('.film input'))
-      await p.keyboard.type('4.410,00')
+      await p.keyboard.type(right)
       await input.press('Enter')
       assert.match(await loc('#film-feedback').textContent(), /Richtig!.*\+10 XP/)
       await text('Zur Lektion')
-      await loc('dialog').getByText('Periodengerechte Abgrenzung', { exact: true }).waitFor()
+      await loc('dialog').getByText(lesson, { exact: true }).waitFor()
       await p.keyboard.press('Escape')
       await loc('dialog').waitFor({ state: 'detached' })
-      assert.match(await rent.textContent(), /Gelöst/)
+      assert.match(await station.textContent(), /Gelöst/)
       await p.emulateMedia({ colorScheme: 'light' })
     }
     const ids = await loc('.clip-step').evaluateAll((nodes) => nodes.map((el) => el.dataset.clip))

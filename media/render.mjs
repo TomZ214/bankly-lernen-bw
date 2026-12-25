@@ -18,6 +18,7 @@ function draw({ t, marks, name, chapter }) {
           rights: '#8eeaff',
           overdraft: '#71e9d6',
           rent: '#99eaff',
+          deposits: '#78f0ce',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -74,6 +75,7 @@ function draw({ t, marks, name, chapter }) {
           rights: '#323663',
           overdraft: '#164963',
           rent: '#323962',
+          deposits: '#15425e',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -116,17 +118,19 @@ function draw({ t, marks, name, chapter }) {
     const left = 64,
       mid = 280
     const [heading, label, formula, outcome] = chapter.scenes[phase]
-    animate(0, () => fit(heading, 60, 195, 66, '#fff', 'left', 1080))
-    animate(0.26, () => fit(label, 565, 348, 34, dim, 'left', 560, 760))
-    animate(0.7, () => fit(formula, 565, 432, 47, '#ffffff', 'left', 566))
+    // Keep the calculation above the two caption lines, even with mobile controls open.
+    const lift = kind === 'deposits' ? 70 : 0
+    animate(0, () => fit(heading, 60, 195 - lift / 2, 66, '#fff', 'left', 1080))
+    animate(0.26, () => fit(label, 565, 348 - lift, 34, dim, 'left', 560, 760))
+    animate(0.7, () => fit(formula, 565, 432 - lift, 47, '#ffffff', 'left', 566))
     const wait =
       chapter.revealAt?.[phase] ??
       (kind === 'cash'
         ? [2.35, 6.4, 3.6, 4.8, 2.35, 2.1, 2.35][phase]
         : Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43))
     animate(wait, () => {
-      rect(565, 497, 565, 118, 26, '#ffffff12')
-      fit(outcome, 594, 560, 54, accent, 'left', 507, 970)
+      rect(565, 497 - lift, 565, 118, 26, '#ffffff12')
+      fit(outcome, 594, 560 - lift, 54, accent, 'left', 507, 970)
     })
     function meter(y, n, max, title, value, color, part) {
       fit(title, left, y, 33, dim, 'left', 260, 780)
@@ -135,7 +139,90 @@ function draw({ t, marks, name, chapter }) {
       if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
     const intro = ease(t / 1.05)
-    if (kind === 'rent') {
+    if (kind === 'deposits') {
+      g.save()
+      g.translate(0, -lift)
+      const [lea, tim, joint, limit] = graph
+      const blue = '#96d5ff'
+      const people = [['Lea', lea, accent], ['Tim', tim, blue]]
+      const person = (x, y, color) => {
+        rect(x - 13, y - 27, 26, 26, 13, color)
+        rect(x - 24, y + 4, 48, 22, [22, 22, 6, 6], color)
+      }
+      if (phase === 0) {
+        const accounts = [...people, ['Beide', joint, '#fff']]
+        accounts.forEach(([label, amount, color], i) => {
+          animate(0.1 + i * 0.55, () => {
+            const y = 331 + i * 119
+            rect(left, y - 48, 432, 96, 21, soft)
+            if (i < 2) person(119, y, color)
+            else {
+              person(105, y, accent)
+              person(133, y, blue)
+            }
+            text(label, 166, y + 2, 35, color, 'left')
+            text(euro(amount), 476, y + 2, 39, '#fff', 'right')
+          })
+        })
+      } else if (phase === 1 || phase === 2) {
+        const split = phase === 2
+        text(split ? 'Gemeinsam' : 'Reguläre Grenze', mid, 304, 35, dim)
+        text(euro(split ? joint : limit), mid, 368, 56)
+        const move = split ? reveal(1.55, 1.7) : 1
+        people.forEach(([label, , color], i) => {
+          const x = mid + (i ? 1 : -1) * 114
+          animate(split ? 0 : 0.8 + i * 0.4, () => {
+            rect(x - 102, 487, 204, 151, 21, soft)
+            person(x - 46, 594, color)
+            text(label, x + 26, 596, 36, color)
+          })
+          if (split) {
+            const px = mid + (i ? 1 : -1) * (80 + 34 * move)
+            const y = 419 + 111 * move
+            const w = 154 + 30 * move
+            rect(px - w / 2, y - 10 - 21 * move, w, 20 + 42 * move, 10, color)
+            if (move === 1) animate(3.25, () => text(euro(joint / 2), x, 532, 36, navy))
+          } else animate(2 + i * 0.4, () => text(euro(limit), x, 531, 35, '#fff'))
+        })
+      } else if (phase < 6) {
+        // Both balances use the same scale. Only the part above Lea's limit drops out of the total.
+        const scale = 432 / (lea + joint / 2)
+        const boundary = left + limit * scale
+        const trim = phase === 5 ? reveal(0.3, 1.2) : 0
+        text(euro(limit), boundary, 296, 33, '#fff')
+        people.forEach(([label, own, color], i) => {
+          const y = 358 + 165 * i
+          const add = phase === 3 + i ? reveal(0.52, 1.75) : phase > 3 + i ? 1 : 0
+          const total = own + (joint / 2) * add
+          const excess = Math.max(0, total - limit) * (1 - trim)
+          const covered = Math.min(total, limit)
+          text(label, left, y, 38, color, 'left')
+          text(euro(Math.round(covered + excess)), left + 110, y, 36, '#fff', 'left')
+          rect(left, y + 30, limit * scale, 59, 12, soft)
+          rect(left, y + 30, covered * scale, 59, 12, color)
+          if (excess > 0) rect(boundary, y + 30, excess * scale, 59, [0, 12, 12, 0], amber)
+          if (add > 0 && phase < 5) rect(left + own * scale - 2, y + 30, 5, 59, 2, navy)
+        })
+        for (let y = 326; y < 611; y += 21) rect(boundary - 2, y, 5, 13, 2, '#fff')
+        const caption = ['Über der Grenze', 'Spielraum bei Tim', 'Gedeckt'][phase - 3]
+        const value = [lea + joint / 2 - limit, limit - tim - joint / 2, limit + tim + joint / 2][phase - 3]
+        animate(wait, () => {
+          text(caption, left, 641, 30, dim, 'left')
+          text(euro(value), 496, 641, 34, phase === 3 ? amber : '#fff', 'right')
+        })
+      } else {
+        for (const [i, title] of ['Einlagen', 'Fondsanteile'].entries()) {
+          animate(0.2 + i * 0.7, () => {
+            const y = 377 + i * 166
+            rect(left, y - 63, 432, 126, 23, soft)
+            text(title, 91, y, 40, '#fff', 'left')
+            rect(393, y - 40, 80, 80, 40, i ? blue : accent)
+            text('?', 433, y + 3, 53, navy)
+          })
+        }
+      }
+      g.restore()
+    } else if (kind === 'rent') {
       const [amount, current, next] = graph
       const monthly = amount / (current.length + next.length)
       if (phase === 0) {
