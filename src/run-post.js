@@ -9,7 +9,6 @@ import {
   PerspectiveCamera,
   RGFormat,
   Scene,
-  SRGBColorSpace,
   UnsignedIntType,
   Vector2,
   Vector3,
@@ -169,7 +168,7 @@ export class Post {
         float mean = (m + (under ? a : b)) * 0.5, enough = max(abs(a - m), abs(b - m)) * 0.25;
         vec2 at = uv + across * 0.5;
         float go = 1.0, p = 0.0, q = 0.0, endP = 0.0, endQ = 0.0;
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < EDGES; i++) {
           if (p == 0.0) { endP = brightAt(at + along * go) - mean; if (abs(endP) >= enough) p = go; }
           if (q == 0.0) { endQ = brightAt(at - along * go) - mean; if (abs(endQ) >= enough) q = go; }
           if (p * q > 0.0) break;
@@ -286,7 +285,15 @@ export class Post {
           float z = zAt(uv0); float r = clamp((z - lens.y - 1.4) / 14.0, 0.0, 1.0) * lens.x;
           if (r > 0.02) {
             vec3 s = c; float all = 1.0; float a = j * 6.283;
-            for (int i = 1; i < 46; i++) { a += 2.39996; float d = sqrt(float(i) / 45.0) * r * 13.0; vec2 at = uv0 + vec2(cos(a), sin(a)) * d * px * lens.x * 1.4; float w = smoothstep(lens.y + 0.4, lens.y + 1.6, zAt(at)); vec3 t = min(texture2D(map, at).rgb, vec3(5.0)); w *= 1.0 + dot(t, vec3(0.2)); s += t * w; all += w; }
+            for (int i = 1; i <= LENS_STEPS; i++) {
+              a += 2.39996;
+              float d = sqrt(float(i) / float(LENS_STEPS)) * r * 13.0;
+              vec2 at = uv0 + vec2(cos(a), sin(a)) * d * px * lens.x * 1.4;
+              float w = smoothstep(lens.y + 0.4, lens.y + 1.6, zAt(at));
+              vec3 t = min(texture2D(map, at).rgb, vec3(5.0));
+              w *= 1.0 + dot(t, vec3(0.2));
+              s += t * w; all += w;
+            }
             c = s / all;
           }
         }
@@ -333,36 +340,34 @@ export class Post {
   // to the dark, 3 indirect light, calm edges, depth of field and a real lens.
   quality(level) {
     this.level = level
-    this.last.defines = level > 2 ? { FINE: 1, EYE: 1 } : level > 1 ? { AIR: 1, EYE: 1, EDGES: 1 } : {}
+    this.last.defines = level > 2 ? { FINE: 1, EYE: 1, LENS_STEPS: 45 }
+      : level > 1 ? { AIR: 1, EYE: 1, EDGES: 8, LENS_STEPS: 45 }
+      : { EDGES: 3, LENS_STEPS: 12 }
     this.last.needsUpdate = true
     if (level > 2) this.dust ??= dirt()
     this.last.uniforms.dust.value = this.dust || null
-    this.size && this.resize(...this.size)
   }
   resize(w, h) {
-    this.size = [w, h]
     this.free()
     const { level, renderer } = this
     renderer.toneMapping = level ? NoToneMapping : NeutralToneMapping
     this.view.fresh = true
+    if (!level) return
     const gl = renderer.getContext()
-    if (!level) {
-      // Someone came down from a better level: the canvas cannot smooth edges, so a picture in between does. three.js
-      // treats this kind like the screen.
-      if (gl.getContextAttributes()?.antialias !== false) return
-      this.plain = new WebGLRenderTarget(w, h, { samples: 4, colorSpace: SRGBColorSpace, internalFormat: 'RGBA8' })
-      this.plain.isXRRenderTarget = true
-      return
-    }
     const target = (x, y, more) => new WebGLRenderTarget(Math.max(2, Math.round(x)), Math.max(2, Math.round(y)), { type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, ...more })
     const near = { minFilter: NearestFilter, magFilter: NearestFilter }
-    // Not every chip can smooth edges in this format.
-    this.most ??= Math.max(0, ...(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES) || []))
-    this.main = target(w, h, { depthBuffer: true, samples: Math.min(this.most, level === 1 ? 2 : 4) })
+    // Medium smooths edges in the final pass instead of keeping a multisample
+    // HDR image and resolving both colour and depth every frame.
+    if (level > 1) this.most ??= Math.max(0, ...(gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES) || []))
+    this.main = target(w, h, { depthBuffer: true, samples: level > 1 ? Math.min(this.most, 4) : 0 })
     this.main.depthTexture = new DepthTexture(this.main.width, this.main.height, UnsignedIntType)
-    const steps = level > 2 ? 7 : 5
-    this.chain = Array.from({ length: steps }, (_, i) => target(w / 2 ** (i + 1), h / 2 ** (i + 1)))
-    this.wide = Array.from({ length: steps - 1 }, (_, i) => target(w / 2 ** (i + 1), h / 2 ** (i + 1)))
+    const steps = level > 2 ? 7 : level > 1 ? 5 : 4
+    const glow = (_, i) => {
+      const scale = (level === 1 ? 3 : 2) * 2 ** i
+      return target(w / scale, h / scale)
+    }
+    this.chain = Array.from({ length: steps }, glow)
+    this.wide = Array.from({ length: steps - 1 }, glow)
     this.dim = level === 2 ? target(w / 2, h / 2, { format: RGFormat }) : null
     this.dimmer = level === 2 ? target(w / 2, h / 2, { format: RGFormat }) : null
     this.beams = level > 1 ? [target(w / 4, h / 4), target(w / 4, h / 4)] : []
@@ -377,8 +382,9 @@ export class Post {
   }
   free() {
     this.main?.depthTexture.dispose()
-    for (const t of [this.main, ...(this.chain || []), ...(this.wide || []), ...(this.beams || []), this.dim, this.dimmer, this.lit, this.plain]) t?.dispose()
-    this.plain = this.main = this.dim = this.dimmer = this.lit = null
+    for (const t of [this.main, ...(this.chain || []), ...(this.wide || []), ...(this.beams || []), this.dim, this.dimmer, this.lit]) t?.dispose()
+    this.main = this.dim = this.dimmer = this.lit = null
+    this.chain = this.wide = this.beams = null
     for (const p of [this.air, this.light, this.still, this.eye, this.glass]) p.free()
   }
   // Rain, leaves and sparks: "things" are drawn at the end on the best level. All others see them as before.
@@ -389,7 +395,7 @@ export class Post {
   }
   // For run-warm.js: every pass that this level uses, as a scene of its own, and where it draws to
   passes() {
-    if (!this.level) return this.plain ? [[this.sheet(this.glass.copy), null]] : []
+    if (!this.level) return []
     const more = this.level > 2 ? [...this.light.all, ...this.still.all] : this.level > 1 ? [this.corners, this.soft] : []
     if (this.level > 1) more.push(this.mask, this.shaft, ...this.air.all, this.eye.look, this.glass.copy)
     const glass = this.glass.to ? [[this.glass.scene, this.glass.to]] : []
@@ -440,11 +446,8 @@ export class Post {
     const { renderer, look, fx, level, view, air } = this
     if (!level) {
       renderer.toneMappingExposure = look.now.exposure
-      renderer.setRenderTarget(this.plain || null)
+      renderer.setRenderTarget(null)
       renderer.render(scene, camera)
-      if (!this.plain) return
-      this.glass.copy.uniforms.map.value = this.plain.texture
-      this.draw(this.glass.copy, null)
       return
     }
     const best = level > 2

@@ -13,18 +13,13 @@ import { pictures } from './run-pictures'
 import { Post } from './run-post'
 import { Sky } from './run-sky'
 import { Stuff } from './run-stuff'
-import { ask, guess, painted, SHARP } from './run-tune'
+import { guess, painted, renderRatio } from './run-tune'
 import { Town } from './run-town'
 import { Track } from './run-track'
 import { Warm } from './run-warm'
 
 export { loadModels } from './run-models'
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt)
-// Limit of the pixel ratio for the picture quality from "economical" to "ultra". The levels differ in light and detail, all
-// of them are sharp.
-const levels = [2, 2, 2, 3]
-// Large screens get fewer points for each of their pixels, in millions of points.
-const most = [3, 3.4, 4.2, 6]
 
 // Seconds the arrival at the bank is shown before the result covers it
 const SHOW = 3.1
@@ -37,12 +32,10 @@ export class Stage {
     this.clock = 0
     this.view = 'menu'
     this.course = null
-    // Only the economical level draws straight to the screen. All others smooth the edges in a picture of their own, and
-    // a canvas that did it once more would take as much memory again.
-    const renderer = (this.renderer = new WebGLRenderer({ canvas, antialias: !(level ?? ask()), powerPreference: 'high-performance' }))
-    // Without a graphics chip the processor draws: only the spot below Fino is left of the shadows.
+    // Higher levels smooth their own render targets. The simple level goes
+    // straight to the screen, including after an automatic quality change.
+    const renderer = (this.renderer = new WebGLRenderer({ canvas, powerPreference: 'high-performance' }))
     this.painted = level === undefined && painted(renderer.getContext())
-    renderer.shadowMap.enabled = !this.painted
     // Each question about errors makes the page wait for the graphics chip, three times for every shader.
     renderer.debug.checkShaderErrors = import.meta.env.DEV
     renderer.shadowMap.type = PCFShadowMap
@@ -123,19 +116,15 @@ export class Stage {
     this.level = level
     this.soft = soft
     if (same) return this.resize()
+    // On Simple, keep the contact shadow under Fino without drawing the scene twice.
+    this.renderer.shadowMap.enabled = level > 0
     this.shade.quality(level)
     // The mirror looks at the shadows before they are drawn for the first time.
-    this.renderer.initRenderTarget(this.sun.shadow.map)
+    if (level) this.renderer.initRenderTarget(this.sun.shadow.map)
     this.parts.forEach((p) => p.quality(level))
     this.look.fit(level)
-    this.resize()
+    this.resize(true)
     if (this.course) this.build()
-  }
-  sharpen() {
-    const { canvas, level, soft } = this
-    const area = ((canvas.clientWidth || innerWidth) * (canvas.clientHeight || innerHeight)) / 1e6
-    this.dpr = Math.min(devicePixelRatio || 1, this.painted ? 1 : levels[level], Math.sqrt(most[level] / area)) * Math.sqrt(SHARP[soft])
-    this.renderer.setPixelRatio(this.dpr)
   }
   // The browser translates the shaders in the background. Until then the last picture stays and the run waits.
   build(seen) {
@@ -151,16 +140,20 @@ export class Stage {
   wear(name) {
     this.fino.wear(name)
   }
-  resize() {
+  resize(qualityChanged = false) {
     const w = this.canvas.clientWidth || innerWidth
     const h = this.canvas.clientHeight || innerHeight
-    this.sharpen()
-    this.renderer.setSize(w, h, false)
-    this.width = w
-    this.wide = w / h > 1
-    this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
-    this.post.resize(Math.round(w * this.dpr), Math.round(h * this.dpr))
+    const dpr = renderRatio(this.level, this.soft, this.painted ? 1 : devicePixelRatio || 1, w * h)
+    if (this.width !== w || this.height !== h || this.dpr !== dpr) {
+      this.renderer.setDrawingBufferSize(w, h, dpr)
+      this.dpr = dpr
+      this.width = w
+      this.height = h
+      this.wide = w / h > 1
+      this.camera.aspect = w / h
+      this.camera.updateProjectionMatrix()
+    } else if (!qualityChanged) return
+    this.post.resize(this.canvas.width, this.canvas.height)
   }
   attach(course) {
     this.course = this.ctx.course = course

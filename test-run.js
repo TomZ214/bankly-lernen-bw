@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
 import { deal, maths, MATHS, RUN } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
-import { called, guess, SHARP, Tuner } from './src/run-tune.js'
+import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
 const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
 const lessons = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr'].flatMap((n) =>
@@ -238,6 +238,12 @@ function tuning() {
   assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))'), chip('Apple GPU'))
   assert.equal(chip('ANGLE (Qualcomm, Adreno (TM) 619, OpenGL ES 3.2 V@0502.0)'), 1)
   assert.equal(chip('Adreno (TM) 506'), 0)
+  assert.equal(chip('Apple GPU'), 1)
+  assert.equal(chip('Adreno (TM) 750'), 2)
+  const phone = 390 * 844
+  assert.deepEqual([0, 1, 2, 3].map((level) => renderRatio(level, 0, 3, phone)), [1.25, 1.5, 2, 3])
+  assert.equal(renderRatio(1, 0, 1, phone), 1)
+  assert(renderRatio(0, 0, 2, 3840 * 2160) ** 2 * 3840 * 2160 <= 950001)
   assert.equal(called(gl('ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)')), 'Apple M1')
   assert.equal(called(gl('ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)')), 'NVIDIA GeForce RTX 3060')
   assert.equal(called(gl('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))')), 'Adreno (TM) 650')
@@ -269,6 +275,12 @@ function tuning() {
   assert.deepEqual(watch(3, [6, 10, 20, 31]).steps, [[2, 0]])
   assert.deepEqual(watch(3, [6, 10, 30, 80]).steps, [[1, 0]])
   assert.deepEqual(watch(2, [24, 38, 60, 80]).steps, [[1, 0], [0, 0], [0, 1]])
+  assert.deepEqual(watch(2, [16, 55, 100, 160]).steps, [[0, 0]])
+  // Intermittent uploads must not keep starting a new measurement window.
+  const drops = []
+  const tuner = new Tuner((level) => drops.push(level), 1)
+  for (let i = 0; i < 50; i++) tuner.frame(90, true, i % 4 === 0)
+  assert.deepEqual(drops, [0])
   assert(watch(2, [6, 10, 24, 50], { asked: 7000 }).first > 7000)
   // Without any gain the good picture comes back.
   assert.deepEqual(watch(1, [5, 8, 15, 20], { cap: 33 }).steps, [[0, 0], [1, 0]])
@@ -279,6 +291,17 @@ function tuning() {
 // Every shader has to work at every quality level.
 async function shaders(browser) {
   const p = await open(browser, { runner: { level: 0 } })
+  // A slow frame defers optional uploads. A non-empty queue alone must not
+  // block adaptation forever, even when frames keep taking over 70 ms.
+  const skipped = await p.evaluate(() => {
+    const { stage } = document.querySelector('.lauf canvas')
+    const warm = new stage.warm.constructor(stage)
+    warm.queue = [{}]
+    warm.last = performance.now() - 150
+    warm.step()
+    return [warm.queue.length, !!warm.busy, stage.renderer.shadowMap.enabled, stage.post.main === null]
+  })
+  assert.deepEqual(skipped, [1, false, false, true])
   for (const level of [0, 1, 2, 3]) {
     const broken = await p.evaluate(async (level) => {
       const { stage } = document.querySelector('.lauf canvas')
@@ -302,6 +325,19 @@ async function shaders(browser) {
   })
   assert(Math.abs(soft.share - SHARP[2]) < 0.02, 'Anteil ' + soft.share)
   assert.deepEqual({ ...soft, share: 0 }, { share: 0, more: 0, level: 3, building: false, error: 0 })
+  const lower = await p.evaluate(async () => {
+    const { stage } = document.querySelector('.lauf canvas')
+    stage.setLevel(1)
+    await stage.building
+    const target = stage.post.main
+    stage.resize()
+    const stable = target === stage.post.main && !target.samples && stage.renderer.shadowMap.enabled
+    stage.setLevel(0)
+    await stage.building
+    stage.frame(0)
+    return [stable, stage.renderer.shadowMap.enabled, stage.post.main === null, stage.renderer.getContext().getError()]
+  })
+  assert.deepEqual(lower, [true, false, true, 0])
   return p
 }
 
@@ -425,15 +461,25 @@ async function early(browser) {
   await p.addInitScript((data) => localStorage.setItem('bankly.de.v1', JSON.stringify(data)), start)
   let release
   const held = new Promise((resolve) => (release = resolve))
+  const gameFiles = []
+  p.on('request', (r) => {
+    const path = new URL(r.url()).pathname
+    if (/^\/assets\/run-|\.glb$/.test(path)) gameFiles.push(path)
+  })
   await p.route('**/lauf/*.glb', async (route) => (await held, route.continue()))
   await p.goto(url)
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').waitFor()
+  // The old timer used to fetch the entire runner after 700 ms on the practice page.
+  await p.waitForTimeout(1000)
+  assert.deepEqual(gameFiles, [], 'Üben lädt keine 3D-Dateien auf Vorrat')
   await p.locator('.run-promo').click()
   await p.locator('.lauf.load').getByRole('button', { name: 'Loslaufen' }).click()
   await p.getByRole('button', { name: 'Gleich geht’s los' }).waitFor()
   assert(await p.locator('.run-menubar .run-money').isDisabled())
   release()
   await p.locator('.lauf.run').waitFor()
+  assert.equal(gameFiles.filter((file) => file.endsWith('.glb')).length, 4)
   await p.keyboard.press('Escape')
   await p.locator('.lauf.pause .run-quality small').getByText(/Bildpunkte/).waitFor()
   return p

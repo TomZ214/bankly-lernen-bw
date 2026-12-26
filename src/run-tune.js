@@ -31,16 +31,6 @@ export const called = (gl) => chip(gl).replace(/^ANGLE \([^,]*, */, '').replace(
 // Computers without a graphics chip draw with the processor.
 export const painted = (gl) => /swiftshader|llvmpipe|software|basic render/i.test(chip(gl))
 
-// Asks a canvas that nobody sees, because some settings of the real one can never be changed again.
-export function ask() {
-  if (found !== null) return found
-  const gl = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' })
-  if (!gl) return 0
-  const level = guess(gl)
-  gl.getExtension('WEBGL_lose_context')?.loseContext()
-  return level
-}
-
 // A first guess from the graphics chip. Measuring corrects it.
 export function guess(gl) {
   if (found !== null) return found
@@ -51,6 +41,9 @@ export function guess(gl) {
   if (/adreno.*?(6[0-4]\d|7([01]\d|20))|mali-g([35]10|(6\d|7[0-6])\b)|intel.*hd|geforce (mx|gt )/i.test(name)) return 1
   // The best level is work for chips that need a fan: from about GTX 1070, RX 5600 and M1 Pro on.
   if (!touch && /rtx|gtx (10[78]|16[6-9])\d|radeon (rx |pro w)(5[67]|[679]\d)\d\d|rx vega (56|64)|apple m(\d+ (pro|max|ultra)|[3-9]\b)/i.test(name)) return 3
+  // On phones start without reflections and volumetric light unless the GPU
+  // identifies itself as a fast model. The player can still choose any level.
+  if (touch && !/adreno.*?(7[4-9]\d|8\d\d)|apple (a1[7-9]|m[1-9])\b|immortalis/i.test(name)) return 1
   return navigator.deviceMemory < 4 ? 1 : 2
 }
 
@@ -61,6 +54,12 @@ const COUNT = 50
 // Share of the pixels that is drawn. Sharpness is given up last and only on the economical level: a simple picture that is
 // sharp looks better than a rich one that is blurred.
 export const SHARP = [1, 0.8, 0.6]
+// Only the 3D canvas uses this budget. HUD, questions and controls stay at native resolution.
+const ratios = [1.25, 1.5, 2, 3]
+const pixels = [950000, 1550000, 4200000, 6000000]
+export function renderRatio(level, soft, dpr, area) {
+  return Math.min(dpr, ratios[level], Math.sqrt(pixels[level] / area)) * Math.sqrt(SHARP[soft])
+}
 // Milliseconds between two changes, and how long one waits for a calm moment at most
 const PAUSE = 3000
 const PATIENCE = 9000
@@ -77,7 +76,7 @@ export class Tuner {
     this.next = null
     this.rest = PAUSE
     this.rate = 0
-    this.reset(40)
+    this.reset(24)
   }
   reset(skip) {
     this.skip = skip
@@ -87,7 +86,8 @@ export class Tuner {
   // calm: nobody has to read a sign or to decide right now. busy: the game still prepares shaders or pictures. That takes
   // time once and says nothing about how fast the device draws.
   frame(ms, calm = true, busy = false) {
-    this.rate += (Math.min(ms, 200) - this.rate) * (this.rate ? 0.04 : 1)
+    if (ms <= 0) return
+    this.rate += (ms - this.rate) * (this.rate ? 0.04 : 1)
     if (this.settled) return
     this.rest += ms
     if (this.next) {
@@ -95,7 +95,7 @@ export class Tuner {
       if (this.rest > PAUSE && (calm || this.late > PATIENCE)) this.change()
       return
     }
-    if (busy) return this.reset(Math.max(this.skip, 12))
+    if (busy) return
     // The first pictures after a change contain the work of building it.
     if (this.skip > 0) {
       this.skip -= Math.max(1, ms / 25)
@@ -105,7 +105,7 @@ export class Tuner {
     this.times.push(ms)
     const { times } = this
     // Very slow devices do not have to wait for all pictures.
-    if (times.length < COUNT && (this.sum < 1500 || times.length < 12)) return
+    if (times.length < COUNT && (this.sum < 1150 || times.length < 8)) return
     // Single long pictures say nothing about the level.
     const usual = times.sort((a, b) => a - b).slice(0, Math.ceil(times.length * 0.85))
     const avg = usual.reduce((a, b) => a + b) / usual.length
@@ -120,12 +120,14 @@ export class Tuner {
     // As slow as at the beginning although there is much less to do: the browser limits the frame rate, for example to
     // save power.
     const { first } = this
-    const limited = avg > 28 && avg < 40 && avg > first.avg * 0.9 && (first.level > level || first.soft < soft)
+    const limited = first.avg > 28 && first.avg < 40 && avg > 28 && avg < 40 && avg > first.avg * 0.9 && (first.level > level || first.soft < soft)
     const plan = (level, soft = 0, last = false) => (this.next = { level, soft, last })
     this.late = 0
     if (limited) plan(first.level, 0, true)
-    else if (level > 0) plan(level - (level > 2 && avg > CRAWL ? 2 : 1))
-    else if (soft < 2) plan(0, avg > CRAWL ? 2 : soft + 1)
+    else if (level > 0) {
+      const skipLevel = (level > 2 && avg > CRAWL) || (level === 2 && avg > 80)
+      plan(level - (skipLevel ? 2 : 1))
+    } else if (soft < 2) plan(0, avg > CRAWL ? 2 : soft + 1)
     else this.end()
   }
   change() {

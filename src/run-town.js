@@ -115,6 +115,7 @@ export class Town extends Row {
   }
   // The simple house that throws the shadow of this one, also when the house itself is already out of the picture
   shadow(name, x, at, size, tall) {
+    if (!this.level) return
     const mesh = this.props[name]
     const i = this.used[name] || 0
     if (i >= mesh.instanceMatrix.count || !this.casts(x, at, this.wide[name] * size, this.tall[name] * size * tall)) return

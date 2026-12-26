@@ -105,15 +105,15 @@ export class Nature extends Row {
     for (const mesh of Object.values(this.props)) {
       if (mesh.material !== this.hidden) mesh.receiveShadow = level > 0
     }
-    // Without the picture in between, half covered edges would let the page shine through.
+    // Alpha-to-coverage only works with a multisample render target.
     const close = [this.near, this.small, this.edge]
     for (const m of close) {
       if (level > 1) m.defines.TRACED = ''
       else delete m.defines.TRACED
     }
     for (const m of [...close, this.far, this.slope]) {
-      m.alphaToCoverage = level > 0
-      if (level) delete m.defines.HARD
+      m.alphaToCoverage = level > 1
+      if (level > 1) delete m.defines.HARD
       else m.defines.HARD = ''
       m.needsUpdate = true
     }
@@ -123,7 +123,7 @@ export class Nature extends Row {
   put(name, x, at, turn = 0, size = 1, y = hill(x), tone = 0) {
     const wide = this.patch.has(name) ? 4 : 0.4 + size * 2.3
     const seen = this.sees(x, at, wide)
-    const shade = this.props[name + '-schatten']
+    const shade = this.level && this.props[name + '-schatten']
     if (!seen && !shade) return
     spot.set(x, y, -at)
     turned.setFromAxisAngle(upright, turn)

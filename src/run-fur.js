@@ -709,7 +709,7 @@ export class Body {
       this.many = many
       this.u.uStrands.value = this.hairs.texture
     }
-    this.shells = [0, 6, 6, 12][level]
+    this.shells = [0, 4, 6, 12][level]
     // Tufts from level 2 on
     const count = [0, 0, 11000, 18000][level]
     if (count && count !== this.many1) {

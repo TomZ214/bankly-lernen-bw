@@ -1,4 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
+import { preload } from 'react-dom'
+import { modelUrl, runModels } from './run-assets'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
@@ -14,15 +16,6 @@ import { arrive } from './motion'
 
 // If the code of the game cannot be loaded, only the game is missing and not the whole app.
 const Run = lazy(() => import('./run.jsx').catch(() => ({ default: RunMissing })))
-// Fetches the 3D game while somebody looks at the list of games, but not on a connection that has to save data.
-function useRunSoon() {
-  useEffect(() => {
-    const { saveData, effectiveType = '' } = navigator.connection || {}
-    if (saveData || effectiveType.includes('2g')) return
-    const timer = setTimeout(() => import('./run.jsx').then((run) => run.preload()).catch(() => {}), 700)
-    return () => clearTimeout(timer)
-  }, [])
-}
 function RunWait({ exit, children }) {
   useBack(true, exit)
   useEffect(() => {
@@ -100,10 +93,14 @@ function Art({ detect }) {
 }
 
 export function Games({ begin, data }) {
-  useRunSoon()
+  function startRun() {
+    // Load the models alongside the game code only when the player starts it.
+    for (const name of runModels) preload(modelUrl(name), { as: 'fetch', crossOrigin: 'anonymous' })
+    begin({ game: 'run' })
+  }
   return (
     <div className="game-grid">
-      <button className="run-promo" onClick={() => begin({ game: 'run' })}>
+      <button className="run-promo" onClick={startRun}>
         <span>
           <small>Neu · 3D-Laufspiel</small>
           <strong>Fino rennt</strong>

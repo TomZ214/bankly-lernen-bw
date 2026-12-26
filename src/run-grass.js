@@ -105,12 +105,16 @@ export class Grass extends Row {
     this.level = level
     this.u.uReach.value = [0, 0, 36, 46][level]
     this.v.uReach.value = [0, 42, 62, 76][level]
-    for (const mesh of Object.values(this.props)) mesh.receiveShadow = level > 1
+    for (const mesh of Object.values(this.props)) {
+      mesh.receiveShadow = level > 1
+      mesh.visible = level > 0
+    }
     const { index } = this.props.dicht.geometry
     this.props.dicht.geometry.setDrawRange(0, level > 2 ? Infinity : Math.floor((index.count * 0.5) / 9) * 9)
     this.slot = null
   }
   frame() {
+    if (!this.level) return
     const { now } = this.look
     this.dew.value = this.level > 1 ? Math.max(0, Math.min(1, (now.mist - 0.32) * 8)) * (1 - now.night) : 0
     const { camera } = this.ctx

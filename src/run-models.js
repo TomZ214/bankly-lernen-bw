@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { modelUrl, runModels } from './run-assets'
 
 // Skeleton of Fino (written by media/3d/fino.py): name, parent, joint in the same axes as three.js. He looks towards +z.
 export const bones = [
@@ -44,9 +45,9 @@ export const bones = [
 ]
 export const face = { eye: [0.186, 1.29, 0.3167], size: [0.118, 0.152, 0.082], yaw: 0.227, nose: [0.0, 1.18, 0.4713], head: [0, 1.235, 0] }
 
-export async function loadModels(names = ['fino', 'welt', 'huete', 'reise']) {
+export async function loadModels(names = runModels) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-  const files = await Promise.all(names.map((name) => loader.loadAsync('/lauf/' + name + '.glb')))
+  const files = await Promise.all(names.map((name) => loader.loadAsync(modelUrl(name))))
   const shape = {}
   for (const { scene } of files) {
     scene.updateMatrixWorld(true)

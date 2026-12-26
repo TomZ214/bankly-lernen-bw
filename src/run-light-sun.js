@@ -2,7 +2,7 @@ import { BasicDepthPacking, DepthTexture, DirectionalLight, Frustum, HalfFloatTy
 
 // The sun and its shadows. The best level draws two shadow pictures into one texture, one above the other: the lower one
 // covers the whole street, the upper one only the road around Fino, so that every stone and shoe has a sharp shadow.
-const sizes = [1024, 1536, 2048, 2048]
+const sizes = [1024, 1024, 2048, 2048]
 // left, right, top, bottom, distance of the light, far end. The numbers of the wide one also stand in run-row.js.
 const WIDE = [-14, 14, 30, -20, 100, 170]
 const FINE = [-16, 16, 32, -21, 100, 170]

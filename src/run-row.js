@@ -3,6 +3,9 @@ import { InstancedMesh, Object3D } from 'three'
 export const SLOT = 5.4
 export const TILE = 12
 export const AHEAD = 168
+// Only the distant roadside scenery is shortened. Gates, coins, the ground
+// and the course itself keep the full range on every quality level.
+const SCENERY = [108, 135, AHEAD, AHEAD]
 export const hash = (a, b = 0) => {
   const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
   return n - Math.floor(n)
@@ -116,7 +119,8 @@ export class Row {
       if (this.reflect) mesh.near = 0
     }
     const end = this.course.finish ? this.course.finish + 4 : Infinity
-    for (let k = first; k < first + (AHEAD + 16) / SLOT; k++)
+    const ahead = SCENERY[this.level] ?? AHEAD
+    for (let k = first; k < first + (ahead + 16) / SLOT; k++)
       if (!this.ctx.passage.covers(k * SLOT)) for (const side of [-1, 1]) this.place(k, k * SLOT, side, this.stageAt(k * SLOT), hash(k, side), hash(k * 1.7, side + 4), k * SLOT > end)
     this.extra?.(z)
     for (const [name, mesh] of Object.entries(this.props)) {

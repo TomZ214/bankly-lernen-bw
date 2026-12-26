@@ -14,6 +14,7 @@ export class Warm {
     this.camera = new PerspectiveCamera()
     this.camera.layers.set(LAYER)
     this.queue = []
+    this.working = false
     this.done = new WeakSet()
     this.last = 0
     // Shaders that nobody needs for the menu, and those of them that are being translated right now
@@ -23,7 +24,9 @@ export class Warm {
     this.silent = stage.renderer.extensions.has('KHR_parallel_shader_compile')
   }
   get busy() {
-    return !this.queue || this.fresh || this.queue.length > 0 || this.early
+    // The tuner measures the previous draw. On slow devices a queued upload can be
+    // deferred indefinitely, so only exclude frames that actually did extra work.
+    return !this.queue || this.fresh || this.early || this.working
   }
   // The run must not start yet: some of its shaders are still missing.
   get early() {
@@ -131,6 +134,7 @@ export class Warm {
     return [...first, ...rest]
   }
   step() {
+    this.working = true
     if (!this.queue) {
       // The first picture draws everything that is in sight.
       this.queue = []
@@ -143,7 +147,8 @@ export class Warm {
     if (this.early) return this.prepare(slow)
     const { town } = this.stage
     if (!town.soft) (town.soft = true), (town.slot = null)
-    if (this.fresh) this.queue = this.collect()
+    const collected = this.fresh
+    if (collected) this.queue = this.collect()
     this.fresh = false
     if (this.glass && !slow) {
       const { post, camera } = this.stage
@@ -151,7 +156,10 @@ export class Warm {
       return post.glass.warm(post.screen, post.main, camera)
     }
     // A device that is busy anyway must not get even more to do.
-    if (slow || !this.queue.length) return
+    if (slow || !this.queue.length) {
+      this.working = !!collected
+      return
+    }
     const { renderer, scene, post } = this.stage
     const { shadowMap, autoClear } = renderer
     // One new shader, or a few shapes, for each picture

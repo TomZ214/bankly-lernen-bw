@@ -38,8 +38,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const number = new Intl.NumberFormat('de-DE')
 const soft = (text) => text.replaceAll('\u00ad', '')
 let models = null
-// Called while the page with the games is open, so that the game itself starts quickly.
-export const preload = () => (models ??= loadModels()).catch(() => (models = null))
 const places = ['im Schwarzwald', 'in Stuttgart', 'in Ulm', 'am Bodensee']
 const powerIcons = { shield: ShieldCheck, magnet: Magnet }
 
@@ -49,23 +47,26 @@ const hints = {
   left: [ArrowLeft, 'Nach links!'],
   right: [ArrowRight, 'Nach rechts!'],
 }
-function snapshot(c, first) {
-  const gate = c.asked
+function snapshot(c, first, previous) {
+  const { hearts, coins, multiplier: times, passed, asked: gate, mayRush: rush, fast } = c
+  const lane = Math.round(c.x / LANE) + 1
+  const shield = !!c.active.shield
   const left = (name) => (c.active[name] > c.time ? Math.ceil(c.active[name] - c.time) : 0)
+  const magnet = left('magnet')
+  const double = left('double')
+  const arrow = first ? hint(c) : null
+  // Answers are appended once at each gate. Avoid allocating the HUD and its
+  // list of marks on every animation frame between two visible changes.
+  if (
+    previous && previous.hearts === hearts && previous.coins === coins && previous.times === times &&
+    previous.passed === passed && previous.marks.length === c.answers.length && previous.lane === lane &&
+    previous.gate === gate && previous.rush === rush && previous.fast === fast && previous.shield === shield &&
+    previous.magnet === magnet && previous.double === double && previous.hint === arrow
+  ) return previous
   return {
-    hearts: c.hearts,
-    coins: c.coins,
-    times: c.multiplier,
-    passed: c.passed,
+    hearts, coins, times, passed,
     marks: c.answers.map((a) => (a.ok ? 'good' : 'bad')),
-    lane: Math.round(c.x / LANE) + 1,
-    gate,
-    rush: c.mayRush,
-    fast: c.fast,
-    shield: !!c.active.shield,
-    magnet: left('magnet'),
-    double: left('double'),
-    hint: first ? hint(c) : null,
+    lane, gate, rush, fast, shield, magnet, double, hint: arrow,
   }
 }
 function Coin({ size = 22 }) {
@@ -221,7 +222,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     let gone = false
     let frame = 0
     let last = 0
-    let shown = ''
+    let shown = null
     let tuner = null
     let dark = 0
     let shape = null
@@ -251,7 +252,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       const s = new Stage(canvas.current, shape, { calm: calm.matches, level: saved.current.level })
       const auto = saved.current.level === undefined
       tuner = new Tuner(setLevel, s.level, !auto)
-      if (!s.painted) s.setLevel(s.level, tuner.soft)
+      s.setLevel(s.level, tuner.soft)
       // Query the chip once per context. A synchronous WebGL query during a pause
       // can block the menu while the renderer finishes pending frames.
       const gl = s.renderer.getContext()
@@ -301,6 +302,11 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       const s = stage.current
       const c = course.current
       const ms = now - last
+      // The menu and results need less work once their entrance has finished.
+      // Keep input, countdown and the entire run at the display's own cadence.
+      const idle = mode.current !== 'run' && mode.current !== 'count' && !wished.current &&
+        !s.stopped && s.complete && now - since.current > 2400
+      if (idle && ms < 32) return
       last = now
       const dt = Math.min(0.05, ms / 1000)
       if (s.stopped) {
@@ -316,17 +322,17 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       }
       if (mode.current === 'run') {
         for (let left = dt * s.pace; left > 0 && c.phase === 'run'; left -= 1 / 90) c.step(Math.min(left, 1 / 90))
-        if (!s.building) tuner.frame(ms, s.calmly, s.busy)
-        const next = snapshot(c, live.current.first)
-        const mark = JSON.stringify({ ...next, gate: next.gate?.z })
-        if (mark !== shown) {
-          shown = mark
+        if (!s.building && c.phase === 'run') tuner.frame(ms, s.calmly, s.busy)
+        const next = snapshot(c, live.current.first, shown)
+        if (next !== shown) {
+          shown = next
           setHud(next)
         }
       }
       if (mode.current !== 'pause' && c.phase !== 'run' && c.y > 0) c.fall(dt)
-      for (const e of c.events.splice(0)) handle(e)
-      if (mode.current === 'menu' && !s.building) tuner.frame(ms, true, s.busy)
+      if (c.events.length) for (const e of c.events.splice(0)) handle(e)
+      // A deliberately throttled menu is not evidence that the game runs slowly.
+      if (mode.current === 'menu' && !idle && !s.painted && !s.building) tuner.frame(ms, true, s.busy)
       // The last shaders are only waited for as long as somebody has patience.
       if (mode.current === 'menu' && wished.current && (s.complete || now - wished.current > 9000)) live.current.start()
       if (mode.current !== 'pause') s.frame(dt)
