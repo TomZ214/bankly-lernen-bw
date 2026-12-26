@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { arrive } from './motion'
 import {
   ArrowRight,
   Monitor,
@@ -89,7 +90,7 @@ function Field({ f, data, show, details = false, lesson, setModal, view, found, 
   const [open, toggle] = useKept(view, 'field-' + f.lf + (found ? ':' + term : ''), null)
   const expanded = details && (open ?? !!found)
   return (
-    <article className={details ? 'box field' : 'field'}>
+    <article className={details ? 'box field' : 'field'} ref={details ? arrive : undefined}>
       <button
         className="fieldrow"
         onClick={() => (details ? toggle(!expanded) : show(f))}

@@ -103,20 +103,53 @@ export function Tally({ data, xp, correct, total }) {
 // Shows how far this round has moved the daily goal.
 export function DayGoal({ data, xp }) {
   const now = data.days[day()] || 0,
-    done = now >= data.goal
+    done = now >= data.goal,
+    previous = Math.max(0, now - xp)
   const part = (n) => Math.min(1, Math.max(0, n / data.goal))
+  // Keep the actual score in the document once. The reel is visual only, with
+  // at most six intermediate numbers even after a long practice exam.
+  const steps = Math.min(now - previous, 6)
   return (
-    <div className={'day-goal' + (done ? ' reached' : '')}>
-      <span className="icon-tile">{done ? <Check size={24} strokeWidth={4} /> : <Bolt size={25} />}</span>
+    <div className={'day-goal' + (done ? ' reached' : '') + (steps ? ' gained' : '')}>
+      {steps > 0 && (
+        <span className="xp-flight" aria-hidden="true">
+          <Bolt size={24} />
+        </span>
+      )}
+      <span className="icon-tile" aria-hidden="true">
+        {done && previous < data.goal && (
+          <span className="goal-counting">
+            <Bolt size={25} />
+          </span>
+        )}
+        {done ? <Check size={24} strokeWidth={4} /> : <Bolt size={25} />}
+      </span>
       <div>
         <div className="between">
-          <b>{done ? 'Tagesziel erreicht!' : 'Noch ' + (data.goal - now) + ' XP bis zum Tagesziel'}</b>
+          <b className="goal-label">
+            {steps > 0 && <span aria-hidden="true" className="goal-counting" />}
+            <span>
+              {done ? 'Tagesziel erreicht!' : 'Noch ' + (data.goal - now) + ' XP bis zum Tagesziel'}
+            </span>
+          </b>
           <small>
-            {now} / {data.goal}
+            <span className="xp-reel">
+              <span>
+                {Array.from({ length: steps }, (_, i) => (
+                  <i
+                    key={i}
+                    aria-hidden="true"
+                    data-score={previous + Math.round(((now - previous) * i) / steps)}
+                  />
+                ))}
+                {now}
+              </span>
+            </span>{' '}
+            / {data.goal}
           </small>
         </div>
         <span className="goal-bar">
-          <i style={{ '--from': part(now - xp), '--to': part(now) }} />
+          <i style={{ '--from': part(previous), '--to': part(now) }} />
         </span>
       </div>
     </div>

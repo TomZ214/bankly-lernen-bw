@@ -17,6 +17,7 @@ import {
 import { Bolt, Target } from './art'
 import { PadArt, Riverside, ScreenArt } from './home-art'
 import { LiveFino } from './fino-live'
+import { arrive, interactive, panorama, reducedMotion } from './motion'
 import { GapSwitch, Pick, SeasonCard, Week } from './home'
 import { fields, findField, lessons, day, isDay, pace, plural } from './model'
 import { FinoVoice } from './fino'
@@ -87,7 +88,9 @@ function CashCheck({ data, update, won, next }) {
   const [earned, earn] = useState(false)
   const note = useRef(null)
   useEffect(() => {
-    if (picked !== null) note.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    if (picked !== null) {
+      note.current.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    }
   }, [picked])
   const [n, value, amount] = stacks[picked] || []
   const found = picked !== null && n * value !== amount
@@ -182,7 +185,7 @@ function Plan({ data, start, enter }) {
         <h2>Dein Plan</h2>
         <GapSwitch gap={gap} change={setGap} />
       </div>
-      <article className="box">
+      <article className="box" ref={arrive}>
         <div className="planner">
           <div className="target">
             <Target />
@@ -271,7 +274,7 @@ function FieldMap({ open, test }) {
         </span>
       </div>
       <article className="box">
-        <div className="field-map" style={{ height }}>
+        <div className="field-map" ref={arrive} style={{ height }}>
           <svg viewBox={'0 0 100 ' + height} preserveAspectRatio="none" aria-hidden="true">
             <path d={trail} />
           </svg>
@@ -279,7 +282,7 @@ function FieldMap({ open, test }) {
             <button
               key={i}
               className={f ? 'gap-' + f.gap : 'goal'}
-              style={{ left: points[i][0] + '%', top: points[i][1] }}
+              style={{ left: points[i][0] + '%', top: points[i][1], '--stop': i }}
               aria-label={f ? 'Lernfeld ' + f.lf + ', ' + f.title : 'Kurztest'}
               aria-pressed={at === i}
               onClick={() => pick(i)}
@@ -363,7 +366,7 @@ export function Landing({ data, update, go, close, show, setModal }) {
         </div>
       </header>
       <main className="landing-wrap home">
-        <section className="welcome-land">
+        <section className="welcome-land" ref={panorama} {...interactive}>
           <Riverside />
           <LiveFino className={'welcome-fox' + (happy ? ' happy' : '')} />
           <div className="hello">
@@ -434,7 +437,7 @@ export function Landing({ data, update, go, close, show, setModal }) {
           <h2>Gut zu wissen</h2>
           <div>
             {faq.map(([Icon, tone, q, a]) => (
-              <details key={q}>
+              <details key={q} ref={arrive}>
                 <summary>
                   <span className={'link-symbol tone-' + tone}>
                     <Icon size={22} strokeWidth={2.5} />

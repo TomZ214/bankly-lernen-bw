@@ -17,6 +17,7 @@ import { FilmList } from './films'
 import { useKept } from './view'
 import { guides } from './guides'
 import { FieldTile } from './pages'
+import { arrive } from './motion'
 
 // Mix one question per selected topic before drawing the next one from the same topic.
 export function schoolRound(selection, limit) {
@@ -38,7 +39,7 @@ function Group({ field, query, ids, change }) {
   const count = field.lessons.filter((l) => ids.has(l.id)).length
   const open = expanded || !!query
   return (
-    <article className="box field">
+    <article className="box field" ref={arrive}>
       <button className="fieldrow" aria-expanded={open} onClick={() => toggle(!expanded)} disabled={!!query}>
         <FieldTile lf={field.lf} />
         <span>

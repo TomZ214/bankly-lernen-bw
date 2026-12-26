@@ -178,7 +178,10 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         results,
       })
     tap.current.at = performance.now()
-    display({ correct, xp, pass })
+    const advanced =
+      first && pass && lesson &&
+      findField(lesson.lf).lessons.find((l) => !data.done[l.id])?.id === lesson.id
+    display({ correct, xp, pass, advanced })
     window.scrollTo(0, 0)
   }
   useEffect(() => {
@@ -231,7 +234,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
   if (result) {
     const { correct, xp, pass } = result
     const next = lesson && pass && following(lesson, data)
-    const toPath = () => show(findField(lesson.lf))
+    const toPath = () => show(findField(lesson.lf), result.advanced ? lesson.id : undefined)
     const breakdown = {}
     if (session.school || minutes)
       qs.forEach((question, i) => {

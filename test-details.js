@@ -1,5 +1,6 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { monthlyCase } from './src/month-case.js'
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
@@ -35,8 +36,14 @@ async function search() {
     await page.getByRole('searchbox').fill(text)
     return page.locator(selector).count()
   }
-  assert.equal(await count('.film-grid button', 'LF 4'), await count('.film-grid button', 'Lernfeld 4'))
-  assert.equal(await count('.film-grid button', 'LF 4'), 1)
+  const films = JSON.parse(readFileSync(new URL('./src/films.json', import.meta.url), 'utf8'))
+  const expected = Object.keys(films).filter((key) => films[key].lf === 4).sort()
+  assert(expected.includes('zins') && expected.includes('schutz'))
+  for (const text of ['LF 4', 'Lernfeld 4']) {
+    await page.getByRole('searchbox').fill(text)
+    const hits = await page.locator('.film-grid button').evaluateAll((buttons) => buttons.map((b) => b.dataset.film))
+    assert.deepEqual(hits.sort(), expected, text)
+  }
   await nav(page, 'Lernfelder')
   for (const text of ['LF 4', 'Lernfeld 1']) assert.equal(await count('main .fieldrow', text), 1, text)
   assert((await count('main .fieldrow', 'Ueberweisung')) > 0)

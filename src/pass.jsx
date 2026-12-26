@@ -16,13 +16,19 @@ import { season, equipment, targets } from './season'
 import { Avatar, Scenery } from './art'
 import { CaseReward } from './month-case.jsx'
 import { Dialog } from './session'
+import { arrive, interactive, panorama } from './motion'
 
+const shieldShape = 'M64 6Q81 18 105 22V60Q105 94 64 115Q23 94 23 60V22Q47 18 64 6Z'
 export function Crest({ color }) {
   const gold = useId(),
-    fill = useId()
+    fill = useId(),
+    shield = useId()
   return (
     <svg className="crest" viewBox="0 0 128 122" aria-hidden="true">
       <defs>
+        <clipPath id={shield}>
+          <path d={shieldShape} />
+        </clipPath>
         <linearGradient id={gold} x2=".28" y2="1">
           <stop stopColor="#fff8b6" />
           <stop offset=".48" stopColor="#ffc942" />
@@ -36,7 +42,7 @@ export function Crest({ color }) {
       </defs>
       <g fill={'url(#' + gold + ')'} stroke="#a75419" strokeWidth="1.5" strokeLinejoin="round">
         <path d="M37 39 3 28q-1 13 14 21l-10-1q2 12 16 17l-9-1q6 13 28 16M91 39l34-11q1 13-14 21l10-1q-2 12-16 17l9-1q-6 13-28 16" />
-        <path d="M64 6Q81 18 105 22V60Q105 94 64 115Q23 94 23 60V22Q47 18 64 6Z" strokeWidth="3" />
+        <path d={shieldShape} strokeWidth="3" />
       </g>
       <path
         d="M64 16Q81 27 97 29V60Q97 89 64 105Q31 89 31 60V29Q47 27 64 16Z"
@@ -60,7 +66,11 @@ export function Crest({ color }) {
         strokeLinejoin="round"
       />
       <path d="M64 32v24l-15 6-10-11 17-3z" fill="#fff6bb" />
+      <g clipPath={'url(#' + shield + ')'}>
+        <path className="crest-sheen" d="M-59 0h18l-44 122h-18zm23 0h6l-44 122h-6z" fill="#fff" opacity=".58" />
+      </g>
       <path
+        className="crest-glints"
         d="M101 1q2 12 12 13-10 2-12 13-1-11-12-13 11-2 12-13M25 79q1 10 10 11-9 1-10 11-2-10-10-11 9-1 10-11"
         fill="white"
       />
@@ -173,8 +183,8 @@ export function SeasonArt({ color }) {
   return (
     <div className="season-art" aria-hidden="true">
       <svg viewBox="0 0 640 240" preserveAspectRatio="xMaxYMid slice">
-        <path d="M75 143Q338 62 418 72T676 -35L663 76Q484 75 440 97T75 143" fill="#6ffffd" opacity=".14" />
-        <path d="M178 108Q386 132 470 89T703 8L698 52Q517 62 483 100T178 108" fill="#cefff4" opacity=".18" />
+        <path className="aurora" d="M75 143Q338 62 418 72T676 -35L663 76Q484 75 440 97T75 143" fill="#6ffffd" opacity=".14" />
+        <path className="aurora" d="M178 108Q386 132 470 89T703 8L698 52Q517 62 483 100T178 108" fill="#cefff4" opacity=".18" />
         <path
           d="M-20 177 92 141 146 159 257 104 304 136 334 120 430 171 488 152 589 101 670 135V254H-5"
           fill="#182652"
@@ -312,7 +322,7 @@ export function Pass({ data, go, update, passPanel }) {
   const missionCount = s.missions.filter((r) => r.open).length
   return (
     <div className="stack pass" style={{ '--season': s.color }}>
-      <div className="season-banner">
+      <div className="season-banner" ref={panorama} {...interactive}>
         <SeasonArt color={s.color} />
         <div className="season-intro">
           <small>{s.label}</small>
@@ -415,6 +425,7 @@ export function Pass({ data, go, update, passPanel }) {
           {items.map((r) => (
             <li
               key={r.id}
+              ref={arrive}
               className={r.open ? 'obtained' : panel === 0 && r === next && now ? 'up-next' : ''}
             >
               <button className="try-prize" aria-label={r.title + ' ansehen'} onClick={() => peek(r)}>

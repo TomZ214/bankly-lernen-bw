@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
+import { arrive } from './motion'
 import { parseInput } from './advanced'
 import { askedField, normal, searchKeys } from './search'
 import films from './films.json'
@@ -115,6 +116,7 @@ export function FilmList({ data, begin, topics, videoView }) {
         {shown.map(([key, f]) => (
           <button
             key={key}
+            ref={arrive}
             data-film={key}
             onClick={() => {
               if (videoView) videoView.current = { ...view, key }
@@ -370,7 +372,7 @@ export function Film({ session, data, update, exit, go }) {
         <div role="status" aria-atomic="true">
           {result && (
             <div id="film-feedback" className={'film-feedback ' + result.kind} ref={feedback} tabIndex={-1}>
-              <h3 className={result.kind === 'correct' ? 'good' : undefined}>
+              <h3 className={result.kind === 'correct' ? 'good' : undefined} data-earned={result.xp > 0 || undefined}>
                 <Icon size={22} aria-hidden="true" />
                 {result.title}
               </h3>

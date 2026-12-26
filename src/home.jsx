@@ -22,6 +22,7 @@ import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
 import { HomeGreeting } from './fino'
 import { LiveFino } from './fino-live'
+import { arrive, interactive, panorama } from './motion'
 import { PadArt, Riverside, ScreenArt } from './home-art'
 import films from './films.json'
 import './home.css'
@@ -53,7 +54,7 @@ export function Week({ data, go }) {
   const today = (new Date().getDay() + 6) % 7,
     chain = streak(data.days)
   return (
-    <article className="box week">
+    <article className="box week" ref={arrive}>
       <div className="between">
         <h3>Deine Woche</h3>
         <button className="iconbtn" onClick={() => go(4)} aria-label="Zur Statistik">
@@ -101,6 +102,8 @@ function Banner({ data, go, justOpened }) {
           : 'Bereit für die nächste Runde?'
   return (
     <section
+      ref={panorama}
+      {...interactive}
       className={'welcome-land' + (scene ? ' landscape-' + scene.style : '')}
       style={{ '--sky-tone': scene?.color, '--trail-tone': trail?.color }}
     >
@@ -194,7 +197,7 @@ function DailyGoal({ data, setModal }) {
 export function SeasonCard({ data, go }) {
   const { name, level, next, points, color } = season(data.days, day().slice(0, 7))
   return (
-    <button className="home-pass" onClick={() => go(8)} style={{ '--season': color }}>
+    <button className="home-pass" ref={arrive} {...interactive} onClick={() => go(8)} style={{ '--season': color }}>
       <Crest color={color} />
       <span>
         <small>Saisonpass · {name}</small>
@@ -227,7 +230,7 @@ function suggested(data, f) {
 
 export function Pick({ kind, type, title, info, Icon, children, onClick }) {
   return (
-    <button className={'activity-pick ' + kind} onClick={onClick}>
+    <button className={'activity-pick ' + kind} ref={arrive} {...interactive} onClick={onClick}>
       <span className="pick-art">{children}</span>
       <span className="pick-content">
         <small>
@@ -385,7 +388,7 @@ function Shortcuts({ data, quick, go }) {
       <h2>Schnellzugriff</h2>
       <div>
         {links.map(([Icon, title, detail, run, tone]) => (
-          <button onClick={run} key={title}>
+          <button ref={arrive} onClick={run} key={title}>
             <span className={'link-symbol tone-' + tone}>
               <Icon size={23} strokeWidth={2.5} />
             </span>

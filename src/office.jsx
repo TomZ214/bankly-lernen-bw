@@ -3,6 +3,7 @@ import { ArrowRight, Check, Folder, Mail, RotateCcw, X } from 'lucide-react'
 import { day } from './model'
 import { Earned } from './pass'
 import { Cheer, DayGoal } from './reward'
+import { arrive } from './motion'
 import { Dialog } from './session'
 import { useBack } from './back'
 import { mailRound } from './inbox'
@@ -40,7 +41,7 @@ function InboxArt() {
 export function InboxCard({ begin, data }) {
   const record = data.arcade['inbox-' + data.gap]
   return (
-    <button className="game-card inbox" onClick={() => begin({ game: 'inbox' })}>
+    <button className="game-card inbox" ref={arrive} onClick={() => begin({ game: 'inbox' })}>
       <InboxArt />
       <strong>Finos Postfach</strong>
       <span>Sortiere fünf Nachrichten ins richtige Fach.</span>

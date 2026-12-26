@@ -91,6 +91,7 @@
   text-wrap: balance;
 }
 .day-goal {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -154,6 +155,11 @@
 }
 .day-goal.reached .goal-bar {
   background: color-mix(in srgb, var(--strong) 26%, var(--card));
+}
+.goal-counting,
+.xp-flight,
+.xp-reel i {
+  display: none;
 }
 
 .center .unlocked-prize {
@@ -263,11 +269,216 @@
   .day-goal {
     animation: page-in 0.3s 0.5s backwards;
   }
-  .goal-bar i {
-    animation: goal-fill 0.9s 0.7s cubic-bezier(0.3, 0.9, 0.35, 1) backwards;
+  /* The bolt leaves the score tile, lands in the daily goal, then the
+     numbers and the meter advance together. No animation books any XP. */
+  .xp-flight {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding-left: 23px;
+    opacity: 0;
+    --takeoff: 50%;
+    animation: collect-bolt 0.55s 0.42s;
   }
-  .day-goal.reached .icon-tile {
-    animation: pop-in 0.45s 1.35s cubic-bezier(0.25, 1.6, 0.45, 1) backwards;
+  .tally + .day-goal .xp-flight {
+    --takeoff: 16%;
+  }
+  .gained .goal-label {
+    display: grid;
+  }
+  .gained .goal-label > span,
+  .gained .icon-tile > * {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .goal-counting {
+    display: flex;
+    opacity: 0;
+    animation: counting-out 0.18s 1.36s backwards;
+  }
+  .goal-label .goal-counting::before {
+    content: 'Dein Tagesziel';
+  }
+  .goal-counting + * {
+    animation: counted-in 0.24s 1.5s backwards;
+  }
+  .goal-counting + svg path {
+    animation: draw-check 0.29s 1.5s backwards;
+  }
+  @keyframes counting-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes counted-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+  .xp-flight svg {
+    filter: drop-shadow(0 1px 2px #ffa20999);
+  }
+  @keyframes collect-bolt {
+    0% {
+      opacity: 0;
+      transform: translate(calc(var(--takeoff) - 35px), calc(-50% - 18px));
+    }
+    25% {
+      opacity: 1;
+      transform: translate(calc(var(--takeoff) * 0.5 - 45px), calc(-50% - 29px));
+    }
+    65% {
+      opacity: 1;
+      transform: translate(-12px, -15px);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  .gained .xp-reel {
+    display: inline-block;
+    height: 1.25em;
+    line-height: 1.25em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    vertical-align: bottom;
+    overflow: hidden;
+  }
+  .gained .xp-reel > span {
+    display: block;
+    transform: translateY(calc(1.25em - 100%));
+    animation: goal-count 0.78s 0.86s cubic-bezier(0.36, 0.03, 0.17, 1) backwards;
+  }
+  .xp-reel i {
+    display: block;
+    font-style: normal;
+  }
+  .xp-reel i::before {
+    content: attr(data-score);
+  }
+  @keyframes goal-count {
+    from {
+      transform: none;
+    }
+  }
+  .gained .goal-bar i {
+    animation: goal-fill 0.78s 0.86s cubic-bezier(0.36, 0.03, 0.17, 1) backwards;
+  }
+  .day-goal.gained .icon-tile {
+    animation: bankly-spring 0.46s 0.86s;
+  }
+  .session .choice.picked span {
+    animation: bankly-spring 0.33s ease-out;
+  }
+  .session .choice.right[aria-pressed='true'] svg path {
+    animation: draw-check 0.34s ease-out;
+  }
+  @keyframes draw-check {
+    from {
+      stroke-dasharray: 26;
+      stroke-dashoffset: 26;
+    }
+    to {
+      stroke-dasharray: 26;
+      stroke-dashoffset: 0;
+    }
+  }
+  .feedback.right h3,
+  .film-feedback [data-earned],
+  .day-goal.gained .icon-tile {
+    position: relative;
+    --spark-x: 16px;
+  }
+  .film-feedback [data-earned] {
+    --spark-x: 11px;
+  }
+  .day-goal.gained .icon-tile {
+    --spark-x: 50%;
+  }
+  .feedback.right h3::after,
+  .film-feedback [data-earned]::after,
+  .day-goal.gained .icon-tile::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: var(--spark-x);
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    box-shadow:
+      -21px -10px #26ccad,
+      -12px -21px #ffbd24,
+      4px -24px #73d5ff,
+      18px -18px #ffbd24,
+      20px 11px #26ccad,
+      -5px 22px #ffbd24,
+      -21px 14px #9f82ff;
+    opacity: 0;
+    animation: score-sparks 0.61s 0.14s cubic-bezier(0.16, 0.6, 0.29, 1);
+  }
+  .day-goal.gained .icon-tile::after {
+    animation-delay: 0.95s;
+  }
+  .day-goal.gained .icon-tile:has(.goal-counting)::after {
+    animation-delay: 1.55s;
+  }
+  @keyframes score-sparks {
+    0% {
+      opacity: 0;
+      transform: scale(0.55) rotate(-12deg);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.4) rotate(12deg);
+    }
+  }
+  .unlocked-prize {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .unlocked-prize::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 34%, #ffcd526b 49%, #fff8cc61 51%, transparent 62%);
+    opacity: 0;
+    animation: unlock-sheen 0.86s ease-in-out;
+  }
+  .day-goal + .unlocked-prize::after {
+    animation-delay: 1.48s;
+  }
+  @keyframes unlock-sheen {
+    0% {
+      opacity: 0;
+      transform: translateX(-80%);
+    }
+    30%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(80%);
+    }
   }
   .session .choice {
     animation: page-in 0.24s ease-out backwards;

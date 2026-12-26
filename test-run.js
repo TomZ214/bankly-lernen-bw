@@ -456,10 +456,16 @@ async function choice(browser) {
   }
   await box.getByRole('button', { name: 'Auto' }).click()
   assert.equal(await level(), undefined)
+  // Ultra and Auto are still springing back by up to 2px after the clicks.
+  // Measure the rendered rows once those button transitions have finished.
+  await box.evaluate((el) =>
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+  )
   for (const width of [320, 360, 768, 1280]) {
     await p.setViewportSize({ width, height: 844 })
     const rows = await box.locator('button').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)))
     assert.equal(new Set(rows).size, 2, 'Grafikwahl bei ' + width)
+    assert(rows[0] < rows[1] && rows.slice(1).every((top) => top === rows[1]))
   }
   await p.setViewportSize({ width: 390, height: 844 })
   await box.getByRole('button', { name: 'Mittel' }).click()
@@ -561,6 +567,8 @@ try {
     for (let i = done.length; names[i]; i = done.length) {
       done.push(null)
       done[i] = (await Promise.allSettled([all[names[i]](browser)]))[0]
+      // Finished rounds must not keep drawing while the next WebGL scene loads.
+      for (const context of browser.contexts()) await context.close()
     }
   }
   await Promise.all(browsers.map(line))

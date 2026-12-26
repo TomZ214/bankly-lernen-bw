@@ -1,12 +1,13 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { OfficeRound } from './office'
+import { arrive } from './motion'
 import { customerRound, exchange } from './counter.js'
 
 export function CounterCard({ begin, data }) {
   const record = data.arcade['counter-' + data.gap]
   return (
-    <button className="game-card counter" onClick={() => begin({ game: 'counter' })}>
+    <button className="game-card counter" ref={arrive} onClick={() => begin({ game: 'counter' })}>
       <svg className="game-art" viewBox="0 0 124 105" aria-hidden="true">
         <g transform="rotate(-7 45 38)">
           <path fill="#f76654" d="M7 25Q7 7 25 7H72Q90 7 90 25V44Q90 61 74 61H41L18 76V60Q7 58 7 44Z" />

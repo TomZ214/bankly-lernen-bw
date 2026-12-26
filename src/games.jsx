@@ -10,6 +10,7 @@ import { parseInput } from './advanced'
 import { Fino } from './fino'
 import { Earned } from './pass'
 import { Cheer, DayGoal } from './reward'
+import { arrive } from './motion'
 
 // If the code of the game cannot be loaded, only the game is missing and not the whole app.
 const Run = lazy(() => import('./run.jsx').catch(() => ({ default: RunMissing })))
@@ -121,7 +122,7 @@ export function Games({ begin, data }) {
       {Object.entries(names).map(([id, name]) => {
         const record = data.arcade[id + '-' + data.gap]
         return (
-          <button key={id} className={'game-card ' + id} onClick={() => begin({ game: id })}>
+          <button key={id} ref={arrive} className={'game-card ' + id} onClick={() => begin({ game: id })}>
             <Art detect={id === 'check'} />
             <strong>{name}</strong>
             <span>

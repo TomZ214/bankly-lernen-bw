@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { reducedMotion } from './motion'
 import './lively.css'
 
 // True while the launch covers the app. The banner waits until it is over, or it would cost the launch its pictures.
@@ -53,10 +54,22 @@ export function LiveFino({ className, alt = '' }) {
   const [glad, cheer] = useState(0)
   const covered = useContext(Covered)
   useEffect(() => {
-    if (covered || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (covered) return
     let active = true
-    load().then((all) => active && all && setReady(true))
-    return () => (active = false)
+    const sync = () => {
+      if (reducedMotion.matches) {
+        setReady(false)
+        cheer(0)
+      } else {
+        load().then((all) => active && all && !reducedMotion.matches && setReady(true))
+      }
+    }
+    sync()
+    reducedMotion.addEventListener('change', sync)
+    return () => {
+      active = false
+      reducedMotion.removeEventListener('change', sync)
+    }
   }, [covered])
   // He is glad when somebody taps him. The text of the banner lies above him, so the banner listens.
   useEffect(() => {
@@ -77,7 +90,7 @@ export function LiveFino({ className, alt = '' }) {
   // Nothing moves while the banner is out of sight.
   useEffect(() => {
     const banner = box.current.parentElement
-    if (covered) return
+    if (covered || !window.IntersectionObserver) return
     const seen = new IntersectionObserver(([e]) => banner.classList.toggle('asleep', !e.isIntersecting))
     seen.observe(banner)
     return () => seen.disconnect()
@@ -92,17 +105,19 @@ export function LiveFino({ className, alt = '' }) {
           </div>
           <Part name="rumpf" />
           <div className="fino-head">
-            <div className="fino-nod">
-              <div className="fino-ear left">
-                <Part name="ohrL" />
+            <div className="fino-look">
+              <div className="fino-nod">
+                <div className="fino-ear left">
+                  <Part name="ohrL" />
+                </div>
+                <div className="fino-ear right">
+                  <Part name="ohrR" />
+                </div>
+                <Part name="kopf" />
+                <Lids kind="half" cover="M190 180H290V238Q246 252 200 250ZM340 200H440V272Q390 276 340 262Z" lines="M212 250Q246 253 276 240M355 264Q390 277 425 272" />
+                <Lids kind="shut" cover="M190 180H450V320H190Z" lines="M213 252Q242 278 274 250M356 280Q388 304 424 274" />
+                <Lids kind="joy" cover="M190 180H450V320H190Z" lines="M214 258Q240 214 275 250M357 286Q386 236 425 274" />
               </div>
-              <div className="fino-ear right">
-                <Part name="ohrR" />
-              </div>
-              <Part name="kopf" />
-              <Lids kind="half" cover="M190 180H290V238Q246 252 200 250ZM340 200H440V272Q390 276 340 262Z" lines="M212 250Q246 253 276 240M355 264Q390 277 425 272" />
-              <Lids kind="shut" cover="M190 180H450V320H190Z" lines="M213 252Q242 278 274 250M356 280Q388 304 424 274" />
-              <Lids kind="joy" cover="M190 180H450V320H190Z" lines="M214 258Q240 214 275 250M357 286Q386 236 425 274" />
             </div>
           </div>
           <div className="fino-arm">
@@ -119,6 +134,13 @@ export function LiveFino({ className, alt = '' }) {
             </div>
           </div>
           <Part name="aermel" />
+          {glad > 0 && (
+            <svg className="fino-sparks" viewBox="0 0 600 600" aria-hidden="true">
+              <path d="M92 159Q108 147 115 161Q126 137 144 150Q165 171 122 206Q72 179 92 159" fill="#ff6464" stroke="white" strokeWidth="7" />
+              <path d="M477 80Q481 109 506 110Q480 114 477 140Q473 114 448 110Q474 106 477 80" fill="#ffce30" stroke="#fff9cc" strokeWidth="5" />
+              <path d="M48 102Q50 122 69 124Q50 126 48 146Q45 125 26 124Q46 121 48 102" fill="white" />
+            </svg>
+          )}
         </div>
       )}
     </div>

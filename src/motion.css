@@ -1,0 +1,334 @@
+/* Keep the reading and tap targets steady. Only the scenery moves with the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .depth.far,
+  .scene .beacon {
+    translate: 0 calc(var(--pan, 0px) * 0.22);
+  }
+  .depth.town,
+  .scene .clouds {
+    translate: 0 calc(var(--pan, 0px) * 0.14);
+  }
+  .depth.shore {
+    translate: 0 calc(var(--pan, 0px) * 0.065);
+  }
+  .fino-look {
+    transform-origin: 50% 70%;
+    transform: translate(calc(var(--look-x, 0) * 1.7%), calc(var(--look-y, 0) * 1.4%))
+      rotate(calc(var(--look-x, 0) * 4deg));
+    transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.3, 1);
+  }
+  .asleep .fino-look {
+    transition: none;
+  }
+  .fino-sparks path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fino-spark 1s 0.12s both;
+  }
+  .fino-sparks path:nth-child(2) {
+    animation-delay: 0.32s;
+  }
+  .fino-sparks path:nth-child(3) {
+    animation-delay: 0.44s;
+  }
+  @keyframes fino-spark {
+    0% {
+      opacity: 0;
+      transform: translateY(28px) scale(0.25) rotate(-12deg);
+    }
+    33% {
+      opacity: 1;
+      transform: scale(1.13) rotate(6deg);
+    }
+    64% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-45px) scale(0.72) rotate(-7deg);
+    }
+  }
+
+  /* The mint highlight travels independently of the new page. */
+  nav button[aria-current],
+  .mobileNav button[aria-current] {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+  }
+  .mobileNav button[aria-current] svg {
+    background: transparent;
+  }
+  nav button[aria-current]::before,
+  .mobileNav button[aria-current]::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--pale);
+    animation: bankly-glide 0.34s cubic-bezier(0.22, 0.88, 0.29, 1.08);
+  }
+  .mobileNav button[aria-current]::before {
+    bottom: auto;
+    top: 5px;
+    height: 30px;
+    width: calc(22px + clamp(12px, 6vw, 30px));
+    margin-inline: auto;
+    border-radius: 13px;
+  }
+  @keyframes bankly-glide {
+    from {
+      transform: var(--glide, none);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* Slight stagger only for cards crossing the fold together. No hidden state. */
+  .arrived:not(.step, .field-map) {
+    animation: bankly-lift 0.42s var(--delay) cubic-bezier(0.18, 0.8, 0.26, 1) backwards;
+  }
+  @keyframes bankly-lift {
+    from {
+      opacity: 0.56;
+      translate: 0 18px;
+    }
+  }
+  .arrived :is(.icon-tile, .pick-art, .link-symbol, .game-art, .prize-art),
+  .step.arrived .disc > svg,
+  .field-map.arrived .disc {
+    animation: bankly-spring 0.52s var(--delay) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  .step.new-stop .disc > svg {
+    animation: new-stop 0.62s 0.5s both;
+  }
+  .step.new-stop .disc::after {
+    animation: stop-beam 0.68s 0.52s ease-out;
+  }
+  @keyframes new-stop {
+    from {
+      transform: scale(0.75) rotate(-18deg);
+    }
+    46% {
+      transform: scale(1.25) rotate(9deg);
+    }
+    74% {
+      transform: scale(0.95) rotate(-4deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes stop-beam {
+    45% {
+      opacity: 1;
+      transform: translateX(150%) rotate(-10deg) scale(1.5);
+    }
+    75% {
+      opacity: 0;
+      transform: translateX(275%) rotate(20deg);
+    }
+  }
+  .field-map.arrived .disc {
+    animation-delay: calc(var(--stop) * 38ms);
+  }
+  @keyframes bankly-spring {
+    from {
+      scale: 0.72;
+      rotate: -9deg;
+    }
+    52% {
+      scale: 1.09;
+      rotate: 3deg;
+    }
+    80% {
+      scale: 0.98;
+      rotate: -1deg;
+    }
+  }
+  :root:not(.launching) .home-today .picks .activity-pick:not(.arrived) .pick-art {
+    animation: welcome-wave 0.56s 0.06s ease-in-out;
+  }
+  :root:not(.launching) .home-today .picks .activity-pick:nth-child(2):not(.arrived) .pick-art {
+    animation-delay: 0.16s;
+  }
+  :root:not(.launching) .home-today .picks .activity-pick:nth-child(3):not(.arrived) .pick-art {
+    animation-delay: 0.26s;
+  }
+  @keyframes welcome-wave {
+    21% {
+      translate: 0 3px;
+      scale: 0.96;
+    }
+    53% {
+      translate: 0 -7px;
+      rotate: -4deg;
+    }
+    80% {
+      translate: 0 1px;
+      rotate: 1deg;
+    }
+  }
+  .cash svg {
+    overflow: visible;
+  }
+  :root:not(.launching) .cash svg > :is(g, text) {
+    animation: count-notes 0.46s calc(var(--pile, 0s) + var(--note, 0s)) ease-in-out;
+  }
+  .cash .cash-20 {
+    --pile: 0.09s;
+  }
+  .cash .cash-5 {
+    --pile: 0.18s;
+  }
+  .cash .cash-2 {
+    --pile: 0.27s;
+  }
+  .cash g:nth-child(2) {
+    --note: 0.05s;
+  }
+  .cash g:nth-child(3),
+  .cash-2 svg text {
+    --note: 0.1s;
+  }
+  @keyframes count-notes {
+    45% {
+      translate: 0 -5px;
+    }
+    80% {
+      translate: 0 1px;
+    }
+  }
+
+  /* Respond to the actual position of a finger, pen or mouse. */
+  .activity-pick .pick-art {
+    transform: perspective(350px) rotateY(calc(var(--look-x, 0) * 13deg))
+      rotateX(calc(var(--look-y, 0) * -10deg)) translateX(calc(var(--look-x, 0) * 4px));
+    transition: transform 0.23s ease-out;
+  }
+  :is(.game-art, .prize-art, .pick-next svg, .link-symbol, .poster img, .fieldrow .icon-tile) {
+    transition:
+      scale 0.28s,
+      rotate 0.28s,
+      translate 0.3s;
+  }
+  :is(.game-card, .try-prize, .activity-pick, .fieldrow, .home-links button, .film-grid button):active
+    :is(.game-art, .prize-art, .pick-art, .link-symbol, .icon-tile, .poster img) {
+    scale: 0.92;
+    transition-duration: 0.06s;
+  }
+  .fieldrow[aria-expanded='true'] .icon-tile {
+    rotate: -5deg;
+  }
+  @media (hover: hover) {
+    :is(.game-card, .try-prize, .home-links button):hover :is(.game-art, .prize-art, .link-symbol) {
+      rotate: -6deg;
+      scale: 1.08;
+    }
+    .activity-pick:hover .pick-next svg {
+      translate: 3px;
+    }
+    .film-grid button:hover .poster img {
+      scale: 1.045;
+    }
+  }
+
+  /* The sky and the crest sit at different depths in the season pass. */
+  .season-art .aurora {
+    transform: translate(
+      calc(var(--look-x, 0) * -20px),
+      calc(var(--look-y, 0) * 12px + var(--pan, 0px) * 0.26)
+    );
+    transition: transform 0.5s ease-out;
+  }
+  .season-art .aurora + .aurora {
+    transform: translate(
+      calc(var(--look-x, 0) * 16px),
+      calc(var(--look-y, 0) * -12px + var(--pan, 0px) * 0.12)
+    );
+  }
+  .season-art .crest,
+  .home-pass .crest {
+    transform: var(--pose, translateY(0)) perspective(320px) rotateY(calc(var(--look-x, 0) * 22deg))
+      rotateX(calc(var(--look-y, 0) * -16deg)) rotate(calc(var(--look-x, 0) * 5deg));
+    transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.3, 1);
+  }
+  .season-art .crest {
+    --pose: translateY(-50%) rotate(5deg);
+    animation: bankly-spring 0.65s 0.08s backwards;
+  }
+  .season-art .crest-sheen,
+  .home-pass.arrived .crest-sheen,
+  :is(.home-pass, .pass-small):is(:hover, :focus-visible) .crest-sheen {
+    animation: shield-sweep 0.8s 0.18s ease-in-out;
+  }
+  .season-art .crest-glints,
+  .home-pass.arrived .crest-glints {
+    transform-origin: center;
+    animation: shield-glint 0.65s 0.45s backwards;
+  }
+  @keyframes shield-sweep {
+    to {
+      transform: translateX(215px);
+    }
+  }
+  @keyframes shield-glint {
+    from {
+      opacity: 0.3;
+      transform: scale(0.88);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.13);
+    }
+  }
+}
+
+/* A brief travelling spark behind the discs, distinct from the earned trail. */
+.path-light,
+.fino-sparks {
+  pointer-events: none;
+}
+.path-light,
+.fino-sparks path {
+  opacity: 0;
+}
+.path-light i {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffc13a, #ffca3eb8 45%, transparent);
+}
+.path-light i:first-child::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(50% 0, 62% 35%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 35%);
+  background: radial-gradient(#fff 10%, #fff8ac 30%, #ffad00 64%);
+}
+.path-light i + i {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  background: #ffbf30;
+}
+.path-light i:last-child {
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  opacity: 0.66;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path-light {
+    transition: opacity 0.38s;
+  }
+  .path-light.moving {
+    opacity: 1;
+    transition-duration: 0.1s;
+  }
+}

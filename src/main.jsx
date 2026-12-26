@@ -53,6 +53,8 @@ import './season.css'
 import { Home, Week, GapSwitch } from './home'
 import './depth.css'
 import './reward.css'
+import { arrive, celebrateStep, followTrail, interactive, panorama, useGlide } from './motion'
+import './motion.css'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -70,6 +72,8 @@ const HOME = 9
 const currentHour = () => day() + '-' + new Date().getHours()
 function Sidebar({ page, go, menu, setMenu }) {
   const aside = React.useRef(null)
+  const desktopNav = useGlide(page)
+  const mobileNav = useGlide(page)
   useEffect(() => {
     if (menu) aside.current.querySelector('nav button').focus()
   }, [menu])
@@ -81,7 +85,7 @@ function Sidebar({ page, go, menu, setMenu }) {
           <img src="/mark.svg" alt="" />
           Bankly
         </button>
-        <nav>
+        <nav ref={desktopNav}>
           {[HOME, 0, 1, 7, 2, 3, 8, 4, 5, 6].map((i) => {
             const [title, Icon] = tabs[i]
             return (
@@ -93,7 +97,7 @@ function Sidebar({ page, go, menu, setMenu }) {
           })}
         </nav>
       </aside>
-      <div className="mobileNav">
+      <div className="mobileNav" ref={mobileNav}>
         {[HOME, 0, 1, 7, 2, 3].map((i) => {
           const [title, Icon] = tabs[i]
           return (
@@ -192,14 +196,17 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   const path = React.useRef(null)
   useLayoutEffect(() => {
     if (!pathReturn.current) return
-    const node =
-      pathReturn.current === 'now'
-        ? path.current.querySelector('.step.now')
-        : path.current.querySelector('[data-clip="' + pathReturn.current + '"]')
+    const { clip, completed } = pathReturn.current
+    const node = path.current.querySelector(clip ? '[data-clip="' + clip + '"]' : '.step.now, .step.final.won')
     pathReturn.current = null
     node?.scrollIntoView({ block: 'center' })
     node?.focus({ preventScroll: true })
-  }, [pathReturn])
+    if (node && completed) {
+      const row = stops.findIndex((s) => !s.film && s.l.id === completed)
+      const target = currentStop < 0 ? length : currentStop
+      if (row >= 0 && target > row) return celebrateStep(path.current, node, row / length, target / length)
+    }
+  }, [pathReturn, f])
   useLayoutEffect(() => {
     // Move a decoration down the path until no text or stop is in its way. The title boxes are wider than their text.
     const clear = () => {
@@ -278,6 +285,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   return (
     <>
       <div
+        ref={panorama}
+        {...interactive}
         className={'hero ' + (scene ? 'prize-scene ' + scene.style : '')}
         style={scene ? { '--badge': scene.color } : undefined}
       >
@@ -309,6 +318,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
         style={{ height: length * spaced + 165, '--track': trail?.color }}
       >
         <svg
+          key={f.lf}
+          ref={followTrail}
           className="trail"
           preserveAspectRatio="none"
           viewBox={'0 0 100 ' + spaced * length}
@@ -318,6 +329,11 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
           <path d={route(length)} stroke="#dce4ea" />
           {!trail && <path className="walked" d={route(walked)} />}
         </svg>
+        <div className="trail path-light" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
         {trail && (
           <div className="trail track-stars" aria-hidden="true">
             {stops.map(({ l, id }, i) => (
@@ -340,6 +356,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
             return (
               <button
                 key={id}
+                ref={arrive}
                 data-clip={id}
                 style={position}
                 className={'step clip-step' + side + (solved ? ' solved' : '')}
@@ -374,6 +391,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
           return (
             <button
               key={l.id}
+              ref={arrive}
               style={position}
               className={'step ' + (now ? 'now' : done ? 'done' : 'later') + side}
               onClick={() => lesson(l)}
@@ -409,6 +427,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
           )
         })}
         <button
+          ref={arrive}
           className={'step final ' + (count === total ? 'won' : '')}
           onClick={() => (count === total ? (next ? show(next) : go(4)) : setModal('trophy'))}
           style={{ top: length * spaced + 79, '--pos': coords[length] + '%' }}
@@ -569,8 +588,8 @@ function App({ account }) {
   // Opened from the help page
   useBack(landing && page !== HOME, () => showLanding(false))
   const f = findField(data.view[data.gap])
-  const show = (field) => {
-    if (session) pathReturn.current = 'now'
+  const show = (field, completed) => {
+    if (session) pathReturn.current = { completed }
     update({ gap: field.gap, view: { ...data.view, [field.gap]: field.lf } })
     go(0)
   }
@@ -632,7 +651,7 @@ function App({ account }) {
           {...ctx}
           session={session}
           exit={(next) => {
-            if (session.pathLesson) pathReturn.current = session.film
+            if (session.pathLesson) pathReturn.current = { clip: session.film }
             go(page)
             // Videos find their own way back.
             if (!session.film) back.current = place.current
