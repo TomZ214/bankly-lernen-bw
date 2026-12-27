@@ -5,11 +5,17 @@ const gaps = [1, 3, 7, 14, 30, 60, 120]
 export const isNote = (n) => Array.isArray(n) && n.length === 2 && Number.isInteger(n[0]) && n[0] >= 0 && n[0] < gaps.length && isDay(n[1])
 const noteOf = (memo, id) => (isNote(memo[id]) ? memo[id] : null)
 // A day further ahead than the step allows comes from a clock that was wrong.
-const isDue = ([step, date], on = day()) => date <= on || date > day(gaps[step])
+// Compute each step's latest possible date at most once per scan. Never
+// retain deadlines across days or a change to the device clock.
+function dueOn(on) {
+  const latest = []
+  return ([step, date]) => date <= on || date > (latest[step] ??= day(gaps[step]))
+}
 
 // memo: question ID -> [step, day on which it is due]
 export function remember(memo, qs, isRight) {
   const next = { ...memo }
+  const isDue = dueOn(day())
   qs.forEach((q, i) => {
     const note = noteOf(memo, q.id)
     if (!isRight(q, i)) next[q.id] = [0, day(gaps[0])]
@@ -21,29 +27,39 @@ export function remember(memo, qs, isRight) {
   })
   return next
 }
-// Open mistakes have their own list.
-export function dueQuestions(data, pool, on = day()) {
+// Statistics only need a count. No second pass or sorted list of questions.
+export function memoryStats(data, pool) {
   const open = new Set(data.mistakes)
-  return pool
-    .map((q) => [q, noteOf(data.memo, q.id)])
-    .filter(([q, note]) => note && isDue(note, on) && !open.has(q.id))
-    .sort((a, b) => (a[1][1] < b[1][1] ? -1 : a[1][1] > b[1][1] ? 1 : a[1][0] - b[1][0]))
-    .map(([q]) => q)
-}
-// Open mistakes count as fresh, whatever has been known before.
-export function strengths(data, pool) {
-  const open = new Set(data.mistakes)
-  const count = [0, 0, 0]
+  const parts = [0, 0, 0]
+  const byTomorrow = dueOn(day(1))
+  let soon = 0
   for (const q of pool) {
     const note = noteOf(data.memo, q.id)
-    if (note) count[open.has(q.id) || note[0] < 2 ? 0 : note[0] < 4 ? 1 : 2]++
+    if (!note) continue
+    const missed = open.has(q.id)
+    parts[missed || note[0] < 2 ? 0 : note[0] < 4 ? 1 : 2]++
+    if (!missed && byTomorrow(note)) soon++
   }
-  return count
+  return { parts, soon }
 }
 // One round of open mistakes and questions that are due today. Neither crowds out the other.
 export function review(data, pool) {
-  const errors = pool.filter((q) => data.mistakes.includes(q.id))
-  const due = dueQuestions(data, pool)
+  const open = new Set(data.mistakes)
+  const isDue = dueOn(day())
+  const errors = []
+  const due = []
+  for (const q of pool) {
+    if (open.has(q.id)) errors.push(q)
+    else {
+      const note = noteOf(data.memo, q.id)
+      if (note && isDue(note)) due.push(q)
+    }
+  }
+  due.sort((a, b) => {
+    const x = data.memo[a.id]
+    const y = data.memo[b.id]
+    return x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : x[0] - y[0]
+  })
   const n = errors.length,
     all = n + due.length
   if (!all) return null

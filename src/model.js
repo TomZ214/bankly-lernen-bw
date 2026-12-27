@@ -37,9 +37,12 @@ export const fields = [...early, ...late, ...bw].map((f) => ({
     })),
   })),
 }))
-export const findField = (lf) => fields.find((f) => f.lf === lf)
+const fieldById = new Map(fields.map((f) => [f.lf, f]))
+export const findField = (lf) => fieldById.get(lf)
 export const lessons = fields.flatMap((f) => f.lessons)
 export const questions = lessons.flatMap((l) => l.qs)
+export const questionsByGap = { 1: [], 2: [] }
+for (const q of questions) questionsByGap[findField(q.lf).gap].push(q)
 export { sample } from './random.js'
 export const paths = { 1: [2, 3, 4, 5, 1, 'A'], 2: [8, 9, 12, 13, 6, 7, 10, 11, 'W', 'B'] }
 export const label = (lf) =>

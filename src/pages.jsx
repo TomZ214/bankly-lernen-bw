@@ -23,6 +23,7 @@ import {
 import {
   fields,
   questions,
+  questionsByGap,
   lessons,
   paths,
   findField,
@@ -45,7 +46,7 @@ import { Bolt, Flame } from './art'
 import { Account } from './account'
 import { Games } from './games.jsx'
 import { Review } from './home'
-import { dueQuestions, strengths } from './memory'
+import { memoryStats } from './memory'
 import { FilmList, LessonFilms } from './films'
 import { PassLink, Profile } from './pass'
 import { CompanionSettings } from './fino'
@@ -245,7 +246,7 @@ export function Pages(ctx) {
   )
 }
 export function Practice({ data, begin, setModal, videoView, view }) {
-  const pool = questions.filter((q) => findField(q.lf).gap === data.gap)
+  const pool = questionsByGap[data.gap]
   const numbers = pool.filter((q) => q.calc)
   const [field, select] = useKept(view, 'topic-' + data.gap, null)
   const f = field || findField(data.view[data.gap])
@@ -347,10 +348,9 @@ export function Practice({ data, begin, setModal, videoView, view }) {
   )
 }
 function Memory({ data }) {
-  const parts = strengths(data, questions)
+  const { parts, soon } = memoryStats(data, questions)
   const known = parts[0] + parts[1] + parts[2]
   if (!known) return null
-  const soon = dueQuestions(data, questions, day(1)).length
   return (
     <article className="box memory">
       <h3>Dein Gedächtnis</h3>

@@ -15,7 +15,7 @@ import {
   Star,
   Zap,
 } from 'lucide-react'
-import { day, findField, label, paths, questions, streak } from './model'
+import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
 import { equipment, season, targets } from './season'
 import { Bolt, Flame, Weights } from './art'
@@ -292,10 +292,7 @@ function Resume({ kept, resume }) {
 }
 
 export function Review({ data, begin, wide }) {
-  const round = review(
-    data,
-    questions.filter((q) => findField(q.lf).gap === data.gap),
-  )
+  const round = review(data, questionsByGap[data.gap])
   return (
     round && (
       <Pick

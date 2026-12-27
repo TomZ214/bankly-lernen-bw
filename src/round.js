@@ -36,12 +36,13 @@ export function bookRound(user, id) {
   }
   return true
 }
+const questionById = new Map(questions.map((q) => [q.id, q]))
 const same = (a, b) => a.length === b.length && a.every((text) => b.includes(text))
 // Returns the session with the state to resume, or null. New content must not meet old answers.
 export function keptRound(user) {
   try {
     const { ids, lesson, title, minutes, school, at, id, order, idx, answers, checked, end } = read(user)
-    const qs = ids.map((id) => questions.find((q) => q.id === id))
+    const qs = ids.map((id) => questionById.get(id))
     const now = Date.now()
     if (
       typeof title !== 'string' ||

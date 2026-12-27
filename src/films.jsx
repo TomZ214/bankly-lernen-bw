@@ -52,16 +52,15 @@ export function FilmList({ data, begin, topics, videoView }) {
   const section = useRef(null)
   const [view, setView] = useState(() => videoView?.current || { query: '', mode: 'all', expanded: false })
   const { query, mode, expanded } = view
+  const asked = askedField(query)
+  const words = query.trim() ? normal(query.trim()).split(/\s+/) : []
   const matching = entries.filter(([, f]) => !topics || f.lessons.some((id) => topics.includes(id)))
   const filtered = matching.filter(([key, f]) => {
     if (mode === 'open' && data.clips[key]) return false
     if (mode === 'bw' && typeof f.lf === 'number') return false
     if ((mode === '1' || mode === '2') && findField(f.lf).gap !== Number(mode)) return false
-    const asked = askedField(query)
     if (asked) return f.lf === asked
-    return normal(query.trim())
-      .split(/\s+/)
-      .every((word) => searchText[key].includes(word))
+    return words.every((word) => searchText[key].includes(word))
   })
   const limited = !topics && !query.trim() && mode === 'all' && !expanded
   const shown = limited ? filtered.slice(0, 4) : filtered

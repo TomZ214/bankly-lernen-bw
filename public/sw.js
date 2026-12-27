@@ -10,7 +10,7 @@ const PICTURES = [
   '/icons/fox-32.png',
   ...['aermel', 'arm', 'kopf', 'ohrL', 'ohrR', 'rumpf', 'schweif'].map((part) => '/fino/' + part + '.webp'),
 ]
-const SLOW = 4000
+const SLOW = 1500
 const linked = (text) => text.match(/\/assets\/[\w.-]+/g) || []
 
 // Filters in company networks and hotels like to answer everything with a page of their own.
@@ -34,23 +34,29 @@ async function fill() {
   const page = await fetch(PAGE, { cache: 'no-cache' })
   if (page.status !== 200 || page.redirected) return
   const html = await page.clone().text()
-  const files = linked(html)
-  if (!files.length) return
+  const entry = new Set(linked(html))
+  if (!entry.size) return
+  const files = new Set(entry)
   // Whoever has played the game gets its new version as well.
   const played = (await store.keys()).some((request) => request.url.includes('/assets/run-'))
-  for (const path of [...files]) {
-    const text = await (await get(store, path)).text()
-    if (path.endsWith('.css')) files.push(...linked(text))
-    else if (played) files.push(...new Set((text.match(/\brun-[\w-]+\.(js|css)/g) || []).map((name) => '/assets/' + name)))
-  }
-  await Promise.all([...files, ...PICTURES].map((path) => get(store, path)))
+  await Promise.all([...entry].map(async (path) => {
+    const asset = await get(store, path)
+    if (path.endsWith('.css')) {
+      for (const link of linked(await asset.text())) files.add(link)
+    } else if (played && path.endsWith('.js')) {
+      const game = (await asset.text()).match(/\brun-[\w-]+\.(js|css)/g) || []
+      for (const name of game) files.add('/assets/' + name)
+    }
+  }))
+  const extra = [...files].filter((path) => !entry.has(path))
+  await Promise.all([...extra, ...PICTURES].map((path) => get(store, path)))
   const old = await (await store.match(PAGE))?.text()
   await store.put(PAGE, page)
   if (old === html) return
   // Leftovers of the previous version
   for (const request of await store.keys()) {
     const { pathname } = new URL(request.url)
-    if (pathname.startsWith('/assets/') && !files.includes(pathname) && !(await belongs(store, files, pathname)))
+    if (pathname.startsWith('/assets/') && !files.has(pathname) && !(await belongs(store, files, pathname)))
       await store.delete(request)
   }
 }

@@ -74,7 +74,8 @@ function Group({ field, query, ids, change }) {
 }
 function Study({ data, selection, setModal, begin, edit, view }) {
   const pool = selection.flatMap((l) => l.qs)
-  const errors = pool.filter((q) => data.mistakes.includes(q.id))
+  const missed = new Set(data.mistakes)
+  const errors = pool.filter((q) => missed.has(q.id))
   const choices = [...new Set([5, 10, 20, pool.length])].filter((n) => n <= pool.length)
   const [wanted, choose] = useKept(view, 'count', 10)
   const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)

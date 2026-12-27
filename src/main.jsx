@@ -25,7 +25,7 @@ import {
 } from 'lucide-react'
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
 import { Covered, LiveFino } from './fino-live'
-import { questions, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
+import { questionsByGap, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
 import { Session } from './session'
 import { School } from './school'
@@ -209,22 +209,26 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   }, [pathReturn, f])
   useLayoutEffect(() => {
     // Move a decoration down the path until no text or stop is in its way. The title boxes are wider than their text.
+    const root = path.current
     const clear = () => {
+      if (root !== path.current) return
+      // Reset all decorations before measuring so the browser lays out the path once.
+      const art = [...root.querySelectorAll('.bank, .coins')]
+      for (const el of art) el.style.translate = el.style.visibility = ''
       const range = document.createRange()
-      const taken = [...path.current.querySelectorAll('.disc, .now .caption')].map((e) =>
+      const taken = [...root.querySelectorAll('.disc, .now .caption')].map((e) =>
         e.getBoundingClientRect(),
       )
-      for (const box of path.current.querySelectorAll('.step:not(.now) .caption')) {
+      for (const box of root.querySelectorAll('.step:not(.now) .caption')) {
         const words = document.createTreeWalker(box, NodeFilter.SHOW_TEXT)
         while (words.nextNode()) {
           range.selectNodeContents(words.currentNode)
           taken.push(...range.getClientRects())
         }
       }
-      const end = path.current.getBoundingClientRect().bottom
-      for (const art of path.current.querySelectorAll('.bank, .coins')) {
-        art.style.translate = art.style.visibility = ''
-        const a = art.getBoundingClientRect()
+      const end = root.getBoundingClientRect().bottom
+      const bounds = art.map((el) => el.getBoundingClientRect())
+      for (const [i, a] of bounds.entries()) {
         // Both pictures have a transparent edge.
         const x = a.width * 0.07,
           y = a.height * 0.04
@@ -239,14 +243,14 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
           )
         let down = 0
         while (down < 600 && !free(down)) down += 10
-        if (down < 600) art.style.translate = '0 ' + down + 'px'
-        else art.style.visibility = 'hidden'
+        if (down < 600) art[i].style.translate = '0 ' + down + 'px'
+        else art[i].style.visibility = 'hidden'
       }
     }
-    clear()
-    document.fonts?.ready.then(() => path.current && clear())
+    // ResizeObserver also supplies the initial measurement before painting.
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(clear)
     const size = new ResizeObserver(clear)
-    size.observe(path.current)
+    size.observe(root)
     return () => size.disconnect()
   }, [f, data.done, data.clips])
   const { scene, trail } = equipment(data)
@@ -611,10 +615,7 @@ function App({ account }) {
   const quick = () =>
     begin({
       title: 'Schnellübung · GAP ' + data.gap,
-      qs: sample(
-        questions.filter((q) => findField(q.lf).gap === data.gap),
-        5,
-      ),
+      qs: sample(questionsByGap[data.gap], 5),
     })
   const ctx = {
     account,

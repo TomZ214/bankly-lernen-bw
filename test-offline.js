@@ -77,6 +77,9 @@ try {
     assert.deepEqual(missing, [])
   }
   assert((await stored()).includes('/'))
+  const game = fs.readdirSync('dist/assets').filter((name) => name.startsWith('run-')).map((name) => '/assets/' + name)
+  assert(game.some((name) => name.startsWith('/assets/run-engine-')))
+  assert(!(await stored()).some((name) => game.includes(name)), 'Game was downloaded before first use')
 
   // No connection: the page, the font and the pictures are there, and a whole lesson works.
   mode = 'off'
@@ -98,8 +101,9 @@ try {
   mode = 'stuck'
   const from = Date.now()
   await page.reload({ waitUntil: 'commit' })
+  const stalled = Date.now() - from
+  assert(stalled < 3200, 'Cached page took ' + stalled + ' ms to open')
   await complete()
-  assert(Date.now() - from < 8000)
 
   // Every address of the account reaches the server exactly once.
   mode = 'on'
@@ -143,12 +147,24 @@ try {
   assert(names.includes('/assets/' + second))
   assert.equal(names.filter((name) => /^\/assets\/index-.*js$/.test(name)).length, 1)
   assert(!names.some((name) => name.startsWith('/.netlify') || name.startsWith('/filme')))
+  // Loading one game asset marks the game as used. The next update needs
+  // both JS modules and the stylesheet, even if the player went offline.
+  const css = game.find((name) => name.endsWith('.css'))
+  await page.evaluate(async (path) => (await fetch(path)).text(), css)
+  await until(async () => (await stored()).includes(css), 'The game stylesheet is not cached')
+  await page.evaluate(() => navigator.serviceWorker.controller.postMessage('fill'))
+  await until(async () => {
+    const files = await stored()
+    return game.every((name) => files.includes(name))
+  }, 'Offline update is missing a game file')
   mode = 'off'
   await page.reload()
   await complete()
   assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + second)
+  const success = await page.evaluate((files) => Promise.all(files.map(async (path) => (await fetch(path)).ok)), game)
+  assert(success.every(Boolean))
   assert.deepEqual(errors, [])
-  console.log('Start ohne Netz, bei Serverfehler und hängender Verbindung sowie neue Version OK')
+  console.log('Start ohne Netz, bei Serverfehler und hängender Verbindung (' + stalled + ' ms) sowie neue Version OK')
 } finally {
   await browser.close()
   server.closeAllConnections()

@@ -1,5 +1,3 @@
-import { lessons } from './model'
-
 // "Überweisung" also matches "Ueberweisung" in every search field.
 export const normal = (s) =>
   s.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss')
@@ -13,11 +11,12 @@ export function askedField(query) {
   const number = query.trim().match(/^(?:lf|lernfeld)\s*(\d+)$/i)
   return number ? Number(number[1]) : null
 }
-const index = Object.fromEntries(
-  lessons.map((l) => [
-    l.id,
-    normal([l.title, l.note, ...l.qs.map((q) => q.prompt + ' ' + q.answer)].join(' ')),
-  ]),
-)
-// Finds a lesson by everything it teaches. The term has to be normalized.
-export const teaches = (l, term) => index[l.id].includes(term)
+// Build the search text once, when a lesson first participates in a search.
+const index = new WeakMap()
+export function teaches(l, term) {
+  if (!term) return true
+  if (!index.has(l)) {
+    index.set(l, normal([l.title, l.note, ...l.qs.map((q) => q.prompt + ' ' + q.answer)].join(' ')))
+  }
+  return index.get(l).includes(term)
+}

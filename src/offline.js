@@ -2,8 +2,10 @@
 export function prepareOffline() {
   const { serviceWorker } = navigator
   if (!serviceWorker || location.protocol !== 'https:') return
-  setTimeout(() => {
+  const prepare = () => {
     serviceWorker.controller?.postMessage('fill')
     serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {})
-  }, 8000)
+  }
+  if (window.requestIdleCallback) window.requestIdleCallback(prepare, { timeout: 3000 })
+  else setTimeout(prepare, 2500)
 }
