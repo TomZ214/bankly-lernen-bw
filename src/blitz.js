@@ -17,12 +17,10 @@ export const learned = (gap, flash, lf) => pool(gap, lf).filter((q) => flash[q.i
 
 export function deck(gap, lf, flash, recent) {
   const cards = deal(pool(gap, lf), flash, recent)
-  let i = 0
-  return () => cards[i++ % cards.length]
+  return (index) => cards[index]
 }
-// A question that was right only at the second attempt still comes first in the next run.
-export const recall = (flash, answers) =>
-  answers.reduce(
-    (now, { q, ok, again }) => ({ ...now, [q.id]: ok && !again ? Math.min(LEARNED, (now[q.id] || 0) + 1) : 0 }),
-    flash,
-  )
+export function recall(flash, answers) {
+  const now = { ...flash }
+  for (const { q, ok } of answers) now[q.id] = ok ? Math.min(LEARNED, (now[q.id] || 0) + 1) : 0
+  return now
+}

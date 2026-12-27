@@ -3,6 +3,7 @@ import { Download, Upload } from 'lucide-react'
 import { day, defaults, isDay, lessons, paths, questions, sum } from './model'
 import films from './films.json'
 import { hats } from './run-hats'
+import { RUN, isBlitzId } from './run-deck'
 import { isNote } from './memory'
 import { Dialog } from './session'
 
@@ -19,8 +20,10 @@ const ids = (list, pool) =>
 
 const known = new Set(questions.map((q) => q.id))
 const owns = (id) => Object.hasOwn(hats, id)
-const validRunner = (k, v) =>
-  ['mute', 'calm'].includes(k)
+const validRunner = (k, v) => {
+  if (k === 'recent')
+    return Array.isArray(v) && v.length <= RUN + 1 && new Set(v).size === v.length && v.every(isBlitzId)
+  return ['mute', 'calm'].includes(k)
     ? typeof v === 'boolean'
     : ['best', 'coins'].includes(k)
       ? count(v)
@@ -29,6 +32,7 @@ const validRunner = (k, v) =>
         : k === 'level'
           ? [0, 1, 2, 3].includes(v)
           : k === 'hat' && (v === '' || owns(v))
+}
 
 export function decode(raw) {
   const { version, profile } = JSON.parse(raw)
@@ -67,7 +71,7 @@ export function decode(raw) {
       (k, v) =>
         /^(check|order|inbox|counter|run)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
     ) ||
-    !record(p.flash, (id, n) => /^b([1-9]|1[0-3]|W)-\d+$/.test(id) && count(n) && n <= 3) ||
+    !record(p.flash, (id, n) => isBlitzId(id) && count(n) && n <= 3) ||
     !record(p.runner, validRunner) ||
     !profile ||
     ![1, 2].includes(p.gap) ||

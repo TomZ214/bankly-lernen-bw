@@ -1,6 +1,8 @@
 // Rules of "Fino Run" without graphics. The scene only draws this state, so tests can play whole runs in Node.
+import { RUN } from './run-deck.js'
+
 export const LANE = 2.3
-export const LEGS = 12
+export const LEGS = RUN
 export const stages = ['Schwarzwald', 'Stuttgart', 'Ulm', 'Bodensee']
 // Free road between two stages: length of the way through a tunnel, over a bridge and through a gate, see run-passage.js.
 // It begins and ends where two pieces of the road meet, 12 m apart.
@@ -63,7 +65,6 @@ export class Course {
       streak: 0,
       best: 0,
       right: 0,
-      firstTry: 0,
       safeUntil: 0,
       phase: 'run',
       items: [],
@@ -73,7 +74,7 @@ export class Course {
       passages: [],
       finish: null,
       active: {},
-      queue: [],
+      seen: [],
       answers: [],
       events: [],
       legs: 0,
@@ -161,9 +162,7 @@ export class Course {
       }
       z += beat
     }
-    const again = this.queue.find((entry) => entry.due <= n)
-    if (again) this.queue.splice(this.queue.indexOf(again), 1)
-    const q = again?.q || this.next()
+    const q = this.next(n)
     const order = [0, 1, 2]
     for (let i = 2; i > 0; i--) {
       const j = Math.floor(this.random() * (i + 1))
@@ -178,7 +177,7 @@ export class Course {
     }
     const show = z + speed * 0.3
     const gate = show + speed * readingTime(q, this.calm)
-    this.gates.push({ q, options: order.map((i) => q.options[i]), right: order.indexOf(0), show, z: gate, again: !!again, leg: n })
+    this.gates.push({ q, options: order.map((i) => q.options[i]), right: order.indexOf(0), show, z: gate, leg: n })
     this.end = gate + 3
     this.money.sort((a, b) => a.z - b.z)
     this.items.sort((a, b) => a.z - b.z)
@@ -256,6 +255,11 @@ export class Course {
   }
   stop(phase) {
     this.phase = phase
+    if (phase === 'chance') {
+      const q = this.next(LEGS)
+      this.seen.push(q.id)
+      return this.emit(phase, { q })
+    }
     this.emit(phase)
   }
   hurt(item) {
@@ -326,6 +330,7 @@ export class Course {
     if (gate) {
       if (this.asked !== gate && this.z >= gate.show) {
         this.asked = gate
+        this.seen.push(gate.q.id)
         this.emit('ask', { gate })
       }
       if (this.z >= gate.z) this.answer(gate)
@@ -361,12 +366,11 @@ export class Course {
     this.fast = false
     this.speed = Math.min(this.speed, pace(gate.leg, this.calm))
     this.passed++
-    this.answers.push({ q: gate.q, ok, again: gate.again })
+    this.answers.push({ q: gate.q, ok })
     if (ok) {
       this.streak++
       this.best = Math.max(this.best, this.streak)
       this.right++
-      if (!gate.again) this.firstTry++
       const reward = (fast ? 15 : 10) * this.multiplier
       this.coins += reward
       const heart = this.streak % 3 === 0 && this.hearts < HEARTS
@@ -375,8 +379,6 @@ export class Course {
     } else {
       this.streak = 0
       this.hearts--
-      // The same question returns a little later.
-      if (this.legs + 1 < LEGS) this.queue.push({ q: gate.q, due: this.legs + 1 })
       this.phase = 'explain'
       this.emit('wrong', { gate, over: this.hearts === 0 })
     }
@@ -390,9 +392,9 @@ export class Course {
   }
   get stars() {
     if (this.phase !== 'done') return 0
-    return 1 + (this.firstTry >= 10 ? 1 : 0) + (this.coins >= 1500 ? 1 : 0)
+    return 1 + (this.right >= 10 ? 1 : 0) + (this.coins >= 1500 ? 1 : 0)
   }
   get xp() {
-    return this.firstTry + (this.phase === 'done' ? 3 : 0)
+    return this.right + (this.phase === 'done' ? 3 : 0)
   }
 }

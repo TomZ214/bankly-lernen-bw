@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
-import { deal, maths, MATHS, RUN } from './src/run-deck.js'
+import { deal, maths, MATHS, recentQuestions, RUN } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
 import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
@@ -48,11 +48,15 @@ function balance() {
     assert(pool.length >= 16)
     const fields = new Set(pool.map((q) => q.lf))
     const secure = Object.fromEntries(pool.map((q) => [q.id, 3]))
-    const previous = new Set(deal(pool, secure).slice(0, RUN).map((q) => q.id))
-    const replay = deal(pool, secure, previous).slice(0, RUN)
+    const lastNew = pool.find((q) => !maths(q))
+    assert(deal(pool, { ...secure, [lastNew.id]: undefined }).slice(0, RUN).includes(lastNew))
+    const previous = deal(pool, secure).slice(0, RUN + 1).map((q) => q.id)
+    const replay = deal(pool, secure, previous).slice(0, RUN + 1)
+    assert(!maths(replay[RUN]))
+    assert(replay.every((q) => !previous.slice(-3).includes(q.id)))
     if (fields.size > 1) {
-      assert(replay.every((q) => !previous.has(q.id)))
-      assert.equal(new Set(replay.map((q) => q.lf)).size, fields.size)
+      assert(replay.every((q) => !previous.includes(q.id)))
+      assert.equal(new Set(replay.slice(0, RUN).map((q) => q.lf)).size, fields.size)
     }
     const manyErrors = Object.fromEntries(pool.filter((q) => !maths(q)).slice(0, 7).map((q) => [q.id, 0]))
     assert.equal(deal(pool, manyErrors).slice(0, RUN).filter((q) => manyErrors[q.id] === 0).length, 4)
@@ -60,11 +64,21 @@ function balance() {
       const flash = Object.fromEntries(pool.filter(() => Math.random() < 0.6).map((q) => [q.id, Math.floor(Math.random() * 4)]))
       const cards = deal(pool, flash)
       assert.equal(new Set(cards).size, pool.length)
+      assert(!maths(cards[RUN]))
       const run = cards.slice(0, RUN)
       assert(run.filter(maths).length <= MATHS)
       assert(run.every((q, i) => !maths(q) || !i || !maths(run[i - 1])))
       const missed = pool.filter((q) => flash[q.id] === 0 && !maths(q))
       assert(missed.filter((q) => run.includes(q)).length >= Math.min(2, missed.length))
+      const recent = recentQuestions(previous, [cards[0].id, cards[1].id, cards[RUN].id])
+      assert.equal(recent.length, RUN + 1)
+      assert.equal(new Set(recent).size, recent.length)
+      // Even if all three are due, the last three cannot reappear in the smallest pool.
+      for (const id of recent.slice(-3)) flash[id] = 0
+      const next = deal(pool, flash, recent).slice(0, RUN + 1)
+      assert(next.every((q) => !recent.slice(-3).includes(q.id)))
+      assert(next.slice(0, 4).every((q) => !recent.slice(-6).includes(q.id)))
+      assert.equal(new Set(next).size, RUN + 1)
     }
   }
 }
@@ -72,8 +86,7 @@ function balance() {
 // Plays with short sight only: change lanes, jump, slide and answer.
 function play(seed, calm, wrong = []) {
   const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
-  let id = 0
-  const next = () => ({ id: id++, prompt: 'Welche Frist gilt hier?', options: ['zwei Wochen', 'ein Monat', 'ein Jahr'] })
+  const next = (id) => ({ id, prompt: 'Welche Frist gilt hier?', options: ['zwei Wochen', 'ein Monat', 'ein Jahr'] })
   const c = new Course({ next, random, calm })
   const solid = (i) => !shapes[i.type].low && !shapes[i.type].high
   const reading = []
@@ -132,7 +145,7 @@ function rules() {
   for (let seed = 1; seed <= 30; seed++) {
     const { c, reading } = play(seed * 7919, seed % 2 === 0)
     assert.equal(c.phase, 'done', 'seed ' + seed)
-    assert.equal(c.firstTry, LEGS)
+    assert.equal(c.right, LEGS)
     assert.equal(c.xp, 15)
     for (const [i, gate] of c.gates.entries()) {
       assert.equal(gate.options[gate.right], gate.q.options[0])
@@ -145,9 +158,17 @@ function rules() {
   // Whoever follows the hints of the first run with a normal reaction time keeps the hearts.
   for (const delay of [0.25, 0.4, 0.55])
     for (let seed = 1; seed <= 12; seed++) assert(follow(seed * 104729, delay) >= 2, 'Hints come at the wrong time: ' + delay)
-  const { c } = play(5, false, [0, 1])
-  assert(c.answers.some((a) => a.again && a.ok), 'A missed question comes back')
-  assert(c.firstTry <= LEGS - 2)
+  // Two failed gates, then the third costs the last heart. The extra life
+  // cannot repeat either a previous gate or one of the prepared future ones.
+  for (const wrong of [[0, 1, 2], [4, 5, 6], [9, 10, 11]]) {
+    const { c } = play(5, false, wrong)
+    assert.equal(c.phase, 'done')
+    assert.equal(c.right, LEGS - 3)
+    assert.equal(c.xp, LEGS)
+    assert.equal(c.seen[wrong[2] + 1], LEGS)
+    assert.equal(new Set(c.seen).size, LEGS + 1)
+    assert.deepEqual(c.answers.map(({ q }) => q.id), Array.from({ length: LEGS }, (_, i) => i))
+  }
 }
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
@@ -246,6 +267,7 @@ async function win(browser) {
   assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 15 } })
   assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), 15)
   assert.equal(Object.keys(data.flash).length, LEGS)
+  assert.equal(new Set(data.runner.recent).size, LEGS)
   assert(Object.values(data.flash).every((n) => n === 1))
   assert(data.runner.coins > 300)
   assert.equal(data.runner.coins, data.runner.best)
@@ -260,6 +282,7 @@ async function win(browser) {
   await p.text('Lernstand übernehmen')
   await p.getByText('Lernstand übernommen.').waitFor()
   assert.deepEqual((await p.state()).flash, data.flash)
+  assert.deepEqual((await p.state()).runner.recent, data.runner.recent)
   return p
 }
 
@@ -379,11 +402,13 @@ async function lose(browser) {
   await p.getByRole('combobox', { name: 'Thema' }).selectOption({ label: 'WiSo BW' })
   await p.getByText('0 von 16 Fragen sicher', { exact: false }).waitFor()
   await begin(p)
+  const prompts = new Set()
   for (let i = 0; i < 3; i++) {
     await p.gates(1, false)
     await p.locator('.lauf.explain').waitFor()
     await darkCard(p, '.run-card')
     const prompt = await p.locator('#run-why').textContent()
+    prompts.add(prompt.replaceAll('\u00a0', ' '))
     const q = blitz.find(({ q }) => q[0].replace(/ (?=[€%])/g, '\u00a0') === prompt)
     assert.equal((await p.locator('.run-pair b').textContent()).trim().replace(/\u00a0/g, ' '), 'Richtig: ' + q.q[1])
     await p.waitForTimeout(750)
@@ -393,6 +418,9 @@ async function lose(browser) {
   await darkCard(p, '.run-card')
   await p.waitForTimeout(450)
   const asked = (await p.locator('#run-chance').textContent()).replace(/\u00a0/g, ' ')
+  assert.equal(prompts.size, 3)
+  assert(!prompts.has(asked))
+  prompts.add(asked)
   const answer = blitz.find(({ q }) => q[0] === asked).q[1].replaceAll('\u00ad', '')
   // The whole text, because "150 €" also contains "50 €"
   const plain = (s) => s.replaceAll('\u00ad', '').replaceAll('\u00a0', ' ').trim()
@@ -401,6 +429,7 @@ async function lose(browser) {
   await p.locator('.lauf.run').waitFor()
   await p.gates(1, false)
   await p.locator('.lauf.explain').waitFor()
+  assert(!prompts.has((await p.locator('#run-why').textContent()).replaceAll('\u00a0', ' ')))
   await p.waitForTimeout(750)
   // Two quick clicks must not count the run twice.
   await p.locator('.run-card .primary').dblclick()
@@ -408,6 +437,8 @@ async function lose(browser) {
   assert((await p.locator('.run-missed article').count()) >= 3)
   const data = await p.state()
   assert.equal(data.arcade['run-2'].count, 1)
+  assert.equal(new Set(data.runner.recent).size, 5)
+  assert.equal(data.runner.recent[3], blitz.find(({ q }) => q[0] === asked).id)
   assert(Object.keys(data.flash).length >= 3 && Object.keys(data.flash).every((id) => id.startsWith('bW-')))
   assert(Object.values(data.flash).every((n) => n === 0))
   // From the result straight to the matching lesson

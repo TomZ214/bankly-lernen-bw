@@ -57,7 +57,9 @@ Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufend
 
 Die Fragen sollen knifflig sein, aber im Laufen lösbar: Verstehen statt Rechnen. Kleine Rechnungen tragen in `src/blitz.json` das Feld `calc`. Pro Lauf kommen höchstens zwei Fragen mit Rechnung oder Prozent, nie hintereinander (`src/run-deck.js`).
 
-Fino läuft auf drei Spuren und muss durch das Tor mit der richtigen Antwort. Eine Runde hat zwölf Tore und dauert gut drei Minuten. Gesteuert wird mit Wischen, Tippen oder den Pfeiltasten. Während eine Frage offen ist, lässt eine Wischbewegung nach oben Fino zum Tor sprinten. Nach einer falschen Antwort hält das Spiel an und erklärt die Lösung, die Frage kommt in derselben Runde und in späteren Runden wieder. Sind alle Herzen weg, bringt eine richtige Antwort Fino einmal pro Runde zurück. Für jede sofort richtige Antwort gibt es 1 XP, dazu 3 XP im Ziel. Münzen lassen sich im Kleiderschrank ausgeben und haben keinen Einfluss auf XP oder Saisonpass.
+Fino läuft auf drei Spuren und muss durch das Tor mit der richtigen Antwort. Eine Runde hat zwölf verschiedene Torfragen und dauert gut drei Minuten. Gesteuert wird mit Wischen, Tippen oder den Pfeiltasten. Während eine Frage offen ist, lässt eine Wischbewegung nach oben Fino zum Tor sprinten. Nach einer falschen Antwort hält das Spiel an und erklärt die Lösung. Sind alle Herzen weg, bringt eine zusätzliche, nur dafür reservierte Frage Fino einmal pro Runde zurück. Für jedes richtige Tor gibt es 1 XP, dazu 3 XP im Ziel. Münzen lassen sich im Kleiderschrank ausgeben und haben keinen Einfluss auf XP oder Saisonpass.
+
+Der Lernstand merkt sich bis zu 13 zuletzt gezeigte Frage-IDs. Auch nach einem Neustart kommen zunächst andere Fragen dran. Bei kleinen Themen werden zuerst die am längsten zurückliegenden Fragen wieder zugelassen. Frühere Fehler bekommen nach dieser Pause Vorrang.
 
 Ein Lauf ist eine Reise durch den Tag: nebliger Morgen im Schwarzwald, Stuttgart nach dem Regen, Sonnenuntergang in Ulm und Nacht am Bodensee.
 

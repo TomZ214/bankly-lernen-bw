@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react'
 import { deck, learned, pool, recall, runFields } from './blitz'
+import { recentQuestions } from './run-deck'
 import { Course, hint, LANE, LEGS, powers } from './run-course'
 import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
@@ -98,7 +99,6 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   const canvas = useRef(null)
   const stage = useRef(null)
   const course = useRef(null)
-  const recent = useRef(new Set())
   const mode = useRef('load')
   const [view, setView] = useState('load')
   const [hud, setHud] = useState(null)
@@ -144,7 +144,6 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     const c = course.current
     if (c.saved) return
     c.saved = true
-    if (c.answers.length) recent.current = new Set(c.answers.map(({ q }) => q.id))
     const key = day()
     const record = 'run-' + gap
     const old = data.arcade[record]
@@ -156,17 +155,18 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       flash: recall(data.flash, c.answers),
       runner: {
         ...settings,
+        recent: recentQuestions(settings.recent, c.seen),
         best: Math.max(c.coins, settings.best || 0),
         coins: (settings.coins || 0) + c.coins,
       },
     })
-    const missed = [...new Set(c.answers.filter((a) => !a.ok).map((a) => a.q))]
+    const missed = c.answers.filter((a) => !a.ok).map((a) => a.q)
     setResult({
       done: c.phase === 'done',
       stars: c.stars,
       coins: c.coins,
-      right: c.firstTry,
-      asked: new Set(c.answers.map((a) => a.q)).size,
+      right: c.right,
+      asked: c.passed,
       stage: places[c.stage],
       left: LEGS - c.passed,
       top,
@@ -199,11 +199,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       return
     }
     if (e.type === 'chance') {
-      // Not the question whose answer was just explained
-      const missed = c.answers.filter((a) => !a.ok).map((a) => a.q)
-      const q = missed.filter((m) => m !== missed.at(-1)).at(-1) || c.next()
       const options = sample([0, 1, 2])
-      setCard({ q, options, picked: null })
+      setCard({ q: e.q, options, picked: null })
       wait(() => change('chance'), mode.current === 'explain' ? 0 : 650)
       return
     }
@@ -386,7 +383,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   }, [attempt])
 
   function fresh() {
-    course.current = new Course({ next: deck(gap, chosen, data.flash, recent.current), calm: !!settings.calm })
+    course.current = new Course({ next: deck(gap, chosen, data.flash, settings.recent), calm: !!settings.calm })
     canvas.current.course = course.current
   }
   function prepare() {
@@ -705,7 +702,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
               ))}
             </div>
             {card.picked === null ? (
-              <p>Richtig beantwortet läufst du mit einem Herz weiter.</p>
+              <p>Eine neue Frage für ein Herz. Sie zählt nicht als Tor.</p>
             ) : card.options[card.picked] === 0 ? (
               <p role="status">Richtig! Fino rappelt sich auf.</p>
             ) : (
@@ -987,7 +984,7 @@ function Result({ data, go, result: r, start, exit, menu, setModal }) {
             <b>
               {r.right} / {r.asked}
             </b>
-            sofort richtig
+            Tore richtig
           </span>
           <span>
             <b>
@@ -1011,7 +1008,7 @@ function Result({ data, go, result: r, start, exit, menu, setModal }) {
             : r.stars === 3
               ? 'Drei Sterne. Mehr geht nicht.'
               : r.right < 10
-                ? 'Für den nächsten Stern: 10 Fragen sofort richtig beantworten.'
+                ? 'Für den nächsten Stern brauchst du 10 richtige Tore.'
                 : 'Für den nächsten Stern: 1.500 Münzen sammeln. Eine Serie zählt jede Münze mehrfach.'}
         </p>
         <button className="primary wide" autoFocus onClick={start}>
@@ -1027,7 +1024,7 @@ function Result({ data, go, result: r, start, exit, menu, setModal }) {
         </div>
         {r.missed.length > 0 && (
           <div className="run-missed">
-            <h2>Das kommt wieder dran</h2>
+            <h2>Zum Wiederholen in späteren Läufen</h2>
             {r.missed.map((q) => {
               const lesson = lessons.find((l) => l.id === q.lesson)
               return (
