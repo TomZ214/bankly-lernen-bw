@@ -329,27 +329,9 @@
 .topic-option:has(input:checked) {
   color: var(--teal);
 }
-.school-regions {
-  flex-wrap: wrap;
-}
-.school-regions button {
-  gap: 5px;
-}
-.regional-cases .selectall {
-  min-height: 44px;
-  margin-bottom: 0;
-}
-.regional-cases .eyebrow {
-  margin-bottom: 2px;
-  font-size: 12px;
-}
-@media (max-width: 375px) {
-  .school-regions svg {
-    display: none;
-  }
-}
 .selectall {
-  margin-bottom: 13px;
+  min-height: 44px;
+  margin-bottom: 4px;
 }
 .study-actions,
 .study-sheet {

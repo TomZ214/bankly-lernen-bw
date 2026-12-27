@@ -39,37 +39,37 @@ const consult = [
 const openCases = [
   [
     1,
-    'Auslandsgeschäft · Karlsruhe',
+    'Dollarüberweisung ins Ausland',
     'Eine Einzelkauffrau muss 13.200 USD an einen US-Lieferanten überweisen. Die Bank rechnet mit 1,10 USD je Euro und berechnet 0,15 % Entgelt vom Eurogegenwert, mindestens 20 €. Berechne die Kontobelastung. Erkläre das Kursrisiko und die persönliche Haftung.',
     '13.200 / 1,10 = 12.000 €. 0,15 % davon sind 18 €, deshalb greift das Mindestentgelt von 20 €. Die Belastung beträgt 12.020 €. Sinkt der Dollarbetrag je Euro, steigt der benötigte Eurobetrag. Die Einzelkauffrau haftet grundsätzlich auch mit ihrem Privatvermögen.',
   ],
   [
     1,
-    'Kontenvergleich · Tübingen',
+    'Kontenvergleich & Jahreskosten',
     'Ein Kunde tätigt 35 Buchungen im Monat. Klassik kostet 4,90 € plus 0,20 € je Buchung, Komfort 10,90 € pauschal. Erkläre deine Empfehlung einschließlich Jahresersparnis und nenne zwei weitere Prüfpunkte beim Kontowechsel.',
     'Klassik kostet monatlich 11,90 €, Komfort 10,90 €. Bei konstanter Nutzung spart der Kunde mit Komfort 12 € pro Jahr. Kläre etwa Kartenkosten, Bargeldversorgung und den gewünschten Umfang der Ermächtigung zur Kontowechselhilfe.',
   ],
   [
     1,
-    'Projektarbeit · Reutlingen',
+    'Projektarbeit zum Phishing-Schutz',
     'Die Bank plant einen Workshop gegen Phishing für eine Schulklasse. Formuliere ein messbares Ziel und beschreibe von der Planung bis zur Auswertung drei Arbeitsschritte. Wie schützt du personenbezogene Daten?',
     'Beispielziel: Am Ende erkennen mindestens 80 % der Klasse vier von fünf Betrugsmerkmalen. Zuständigkeiten und Termin festlegen, Fälle mit fiktiven Daten üben, anonymen Abschlusstest auswerten. Keine echten Konto- oder Anmeldedaten abfragen.',
   ],
   [
     2,
-    'Immobilienkauf · Stuttgart',
+    'Immobilienkauf & Monatsrate',
     'Eine Familie kauft für 500.000 € eine Wohnung ohne Makler. Rechne mit 5 % Grunderwerbsteuer, 2 % für Notar und Grundbuch sowie 135.000 € verfügbarem Eigenkapital. Berechne Kreditbedarf und Monatsrate bei 3,6 % Sollzins und 2,4 % anfänglicher Tilgung. Nenne zwei Risiken.',
     'Nebenkosten 35.000 €, Gesamtkosten 535.000 €. Kreditbedarf 400.000 €. Rate = 400.000 × 0,06 / 12 = 2.000 €. Prüfe etwa Einkommensausfall und Anschlusszinsrisiko bei Restschuld.',
   ],
   [
     2,
-    'Wertpapierkauf · Konstanz',
+    'Stückzinsen beim Anleihekauf',
     'Eine Kundin kauft eine Anleihe mit 10.000 € Nennwert zu 98,50 %. Kupon 3 % jährlich. Seit der letzten Zinszahlung sind nach 30/360 genau 90 Zinstage vergangen. Berechne Kurswert und Belastung ohne Spesen. Erkläre das Zinsänderungsrisiko.',
     'Kurswert 9.850 €. Stückzinsen 10.000 × 0,03 × 90 / 360 = 75 €. Die Belastung beträgt 9.925 €. Steigen Marktzinsen, sinkt bei sonst gleichen Bedingungen typischerweise der Kurs einer festverzinslichen Anleihe. Bei vorzeitigem Verkauf droht ein Kursverlust.',
   ],
   [
     2,
-    'WiSo · Neckar-Alb',
+    'WiSo · Konjunktur',
     'In einer Region sinken die Auftragseingänge, die Lagerbestände steigen und Unternehmen verschieben Investitionen. Ordne die Konjunkturphase ein. Nenne eine fiskalpolitische Gegenmaßnahme und eine mögliche Folge für das Kreditgeschäft.',
     'Die Kombination spricht für einen Abschwung. Öffentliche Investitionen können die Nachfrage stabilisieren. Geringere Umsätze können Liquiditätsbedarf und Ausfallrisiko der Firmenkunden erhöhen, während die Nachfrage nach Investitionsdarlehen sinken kann.',
   ],

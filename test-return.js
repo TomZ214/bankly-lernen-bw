@@ -165,7 +165,7 @@ async function backButton() {
   await page.getByText('Startseite ansehen').waitFor()
   // The question about unsaved notes closes with the same button.
   await nav(page, 'Prüfung')
-  await page.getByText('Kontenvergleich · Tübingen').tap()
+  await page.getByText('Kontenvergleich & Jahreskosten').tap()
   await page.locator('textarea').fill('abc')
   await page.goBack()
   await page.locator('.discard').waitFor()

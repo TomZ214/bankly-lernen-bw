@@ -12,9 +12,11 @@ for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
 const topics = fields.flatMap((f) => f.lessons)
 assert.equal(topics.length, 162)
 assert.equal(new Set(topics.map((lesson) => lesson.id)).size, topics.length)
-const regional = topics.filter((lesson) => lesson.region)
-assert.equal(new Set(regional.map((lesson) => lesson.id.split('-')[0])).size, 10)
-for (const city of ['Heidelberg', 'Stuttgart']) assert.equal(regional.filter((l) => l.region === city).length, 5)
+assert(topics.every((lesson) => !('region' in lesson)))
+for (const id of ['1-11', '2-14', '3-12', '5-13', '6-9', '7-9', '9-10', '10-9', '11-9', '13-10']) {
+  const field = fields.find((f) => f.lf === Number(id.split('-')[0]))
+  assert(field.lessons.some((l) => l.id === id), id)
+}
 const prompts = new Map()
 assert.deepEqual(
   fields.slice(0, 13).map((f) => f.lf),
@@ -214,7 +216,7 @@ try {
   await text('Gespräch starten')
   await text('Leitfaden einblenden')
   await text('Fertig')
-  await text('WiSo · Neckar-Alb')
+  await text('WiSo · Konjunktur')
   await text('Lösung vergleichen')
   await text('Fertig')
   await text('Lernfelder')

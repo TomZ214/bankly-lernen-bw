@@ -88,8 +88,7 @@
       },
       {
         "id": "1-11",
-        "title": "Blockunterricht in Heidelberg",
-        "region": "Heidelberg",
+        "title": "Blockunterricht & Freistellung",
         "note": "Im Stundenplan kommt es auf Stunden und Tage an. Bei planmäßigem Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen zählt die durchschnittliche Wochenzeit. Für einzelne Schultage gelten eigene Regeln (§§ 15 und 19 BBiG).",
         "q": [
           [
@@ -262,8 +261,7 @@
       },
       {
         "id": "2-14",
-        "title": "Mietkaution in Heidelberg",
-        "region": "Heidelberg",
+        "title": "Mietkaution & Ratenzahlung",
         "note": "Bei einer üblichen Wohnraummiete zählen für die Kaution höchstens drei Monatsmieten ohne gesondert ausgewiesene Betriebskosten. Eine Geldkaution darf in drei gleichen monatlichen Teilen gezahlt werden. Das Geld ist vom Vermögen des Vermieters zu trennen (§ 551 BGB).",
         "q": [
           [
@@ -394,8 +392,7 @@
       },
       {
         "id": "3-12",
-        "title": "Exportpapiere aus Stuttgart",
-        "region": "Stuttgart",
+        "title": "Exportdokumente & Inkasso",
         "note": "Beim Dokumenteninkasso führen Banken den Inkassoauftrag aus. Bei D/P erhält der Käufer die Dokumente gegen Zahlung. Ein Originalkonnossement kann dem Exporteur die Kontrolle über die Ware sichern. Der englische Rechnungsbetrag und der Lieferweg sind getrennt zu prüfen.",
         "q": [
           [
@@ -657,8 +654,7 @@
       },
       {
         "id": "5-13",
-        "title": "Pendeln in Stuttgart",
-        "region": "Stuttgart",
+        "title": "E-Bike auf Raten",
         "note": "Bei einer Nullprozentfinanzierung können entgangene Rabatte und optionale Zusatzleistungen den Vergleich verändern. Prüfe getrennt, wie viel insgesamt abfließt und welcher monatliche Puffer nach laufenden Kosten bleibt.",
         "q": [
           [
@@ -789,8 +785,7 @@
       },
       {
         "id": "6-9",
-        "title": "Fahrradplätze in Heidelberg",
-        "region": "Heidelberg",
+        "title": "Angebot und Nachfrage im Radparkhaus",
         "note": "Im Modell lassen sich die Stellplätze am Heidelberger Hauptbahnhof kurzfristig kaum vermehren. Bei einem festen Preis zeigt die kleinere Marktseite, wie viele Verträge möglich sind. Ändert sich nur der Mietpreis, bewegt man sich auf der Nachfragekurve. Andere Einflussgrößen können die ganze Kurve verschieben.",
         "q": [
           [
@@ -921,8 +916,7 @@
       },
       {
         "id": "7-9",
-        "title": "Filialumbau in Heidelberg",
-        "region": "Heidelberg",
+        "title": "Filialumbau & Abschreibung",
         "note": "Für die neue Geschäftsausstattung zählen der Preis nach Rabatten und direkt zurechenbare Kosten bis zur Betriebsbereitschaft. Nicht abziehbare Vorsteuer gehört dazu. Bei linearer Abschreibung im Modell zählt der Anschaffungsmonat mit (§ 255 HGB, § 7 Abs. 1 EStG).",
         "q": [
           [
@@ -1184,8 +1178,7 @@
       },
       {
         "id": "9-10",
-        "title": "Wohnungskauf in Stuttgart",
-        "region": "Stuttgart",
+        "title": "Wohnungskauf & Hausgeld",
         "note": "Prüfe bei einer Eigentumswohnung zuerst den Finanzierungsbedarf, dann die laufende Belastung. Zum Kapitaldienst kommen Hausgeld und weitere Ausgaben. Im Wirtschaftsplan und in den Beschlüssen der Eigentümergemeinschaft können zusätzliche Belastungen erkennbar sein.",
         "q": [
           [
@@ -1316,8 +1309,7 @@
       },
       {
         "id": "10-9",
-        "title": "Strukturwandel in Stuttgart",
-        "region": "Stuttgart",
+        "title": "Strukturwandel & Arbeitslosigkeit",
         "note": "Ein vorübergehender gesamtwirtschaftlicher Nachfragerückgang wirkt konjunkturell. Verändern neue Technologien die benötigten Qualifikationen dauerhaft, liegt ein Strukturwandel vor. Für Banken zählt, wie stark verschiedene Kreditnehmer vom selben Auslöser abhängen.",
         "q": [
           [
@@ -1448,8 +1440,7 @@
       },
       {
         "id": "11-9",
-        "title": "Belegservice in Heidelberg",
-        "region": "Heidelberg",
+        "title": "Belegservice selbst betreiben oder auslagern?",
         "note": "Vergleiche bei Eigenleistung und Fremdbezug die relevanten Gesamtkosten für dieselbe Menge. Die kritische Menge ergibt sich aus der Differenz der Fixkosten geteilt durch den gegenläufigen Unterschied der Stückkosten. Prüfe anschließend Kapazität und Datenschutz.",
         "q": [
           [
@@ -1711,8 +1702,7 @@
       },
       {
         "id": "13-10",
-        "title": "Messebau in Stuttgart",
-        "region": "Stuttgart",
+        "title": "Avale im Messebau",
         "note": "Ein Aval bindet einen Teil der zugesagten Linie. Das Anzahlungsaval sichert eine mögliche Rückzahlung der Anzahlung, das Gewährleistungsaval bestimmte Mängelansprüche. Für die Avalprovision zählen der vereinbarte Satz, der Betrag und die Abrechnungszeit.",
         "q": [
           [

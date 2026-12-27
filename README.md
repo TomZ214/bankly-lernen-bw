@@ -33,9 +33,9 @@ Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp
 
 Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.
 
-## Regionale Praxisfälle
+## Berufsschule in Baden-Württemberg
 
-Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop lassen sich jeweils fünf Fälle aus Heidelberg und Stuttgart auswählen. Die Suche und die Auswahl der Region wirken zusammen. „Alle“ zeigt wieder sämtliche zum Suchbegriff passenden Themen. Bereits gewählte Fälle bleiben beim Wechsel erhalten. Die Angaben zum Ort stehen als `region` in `src/mehr.json`.
+Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop gibt es eine gemeinsame Themenauswahl für ganz Baden-Württemberg. Die Suche findet Fachbegriffe und Lernfelder wie „LF 2“. Übergreifende Aufgaben aus beiden Prüfungsteilen stehen unter „Praxisfälle aus dem Bankalltag“. Im Lernpfad behalten sie ihre Zuordnung zu GAP 1 und GAP 2. Die Auswahl wird über die bestehenden Lektions-IDs gespeichert.
 
 Die zehn Fälle für LF 1, 2, 3, 5, 6, 7, 9, 10, 11 und 13 sind eigene, fiktive Übungen zum Bildungsplan BW. Anregungen für Blockunterricht und englischsprachige Geschäftsdokumente geben die [Willy-Hellpach-Schule Heidelberg](https://willy-hellpach-schule.de/bildungsangebot/kaufmaennische-berufsschule-wirtschaft-verwaltung) und die [Kaufmännische Schule 1 Stuttgart](https://www.ks1-stuttgart.de/index.php/bildungsgaenge/berufsschule/finanzdienstleistungen/bank/bankkaufmann). Die Aufgaben stammen von Bankly und treffen keine Aussage über lokale Prüfungsschwerpunkte.
 

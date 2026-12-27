@@ -2,7 +2,7 @@
   {
     "lf": "A",
     "title": "Praxisfälle in BW",
-    "full": "Konten führen und Anschaffungen finanzieren · Regionale Vertiefung",
+    "full": "Konten führen und Anschaffungen finanzieren · Baden-Württemberg",
     "lessons": [
       {
         "id": "A-0",
@@ -226,7 +226,7 @@
   {
     "lf": "B",
     "title": "Praxisfälle in BW",
-    "full": "Vermögensaufbau, Absicherung und Finanzierung · Regionale Vertiefung",
+    "full": "Vermögensaufbau, Absicherung und Finanzierung · Baden-Württemberg",
     "lessons": [
       {
         "examField": 8,
@@ -274,7 +274,7 @@
       {
         "examField": 9,
         "id": "B-1",
-        "title": "Wohnung in Ulm",
+        "title": "Kapitalbedarf beim Wohnungskauf",
         "note": "Kaufpreis und Erwerbsnebenkosten ergeben den gesamten Kapitalbedarf. Prüfe anschließend Eigenkapital, Kreditrate und Tragfähigkeit getrennt.",
         "q": [
           [

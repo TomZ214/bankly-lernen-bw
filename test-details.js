@@ -50,41 +50,38 @@ async function search() {
   await nav(page, 'Klassenarbeit')
   for (const text of ['LF 4', 'Lernfeld 1']) assert.equal(await count('main .field', text), 1, text)
 }
-async function regions() {
-  const page = await open({}, { width: 320, height: 720 })
+async function schoolBW() {
+  const page = await open({ subjects: ['2-14', '9-10'] }, { width: 320, height: 720 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await nav(page, 'Schule')
-  const region = (name) =>
-    page.getByRole('group', { name: 'Praxisfälle nach Region' }).getByRole('button', { name }).click()
   const query = page.getByRole('searchbox')
   const selected = () => page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).subjects)
-  await region('Heidelberg')
-  assert.equal(await page.getByRole('checkbox').count(), 5)
+  await page.getByText('2 Themen', { exact: true }).waitFor()
+  assert.equal(await page.getByRole('button', { name: /Heidelberg|Stuttgart/ }).count(), 0)
+  assert.equal(await page.locator('.school-choose .fieldrow').count(), 15)
+  await page.getByRole('button', { name: /Praxisfälle aus dem Bankalltag/ }).click()
+  assert.equal(await page.getByRole('checkbox').count(), 8)
+  await page.getByRole('button', { name: 'Alle Fälle wählen' }).click()
+  assert.deepEqual(new Set(await selected()), new Set([
+    '2-14', '9-10', 'A-0', 'A-1', 'A-2', 'A-3', 'B-0', 'B-1', 'B-2', 'B-3',
+  ]))
+  await page.getByRole('button', { name: 'Auswahl hier aufheben' }).click()
+  assert.deepEqual(await selected(), ['2-14', '9-10'])
   await query.fill('LF 2')
-  assert.equal(await page.getByRole('checkbox').count(), 1)
-  await page.getByRole('checkbox', { name: /Mietkaution/ }).check()
-  await region('Stuttgart')
-  await page.getByText(/Kein Treffer in Stuttgart/).waitFor()
-  await query.fill('')
-  assert.equal(await page.getByRole('checkbox').count(), 5)
-  await page.locator('.regional-cases .selectall').click()
-  assert.equal((await selected()).length, 6)
-  await query.fill('Wohnungskauf')
-  await page.locator('.regional-cases .selectall').click()
-  assert.equal((await selected()).length, 5)
-  await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
-  await query.fill('')
-  await page.locator('.regional-cases .selectall').click()
+  assert(await page.getByRole('checkbox', { name: /Mietkaution/ }).isChecked())
+  await query.fill('Hausgeld')
+  const home = page.getByRole('checkbox', { name: /Wohnungskauf & Hausgeld/ })
+  assert(await home.isChecked())
+  await home.uncheck()
   assert.deepEqual(await selected(), ['2-14'])
-  await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
+  await home.check()
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.getByRole('button', { name: 'Lernen', exact: true }).click()
   await page.getByText('2 Themen · 10 Fragen').waitFor()
   await page.getByText('Themen ändern').click()
   assert.equal(await page.getByRole('checkbox', { checked: true }).count(), 1)
-  await region('Alle')
-  await query.fill('Mietkaution in Heidelberg')
-  assert(await page.getByRole('checkbox', { name: 'Mietkaution in Heidelberg' }).isChecked())
+  await query.fill('Mietkaution')
+  assert(await page.getByRole('checkbox', { name: 'Mietkaution & Ratenzahlung' }).isChecked())
   assert.deepEqual(await selected(), ['2-14', '9-10'])
 }
 async function wording() {
@@ -235,7 +232,7 @@ async function decorations() {
   assert.equal(hidden, 0, 'Decorations are hidden')
 }
 try {
-  const names = { search, regions, wording, amounts, focus, small, doubleClick, clockBack, decorations }
+  const names = { search, schoolBW, wording, amounts, focus, small, doubleClick, clockBack, decorations }
   // Keep the four path viewports separate from the other browser contexts.
   const checks = Object.values(names)
   const done = []
@@ -245,7 +242,7 @@ try {
   done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(names)[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   assert.deepEqual(errors, [])
-  console.log('Suche, regionale Schulfälle, Einzahl, Beträge, Fokus, kleine Displays, Doppelklick, Uhrzeit und Bilder am Lernpfad OK')
+  console.log('Suche, gemeinsame BW-Auswahl, Einzahl, Beträge, Fokus, kleine Displays, Doppelklick, Uhrzeit und Bilder am Lernpfad OK')
 } finally {
   await browser.close()
 }

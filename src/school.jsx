@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   GraduationCap,
   Layers,
-  MapPin,
   RotateCcw,
   Search,
   X,
@@ -29,47 +28,32 @@ export function schoolRound(selection, limit) {
   }
   return qs
 }
-const regions = [...new Set(lessons.map((l) => l.region).filter(Boolean))]
 
-function Topics({ visible, ids, change, filtered, regional }) {
-  const all = visible.every((l) => ids.has(l.id))
-  const select = regional
-    ? visible.length === 1 ? 'Diesen Fall wählen' : 'Alle ' + visible.length + ' Fälle wählen'
-    : filtered ? 'Alle Treffer hier wählen' : 'Ganzes Lernfeld wählen'
-  return (
-    <>
-      <button className="selectall" onClick={() => change(visible, !all)}>
-        {all ? 'Auswahl hier aufheben' : select}
-      </button>
-      {visible.map((l) => (
-        <label key={l.id} className="topic-option">
-          <input type="checkbox" checked={ids.has(l.id)} onChange={(e) => change([l], e.target.checked)} />
-          <span>
-            {regional && (
-              <small className="eyebrow">
-                {label(l.lf)} · GAP {findField(l.lf).gap}
-              </small>
-            )}
-            {l.title}
-          </span>
-        </label>
-      ))}
-    </>
-  )
-}
+// Only the exam paths split the BW cases into A and B. Keep the original
+// lessons so saved selections, videos and results still use their own IDs.
+const practice = fields.filter((f) => f.lf === 'A' || f.lf === 'B')
+const schoolFields = [
+  ...fields.filter((f) => !practice.includes(f)),
+  {
+    lf: 'BW',
+    title: 'Praxisfälle aus dem Bankalltag',
+    full: 'Praxisfälle in BW · Baden-Württemberg',
+    lessons: practice.flatMap((f) => f.lessons),
+  },
+]
+
 function Group({ field, visible, query, ids, change }) {
   const [expanded, toggle] = useState(false)
   const count = field.lessons.filter((l) => ids.has(l.id)).length
+  const all = visible.every((l) => ids.has(l.id))
+  const select = field.lf === 'BW' ? 'Alle Fälle wählen' : 'Ganzes Lernfeld wählen'
   const open = expanded || !!query
   return (
     <article className="box field" ref={arrive}>
       <button className="fieldrow" aria-expanded={open} onClick={() => toggle(!expanded)} disabled={!!query}>
         <FieldTile lf={field.lf} />
         <span>
-          <small className="eyebrow">
-            {label(field.lf)}
-            {field.lf === 'A' || field.lf === 'B' ? ' · GAP ' + field.gap : ''}
-          </small>
+          <small className="eyebrow">{label(field.lf)}</small>
           <strong>{field.title}</strong>
         </span>
         {count > 0 && <b className="marked">{count} gewählt</b>}
@@ -77,7 +61,15 @@ function Group({ field, visible, query, ids, change }) {
       </button>
       {open && (
         <div className="drawer">
-          <Topics {...{ visible, ids, change }} filtered={!!query} />
+          <button className="selectall" onClick={() => change(visible, !all)}>
+            {all ? 'Auswahl hier aufheben' : query ? 'Alle Treffer hier wählen' : select}
+          </button>
+          {visible.map((l) => (
+            <label key={l.id} className="topic-option">
+              <input type="checkbox" checked={ids.has(l.id)} onChange={(e) => change([l], e.target.checked)} />
+              {l.title}
+            </label>
+          ))}
         </div>
       )}
     </article>
@@ -181,7 +173,6 @@ function Study({ data, selection, setModal, begin, edit, view }) {
 }
 export function School({ data, update, begin, setModal, view }) {
   const [query, search] = useKept(view, 'query', '')
-  const [region, chooseRegion] = useKept(view, 'region', '')
   const ids = new Set(data.subjects)
   const selection = lessons.filter((l) => ids.has(l.id))
   const change = (group, add) => {
@@ -197,13 +188,17 @@ export function School({ data, update, begin, setModal, view }) {
     return <Study {...{ data, selection, begin, setModal, view }} edit={() => plan(false)} />
   const term = normal(query.trim())
   const asked = askedField(query)
-  const found = fields.flatMap((field) => {
+  const found = schoolFields.flatMap((field) => {
     if (asked && field.lf !== asked) return []
-    const whole = !term || field.lf === asked || normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
-    const visible = field.lessons.filter((l) => (!region || l.region === region) && (whole || teaches(l, term)))
+    const whole =
+      !term || field.lf === asked || normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
+    const visible = whole
+      ? field.lessons
+      : field.lessons.filter(
+          (l) => teaches(l, term) || (field.lf === 'BW' && normal(findField(l.lf).full).includes(term)),
+        )
     return visible.length ? [{ field, visible }] : []
   })
-  const cases = region ? found.flatMap((group) => group.visible) : []
   return (
     <div className="stack school-choose">
       <div className="tip">
@@ -212,8 +207,8 @@ export function School({ data, update, begin, setModal, view }) {
           Was kommt in der Arbeit dran?
         </h3>
         <p>
-          Kombiniere deine Schulthemen oder übe mit Praxisfällen aus deiner Region. Deine Auswahl bleibt
-          gespeichert.
+          Kombiniere Themen aus allen 13 Lernfeldern, WiSo und den Praxisfällen für Baden-Württemberg.
+          Deine Auswahl bleibt gespeichert.
         </p>
       </div>
       <div className="school-action">
@@ -246,32 +241,10 @@ export function School({ data, update, begin, setModal, view }) {
           onChange={(e) => search(e.target.value)}
         />
       </label>
-      <div className="filters school-regions" role="group" aria-label="Praxisfälle nach Region">
-        {['', ...regions].map((city) => (
-          <button key={city} aria-pressed={region === city} onClick={() => chooseRegion(city)}>
-            {city && <MapPin size={16} aria-hidden="true" />}
-            {city || 'Alle'}
-          </button>
-        ))}
-      </div>
-      {!found.length ? (
-        <p role="status">
-          {region
-            ? 'Kein Treffer in ' + region + '. Wähle „Alle“ oder ändere den Suchbegriff.'
-            : 'Kein Treffer. Probiere einen anderen Fachbegriff.'}
-        </p>
-      ) : region ? (
-        <article className="box regional-cases">
-          <h3 aria-live="polite">
-            {cases.length === 1 ? 'Ein Praxisfall' : cases.length + ' Praxisfälle'} aus {region}
-          </h3>
-          <Topics visible={cases} {...{ ids, change }} filtered regional />
-        </article>
-      ) : (
-        found.map(({ field, visible }) => (
-          <Group key={field.lf} {...{ field, visible, ids, change }} query={term} />
-        ))
-      )}
+      {!found.length && <p role="status">Kein Treffer. Probiere einen anderen Fachbegriff.</p>}
+      {found.map(({ field, visible }) => (
+        <Group key={field.lf} {...{ field, visible, ids, change }} query={term} />
+      ))}
     </div>
   )
 }

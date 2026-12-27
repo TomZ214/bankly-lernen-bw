@@ -741,9 +741,8 @@ export function Help({ showLanding }) {
           einer Probearbeit. Der Lernpfad bleibt dabei unverändert.
         </p>
         <p>
-          Mit „Heidelberg“ und „Stuttgart“ findest du eigene Fallbeispiele aus beiden Regionen. Du kannst sie
-          miteinander kombinieren. Die Zahlen und Unternehmen sind erfunden. Für beide Regionen gilt derselbe
-          Bildungsplan.
+          Für ganz Baden-Württemberg gilt derselbe Bildungsplan. Suche zum Beispiel nach „Mietkaution“
+          oder „LF 2“. Unter „Praxisfälle aus dem Bankalltag“ findest du Aufgaben, die mehrere Themen verbinden.
         </p>
       </article>
       <article className="box">
