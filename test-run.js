@@ -14,7 +14,7 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 300)
+  assert.equal(blitz.length, 381)
   const covered = new Set(blitz.map((q) => q.lesson))
   for (const { id, lf } of lessons) {
     if (typeof lf === 'number' || lf === 'W') assert(covered.has(id), id)
@@ -45,7 +45,13 @@ function balance() {
   assert(all.filter(maths).length <= all.length * 0.12)
   const pools = [...gaps.map((g) => all.filter((q) => g.includes(q.lf))), ...gaps.flat().map((lf) => all.filter((q) => q.lf === lf))]
   for (const pool of pools) {
-    assert(pool.length >= 16)
+    // Both runs get a spare question. Even if none of the last 13 was
+    // arithmetic, the next hand must fit within the calculation limit.
+    const pair = 2 * (RUN + 1)
+    const facts = new Map(pool.map((q) => [q.id, q.lesson + ':' + q.options[0]]))
+    const distinct = (ids) => new Set(ids.map((id) => facts.get(id))).size
+    assert(distinct(pool.map((q) => q.id)) >= pair)
+    assert(distinct(pool.filter((q) => !maths(q)).map((q) => q.id)) >= pair - MATHS)
     const fields = new Set(pool.map((q) => q.lf))
     const secure = Object.fromEntries(pool.map((q) => [q.id, 3]))
     const lastNew = pool.find((q) => !maths(q))
@@ -53,9 +59,9 @@ function balance() {
     const previous = deal(pool, secure).slice(0, RUN + 1).map((q) => q.id)
     const replay = deal(pool, secure, previous).slice(0, RUN + 1)
     assert(!maths(replay[RUN]))
-    assert(replay.every((q) => !previous.slice(-3).includes(q.id)))
+    assert(replay.every((q) => !previous.includes(q.id)))
+    assert.equal(distinct([...previous, ...replay.map((q) => q.id)]), pair)
     if (fields.size > 1) {
-      assert(replay.every((q) => !previous.includes(q.id)))
       assert.equal(new Set(replay.slice(0, RUN).map((q) => q.lf)).size, fields.size)
     }
     const manyErrors = Object.fromEntries(pool.filter((q) => !maths(q)).slice(0, 7).map((q) => [q.id, 0]))
@@ -73,14 +79,29 @@ function balance() {
       const recent = recentQuestions(previous, [cards[0].id, cards[1].id, cards[RUN].id])
       assert.equal(recent.length, RUN + 1)
       assert.equal(new Set(recent).size, recent.length)
-      // Even if all three are due, the last three cannot reappear in the smallest pool.
-      for (const id of recent.slice(-3)) flash[id] = 0
+      // Even an entire failed round must not force immediate repetitions.
+      for (const id of recent) flash[id] = 0
       const next = deal(pool, flash, recent).slice(0, RUN + 1)
-      assert(next.every((q) => !recent.slice(-3).includes(q.id)))
-      assert(next.slice(0, 4).every((q) => !recent.slice(-6).includes(q.id)))
+      assert(next.every((q) => !recent.includes(q.id)))
+      assert.equal(distinct([...recent, ...next.map((q) => q.id)]), distinct(recent) + RUN + 1)
       assert.equal(new Set(next).size, RUN + 1)
     }
   }
+  // Both versions of the deposit guarantee limit are due. Only one should
+  // appear, and the other should wait through the next round as well.
+  const savings = all.filter((q) => q.lf === 4)
+  const due = { 'b4-6': 0, 'b4-22': 0 }
+  const first = deal(savings, due).slice(0, RUN + 1)
+  assert.equal(first.filter((q) => q.id in due).length, 1)
+  const second = deal(savings, due, first.map((q) => q.id)).slice(0, RUN + 1)
+  assert(!second.some((q) => q.id in due))
+
+  // A future smaller topic can still run by reusing the oldest cards first.
+  const small = all.filter((q) => !maths(q)).slice(0, 16)
+  const past = small.slice(0, RUN + 1).map((q) => q.id)
+  const retry = deal(small, {}, past).slice(0, RUN + 1)
+  assert(retry.every((q) => !past.slice(-3).includes(q.id)))
+  assert(retry.slice(0, 4).every((q) => !past.slice(-6).includes(q.id)))
 }
 
 // Plays with short sight only: change lanes, jump, slide and answer.
@@ -413,7 +434,7 @@ async function shaders(browser) {
 async function lose(browser) {
   const p = await open(browser, { gap: 2, theme: 'dark' }, { width: 844, height: 390 })
   await p.getByRole('combobox', { name: 'Thema' }).selectOption({ label: 'WiSo BW' })
-  await p.getByText('0 von 16 Fragen sicher', { exact: false }).waitFor()
+  await p.getByText('0 von 27 Fragen sicher', { exact: false }).waitFor()
   await begin(p)
   const prompts = new Set()
   for (let i = 0; i < 3; i++) {

@@ -6,7 +6,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
 - 162 Lektionen mit 810 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 300 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- „Fino Run“, ein 3D-Laufspiel mit 381 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -67,7 +67,7 @@ Die Fragen sollen knifflig sein, aber im Laufen lösbar: Verstehen statt Rechnen
 
 Fino läuft auf drei Spuren und muss durch das Tor mit der richtigen Antwort. Eine Runde hat zwölf verschiedene Torfragen und dauert gut drei Minuten. Gesteuert wird mit Wischen, Tippen oder den Pfeiltasten. Während eine Frage offen ist, lässt eine Wischbewegung nach oben Fino zum Tor sprinten. Nach einer falschen Antwort hält das Spiel an und erklärt die Lösung. Sind alle Herzen weg, bringt eine zusätzliche, nur dafür reservierte Frage Fino einmal pro Runde zurück. Für jedes richtige Tor gibt es 1 XP, dazu 3 XP im Ziel. Münzen lassen sich im Kleiderschrank ausgeben und haben keinen Einfluss auf XP oder Saisonpass.
 
-Der Lernstand merkt sich bis zu 13 zuletzt gezeigte Frage-IDs. Auch nach einem Neustart kommen zunächst andere Fragen dran. Bei kleinen Themen werden zuerst die am längsten zurückliegenden Fragen wieder zugelassen. Frühere Fehler bekommen nach dieser Pause Vorrang.
+Der Lernstand merkt sich bis zu 13 zuletzt gezeigte Frage-IDs. Jedes der 13 Lernfelder und WiSo BW enthält mindestens 27 Blitzfragen. So gibt es in zwei aufeinanderfolgenden vollständigen Runden mit je einer zweiten Chance 26 verschiedene Fragen. Varianten mit derselben richtigen Antwort aus derselben Lektion zählen dabei als eine Frage. Frühere Fehler bekommen nach dieser Pause Vorrang.
 
 Ein Lauf ist eine Reise durch den Tag: nebliger Morgen im Schwarzwald, Stuttgart nach dem Regen, Sonnenuntergang in Ulm und Nacht am Bodensee.
 

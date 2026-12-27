@@ -3615,5 +3615,977 @@
    "Darlehens­tilgung",
    "Die Avalprovision vergütet die Haftungsübernahme durch die Bank."
   ]
+ },
+ {
+  "id": "b1-35",
+  "lf": 1,
+  "lesson": "1-0",
+  "q": [
+   "Wann wirkt ein Angebot per Brief grundsätzlich gegenüber dem Empfänger?",
+   "Bei Zugang",
+   "Beim Absenden",
+   "Immer beim Lesen",
+   "Eine Erklärung gegenüber Abwesenden wird mit Zugang wirksam (§ 130 BGB). Tatsächliches Lesen ist dafür nicht nötig."
+  ]
+ },
+ {
+  "id": "b1-36",
+  "lf": 1,
+  "lesson": "1-1",
+  "q": [
+   "Wer ist beim Kauf der erste Ansprechpartner für gesetzliche Mängelrechte?",
+   "Der Verkäufer",
+   "Der Hersteller",
+   "Der Paketdienst",
+   "Ansprüche aus dem Kaufvertrag richtet der Käufer gegen den Verkäufer. Eine Herstellergarantie ist davon zu trennen."
+  ]
+ },
+ {
+  "id": "b1-37",
+  "lf": 1,
+  "lesson": "1-7",
+  "q": [
+   "Drei Tage Gesamtpuffer, zwei Tage Verzug. Was gilt für den Endtermin?",
+   "Endtermin bleibt gleich",
+   "Endtermin zwei Tage später",
+   "Endtermin einen Tag später",
+   "Die Verzögerung liegt im verfügbaren Gesamtpuffer. Ein Tag bleibt übrig."
+  ]
+ },
+ {
+  "id": "b1-38",
+  "lf": 1,
+  "lesson": "1-8",
+  "q": [
+   "Nur die Nummer ist nötig. Was spricht gegen weitere Pflichtangaben?",
+   "Daten­minimierung",
+   "Daten­übertrag­barkeit",
+   "Speicher­begrenzung",
+   "Es sollen nur die für den Zweck erforderlichen Daten erhoben werden. Die Speicherbegrenzung betrifft die Dauer."
+  ]
+ },
+ {
+  "id": "b1-39",
+  "lf": 1,
+  "lesson": "1-11",
+  "q": [
+   "Wer zur Berufsschule freigestellt wird, erhält welche Vergütung?",
+   "Die volle Vergütung",
+   "Die halbe Vergütung",
+   "Keine Vergütung",
+   "§ 19 BBiG schützt den Anspruch auf Ausbildungsvergütung für die Zeit der Freistellung."
+  ]
+ },
+ {
+  "id": "b2-36",
+  "lf": 2,
+  "lesson": "2-2",
+  "q": [
+   "Ein Stromanbieter soll variable Beträge einziehen. Was passt?",
+   "Lastschrift mit Mandat",
+   "Dauerauftrag",
+   "Termin­überweisung",
+   "Ein Lastschriftmandat erlaubt den Einzug der fälligen Beträge. Bei einem Dauerauftrag legt der Zahlende den Betrag fest."
+  ]
+ },
+ {
+  "id": "b2-37",
+  "lf": 2,
+  "lesson": "2-5",
+  "q": [
+   "Eine Kontovollmacht gilt schon jetzt und über den Tod hinaus. Welche?",
+   "Transmortale Vollmacht",
+   "Postmortale Vollmacht",
+   "Reine Lebzeit­vollmacht",
+   "Transmortal bedeutet zu Lebzeiten und über den Tod hinaus. Postmortal bedeutet erst nach dem Tod."
+  ]
+ },
+ {
+  "id": "b2-38",
+  "lf": 2,
+  "lesson": "2-7",
+  "q": [
+   "Autorisierte SEPA-Basis­lastschrift. Erstattung ohne Grund bis wann?",
+   "Acht Wochen ab Belastung",
+   "Zwei Wochen ab Mandat",
+   "13 Monate ab Belastung",
+   "Bei der SEPA-Basislastschrift kann der Zahler binnen acht Wochen ab Belastung ohne Begründung Erstattung verlangen."
+  ]
+ },
+ {
+  "id": "b2-39",
+  "lf": 2,
+  "lesson": "2-8",
+  "q": [
+   "Die Buchung steht schon im Auszug. Welches Datum zählt für die Zinsen?",
+   "Wertstellung",
+   "Druckdatum",
+   "Auftragsdatum",
+   "Die Wertstellung oder Valuta bestimmt, ab wann der Betrag in die Zinsrechnung eingeht."
+  ]
+ },
+ {
+  "id": "b3-36",
+  "lf": 3,
+  "lesson": "3-1",
+  "q": [
+   "Wer darf für eine GmbH ausdrücklich Prokura erteilen?",
+   "Geschäfts­führung",
+   "Jeder Prokurist",
+   "Jeder Azubi",
+   "Die Prokura erteilt der Inhaber des Handelsgeschäfts oder sein gesetzlicher Vertreter ausdrücklich (§ 48 HGB)."
+  ]
+ },
+ {
+  "id": "b3-37",
+  "lf": 3,
+  "lesson": "3-3",
+  "q": [
+   "Ein Kunde möchte US-Dollar-Banknoten kaufen. Welcher Kurs passt?",
+   "Sorten­verkaufskurs",
+   "Devisen­geldkurs",
+   "Sorten­ankaufskurs",
+   "Banknoten sind Sorten. Aus Sicht der Bank handelt es sich hier um einen Verkauf."
+  ]
+ },
+ {
+  "id": "b3-38",
+  "lf": 3,
+  "lesson": "3-8",
+  "q": [
+   "Eine Rechnung geht im März ein und wird im Mai bezahlt. Wann fließt Geld?",
+   "Im Mai",
+   "Im März",
+   "Bei Bestellung",
+   "Der Liquiditätsplan ordnet die Auszahlung dem Monat zu, in dem das Geld tatsächlich abfließt."
+  ]
+ },
+ {
+  "id": "b3-39",
+  "lf": 3,
+  "lesson": "3-11",
+  "q": [
+   "Die Ware ist einwandfrei, die Dokumente weichen vom Akkreditiv ab. Folge?",
+   "Ablehnung möglich",
+   "Bank muss immer zahlen",
+   "Ware wird neu versandt",
+   "Die Bank kann die Aufnahme nicht konformer Dokumente ablehnen. Die Qualität der Ware ersetzt die vereinbarten Nachweise nicht."
+  ]
+ },
+ {
+  "id": "b4-34",
+  "lf": 4,
+  "lesson": "4-0",
+  "q": [
+   "Eine Rücklage soll täglich verfügbar bleiben. Welche Anlage passt dazu?",
+   "Tagesgeld",
+   "Fünfjähriges Festgeld",
+   "Gesperrtes Sparguthaben",
+   "Tagesgeld ist täglich verfügbar. Der Zinssatz kann sich während der Anlage ändern."
+  ]
+ },
+ {
+  "id": "b4-35",
+  "lf": 4,
+  "lesson": "4-2",
+  "q": [
+   "Die Bank verzinst auch die gutgeschriebenen Zinsen. Wie heißt der Effekt?",
+   "Zinseszins",
+   "Vorschusszins",
+   "Zinsabschlag",
+   "Bleiben die Zinsen auf dem Konto, erhöhen sie die Basis für die nächste Zinsberechnung."
+  ]
+ },
+ {
+  "id": "b4-36",
+  "lf": 4,
+  "lesson": "4-4",
+  "q": [
+   "Wofür darf ein klassisches Bauspardarlehen eingesetzt werden?",
+   "Wohnungsbau und Umbau",
+   "Jede frei gewählte Reise",
+   "Laufende Autokosten",
+   "Das Bauspardarlehen ist an wohnungswirtschaftliche Maßnahmen gebunden. Dazu zählt etwa die Modernisierung einer Wohnung."
+  ]
+ },
+ {
+  "id": "b4-37",
+  "lf": 4,
+  "lesson": "4-5",
+  "q": [
+   "Aktionszins nur im ersten Quartal. Wie rechnest du bis Ende Juni?",
+   "Zinsphasen getrennt",
+   "Nur mit Aktionszins",
+   "Nur mit Folgezins",
+   "Für Januar bis März gilt der Aktionszins, für April bis Juni der Folgezins. Du berechnest die Zinsen für beide Zeiträume einzeln und addierst sie."
+  ]
+ },
+ {
+  "id": "b4-38",
+  "lf": 4,
+  "lesson": "4-6",
+  "q": [
+   "Freistellungs­aufträge bei zwei Banken. Worauf kommt es insgesamt an?",
+   "Summe im Pauschbetrag",
+   "Je Bank voller Freibetrag",
+   "Nur eine Bank erlaubt",
+   "Der verfügbare Sparer-Pauschbetrag kann auf mehrere Institute verteilt werden. Maßgeblich ist die Summe der erteilten Beträge."
+  ]
+ },
+ {
+  "id": "b4-39",
+  "lf": 4,
+  "lesson": "4-8",
+  "q": [
+   "Ein Festgeld wird fällig. Was bedeutet automatische Prolongation?",
+   "Erneute Anlage",
+   "Sofortige Auszahlung",
+   "Vorzeitige Kündigung",
+   "Die Bank legt den Betrag nach den vereinbarten Bedingungen erneut an. Der neue Zinssatz kann abweichen."
+  ]
+ },
+ {
+  "id": "b4-40",
+  "lf": 4,
+  "lesson": "4-10",
+  "q": [
+   "Was soll die Instituts­sicherung der Sparkassen vorrangig verhindern?",
+   "Ausfall eines Instituts",
+   "Kursverluste bei Aktien",
+   "Sinkende Sparzinsen",
+   "Die Institutssicherung soll eine angeschlagene Sparkasse stabilisieren, damit diese ihre Verpflichtungen gegenüber Kunden weiterhin erfüllen kann."
+  ]
+ },
+ {
+  "id": "b4-41",
+  "lf": 4,
+  "lesson": "4-0",
+  "q": [
+   "Woran erkennst du einen abgezinsten Sparbrief bei positivem Zins?",
+   "Kauf unter Nennwert",
+   "Monatliche Kupons",
+   "Ausgabe über Nennwert",
+   "Beim Kauf sind die Zinsen bereits abgezogen. Am Ende erhält die Kundin den Nennwert. Die Differenz zum niedrigeren Kaufpreis ist ihr Zinsertrag."
+  ]
+ },
+ {
+  "id": "b5-38",
+  "lf": 5,
+  "lesson": "5-5",
+  "q": [
+   "Ein eingeräumter Dispo bleibt ungenutzt. Welche Sollzinsen fallen an?",
+   "Keine",
+   "Zinsen auf das Limit",
+   "Zinsen aufs Guthaben",
+   "Sollzinsen werden auf eine tatsächlich in Anspruch genommene Überziehung berechnet. Andere vereinbarte Kontokosten sind getrennt zu prüfen."
+  ]
+ },
+ {
+  "id": "b5-39",
+  "lf": 5,
+  "lesson": "5-8",
+  "q": [
+   "Feste Annuität, sinkender Zinsanteil. Was passiert mit der Tilgung?",
+   "Sie steigt.",
+   "Sie sinkt ebenfalls.",
+   "Sie bleibt konstant.",
+   "Die Rate setzt sich hier aus Zins und Tilgung zusammen. Bei gleichbleibender Rate lässt ein geringerer Zinsanteil mehr für die Rückzahlung übrig."
+  ]
+ },
+ {
+  "id": "b6-34",
+  "lf": 6,
+  "lesson": "6-0",
+  "q": [
+   "Wie heißt ein mit Kaufkraft ausgestattetes Bedürfnis?",
+   "Bedarf",
+   "Angebot",
+   "Marktpreis",
+   "Ein Bedürfnis wird zum Bedarf, wenn die nötige Kaufkraft vorhanden ist. Die Nachfrage zeigt sich am Markt."
+  ]
+ },
+ {
+  "id": "b6-35",
+  "lf": 6,
+  "lesson": "6-1",
+  "q": [
+   "Produktion wird teurer. Wohin verschiebt sich die Angebotskurve meist?",
+   "Nach links",
+   "Nach rechts",
+   "Sie bleibt gleich",
+   "Höhere Stückkosten machen die Produktion beim bisherigen Preis weniger attraktiv. Bei sonst gleichen Bedingungen wird weniger angeboten."
+  ]
+ },
+ {
+  "id": "b6-36",
+  "lf": 6,
+  "lesson": "6-2",
+  "q": [
+   "Zwei Banken wollen einen Zusammenschluss. Welches Verfahren prüft ihn?",
+   "Fusions­kontrolle",
+   "Tarif­verhandlung",
+   "Einlagen­sicherung",
+   "Bei Erreichen der maßgeblichen Schwellen prüfen die zuständigen Wettbewerbsbehörden, wie sich der Zusammenschluss auf den Wettbewerb auswirkt."
+  ]
+ },
+ {
+  "id": "b6-37",
+  "lf": 6,
+  "lesson": "6-5",
+  "q": [
+   "Viele Anbieter, ein einziger Nachfrager. Wie heißt diese Marktform?",
+   "Nachfrage­monopol",
+   "Angebots­monopol",
+   "Polypol",
+   "Die Marktmacht liegt auf der Nachfrageseite. Für den einzigen Käufer ist auch der Begriff Monopson gebräuchlich."
+  ]
+ },
+ {
+  "id": "b6-38",
+  "lf": 6,
+  "lesson": "6-6",
+  "q": [
+   "Ein Kunde hätte mehr gezahlt als den Marktpreis. Wie heißt sein Vorteil?",
+   "Konsumenten­rente",
+   "Produzenten­rente",
+   "Grenzkosten",
+   "Die individuelle Konsumentenrente ist die Zahlungsbereitschaft abzüglich des tatsächlich gezahlten Preises."
+  ]
+ },
+ {
+  "id": "b6-39",
+  "lf": 6,
+  "lesson": "6-8",
+  "q": [
+   "Weder Ausschluss noch Rivalität im Konsum. Wie heißt so ein Gut?",
+   "Öffentliches Gut",
+   "Privates Gut",
+   "Allmendegut",
+   "Bei einem reinen öffentlichen Gut ist niemand von der Nutzung auszuschließen und eine zusätzliche Person nimmt den anderen nichts weg."
+  ]
+ },
+ {
+  "id": "b7-34",
+  "lf": 7,
+  "lesson": "7-0",
+  "q": [
+   "Ein Kunde hat Guthaben auf dem Girokonto. Was ist es aus Sicht der Bank?",
+   "Verbind­lichkeit",
+   "Forderung",
+   "Eigenkapital",
+   "Die Bank schuldet dem Kunden sein Guthaben und zeigt die Verpflichtung auf der Passivseite."
+  ]
+ },
+ {
+  "id": "b7-35",
+  "lf": 7,
+  "lesson": "7-1",
+  "q": [
+   "Auf welcher Seite nimmt ein passives Bestandskonto zu?",
+   "Im Haben",
+   "Im Soll",
+   "Nur beim Abschluss",
+   "Ein Passivkonto nimmt im Haben zu und im Soll ab. Bei Aktivkonten ist es umgekehrt."
+  ]
+ },
+ {
+  "id": "b7-36",
+  "lf": 7,
+  "lesson": "7-2",
+  "q": [
+   "Ein einzelner Kredit ist konkret gefährdet. Was passt zur Vorsorge?",
+   "Einzelwert­berichtigung",
+   "Pauschalwert­berichtigung",
+   "Aktive Abgrenzung",
+   "Ein erkennbares Risiko bei einer bestimmten Forderung wird individuell nach den erwarteten Rückflüssen bewertet."
+  ]
+ },
+ {
+  "id": "b7-37",
+  "lf": 7,
+  "lesson": "7-3",
+  "q": [
+   "Welches Verzeichnis listet Vermögen und Schulden einzeln auf?",
+   "Inventar",
+   "Inventur",
+   "Gewinn- und Verlustkonto",
+   "Inventur ist die Bestandsaufnahme. Ihr ausführliches Ergebnis heißt Inventar."
+  ]
+ },
+ {
+  "id": "b7-38",
+  "lf": 7,
+  "lesson": "7-7",
+  "q": [
+   "Überweisung zwischen zwei Guthabenkonten derselben Bank. Was liegt vor?",
+   "Passivtausch",
+   "Aktivtausch",
+   "Bilanz­verlängerung",
+   "Beide Guthaben sind Verpflichtungen der Bank. Eine sinkt, die andere steigt um denselben Betrag."
+  ]
+ },
+ {
+  "id": "b7-39",
+  "lf": 7,
+  "lesson": "7-8",
+  "q": [
+   "Die Bank zahlt Zinsen auf Spareinlagen. Was ist das für die Bank?",
+   "Zinsaufwand",
+   "Zinsertrag",
+   "Provisions­aufwand",
+   "Die Zinsen vergüten die Kapitalüberlassung durch die Sparer und mindern als Aufwand das Ergebnis der Bank."
+  ]
+ },
+ {
+  "id": "b8-33",
+  "lf": 8,
+  "lesson": "8-0",
+  "q": [
+   "Eine Anleihe notiert unter pari. Was bedeutet das für den Kurs?",
+   "Unter dem Nennwert",
+   "Über dem Nennwert",
+   "Genau zum Nennwert",
+   "Pari bezeichnet den Nennwert. Der Kurs ist vom Rückzahlungsbetrag und von den Stückzinsen zu unterscheiden."
+  ]
+ },
+ {
+  "id": "b8-34",
+  "lf": 8,
+  "lesson": "8-1",
+  "q": [
+   "Welcher Anspruch gehört bei einer Stammaktie typischerweise dazu?",
+   "Stimmrecht",
+   "Fester Zinsanspruch",
+   "Feste Tilgung",
+   "Eine Stammaktie vermittelt regelmäßig ein Stimmrecht. Ob eine Dividende gezahlt wird, hängt unter anderem vom Gewinnverwendungsbeschluss ab."
+  ]
+ },
+ {
+  "id": "b8-35",
+  "lf": 8,
+  "lesson": "8-2",
+  "q": [
+   "Was macht ein thesaurierender Fonds mit seinen Erträgen?",
+   "Er legt sie wieder an.",
+   "Er zahlt sie bar aus.",
+   "Er tilgt Fondsanteile.",
+   "Bei der Thesaurierung bleiben Erträge im Fonds und werden wieder angelegt."
+  ]
+ },
+ {
+  "id": "b8-36",
+  "lf": 8,
+  "lesson": "8-5",
+  "q": [
+   "Wie heißt die Differenz zwischen Geldkurs und Briefkurs an der Börse?",
+   "Spread",
+   "Kupon",
+   "Dividende",
+   "Der Spread ist der Abstand zwischen dem höchsten Kaufgebot und dem niedrigsten Verkaufsangebot."
+  ]
+ },
+ {
+  "id": "b8-37",
+  "lf": 8,
+  "lesson": "8-6",
+  "q": [
+   "Welche Zahlungen fehlen bei einem klassischen Zerobond?",
+   "Laufende Kupons",
+   "Rückzahlung am Ende",
+   "Kaufpreis bei Erwerb",
+   "Eine Nullkuponanleihe zahlt während der Laufzeit keine Kupons. Der Ertrag ergibt sich aus der Differenz zwischen Kaufpreis und Rückzahlung oder Verkaufserlös."
+  ]
+ },
+ {
+  "id": "b8-38",
+  "lf": 8,
+  "lesson": "8-9",
+  "q": [
+   "Was begründet die Geeignetheits­erklärung?",
+   "Eignung für den Kunden",
+   "Künftige Kursgewinne",
+   "Höhe der Einlagen­sicherung",
+   "Die Erklärung erläutert, wie die Empfehlung zu den Anlagezielen, Merkmalen und Bedürfnissen des Kunden passt."
+  ]
+ },
+ {
+  "id": "b8-39",
+  "lf": 8,
+  "lesson": "8-10",
+  "q": [
+   "Der Emittent eines Zertifikats wird insolvent. Welches Risiko zeigt sich?",
+   "Emittenten­risiko",
+   "Währungs­risiko",
+   "Liquiditäts­risiko",
+   "Ein Zertifikat ist eine Schuldverschreibung. Bei Insolvenz des Emittenten drohen Verluste auch dann, wenn der Basiswert gestiegen ist."
+  ]
+ },
+ {
+  "id": "b9-35",
+  "lf": 9,
+  "lesson": "9-1",
+  "q": [
+   "Wo steht im Grundbuch, wem das Grundstück gehört?",
+   "Abteilung I",
+   "Abteilung II",
+   "Bestands­verzeichnis",
+   "Abteilung I nennt die Eigentümer. Das Bestandsverzeichnis beschreibt das Grundstück."
+  ]
+ },
+ {
+  "id": "b9-36",
+  "lf": 9,
+  "lesson": "9-2",
+  "q": [
+   "Was verbindet die Grundschuld mit der gesicherten Kreditforderung?",
+   "Sicherungs­vereinbarung",
+   "Flurkarte",
+   "Energie­ausweis",
+   "Die Sicherungsvereinbarung bestimmt, für welche Forderungen die Bank die Grundschuld verwenden darf."
+  ]
+ },
+ {
+  "id": "b9-37",
+  "lf": 9,
+  "lesson": "9-3",
+  "q": [
+   "Restschuld am Ende der Zinsbindung. Was wird häufig neu vereinbart?",
+   "Zins für die Restschuld",
+   "Alter Kaufpreis",
+   "Alter Grundbuchrang",
+   "Wenn noch eine Restschuld besteht, sind für die anschließende Finanzierung neue Konditionen zu klären."
+  ]
+ },
+ {
+  "id": "b9-38",
+  "lf": 9,
+  "lesson": "9-4",
+  "q": [
+   "Was ziehst du vom Rohertrag ab, um den Reinertrag zu ermitteln?",
+   "Bewirt­schaftungs­kosten",
+   "Kaufpreis",
+   "Darlehensrate",
+   "Vom nachhaltig erzielbaren Rohertrag werden die Bewirtschaftungskosten abgezogen. Der Kapitaldienst gehört zur Finanzierung."
+  ]
+ },
+ {
+  "id": "b9-39",
+  "lf": 9,
+  "lesson": "9-6",
+  "q": [
+   "Baukredit nach Baufortschritt. Was belegt den Stand der Arbeiten?",
+   "Bautenstands­bericht",
+   "Grundsteuer­bescheid",
+   "Gehalts­nachweis",
+   "Ein Bautenstandsbericht dokumentiert den Baufortschritt. Die Bank kann daran die Freigabe weiterer Darlehensteile knüpfen."
+  ]
+ },
+ {
+  "id": "b10-34",
+  "lf": 10,
+  "lesson": "10-0",
+  "q": [
+   "Welches Ziel des magischen Vierecks betrifft den Arbeitsmarkt?",
+   "Hoher Beschäfti­gungsstand",
+   "Preis­stabilität",
+   "Stetiges Wachstum",
+   "Ein hoher Beschäftigungsstand ist eines der vier Ziele des Stabilitätsgesetzes."
+  ]
+ },
+ {
+  "id": "b10-35",
+  "lf": 10,
+  "lesson": "10-1",
+  "q": [
+   "Wozu dient die Spitzen­refinanzierungs­fazilität des Eurosystems?",
+   "Kredit über Nacht",
+   "Einlage über Nacht",
+   "Kauf von Anleihen",
+   "Die Spitzenrefinanzierungsfazilität ermöglicht zugelassenen Geschäftspartnern gegen geeignete Sicherheiten einen Übernachtkredit. Für die Anlage über Nacht gibt es die Einlagefazilität."
+  ]
+ },
+ {
+  "id": "b10-36",
+  "lf": 10,
+  "lesson": "10-2",
+  "q": [
+   "Preise steigen stärker als der Nominallohn. Was sinkt?",
+   "Reallohn",
+   "Preisniveau",
+   "Nominallohn",
+   "Der Reallohn berücksichtigt die Preisentwicklung. Steigen die Preise schneller als der Lohn, sinkt dessen Kaufkraft."
+  ]
+ },
+ {
+  "id": "b10-37",
+  "lf": 10,
+  "lesson": "10-3",
+  "q": [
+   "Wer entscheidet in Deutschland über den Bundeshaushalt per Gesetz?",
+   "Bundestag",
+   "Bundesbank",
+   "EZB-Rat",
+   "Das Budgetrecht liegt beim Parlament. Die Bundesregierung bringt den Entwurf ein, der Bundestag beschließt das Haushaltsgesetz."
+  ]
+ },
+ {
+  "id": "b10-38",
+  "lf": 10,
+  "lesson": "10-5",
+  "q": [
+   "Wo wird der Warenexport von Stuttgart nach Japan gebucht?",
+   "Leistungs­bilanz",
+   "Nur in der Kapitalbilanz",
+   "Devisen­reserve",
+   "Warenexporte gehören zum Warenhandel in der Leistungsbilanz. Eine zugehörige Zahlung wird gesondert gegengebucht."
+  ]
+ },
+ {
+  "id": "b10-39",
+  "lf": 10,
+  "lesson": "10-6",
+  "q": [
+   "Gebrauchtwagen privat weiterverkauft. Was kommt zum BIP hinzu?",
+   "Kein neuer Wert",
+   "Der volle Verkaufspreis",
+   "Der alte Neupreis",
+   "Der Wagen wurde bereits in einer früheren Periode hergestellt. Eine neu erbrachte Vermittlungsleistung würde hingegen zählen."
+  ]
+ },
+ {
+  "id": "b10-40",
+  "lf": 10,
+  "lesson": "10-8",
+  "q": [
+   "Der Leitzins steigt. Welcher Sollzins kann sich zeitnah anpassen?",
+   "Variabler Sollzins",
+   "Gebundener Sollzins",
+   "Beide automatisch",
+   "Ein variabler Zins kann zum vertraglichen Anpassungstermin reagieren. Ein gebundener Sollzins bleibt während der vereinbarten Bindung bestehen."
+  ]
+ },
+ {
+  "id": "b11-34",
+  "lf": 11,
+  "lesson": "11-0",
+  "q": [
+   "Eine Bank bewertet den Einsatz eigenen Kapitals. Was setzt sie dafür an?",
+   "Kalkula­torische Zinsen",
+   "Gezahlte Kreditzinsen",
+   "Gebuchte Mieterträge",
+   "Kalkulatorische Eigenkapitalzinsen bilden die entgangene alternative Verwendung des Eigenkapitals ab."
+  ]
+ },
+ {
+  "id": "b11-35",
+  "lf": 11,
+  "lesson": "11-1",
+  "q": [
+   "Welche Laufzeit nutzt die Marktzinsmethode zum Kreditvergleich?",
+   "Die gleiche Frist",
+   "Immer einen Tag",
+   "Immer zehn Jahre",
+   "Die Alternative am Geld- und Kapitalmarkt soll in der Frist zum Kundengeschäft passen. So lässt sich dessen Konditionsbeitrag beurteilen."
+  ]
+ },
+ {
+  "id": "b11-36",
+  "lf": 11,
+  "lesson": "11-2",
+  "q": [
+   "Welche Bezugsgröße passt für die Stückkosten je Überweisung?",
+   "Zahl der Überweisungen",
+   "Summe der Eurobeträge",
+   "Zahl der Filialen",
+   "Teilt man die zugehörigen Kosten durch die Zahl der Aufträge, erhält man die durchschnittlichen Kosten je Überweisung."
+  ]
+ },
+ {
+  "id": "b11-37",
+  "lf": 11,
+  "lesson": "11-4",
+  "q": [
+   "Kosten und Aufwand stimmen nach Art und Höhe überein. Welche Kosten?",
+   "Grundkosten",
+   "Anderskosten",
+   "Zusatzkosten",
+   "Grundkosten entsprechen dem betriebsbezogenen Aufwand in gleicher Höhe. Anderskosten werden intern anders bewertet."
+  ]
+ },
+ {
+  "id": "b11-38",
+  "lf": 11,
+  "lesson": "11-5",
+  "q": [
+   "Was bleibt vom Erlös nach Abzug der variablen Kosten?",
+   "Deckungs­beitrag",
+   "Umsatzrendite",
+   "Jahres­überschuss",
+   "Der Deckungsbeitrag steht für die Deckung der Fixkosten zur Verfügung. Erst danach ergibt sich im einfachen Modell der Gewinn."
+  ]
+ },
+ {
+  "id": "b11-39",
+  "lf": 11,
+  "lesson": "11-7",
+  "q": [
+   "Welche beiden Größen vergleicht die Bank für ihren Zinsüberschuss?",
+   "Zinsertrag und Zinsaufwand",
+   "Provisionen und Miete",
+   "Einlagen und Eigenkapital",
+   "Der Zinsüberschuss ergibt sich aus den Zinserträgen abzüglich der Zinsaufwendungen."
+  ]
+ },
+ {
+  "id": "b12-34",
+  "lf": 12,
+  "lesson": "12-0",
+  "q": [
+   "Welcher Vergleich zeigt eine monatliche Versorgungslücke im Ruhestand?",
+   "Bedarf minus Versorgung",
+   "Brutto minus Steuer",
+   "Rentenbeginn minus Alter",
+   "Verglichen werden der voraussichtliche monatliche Bedarf und die erwarteten verfügbaren Einkünfte auf derselben Preis- und Nettobasis."
+  ]
+ },
+ {
+  "id": "b12-35",
+  "lf": 12,
+  "lesson": "12-1",
+  "q": [
+   "Welche Monatsrente ist im Angebot einer privaten Rente fest zugesagt?",
+   "Die Garantie­rente",
+   "Die mögliche Gesamtrente",
+   "Der Modell­überschuss",
+   "Die Garantierente ist bei vertragsgemäßem Verlauf zugesagt. Wie hoch die zusätzlichen Überschüsse ausfallen, steht bei Vertragsbeginn noch nicht fest."
+  ]
+ },
+ {
+  "id": "b12-36",
+  "lf": 12,
+  "lesson": "12-2",
+  "q": [
+   "Welche Versicherung schützt Hinterbliebene bei Tod während der Laufzeit?",
+   "Risikolebens­versicherung",
+   "Hausrat­versicherung",
+   "Rechtsschutz­versicherung",
+   "Die Risikolebensversicherung sieht für den vereinbarten Todesfall eine Leistung an die Bezugsberechtigten vor."
+  ]
+ },
+ {
+  "id": "b12-37",
+  "lf": 12,
+  "lesson": "12-3",
+  "q": [
+   "Wer schuldet dem Versicherer nach dem Vertrag grundsätzlich die Prämie?",
+   "Versicherungs­nehmer",
+   "Bezugs­berechtigter",
+   "Versicherungs­makler",
+   "Der Versicherungsnehmer ist Vertragspartner und schuldet die Prämie. Versicherte und begünstigte Personen können andere sein."
+  ]
+ },
+ {
+  "id": "b12-38",
+  "lf": 12,
+  "lesson": "12-5",
+  "q": [
+   "Was bezeichnet die Karenzzeit nach Eintritt eines Versicherungs­falls?",
+   "Frist bis Leistungs­beginn",
+   "Dauer der Kündigungs­frist",
+   "Vertrags­laufzeit",
+   "Eine vereinbarte Karenzzeit verschiebt den Leistungsbeginn nach Eintritt des Versicherungsfalls. Ihre Länge steht im Vertrag."
+  ]
+ },
+ {
+  "id": "b12-39",
+  "lf": 12,
+  "lesson": "12-8",
+  "q": [
+   "Welche Größe übersetzt Entgeltpunkte in einen monatlichen Eurobetrag?",
+   "Aktueller Rentenwert",
+   "Beitragssatz",
+   "Beitrags­bemessungs­grenze",
+   "In der Rentenformel wird unter anderem mit dem aktuellen Rentenwert multipliziert. Er gibt den Monatsbetrag für einen Entgeltpunkt der Regelaltersrente an."
+  ]
+ },
+ {
+  "id": "b13-36",
+  "lf": 13,
+  "lesson": "13-0",
+  "q": [
+   "Eine GmbH verkauft alte Maschinen. Woher kommt die Liquidität?",
+   "Vermögens­umschichtung",
+   "Kredit­aufnahme",
+   "Neue Einlagen",
+   "Die GmbH wandelt bereits vorhandenes Anlagevermögen in liquide Mittel um. Diese Kapitalfreisetzung ist eine Form der Innenfinanzierung."
+  ]
+ },
+ {
+  "id": "b13-37",
+  "lf": 13,
+  "lesson": "13-1",
+  "q": [
+   "Welches Merkmal zählt beim Firmenrating zu den qualitativen Faktoren?",
+   "Führungs­qualität",
+   "Eigenkapital­quote",
+   "Umsatzrendite",
+   "Die Beurteilung der Unternehmensleitung ist qualitativ. Eigenkapitalquote und Umsatzrendite sind rechnerische Kennzahlen."
+  ]
+ },
+ {
+  "id": "b13-38",
+  "lf": 13,
+  "lesson": "13-2",
+  "q": [
+   "Wer wird bei einer stillen Zession zunächst nicht informiert?",
+   "Dritt­schuldner",
+   "Abtretende Firma",
+   "Neue Gläubigerin",
+   "Der Schuldner der abgetretenen Forderung erfährt zunächst nichts vom Gläubigerwechsel."
+  ]
+ },
+ {
+  "id": "b13-39",
+  "lf": 13,
+  "lesson": "13-7",
+  "q": [
+   "Kapitalwert über null. Was übertrifft die Rendite der Normal­investition?",
+   "Mindest­verzinsung",
+   "Alle Alternativen",
+   "Die Bilanzsumme",
+   "Der Barwert der Rückflüsse übersteigt die Anfangsauszahlung. Bei einer Normalinvestition liegt die Rendite damit über dem für die Rechnung angesetzten Kalkulationszins."
+  ]
+ },
+ {
+  "id": "bW-41",
+  "lf": "W",
+  "lesson": "W-0",
+  "q": [
+   "Was regelt bundesweit die Inhalte der betrieblichen Ausbildung?",
+   "Ausbildungs­ordnung",
+   "Stundenplan",
+   "Betriebs­vereinbarung",
+   "Die Ausbildungsordnung enthält den Ausbildungsrahmenplan. Der Betrieb setzt ihn im betrieblichen Ausbildungsplan um."
+  ]
+ },
+ {
+  "id": "bW-42",
+  "lf": "W",
+  "lesson": "W-0",
+  "q": [
+   "Welche Interessen­vertretung spricht im Betrieb für die Belegschaft?",
+   "Betriebsrat",
+   "Arbeitgeber­verband",
+   "IHK",
+   "Der gewählte Betriebsrat vertritt die Beschäftigten gegenüber dem Arbeitgeber. Die IHK betreut unter anderem die Berufsausbildung."
+  ]
+ },
+ {
+  "id": "bW-43",
+  "lf": "W",
+  "lesson": "W-1",
+  "q": [
+   "Welche Wirtschafts­ordnung verbindet Wettbewerb mit sozialem Ausgleich?",
+   "Soziale Markt­wirtschaft",
+   "Freie Markt­wirtschaft",
+   "Plan­wirtschaft",
+   "Die soziale Marktwirtschaft verbindet Wettbewerb und private Initiative mit sozialer Absicherung und staatlichen Rahmenregeln."
+  ]
+ },
+ {
+  "id": "bW-44",
+  "lf": "W",
+  "lesson": "W-1",
+  "q": [
+   "Welche Funktion hat Geld beim Vergleich zweier Preisschilder?",
+   "Recheneinheit",
+   "Zahlungs­mittel",
+   "Wert­aufbewahrung",
+   "In derselben Geldeinheit lassen sich Werte und Preise direkt vergleichen. Beim Bezahlen wäre Geld das Zahlungsmittel."
+  ]
+ },
+ {
+  "id": "bW-45",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Welche Maßnahme gehört zur Fiskalpolitik?",
+   "Öffentliche Investitionen",
+   "Änderung des Leitzinses",
+   "Änderung der Mindest­reserve",
+   "Der Staat beeinflusst die Wirtschaft über Einnahmen und Ausgaben. Leitzinsen und Mindestreserve gehören zur Geldpolitik."
+  ]
+ },
+ {
+  "id": "bW-46",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Wie heißt die Boomphase eines Konjunktur­zyklus?",
+   "Hoch­konjunktur",
+   "Rezession",
+   "Tiefphase",
+   "In der Hochkonjunktur sind die Kapazitäten meist stark ausgelastet. Auf den oberen Wendepunkt folgt der Abschwung."
+  ]
+ },
+ {
+  "id": "bW-47",
+  "lf": "W",
+  "lesson": "W-3",
+  "q": [
+   "Welches Prinzip steht für den Ausgleich zwischen Gesunden und Kranken?",
+   "Solidar­prinzip",
+   "Verursacher­prinzip",
+   "Gewinnprinzip",
+   "In der gesetzlichen Krankenversicherung finanzieren die Mitglieder die medizinische Versorgung gemeinsam. Wer krank ist, erhält Leistungen nach dem Bedarf."
+  ]
+ },
+ {
+  "id": "bW-48",
+  "lf": "W",
+  "lesson": "W-3",
+  "q": [
+   "Was bleibt nach Steuern und Arbeitnehmer­beiträgen vom Bruttolohn?",
+   "Nettolohn",
+   "Arbeitgeber­brutto",
+   "Steuer­freibetrag",
+   "Nach den gesetzlichen Abzügen bleibt der Nettolohn. Weitere persönliche Zahlungen können den Auszahlungsbetrag noch verändern."
+  ]
+ },
+ {
+  "id": "bW-49",
+  "lf": "W",
+  "lesson": "W-4",
+  "q": [
+   "Welche EU-Freiheit erlaubt Deutschen einen Jobwechsel nach Frankreich?",
+   "Arbeitnehmer­freizügigkeit",
+   "Warenverkehr",
+   "Kapital­verkehr",
+   "Die Arbeitnehmerfreizügigkeit ermöglicht Unionsbürgern grundsätzlich, in einem anderen Mitgliedstaat zu arbeiten."
+  ]
+ },
+ {
+  "id": "bW-50",
+  "lf": "W",
+  "lesson": "W-4",
+  "q": [
+   "Welche EU-Institution wird von den Bürgern direkt gewählt?",
+   "Europäisches Parlament",
+   "EU-Kommission",
+   "Europäischer Rat",
+   "Die Bürgerinnen und Bürger der EU wählen die Abgeordneten des Europäischen Parlaments direkt."
+  ]
+ },
+ {
+  "id": "bW-51",
+  "lf": "W",
+  "lesson": "W-4",
+  "q": [
+   "Was entfällt beim Bezahlen in Euro zwischen Deutschland und Italien?",
+   "Wechsel der Währung",
+   "Jedes Entgelt",
+   "Jede Steuer",
+   "Beide Länder haben den Euro. Kosten für andere Dienstleistungen können trotzdem anfallen."
+  ]
  }
 ]

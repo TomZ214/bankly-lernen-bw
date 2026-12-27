@@ -27,6 +27,10 @@ export function deal(pool, flash, recent = []) {
   const rest = sample(pool)
   const previous = recentQuestions(recent, [])
   const history = new Map(previous.map((id, index) => [id, index]))
+  // Two wordings can test the same fact, e.g. the deposit guarantee limit.
+  // Before the lanes are shuffled options[0] holds the correct answer.
+  const facts = new Map(pool.map((q) => [q.id, q.lesson + ':' + q.options[0]]))
+  const usedFacts = new Set(previous.map((id) => facts.get(id)))
   const lastSix = new Set(previous.slice(-6))
   const hand = []
   const fields = new Map()
@@ -36,7 +40,8 @@ export function deal(pool, flash, recent = []) {
   const priority = ({ id }) => {
     // Let even a missed question rest. In a small topic only bring back
     // as many cards as necessary, starting with the oldest.
-    if (history.has(id)) return 4 + history.get(id)
+    if (history.has(id)) return 5 + history.get(id)
+    if (usedFacts.has(facts.get(id))) return 4
     if (flash[id] === 0) return misses < 4 ? 0 : 3
     return flash[id] === undefined ? 1 : 2
   }
@@ -48,6 +53,7 @@ export function deal(pool, flash, recent = []) {
     const group = lowest(level, (q) => fields.get(q.lf) || 0)
     const [card] = lowest(group, (q) => lessons.get(q.lesson) || 0)
     hand.push(card)
+    usedFacts.add(facts.get(card.id))
     rest.splice(rest.indexOf(card), 1)
     fields.set(card.lf, (fields.get(card.lf) || 0) + 1)
     lessons.set(card.lesson, (lessons.get(card.lesson) || 0) + 1)
