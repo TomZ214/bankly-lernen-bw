@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
 import { deal, maths, MATHS, recentQuestions, RUN } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
+import { canRun, runTarget } from './src/season.js'
 import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
 const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
@@ -74,8 +75,11 @@ function balance() {
       const run = cards.slice(0, RUN)
       assert(run.filter(maths).length <= MATHS)
       assert(run.every((q, i) => !maths(q) || !i || !maths(run[i - 1])))
-      const missed = pool.filter((q) => flash[q.id] === 0 && !maths(q))
-      assert(missed.filter((q) => run.includes(q)).length >= Math.min(2, missed.length))
+      // Two failed wordings of the same fact (e.g. b4-6 and b4-22)
+      // constitute one review. Requiring both would contradict the cooldown.
+      const missed = new Set(pool.filter((q) => flash[q.id] === 0 && !maths(q)).map((q) => facts.get(q.id)))
+      const reviewed = new Set(run.map((q) => facts.get(q.id)).filter((fact) => missed.has(fact)))
+      assert(reviewed.size >= Math.min(2, missed.size))
       const recent = recentQuestions(previous, [cards[0].id, cards[1].id, cards[RUN].id])
       assert.equal(recent.length, RUN + 1)
       assert.equal(new Set(recent).size, recent.length)
@@ -93,6 +97,7 @@ function balance() {
   const due = { 'b4-6': 0, 'b4-22': 0 }
   const first = deal(savings, due).slice(0, RUN + 1)
   assert.equal(first.filter((q) => q.id in due).length, 1)
+  assert(first.slice(0, RUN).some((q) => q.id in due), 'Review the missed fact at a gate, not as the spare')
   const second = deal(savings, due, first.map((q) => q.id)).slice(0, RUN + 1)
   assert(!second.some((q) => q.id in due))
 
@@ -193,7 +198,60 @@ function rules() {
 }
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
-const start = { started: true, introduced: true, startAnimation: false }
+const start = { started: true, introduced: true, startAnimation: false, days: { '2020-06-30': runTarget } }
+
+async function ticket(browser) {
+  const eligible = (days, extra) => canRun({ days, ...extra }, '2026-03')
+  assert.equal(runTarget, 60)
+  assert(!eligible({}, { runner: { level: 2, mute: true } }))
+  assert(!eligible({ '2026-01-03': 35, '2026-02-01': 35 }))
+  assert(!eligible({ '2026-02-28': 15, '2026-03-01': 54 }))
+  assert(eligible({ '2026-02-28': 15, '2026-03-01': 55 }))
+  assert(eligible({ '2024-02-29': 60 }))
+  assert(eligible({}, { arcade: { 'run-2': { count: 1, best: 0 } } }))
+  assert(eligible({}, { runner: { best: 500 } }))
+  const p = await browser.newPage({ viewport: { width: 360, height: 780 }, reducedMotion: 'reduce' })
+  p.setDefaultTimeout(15000)
+  p.errors = []
+  p.on('pageerror', (err) => p.errors.push(err.message))
+  const assets = []
+  p.on('request', (r) => {
+    if (/\/assets\/run-|\.glb$/.test(r.url())) assets.push(r.url())
+  })
+  await p.addInitScript(() => {
+    const key = 'bankly.de.v1'
+    if (!localStorage.getItem(key)) {
+      const today = new Date().toLocaleDateString('sv-SE')
+      localStorage.setItem(key, JSON.stringify({
+        days: { [today]: 55 }, started: true, introduced: true, hints: false, runner: { level: 0 },
+      }))
+    }
+  })
+  await p.goto(url)
+  assert.doesNotMatch(await p.locator('.activity-pick.game').innerText(), /Fino Run/)
+  await p.locator('.mobileNav').getByText('Üben').click()
+  await p.locator('.run-promo').getByText(/Noch 5 Saisonpunkte/).click()
+  await p.locator('.run-ticket').getByText('Noch 5 Punkte').click()
+  const answers = new Map(lessons.flatMap((l) => l.q.map(([prompt, answer]) => [prompt, answer])))
+  for (let i = 0; i < 5; i++) {
+    const answer = answers.get(await p.locator('.session h2').innerText())
+    assert(answer)
+    await p.locator('.choice').filter(i === 0 ? { hasText: answer } : { hasNotText: answer }).first().click()
+    await p.locator('.next').click()
+    await p.locator('.feedback').waitFor()
+    await p.locator('.next').click()
+  }
+  const prize = p.locator('.unlocked-prize')
+  assert.match(await prize.innerText(), /Fino Run/)
+  await prize.click()
+  await p.locator('.run-ticket').getByText('Fino Run starten').waitFor()
+  assert.deepEqual(assets, [], 'The locked game must not load before an explicit launch')
+  await p.reload()
+  await p.locator('.metrics').click()
+  await p.locator('.run-ticket').click()
+  await p.locator('.lauf.menu').waitFor()
+  return p
+}
 async function open(browser, profile = {}, size = { width: 390, height: 844 }) {
   const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' })
   const p = await context.newPage()
@@ -286,7 +344,7 @@ async function win(browser) {
   await darkCard(p, '.run-end .run-start')
   const data = await p.state()
   assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 15 } })
-  assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), 15)
+  assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), runTarget + 15)
   assert.equal(Object.keys(data.flash).length, LEGS)
   assert.equal(new Set(data.runner.recent).size, LEGS)
   assert(Object.values(data.flash).every((n) => n === 1))
@@ -601,6 +659,7 @@ async function choice(browser) {
   p.setDefaultTimeout(45000)
   p.errors = []
   p.on('pageerror', (e) => p.errors.push(e))
+  await p.addInitScript((data) => localStorage.setItem('bankly.de.v1', JSON.stringify(data)), start)
   await p.goto(url)
   const level = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).runner.level)
   const box = p.getByRole('group', { name: 'Grafik in „Fino Run“' })
@@ -730,7 +789,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { win, lose, leave, lost, early, steady, offline, shaders, choice }
+  const all = { ticket, win, lose, leave, lost, early, steady, offline, shaders, choice }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
-import { equipment, season, targets } from './season'
+import { canRun, equipment, season, targets, runTarget } from './season'
 import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
 import { HomeGreeting } from './fino'
@@ -204,7 +204,11 @@ export function SeasonCard({ data, go }) {
         <b>Stufe {level}</b>
         <progress value={points} max={next?.target ?? targets.at(-1)} aria-label="Saisonfortschritt" />
         <small>{next ? points + ' / ' + next.target + ' Saisonpunkte' : 'Alle Stufen geschafft'}</small>
-        {next && <small className="next-prize">Nächstes Extra · {next.title}</small>}
+        {next && (
+          <small className="next-prize">
+            Nächstes Extra · {next.target === runTarget && !canRun(data, next.month) ? 'Fino Run' : next.title}
+          </small>
+        )}
       </span>
       <ChevronRight size={20} />
     </button>
@@ -311,7 +315,8 @@ export function Review({ data, begin, wide }) {
 
 function Today({ data, f, update, begin, lesson, kept, resume }) {
   const { next, clip, film } = suggested(data, f)
-  const [game, title, meta] = rotation[Math.floor(Date.parse(day()) / 86400000) % rotation.length]
+  const games = canRun(data, day().slice(0, 7)) ? rotation : rotation.slice(1)
+  const [game, title, meta] = games[Math.floor(Date.parse(day()) / 86400000) % games.length]
   const again = Review({ data, begin })
   return (
     <section className="home-today">

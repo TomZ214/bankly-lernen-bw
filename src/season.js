@@ -14,7 +14,38 @@ const editions = [
   ['Nordlicht', '#3974cb', 'Polarblau', 'Winterfuchs'],
 ]
 export const targets = [20, 60, 120, 200, 300, 450]
+export const runTarget = targets[1]
 const fmt = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' })
+
+function streakBonus(days, date) {
+  const prev = new Date(date + 'T00:00:00Z')
+  prev.setUTCDate(prev.getUTCDate() - 1)
+  if (!(prev.getUTCFullYear() >= 0 && prev.getUTCFullYear() <= 9999)) return 0
+  return prev.toISOString().slice(0, 10) in days ? 5 : 0
+}
+
+// Keep prior players, even after a zero-XP run. A graphics setting isn't a run.
+// Otherwise the same monthly ledger as the pass grants permanent access.
+export function canRun({ days, arcade, runner }, currentMonth) {
+  if (
+    arcade?.['run-1']?.count > 0 ||
+    arcade?.['run-2']?.count > 0 ||
+    runner?.best > 0 ||
+    runner?.coins > 0 ||
+    runner?.recent?.length ||
+    runner?.hats?.length
+  ) return true
+  const totals = new Map()
+  for (const [date, xp] of Object.entries(days)) {
+    const month = date.slice(0, 7)
+    if (month > currentMonth) continue
+    const points = (totals.get(month) || 0) + xp + streakBonus(days, date)
+    if (points >= runTarget) return true
+    totals.set(month, points)
+  }
+  return false
+}
+
 export function season(days, month) {
   const [year, m] = month.split('-').map(Number)
   const [name, color, shade, fox] = editions[m - 1]
@@ -26,15 +57,7 @@ export function season(days, month) {
     if (!date.startsWith(month + '-')) continue
     daily.push(value)
     xp += value
-    const prev = new Date(date + 'T00:00:00Z')
-    prev.setUTCDate(prev.getUTCDate() - 1)
-    if (
-      Number.isFinite(prev.valueOf()) &&
-      prev.getUTCFullYear() >= 0 &&
-      prev.getUTCFullYear() <= 9999 &&
-      prev.toISOString().slice(0, 10) in days
-    )
-      bonus += 5
+    bonus += streakBonus(days, date)
   }
   const points = xp + bonus
   const prizes = [

@@ -10,9 +10,10 @@ import {
   Sparkles,
   PartyPopper,
   ChevronDown,
+  Gamepad2,
 } from 'lucide-react'
 import { day, plural } from './model'
-import { season, equipment, targets } from './season'
+import { canRun, runTarget, season, equipment, targets } from './season'
 import { Avatar, Scenery } from './art'
 import { CaseReward } from './month-case.jsx'
 import { Dialog } from './session'
@@ -161,6 +162,7 @@ export function Earned({ data, xp, go }) {
   const month = day().slice(0, 7)
   const previous = season(before, month)
   const unlocked = season(data.days, month).rewards.filter((r, i) => r.open && !previous.rewards[i].open)
+  const firstRun = unlocked.some((r) => r.target === runTarget) && !canRun({ ...data, days: before }, month)
   const { celebration } = equipment(data)
   return (
     <>
@@ -170,6 +172,7 @@ export function Earned({ data, xp, go }) {
           <Prize r={unlocked.at(-1)} />
           <span>
             <small>Saisonpass · Freigeschaltet</small>
+            {firstRun && <strong>Fino Run dauerhaft freigeschaltet! </strong>}
             {unlocked.map((r) => (r.target === 60 ? r.title + ' + Monatsfall' : r.title)).join(' und ')}
           </span>
           <ChevronRight />
@@ -288,7 +291,28 @@ function condition(r, s) {
     ? r.task + ' (' + r.amount + '/' + r.goal + ' ' + r.unit + ')'
     : 'Noch ' + plural(r.target - s.points, 'Saisonpunkt', 'Saisonpunkte') + ' bis zur Freischaltung.'
 }
-export function Pass({ data, go, update, passPanel }) {
+function RunTicket({ points, unlocked, begin, quick }) {
+  return (
+    <button className="run-ticket" onClick={unlocked ? () => begin({ game: 'run' }) : quick}>
+      <img src="/lauf/karte.webp" alt="" />
+      <span>
+        <small>
+          <Gamepad2 size={17} /> {unlocked ? 'Dauerhaft freigeschaltet' : 'Fino Run · Stufe 2'}
+        </small>
+        <strong>{unlocked ? 'Fino Run starten' : 'Noch ' + plural(runTarget - points, 'Punkt', 'Punkte')}</strong>
+        {!unlocked && (
+          <>
+            <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />
+            <span>5 Fragen · bis 25 XP</span>
+          </>
+        )}
+      </span>
+      <ChevronRight size={20} />
+    </button>
+  )
+}
+
+export function Pass({ data, go, update, passPanel, begin, quick }) {
   const current = day().slice(0, 7)
   const [choice, choose] = useState(null),
     [panel, switchTo] = useState(passPanel),
@@ -320,6 +344,7 @@ export function Pass({ data, go, update, passPanel }) {
   const remaining =
     new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate() - new Date().getDate()
   const missionCount = s.missions.filter((r) => r.open).length
+  const unlocked = canRun(data, current)
   return (
     <div className="stack pass" style={{ '--season': s.color }}>
       <div className="season-banner" ref={panorama} {...interactive}>
@@ -353,6 +378,7 @@ export function Pass({ data, go, update, passPanel }) {
           </div>
         </div>
       </div>
+      {now && panel === 0 && <RunTicket points={s.points} {...{ unlocked, begin, quick }} />}
       {months.length > 1 && (
         <label className="season-choice">
           Saison
@@ -395,7 +421,9 @@ export function Pass({ data, go, update, passPanel }) {
               {!now
                 ? 'Deine verdienten Extras bleiben in der Sammlung.'
                 : next
-                  ? 'Als Nächstes erhältst du „' + next.title + '“.'
+                  ? next.target === runTarget && !unlocked
+                    ? 'Du schaltest Fino Run dauerhaft frei, auch für kommende Monate.'
+                    : 'Als Nächstes erhältst du „' + next.title + '“.'
                   : missionCount < 3
                     ? 'Sieh bei den Missionen nach, welche Extras dich noch erwarten.'
                     : 'Auch alle drei Missionen sind geschafft. Am Monatsersten startet der nächste Pass.'}
@@ -442,7 +470,7 @@ export function Pass({ data, go, update, passPanel }) {
                     {r.type}
                   </small>
                   <strong>{r.title}</strong>
-                  {r.target === 60 && panel === 0 && <small>+ Finos Monatsfall</small>}
+                  {r.target === runTarget && panel === 0 && <small>+ Fino Run und Monatsfall</small>}
                   <span>
                     <Eye size={14} />
                     Vorschau

@@ -1,11 +1,10 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
-import { preload } from 'react-dom'
-import { modelUrl, runModels } from './run-assets'
+import { canRun, runTarget, season } from './season'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { gameRounds } from './games'
-import { day } from './model'
+import { day, plural } from './model'
 import { Dialog } from './session'
 import { useBack } from './back'
 import { parseInput } from './advanced'
@@ -93,23 +92,28 @@ function Art({ detect }) {
 }
 
 export function Games({ begin, data }) {
-  function startRun() {
-    // Load the models alongside the game code only when the player starts it.
-    for (const name of runModels) preload(modelUrl(name), { as: 'fetch', crossOrigin: 'anonymous' })
-    begin({ game: 'run' })
-  }
+  const month = day().slice(0, 7)
+  const unlocked = canRun(data, month)
+  const points = unlocked ? 0 : season(data.days, month).points
   return (
     <div className="game-grid">
-      <button className="run-promo" onClick={startRun}>
+      <button className="run-promo" onClick={() => begin({ game: 'run' })}>
         <span>
-          <small>Neu · 3D-Laufspiel</small>
+          <small>{unlocked ? '3D-Laufspiel' : 'Saisonpass · Stufe 2'}</small>
           <strong>Fino Run</strong>
-          <span>Lauf durch Baden-Württemberg und nimm das Tor mit der richtigen Antwort.</span>
+          <span>
+            {unlocked
+              ? 'Lauf durch Baden-Württemberg und nimm das Tor mit der richtigen Antwort.'
+              : 'Noch ' + plural(runTarget - points, 'Saisonpunkt', 'Saisonpunkte') + ' und das Spiel gehört dir dauerhaft.'}
+          </span>
+          {!unlocked && <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />}
           <b>
-            Loslaufen <ArrowRight size={17} />
+            {unlocked ? 'Loslaufen' : 'Zum Saisonpass'} <ArrowRight size={17} />
           </b>
           <em>
-            {data.arcade['run-' + data.gap]
+            {!unlocked
+              ? points + ' / ' + runTarget + ' Saisonpunkte'
+              : data.arcade['run-' + data.gap]
               ? 'Rekord ' + (data.runner.best || 0).toLocaleString('de-DE') + ' Münzen'
               : '12 Tore · bis 15 XP'}
           </em>

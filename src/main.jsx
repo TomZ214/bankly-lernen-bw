@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { preload } from 'react-dom'
+import { modelUrl, runModels } from './run-assets'
 import {
   House,
   Map,
@@ -33,7 +35,7 @@ import './style.css'
 import './theme.css'
 import './extras.css'
 import { Profile, PassLink, Pass, PriorDays } from './pass'
-import { equipment } from './season'
+import { canRun, equipment } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
 import films from './films.json'
@@ -594,6 +596,10 @@ function App({ account }) {
     go(0)
   }
   const begin = (cfg) => {
+    if (cfg.game === 'run') {
+      if (!canRun(data, day().slice(0, 7))) return go(8)
+      for (const name of runModels) preload(modelUrl(name), { as: 'fetch', crossOrigin: 'anonymous' })
+    }
     setJustOpened(false)
     if (!data.introduced) update({ introduced: true })
     setModal(null)
