@@ -50,6 +50,43 @@ async function search() {
   await nav(page, 'Klassenarbeit')
   for (const text of ['LF 4', 'Lernfeld 1']) assert.equal(await count('main .field', text), 1, text)
 }
+async function regions() {
+  const page = await open({}, { width: 320, height: 720 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await nav(page, 'Schule')
+  const region = (name) =>
+    page.getByRole('group', { name: 'Praxisfälle nach Region' }).getByRole('button', { name }).click()
+  const query = page.getByRole('searchbox')
+  const selected = () => page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).subjects)
+  await region('Heidelberg')
+  assert.equal(await page.getByRole('checkbox').count(), 5)
+  await query.fill('LF 2')
+  assert.equal(await page.getByRole('checkbox').count(), 1)
+  await page.getByRole('checkbox', { name: /Mietkaution/ }).check()
+  await region('Stuttgart')
+  await page.getByText(/Kein Treffer in Stuttgart/).waitFor()
+  await query.fill('')
+  assert.equal(await page.getByRole('checkbox').count(), 5)
+  await page.locator('.regional-cases .selectall').click()
+  assert.equal((await selected()).length, 6)
+  await query.fill('Wohnungskauf')
+  await page.locator('.regional-cases .selectall').click()
+  assert.equal((await selected()).length, 5)
+  await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
+  await query.fill('')
+  await page.locator('.regional-cases .selectall').click()
+  assert.deepEqual(await selected(), ['2-14'])
+  await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.getByRole('button', { name: 'Lernen', exact: true }).click()
+  await page.getByText('2 Themen · 10 Fragen').waitFor()
+  await page.getByText('Themen ändern').click()
+  assert.equal(await page.getByRole('checkbox', { checked: true }).count(), 1)
+  await region('Alle')
+  await query.fill('Mietkaution in Heidelberg')
+  assert(await page.getByRole('checkbox', { name: 'Mietkaution in Heidelberg' }).isChecked())
+  assert.deepEqual(await selected(), ['2-14', '9-10'])
+}
 async function wording() {
   const page = await open({ date: local(1), days: { [local()]: 19 }, vault: { 1: { count: 1, best: 1 } } })
   await nav(page, 'Statistik')
@@ -157,7 +194,11 @@ async function decorations() {
           await page.reload()
           await nav(page, 'Lernpfad')
           await page.locator('.step').first().waitFor()
-          await page.waitForTimeout(150)
+          // Measure after fonts and the path's initial ResizeObserver callback.
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+          })
           assert.equal(
             await page.evaluate(
               (gap) => JSON.parse(localStorage.getItem('bankly.de.v1')).view[gap],
@@ -194,12 +235,17 @@ async function decorations() {
   assert.equal(hidden, 0, 'Decorations are hidden')
 }
 try {
-  const names = { search, wording, amounts, focus, small, doubleClick, clockBack, decorations }
-  const done = await Promise.allSettled(Object.values(names).map((run) => run()))
+  const names = { search, regions, wording, amounts, focus, small, doubleClick, clockBack, decorations }
+  // Keep the four path viewports separate from the other browser contexts.
+  const checks = Object.values(names)
+  const done = []
+  for (let i = 0; i < checks.length; i += 4) {
+    done.push(...await Promise.allSettled(checks.slice(i, i + 4).map((run) => run())))
+  }
   done.forEach((r, i) => r.status === 'rejected' && console.error(Object.keys(names)[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   assert.deepEqual(errors, [])
-  console.log('Suche, Einzahl, Beträge, Fokus, kleine Displays, Doppelklick, Uhrzeit und Bilder am Lernpfad OK')
+  console.log('Suche, regionale Schulfälle, Einzahl, Beträge, Fokus, kleine Displays, Doppelklick, Uhrzeit und Bilder am Lernpfad OK')
 } finally {
   await browser.close()
 }

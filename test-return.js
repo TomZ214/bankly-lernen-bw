@@ -191,8 +191,8 @@ async function numbers() {
   ])
   await Promise.all(pages.map((page) => menu(page, 'Statistik')))
   assert.match(await pages[0].locator('.figures').innerText(), /1\s+Offener Fehler/)
-  assert.match(await pages[0].locator('.exam-date').innerText(), /sind noch 66 Lektionen offen/)
-  assert.match(await pages[1].locator('.exam-date').innerText(), /24 Lektionen pro Woche/)
+  assert.match(await pages[0].locator('.exam-date').innerText(), /sind noch 70 Lektionen offen/)
+  assert.match(await pages[1].locator('.exam-date').innerText(), /25 Lektionen pro Woche/)
   // Overnight in the background
   await nav(pages[1], 'Start')
   assert.match(await pages[1].locator('.home-date').innerText(), /10\. September/)

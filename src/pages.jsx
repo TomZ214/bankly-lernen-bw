@@ -632,6 +632,10 @@ const sources = [
     'https://www.bildungsplaene-bw.de/site/bildungsplan-rebrush2024/get/documents_E-1823773991/lsbw/Bildungsplaene-BERS/MediaCenter/bs/bs_berufsbez/BS-Bankkaufleute-19-12-13.pdf',
   ],
   ['BankkflAusbV · §§ 7–16 und Ausbildungsrahmenplan', 'https://www.gesetze-im-internet.de/bankkflausbv/'],
+  ['Blockunterricht · § 15 BBiG', 'https://www.gesetze-im-internet.de/bbig_2005/__15.html'],
+  ['Mietkaution · § 551 BGB', 'https://www.gesetze-im-internet.de/bgb/__551.html'],
+  ['Anschaffungskosten · § 255 HGB', 'https://www.gesetze-im-internet.de/hgb/__255.html'],
+  ['Hausgeld und Wirtschaftsplan · § 28 WEG', 'https://www.gesetze-im-internet.de/woeigg/__28.html'],
   [
     'IHK Region Stuttgart · Prüfungsvorbereitung',
     'https://www.ihk.de/stuttgart/fuer-azubis/pruefungen/tipps-pruefungsvorbereitung2-1348454',
@@ -735,6 +739,11 @@ export function Help({ showLanding }) {
           Wähle unter „Klassenarbeit“ (mobil „Schule“) einzelne Themen oder ganze Lernfelder. Deine Auswahl
           ist unabhängig von GAP 1 und GAP 2. Wiederhole die Merksätze, übe einzelne Fragen und teste dich mit
           einer Probearbeit. Der Lernpfad bleibt dabei unverändert.
+        </p>
+        <p>
+          Mit „Heidelberg“ und „Stuttgart“ findest du eigene Fallbeispiele aus beiden Regionen. Du kannst sie
+          miteinander kombinieren. Die Zahlen und Unternehmen sind erfunden. Für beide Regionen gilt derselbe
+          Bildungsplan.
         </p>
       </article>
       <article className="box">

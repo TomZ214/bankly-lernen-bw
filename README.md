@@ -5,8 +5,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 152 Lektionen mit 760 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 280 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- 162 Lektionen mit 810 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- „Fino Run“, ein 3D-Laufspiel mit 300 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -33,15 +33,23 @@ Beim Öffnen der App erscheint das Bankly-Logo auf dunklem Hintergrund. Ein Tipp
 
 Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.
 
+## Regionale Praxisfälle
+
+Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop lassen sich jeweils fünf Fälle aus Heidelberg und Stuttgart auswählen. Die Suche und die Auswahl der Region wirken zusammen. „Alle“ zeigt wieder sämtliche zum Suchbegriff passenden Themen. Bereits gewählte Fälle bleiben beim Wechsel erhalten. Die Angaben zum Ort stehen als `region` in `src/mehr.json`.
+
+Die zehn Fälle für LF 1, 2, 3, 5, 6, 7, 9, 10, 11 und 13 sind eigene, fiktive Übungen zum Bildungsplan BW. Anregungen für Blockunterricht und englischsprachige Geschäftsdokumente geben die [Willy-Hellpach-Schule Heidelberg](https://willy-hellpach-schule.de/bildungsangebot/kaufmaennische-berufsschule-wirtschaft-verwaltung) und die [Kaufmännische Schule 1 Stuttgart](https://www.ks1-stuttgart.de/index.php/bildungsgaenge/berufsschule/finanzdienstleistungen/bank/bankkaufmann). Die Aufgaben stammen von Bankly und treffen keine Aussage über lokale Prüfungsschwerpunkte.
+
+Für die Fälle gelten insbesondere [§ 15 BBiG](https://www.gesetze-im-internet.de/bbig_2005/__15.html), [§ 19 BBiG](https://www.gesetze-im-internet.de/bbig_2005/__19.html), [§ 551 BGB](https://www.gesetze-im-internet.de/bgb/__551.html), [§ 255 HGB](https://www.gesetze-im-internet.de/hgb/__255.html), [§ 7 EStG](https://www.gesetze-im-internet.de/estg/__7.html) und [§ 28 WEG](https://www.gesetze-im-internet.de/woeigg/__28.html).
+
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 56 der 152 Lektionen ab, darunter alle elf BW-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 56 der 162 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Ergebnisse gibt es Hinweise zum Rechenweg. Die erste selbstständige Lösung bringt 10 XP. Wer die Lösung einblendet, kann im selben Durchgang ohne XP weiterüben. Der Fortschritt wird in der Lernstandsicherung mitgeführt.
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 32 zuletzt ergänzten Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
+Unter „Lernfelder“ zeigt „Neu“ die 42 zuletzt ergänzten Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 
 Die XP oben öffnen den Saisonpass. Die Saisonpunkte ergeben sich aus den im jeweiligen Kalendermonat verdienten XP und fünf Bonuspunkten für jeden Lerntag, auf den am Vortag ebenfalls eine Lernaktivität entfiel. Die erste Stufe ist mit 20 Punkten erreicht. Weitere Stufen folgen bei 60, 120, 200, 300 und 450 Punkten. Ein Monatswechsel oder eine Pause löscht keine verdienten Extras. Frühere Monate lassen sich auf der Passseite auswählen. Die lokale Sicherung enthält den XP-Verlauf und die angelegten Extras. Auch Sicherungen aus Version 1 können geladen werden.
 

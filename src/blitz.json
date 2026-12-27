@@ -3375,5 +3375,245 @@
    "Aktien­dividende",
    "Arbeitslosengeld stützt bei erfüllten Voraussetzungen das Einkommen und damit den Konsum, ohne dass für jede Rezession ein neues Gesetz nötig wird."
   ]
+ },
+ {
+  "id": "b1-33",
+  "lf": 1,
+  "lesson": "1-11",
+  "q": [
+   "Auf wie viele Tage muss eine Blockwoche mindestens verteilt sein?",
+   "Fünf Tage",
+   "Vier Tage",
+   "Drei Tage",
+   "Die Wochenregel setzt mindestens 25 Stunden planmäßigen Blockunterricht an mindestens fünf Tagen voraus."
+  ]
+ },
+ {
+  "id": "b1-34",
+  "lf": 1,
+  "lesson": "1-11",
+  "q": [
+   "Was zählt bei einem kurzen Schultag nach § 15 BBiG mit?",
+   "Weg von Schule zu Bank",
+   "Weg von daheim zur Schule",
+   "Heimweg nach Feierabend",
+   "Die notwendige Fahrt von der Berufsschule zur Ausbildungsstätte wird angerechnet."
+  ]
+ },
+ {
+  "id": "b2-34",
+  "lf": 2,
+  "lesson": "2-14",
+  "q": [
+   "Welche Miete zählt für die Kautionsgrenze bei Wohnraum?",
+   "Nettokalt­miete",
+   "Warmmiete",
+   "Miete samt Strom",
+   "Gesondert ausgewiesene Betriebskosten zählen bei der Obergrenze von drei Monatsmieten nicht mit."
+  ]
+ },
+ {
+  "id": "b2-35",
+  "lf": 2,
+  "lesson": "2-14",
+  "q": [
+   "Wann ist die erste Teilrate der Geldkaution gesetzlich fällig?",
+   "Zum Mietbeginn",
+   "Bei der Besichtigung",
+   "Nach dem Auszug",
+   "Bei Wohnraum ist die erste von drei gleichen Teilzahlungen zu Beginn des Mietverhältnisses fällig (§ 551 BGB)."
+  ]
+ },
+ {
+  "id": "b3-34",
+  "lf": 3,
+  "lesson": "3-12",
+  "q": [
+   "Auf der Rechnung steht „less discount“. Was passiert mit dem Rabatt?",
+   "Er wird abgezogen.",
+   "Er wird addiert.",
+   "Er wird zum Zins.",
+   "„Less“ kennzeichnet einen Abzug vom Ausgangsbetrag."
+  ]
+ },
+ {
+  "id": "b3-35",
+  "lf": 3,
+  "lesson": "3-12",
+  "q": [
+   "Wer trägt bei D/P das Risiko, dass der Käufer nicht zahlt?",
+   "Der Exporteur",
+   "Die Inkassobank",
+   "Die Reederei",
+   "Die Bank setzt den Inkassoauftrag um. Sie verspricht dem Verkäufer keine eigene Zahlung."
+  ]
+ },
+ {
+  "id": "b5-36",
+  "lf": 5,
+  "lesson": "5-13",
+  "q": [
+   "Womit vergleichst du die Ratensumme eines zinsfreien Angebots?",
+   "Mit dem Sofortpreis",
+   "Nur mit der ersten Rate",
+   "Mit dem Kontostand",
+   "Ein günstigerer Sofortpreis kann den Verzicht auf einen Rabatt sichtbar machen."
+  ]
+ },
+ {
+  "id": "b5-37",
+  "lf": 5,
+  "lesson": "5-13",
+  "q": [
+   "Was deckt eine Kreditrate Monat für Monat am zuverlässigsten?",
+   "Nachhaltiger Überschuss",
+   "Der Bonus allein",
+   "Der Kaufpreis",
+   "Regelmäßig verfügbarer Spielraum ist zuverlässiger als eine einmalige Sonderzahlung."
+  ]
+ },
+ {
+  "id": "b6-32",
+  "lf": 6,
+  "lesson": "6-9",
+  "q": [
+   "300 Anfragen für 240 Plätze. Was begrenzt die Vertragszahl?",
+   "Das Angebot",
+   "Die Nachfrage",
+   "Der Umsatz",
+   "Jeder Platz kann nur einmal vermietet werden. Die knappe Marktseite setzt hier die Grenze."
+  ]
+ },
+ {
+  "id": "b6-33",
+  "lf": 6,
+  "lesson": "6-9",
+  "q": [
+   "Das Angebot ist völlig preisunelastisch. Was bleibt gleich?",
+   "Angebotene Menge",
+   "Umsatz",
+   "Marktpreis",
+   "Auch wenn der Preis steigt oder fällt, bleibt die angebotene Menge gleich."
+  ]
+ },
+ {
+  "id": "b7-32",
+  "lf": 7,
+  "lesson": "7-9",
+  "q": [
+   "Was gehört bei einer neuen Tresortür zu den Anschaffungskosten?",
+   "Erstmontage",
+   "Jährliche Wartung",
+   "Spätere Reparatur",
+   "Die erstmalige Montage bringt die Tür in einen betriebsbereiten Zustand."
+  ]
+ },
+ {
+  "id": "b7-33",
+  "lf": 7,
+  "lesson": "7-9",
+  "q": [
+   "Wie wirkt die planmäßige Abschreibung auf den Kassenbestand?",
+   "Er bleibt gleich.",
+   "Er sinkt.",
+   "Er steigt.",
+   "Die Abschreibung mindert den Buchwert und das Ergebnis, löst aber keine Zahlung aus."
+  ]
+ },
+ {
+  "id": "b9-33",
+  "lf": 9,
+  "lesson": "9-10",
+  "q": [
+   "Das Hausgeld enthält schon die Rücklage. Wie oft zählt sie im Budget?",
+   "Einmal",
+   "Zweimal",
+   "Gar nicht",
+   "Das volle Hausgeld wird angesetzt. Ein weiterer Abzug derselben Rücklage wäre doppelt."
+  ]
+ },
+ {
+  "id": "b9-34",
+  "lf": 9,
+  "lesson": "9-10",
+  "q": [
+   "Welche Unterlage zeigt geplante Vorschüsse der Eigentümergemeinschaft?",
+   "Wirtschafts­plan",
+   "Energie­ausweis",
+   "Flurkarte",
+   "Der Wirtschaftsplan ist die Grundlage für die Beschlüsse über Vorschüsse zu Kosten und Rücklagen."
+  ]
+ },
+ {
+  "id": "b10-32",
+  "lf": 10,
+  "lesson": "10-9",
+  "q": [
+   "Neue Technik, dauerhaft andere Berufsbilder. Was liegt vor?",
+   "Struktur­wandel",
+   "Saisonspitze",
+   "Preis­stabilität",
+   "Wenn sich die Art der Tätigkeiten und die nötigen Kenntnisse dauerhaft ändern, wandelt sich die Wirtschaftsstruktur."
+  ]
+ },
+ {
+  "id": "b10-33",
+  "lf": 10,
+  "lesson": "10-9",
+  "q": [
+   "Viele Kreditkunden hängen am selben Großauftrag. Welches Risiko steigt?",
+   "Klumpenrisiko",
+   "Wechselrisiko",
+   "Falschgeld­risiko",
+   "Ein einzelner Auslöser kann mehrere Kreditnehmer zugleich treffen."
+  ]
+ },
+ {
+  "id": "b11-32",
+  "lf": 11,
+  "lesson": "11-9",
+  "q": [
+   "Was gilt an der kritischen Menge im Kostenvergleich?",
+   "Gleiche Gesamtkosten",
+   "Gleiche Fixkosten",
+   "Gleiche Kapazität",
+   "Die beiden Kostenfunktionen schneiden sich dort. Die Einzelbestandteile können verschieden sein."
+  ]
+ },
+ {
+  "id": "b11-33",
+  "lf": 11,
+  "lesson": "11-9",
+  "q": [
+   "Eine Miete fällt in beiden Varianten gleich an. Was ist ihr Effekt?",
+   "Keine Kosten­differenz",
+   "Höhere Fixkosten intern",
+   "Vorteil für Fremdbezug",
+   "Die Summe bleibt zu zahlen, verändert aber den Kostenunterschied der beiden Alternativen nicht."
+  ]
+ },
+ {
+  "id": "b13-34",
+  "lf": 13,
+  "lesson": "13-10",
+  "q": [
+   "Welches Aval schützt den Käufer bei der Rückforderung eines Vorschusses?",
+   "Anzahlungs­aval",
+   "Bietungsaval",
+   "Zollaval",
+   "Das Anzahlungsaval deckt im vereinbarten Umfang die Rückzahlung des geleisteten Vorschusses."
+  ]
+ },
+ {
+  "id": "b13-35",
+  "lf": 13,
+  "lesson": "13-10",
+  "q": [
+   "Welches Entgelt erhält die Bank für die Übernahme eines Avals?",
+   "Avalprovision",
+   "Disagio",
+   "Darlehens­tilgung",
+   "Die Avalprovision vergütet die Haftungsübernahme durch die Bank."
+  ]
  }
 ]

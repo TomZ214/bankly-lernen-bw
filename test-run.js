@@ -14,7 +14,7 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 280)
+  assert.equal(blitz.length, 300)
   const covered = new Set(blitz.map((q) => q.lesson))
   for (const { id, lf } of lessons) {
     if (typeof lf === 'number' || lf === 'W') assert(covered.has(id), id)
@@ -440,6 +440,14 @@ async function lose(browser) {
   const texts = await p.locator('.run-options button').allTextContents()
   await p.locator('.run-options button').nth(texts.findIndex((s) => plain(s) === plain(answer))).click()
   await p.locator('.lauf.run').waitFor()
+  // The fourth leg can carry a random bonus heart. Take another lane so
+  // missing this gate actually costs the last heart on every track.
+  const lives = await p.locator('.lauf canvas').evaluate(({ course: c }) => {
+    const heart = c.money.find((m) => m.power === 'heart' && m.z > c.z && m.z < c.gates[c.passed].z)
+    if (heart) c.go(heart.lane === 0 ? 1 : 0)
+    return c.hearts
+  })
+  assert.equal(lives, 1)
   await p.gates(1, false)
   await p.locator('.lauf.explain').waitFor()
   assert(!prompts.has((await p.locator('#run-why').textContent()).replaceAll('\u00a0', ' ')))

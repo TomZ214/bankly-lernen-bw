@@ -9,7 +9,12 @@ for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
     fields.find((f) => f.lf === lf).lessons.push(...lessons)
   }
 }
-assert.equal(fields.flatMap((f) => f.lessons).length, 152)
+const topics = fields.flatMap((f) => f.lessons)
+assert.equal(topics.length, 162)
+assert.equal(new Set(topics.map((lesson) => lesson.id)).size, topics.length)
+const regional = topics.filter((lesson) => lesson.region)
+assert.equal(new Set(regional.map((lesson) => lesson.id.split('-')[0])).size, 10)
+for (const city of ['Heidelberg', 'Stuttgart']) assert.equal(regional.filter((l) => l.region === city).length, 5)
 const prompts = new Map()
 assert.deepEqual(
   fields.slice(0, 13).map((f) => f.lf),
@@ -27,7 +32,7 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 760)
+assert.equal(prompts.size, 810)
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',

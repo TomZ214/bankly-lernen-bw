@@ -85,6 +85,49 @@
             "Der Betriebsrat ist vor jeder Kündigung anzuhören, sonst ist sie unwirksam (§ 102 BetrVG). Eine spätere Zustimmung heilt den Fehler nicht. Die Bank müsste nach der Anhörung neu kündigen."
           ]
         ]
+      },
+      {
+        "id": "1-11",
+        "title": "Blockunterricht in Heidelberg",
+        "region": "Heidelberg",
+        "note": "Im Stundenplan kommt es auf Stunden und Tage an. Bei planmäßigem Blockunterricht von mindestens 25 Stunden an mindestens fünf Tagen zählt die durchschnittliche Wochenzeit. Für einzelne Schultage gelten eigene Regeln (§§ 15 und 19 BBiG).",
+        "q": [
+          [
+            "Mira ist 19 und macht ihre Ausbildung in Heidelberg. Sie hat von Montag bis Freitag 30 Stunden Blockunterricht. Laut Vertrag beträgt ihre durchschnittliche Wochenzeit 39 Stunden. Wie viel wird für die Blockwoche angerechnet?",
+            "39 Stunden",
+            "30 Stunden",
+            "25 Stunden",
+            "Beide Schwellen sind erreicht. Nach § 15 Abs. 2 Nr. 3 BBiG zählt die durchschnittliche wöchentliche Ausbildungszeit. Mira muss die Differenz von neun Stunden nicht nacharbeiten."
+          ],
+          [
+            "Der Heidelberger Ausbildungsplan sieht 28 Unterrichtsstunden von Montag bis Donnerstag vor. Freitag ist schulfrei. Weshalb reicht das allein für die Anrechnung als volle Blockwoche nicht aus?",
+            "Der Unterricht verteilt sich auf nur vier Tage.",
+            "Für die Wochenregel müssten es mindestens 30 Stunden sein.",
+            "Volljährige fallen nie unter die Wochenregel.",
+            "§ 15 BBiG verlangt zugleich mindestens 25 Stunden und mindestens fünf Unterrichtstage. Die Zeiten der einzelnen Schultage bleiben anrechenbar."
+          ],
+          [
+            "Eine 20-jährige Auszubildende hat eine volle Blockwoche mit 30 Unterrichtsstunden an fünf Tagen. Was darf die Bank nach der Sonderregel des § 15 BBiG zusätzlich einplanen?",
+            "Eine betriebliche Ausbildungsveranstaltung von zwei Stunden in dieser Woche",
+            "Zwei Stunden regulären Schalterdienst an jedem Unterrichtstag",
+            "Einen vierstündigen Workshop am Freitag nach Unterrichtsschluss",
+            "Die Ausnahme gilt für betriebliche Ausbildungsveranstaltungen bis zu zwei Stunden je Woche. Regulärer Filialdienst fällt nicht darunter. Die allgemeinen Arbeitszeitgrenzen gelten weiterhin."
+          ],
+          [
+            "An einem kurzen Schultag hat ein volljähriger Azubi vier Unterrichtsstunden à 45 Minuten, 20 Minuten Pause und danach 25 Minuten notwendigen Weg zur Filiale. Wie viel Ausbildungszeit ist vor Ankunft in der Bank anzurechnen?",
+            "3 Stunden 45 Minuten",
+            "3 Stunden 20 Minuten",
+            "4 Stunden 45 Minuten",
+            "4 × 45 + 20 + 25 = 225 Minuten. Unterricht, Pausen und die notwendige Fahrt von der Schule zum Betrieb zählen nach § 15 Abs. 2 Nr. 1 BBiG mit."
+          ],
+          [
+            "Eine Auszubildende in Heidelberg schreibt ihre schriftliche Abschlussprüfung am Mittwoch. Dienstag wäre ein regulärer Arbeitstag. Wie plant die Bank den Dienstag ein?",
+            "Bezahlte Freistellung für den ganzen Arbeitstag",
+            "Freistellung nur für die Dauer der Prüfung am Folgetag",
+            "Ein Urlaubstag wird vom Jahresurlaub abgezogen",
+            "Der unmittelbar vorausgehende Arbeitstag ist nach § 15 Abs. 1 Satz 2 Nr. 5 BBiG freizustellen. Die Vergütung läuft nach § 19 BBiG weiter. Urlaub braucht sie dafür nicht."
+          ]
+        ]
       }
     ]
   },
@@ -216,6 +259,49 @@
             "Erhöhungsbeträge berücksichtigt die Bank nur mit Nachweis. Bescheinigen dürfen zum Beispiel die Familienkasse, Sozialleistungsträger, der Arbeitgeber und anerkannte Schuldnerberatungen (§ 903 ZPO)."
           ]
         ]
+      },
+      {
+        "id": "2-14",
+        "title": "Mietkaution in Heidelberg",
+        "region": "Heidelberg",
+        "note": "Bei einer üblichen Wohnraummiete zählen für die Kaution höchstens drei Monatsmieten ohne gesondert ausgewiesene Betriebskosten. Eine Geldkaution darf in drei gleichen monatlichen Teilen gezahlt werden. Das Geld ist vom Vermögen des Vermieters zu trennen (§ 551 BGB).",
+        "q": [
+          [
+            "Nora mietet in Heidelberg-Bergheim eine Wohnung für 640 € Nettokaltmiete und 120 € Betriebskostenvorauszahlung im Monat. Welche Kaution kann der Vermieter höchstens im Mietvertrag verlangen?",
+            "1.920 €",
+            "2.280 €",
+            "1.560 €",
+            "3 × 640 € = 1.920 €. Die gesondert ausgewiesenen 120 € Betriebskosten erhöhen die Grenze für die Mietsicherheit nicht (§ 551 Abs. 1 BGB)."
+          ],
+          [
+            "Ein Wohnraummietvertrag beginnt am 1. Oktober. Für die vereinbarte Geldkaution von 1.920 € nutzt Nora ihr gesetzliches Teilzahlungsrecht. Was muss zu Beginn des Mietverhältnisses für die Kaution bereitstehen?",
+            "640 €",
+            "960 €",
+            "1.920 €",
+            "1.920 € ÷ 3 = 640 €. Die weiteren gleichen Teile werden zusammen mit den beiden unmittelbar folgenden Mietzahlungen fällig (§ 551 Abs. 2 BGB)."
+          ],
+          [
+            "Noras erste Kautionsrate ist bereits bezahlt. Ab November überweist sie monatlich 760 € Miete und noch genau zweimal je 640 € Kaution an dasselbe Konto. Welche Einrichtung vermeidet ab Januar eine Überzahlung?",
+            "760 € unbefristet und 640 € nur für November und Dezember einrichten",
+            "1.400 € ohne Enddatum als einen Dauerauftrag erfassen",
+            "760 € erst ab Januar und bis dahin nur jeweils 640 € überweisen",
+            "Im November und Dezember gehen jeweils 760 € + 640 € = 1.400 € ab, danach nur noch 760 €. Zwei getrennte Daueraufträge mit passenden Laufzeiten bilden den Wechsel ab."
+          ],
+          [
+            "Ein Vermieter möchte die überwiesene Wohnraumkaution bis zum Auszug auf seinem privaten Girokonto belassen. Was muss die Bank im Gespräch klarstellen?",
+            "Die Kaution muss getrennt vom Vermögen des Vermieters angelegt werden.",
+            "Eine eigene Buchungsnotiz auf dem privaten Konto genügt.",
+            "Eine Trennung ist nur bei einer Kaution über drei Monatsmieten vorgeschrieben.",
+            "§ 551 Abs. 3 BGB verlangt die Trennung auch bei einer vereinbarten anderen Anlageform. Ein entsprechend eingerichtetes Mietkautionskonto kann das abbilden."
+          ],
+          [
+            "Auf dem getrennt angelegten Kautionsguthaben einer Heidelberger Wohnung sind 36 € Zinsen entstanden. Wem stehen sie während des Mietverhältnisses zu?",
+            "Der Mieterin, die Zinsen erhöhen die Sicherheit.",
+            "Dem Vermieter als Ausgleich für die Kontoführung.",
+            "Beiden Seiten je zur Hälfte, weil das Guthaben gesperrt ist.",
+            "Die Erträge stehen nach § 551 Abs. 3 BGB der Mieterin zu und erhöhen die Sicherheit. Sie werden im laufenden Mietverhältnis nicht automatisch ausgezahlt."
+          ]
+        ]
       }
     ]
   },
@@ -303,6 +389,49 @@
             "390 €",
             "590 €",
             "Fünf Monate sind zwei angefangene Zeiträume von je drei Monaten. 120.000 € × 0,25 % = 300 €. 2 × 300 € + 90 € = 690 €. Taggenau wird hier nicht gerechnet."
+          ]
+        ]
+      },
+      {
+        "id": "3-12",
+        "title": "Exportpapiere aus Stuttgart",
+        "region": "Stuttgart",
+        "note": "Beim Dokumenteninkasso führen Banken den Inkassoauftrag aus. Bei D/P erhält der Käufer die Dokumente gegen Zahlung. Ein Originalkonnossement kann dem Exporteur die Kontrolle über die Ware sichern. Der englische Rechnungsbetrag und der Lieferweg sind getrennt zu prüfen.",
+        "q": [
+          [
+            "Auf der Exportrechnung aus Stuttgart steht „100 units at USD 80, less 5% trade discount“. Keine weiteren Kosten. Welcher Endbetrag ist einzuziehen?",
+            "7.600 USD",
+            "8.000 USD",
+            "8.400 USD",
+            "„Less 5% trade discount“ bedeutet abzüglich 5 % Handelsrabatt. 100 × 80 USD × 0,95 = 7.600 USD."
+          ],
+          [
+            "Auf der Handelsrechnung des Stuttgarter Exporteurs steht „Documents against payment at sight“. Der Käufer bietet der Inkassobank ein Zahlungsversprechen in 60 Tagen an. Wie handelt sie ohne neue Weisung?",
+            "Sie behält die Dokumente bis zur Zahlung zurück.",
+            "Sie händigt die Dokumente gegen das Zahlungsversprechen aus.",
+            "Sie zahlt den Rechnungsbetrag aus eigenen Mitteln an den Exporteur.",
+            "„At sight“ meint bei Sicht. Bei D/P darf die Bank die Dokumente nach dieser Weisung erst gegen Zahlung herausgeben. Eine bloße Zusage ändert den Auftrag nicht."
+          ],
+          [
+            "Der Käufer verweigert bei einem D/P-Inkasso die Zahlung. Die Ware steht im Zielhafen. Welches Risiko bleibt für den Stuttgarter Verkäufer trotz der zurückgehaltenen Dokumente?",
+            "Lagerkosten und die Suche nach einem anderen Käufer",
+            "Die Inkassobank wird automatisch Eigentümerin der Sendung.",
+            "Der Frachtführer muss automatisch den Kaufpreis ersetzen.",
+            "Ein Inkasso enthält kein eigenes Zahlungsversprechen der Bank. Verweigert der Käufer die Aufnahme, muss der Exporteur etwa Lagerung, Rücktransport oder Weiterverkauf klären."
+          ],
+          [
+            "Die Reederei gibt die Ware nur gegen ein gültiges Originalkonnossement frei. Der Exporteur schickt dem Käufer eines von drei gleichwertigen Originalen direkt. Was ändert sich für die Absicherung über D/P?",
+            "Der Käufer kann womöglich mit diesem Original schon vor Zahlung an die Ware gelangen.",
+            "Die Bank hat mehr Sicherheit, weil sie noch zwei Originale besitzt.",
+            "Der Direktversand macht aus dem Inkasso automatisch ein bestätigtes Akkreditiv.",
+            "Wenn ein Original für die Auslieferung genügt, kontrolliert die Bank die Freigabe nur zuverlässig mit dem vollständigen Originalsatz. Kopien sind davon zu unterscheiden."
+          ],
+          [
+            "Eine Firma aus Stuttgart erwartet in drei Monaten 76.000 USD. Der Kurs steigt von 1,00 auf 1,10 USD je EUR. Was passiert ohne Absicherung mit dem Gegenwert in Euro?",
+            "Er sinkt, weil jeder Euro nun mehr Dollar kostet.",
+            "Er steigt, weil die Kurszahl gestiegen ist.",
+            "Er bleibt unverändert, weil die Rechnung auf Dollar lautet.",
+            "Bei USD je EUR wird der Dollarbetrag durch den Kurs geteilt. Aus 76.000 € werden rund 69.091 €. Darin liegt das Kursrisiko des Exporteurs."
           ]
         ]
       }
@@ -525,6 +654,49 @@
             "4 % von 250 sind 10 Ausfälle. 10 × 8.000 € × 40 % = 32.000 €. Der Score hilft, das Risiko der Gruppe zu schätzen. Wer genau ausfällt, sagt er nicht."
           ]
         ]
+      },
+      {
+        "id": "5-13",
+        "title": "Pendeln in Stuttgart",
+        "region": "Stuttgart",
+        "note": "Bei einer Nullprozentfinanzierung können entgangene Rabatte und optionale Zusatzleistungen den Vergleich verändern. Prüfe getrennt, wie viel insgesamt abfließt und welcher monatliche Puffer nach laufenden Kosten bleibt.",
+        "q": [
+          [
+            "Ein Berufspendler in Stuttgart kann ein E-Bike sofort für 2.220 € kaufen oder beim selben Händler 24 Monatsraten zu 100 € zahlen. Der Kredit ist zinsfrei. Wie hoch ist der Mehrbetrag der Ratenvariante ohne Zeitwertbetrachtung?",
+            "180 €",
+            "0 €",
+            "100 €",
+            "24 × 100 € = 2.400 €. Gegenüber dem rabattierten Sofortpreis von 2.220 € entgehen ihm 180 € Preisnachlass. Der Unterschied ist hier kein vertraglicher Kreditzins."
+          ],
+          [
+            "Zum Rad für 24 Raten à 100 € bietet der Händler freiwillig einen Schutzbrief für monatlich 8 € über dieselbe Zeit an. Was fließt bei Abschluss beider Verträge insgesamt ab?",
+            "2.592 €",
+            "2.408 €",
+            "2.400 €",
+            "Der Schutzbrief kostet 24 × 8 € = 192 €. Zusammen mit den 2.400 € für das Rad ergibt das 2.592 €. Das ist die Summe beider Verträge."
+          ],
+          [
+            "Für das Pendeln bleiben monatlich 165 € übrig. Die Rate beträgt 100 €, der Schutzbrief 8 € im Monat. Zusätzlich sind pro Jahr 240 € für Wartung eingeplant. Wie groß ist der monatliche Puffer?",
+            "37 €",
+            "57 €",
+            "45 €",
+            "240 € ÷ 12 = 20 € monatliche Rücklage. Vom Budget bleiben 165 € − 100 € − 8 € − 20 € = 37 €."
+          ],
+          [
+            "Der Pendler hat 3.000 € auf dem Konto und will mindestens 1.200 € als Notreserve behalten. Der Sofortpreis beträgt 2.220 €. Um welchen Betrag unterschreitet er bei Sofortkauf seine Zielreserve?",
+            "420 €",
+            "780 €",
+            "1.020 €",
+            "Nach dem Kauf bleiben 3.000 € − 2.220 € = 780 €. Zur gewünschten Reserve fehlen 1.200 € − 780 € = 420 €. Dieser Engpass ist vom Preisvergleich zu trennen."
+          ],
+          [
+            "Der günstige Preis für das Rad gilt nur heute. Der Verkäufer wirbt mit einer niedrigen Monatsrate. Welche Information braucht die Bank vor einer belastbaren Einschätzung der Rückzahlungsfähigkeit zusätzlich?",
+            "Regelmäßige Einnahmen, laufende Ausgaben und bestehende Verpflichtungen",
+            "Nur den heutigen Kontostand und den reduzierten Kaufpreis",
+            "Nur die Höhe des entgangenen Rabatts und den Listenpreis",
+            "Die Haushaltsrechnung zeigt, ob die Raten auch in den Folgemonaten tragbar sind. Ein einmalig hohes Guthaben kann aus einer Sonderzahlung stammen."
+          ]
+        ]
       }
     ]
   },
@@ -614,6 +786,49 @@
             "Die Bank rechnet nur mit ihrem eigenen Nutzen. Der Nutzen für andere ist ein positiver externer Effekt und fließt nicht in ihre Entscheidung ein. Zuschüsse können den Anreiz erhöhen."
           ]
         ]
+      },
+      {
+        "id": "6-9",
+        "title": "Fahrradplätze in Heidelberg",
+        "region": "Heidelberg",
+        "note": "Im Modell lassen sich die Stellplätze am Heidelberger Hauptbahnhof kurzfristig kaum vermehren. Bei einem festen Preis zeigt die kleinere Marktseite, wie viele Verträge möglich sind. Ändert sich nur der Mietpreis, bewegt man sich auf der Nachfragekurve. Andere Einflussgrößen können die ganze Kurve verschieben.",
+        "q": [
+          [
+            "In einem Modell für ein Radparkhaus in Heidelberg fragen bei 12 € Monatsmiete 300 Menschen einen Platz nach. Es stehen 240 Plätze bereit. Jede Person möchte genau einen Platz. Wie groß ist der Nachfrageüberhang?",
+            "60 Plätze",
+            "240 Plätze",
+            "540 Plätze",
+            "Nachfrage minus Angebot ergibt 300 − 240 = 60. Bei diesem Preis gehen 60 Interessierte leer aus, wenn alle angebotenen Plätze vermietet werden."
+          ],
+          [
+            "Am Heidelberger Hauptbahnhof sind 240 Plätze für je 12 € im Monat verfügbar. 300 Personen möchten einen Platz. Welchen maximalen Monatsumsatz kann das Parkhaus damit erzielen?",
+            "2.880 €",
+            "3.600 €",
+            "720 €",
+            "Nur 240 Verträge sind möglich. 240 × 12 € = 2.880 €. Die weiteren 60 Anfragen bringen noch keinen Umsatz."
+          ],
+          [
+            "Die Nachfrage nach Fahrradplätzen beträgt bei 12 € monatlich 300, bei 15 € genau 240 und bei 18 € nur 180. Bei jedem Preis werden 240 Plätze angeboten. Wo liegt im Modell das Marktgleichgewicht?",
+            "Bei 15 €",
+            "Bei 12 €",
+            "Bei 18 €",
+            "Bei 15 € sind angebotene und nachgefragte Menge mit je 240 Plätzen gleich. Bei 12 € herrscht Knappheit, bei 18 € bleiben Plätze frei."
+          ],
+          [
+            "Ein neuer Radweg aus der Weststadt macht den Weg zum Bahnhof attraktiver. Bei jedem bisherigen Mietpreis werden mehr Stellplätze nachgefragt. Wie sieht das im Preis-Mengen-Diagramm aus?",
+            "Die Nachfragekurve verschiebt sich nach rechts.",
+            "Die Nachfrage bewegt sich lediglich auf ihrer bisherigen Kurve.",
+            "Die Angebotskurve verschiebt sich nach links.",
+            "Der neue Radweg verändert die Attraktivität des Angebots für Pendler. Weil bei gleichem Preis mehr Plätze gewünscht sind, verschiebt sich die Nachfragekurve."
+          ],
+          [
+            "Ein Betreiber kann kurzfristig keine Stellplätze hinzufügen. Der Marktpreis steigt, die angebotene Menge bleibt exakt gleich. Wie verläuft die Angebotskurve im üblichen Diagramm mit dem Preis auf der Hochachse?",
+            "Senkrecht",
+            "Waagerecht",
+            "Fallend von links nach rechts",
+            "Die Menge auf der waagerechten Achse bleibt konstant. Das Angebot ist im betrachteten Bereich vollkommen preisunelastisch."
+          ]
+        ]
       }
     ]
   },
@@ -701,6 +916,49 @@
             "8 Mio. € Jahresüberschuss, die Vorsorge ist sichtbar.",
             "5 Mio. € Jahresüberschuss, die Vorsorge bleibt verborgen.",
             "Die Zuführung ist Aufwand und wird in der GuV gesondert gezeigt. Deshalb sinkt der Jahresüberschuss auf 8 − 3 = 5 Mio. €. Der Fonds steht offen auf der Passivseite und zählt zum Kernkapital der Bank. Verborgen bliebe nur stille Vorsorge nach § 340f HGB."
+          ]
+        ]
+      },
+      {
+        "id": "7-9",
+        "title": "Filialumbau in Heidelberg",
+        "region": "Heidelberg",
+        "note": "Für die neue Geschäftsausstattung zählen der Preis nach Rabatten und direkt zurechenbare Kosten bis zur Betriebsbereitschaft. Nicht abziehbare Vorsteuer gehört dazu. Bei linearer Abschreibung im Modell zählt der Anschaffungsmonat mit (§ 255 HGB, § 7 Abs. 1 EStG).",
+        "q": [
+          [
+            "Die Filiale Heidelberg-Weststadt kauft ein Schließfachsystem für 9.800 € nach Rabatt. Lieferung und notwendige Montage kosten 600 €, eine spätere Teamschulung 450 €. Alle Beträge sind brutto, ein Vorsteuerabzug ist ausgeschlossen. Was wird aktiviert?",
+            "10.400 €",
+            "10.850 €",
+            "9.800 €",
+            "9.800 € + 600 € = 10.400 €. Lieferung und Montage machen das System betriebsbereit. Die spätere Schulung ist laufender Aufwand und gehört nicht zu den Anschaffungskosten."
+          ],
+          [
+            "Eine Bank bestellt Geschäftsausstattung für 10.000 € netto zuzüglich 19 % Umsatzsteuer. Für diesen Kauf darf sie keine Vorsteuer abziehen. Weitere Kosten fallen nicht an. Welchen Wert setzt sie beim Zugang an?",
+            "11.900 €",
+            "10.000 €",
+            "8.100 €",
+            "10.000 € + 1.900 € = 11.900 €. Ohne Abzugsrecht kann die Bank die Umsatzsteuer hier nicht als Forderung an das Finanzamt erfassen."
+          ],
+          [
+            "Die Filiale erhält ein fertig montiertes Schließfachsystem auf Rechnung. Die Rechnung ist noch offen, die Umsatzsteuer vollständig im Anschaffungswert enthalten. Welcher Buchungssatz bildet den Zugang ab?",
+            "Betriebs- und Geschäftsausstattung an Verbindlichkeiten",
+            "Verbindlichkeiten an Betriebs- und Geschäftsausstattung",
+            "Abschreibungen an Betriebs- und Geschäftsausstattung",
+            "Das aktive Bestandskonto für die Ausstattung nimmt im Soll zu. Im Haben steht die offene Schuld beim Lieferanten. Die Abschreibung wird getrennt gebucht."
+          ],
+          [
+            "Am 18. Juli übernimmt die Bank ein betriebsbereites Schließfachsystem für 10.400 €. Im Modell schreibt sie linear über acht Jahre bis auf null ab. Wie hoch ist die Abschreibung bis zum 31. Dezember des Anschaffungsjahres?",
+            "650 €",
+            "1.300 €",
+            "541,67 €",
+            "10.400 € ÷ 8 = 1.300 € pro Jahr. Juli bis Dezember sind sechs Monate, der Juli zählt voll. 1.300 € × 6/12 = 650 €."
+          ],
+          [
+            "In Heidelberg bucht die Filiale am Jahresende die planmäßige Abschreibung auf ihre bereits bezahlte Geschäftsausstattung. Welche Wirkung hat allein diese Buchung vor Steuern?",
+            "Buchwert und Gewinn sinken, die Zahlungsmittel bleiben gleich.",
+            "Buchwert und Zahlungsmittel sinken, der Gewinn bleibt gleich.",
+            "Gewinn und Zahlungsmittel sinken, der Buchwert bleibt gleich.",
+            "Die Wertminderung ist Aufwand. Die Auszahlung fand bei Begleichung der Rechnung statt. Bei der Abschreibung fließt kein weiteres Geld ab."
           ]
         ]
       }
@@ -923,6 +1181,49 @@
             "Ohne ausreichende Angaben ist der Anspruch ausgeschlossen (§ 502 Abs. 2 BGB). Die Grenze von 1 % gilt nur für Allgemein-Verbraucherdarlehen, zum Beispiel einen Ratenkredit, und nicht für Baukredite."
           ]
         ]
+      },
+      {
+        "id": "9-10",
+        "title": "Wohnungskauf in Stuttgart",
+        "region": "Stuttgart",
+        "note": "Prüfe bei einer Eigentumswohnung zuerst den Finanzierungsbedarf, dann die laufende Belastung. Zum Kapitaldienst kommen Hausgeld und weitere Ausgaben. Im Wirtschaftsplan und in den Beschlüssen der Eigentümergemeinschaft können zusätzliche Belastungen erkennbar sein.",
+        "q": [
+          [
+            "Eine Wohnung in Stuttgart-Bad Cannstatt kostet 360.000 € zuzüglich 30.000 € Kaufnebenkosten. Das Paar hat 105.000 € angespart, davon sollen 15.000 € als Reserve bleiben. Wie viel muss es finanzieren?",
+            "300.000 €",
+            "285.000 €",
+            "270.000 €",
+            "Die Gesamtkosten betragen 390.000 €. Einsetzbar sind 105.000 € − 15.000 € = 90.000 €. Deshalb werden 390.000 € − 90.000 € = 300.000 € benötigt."
+          ],
+          [
+            "Für eine Stuttgarter Wohnung werden 300.000 € als Annuitätendarlehen aufgenommen. Der Sollzins beträgt 3,6 % pro Jahr, die anfängliche Tilgung 2 % pro Jahr. Wie hoch ist die anfängliche Monatsrate bei zwölf gleichen Zahlungen?",
+            "1.400 €",
+            "900 €",
+            "1.680 €",
+            "300.000 € × (0,036 + 0,02) ÷ 12 = 1.400 €. Davon entfallen zu Beginn rechnerisch 900 € auf Zinsen und 500 € auf Tilgung."
+          ],
+          [
+            "Nach Wegfall der bisherigen Miete stehen für die neue Wohnung 2.100 € pro Monat zur Verfügung. Die Rate beträgt 1.400 €, das Hausgeld 345 € einschließlich 85 € Rücklagenanteil. Für Strom fallen separat 70 € an. Was bleibt?",
+            "285 €",
+            "200 €",
+            "370 €",
+            "2.100 € − 1.400 € − 345 € − 70 € = 285 €. Die 85 € für die Erhaltungsrücklage sind bereits im Hausgeld enthalten und werden genau einmal berücksichtigt."
+          ],
+          [
+            "Im Stuttgarter Mehrfamilienhaus steht eine Dachsanierung im Raum. Der Verkäufer nennt nur das aktuelle Hausgeld. Welche Unterlagen helfen am besten, eine zusätzliche Zahlung an die Gemeinschaft abzuschätzen?",
+            "Beschlusssammlung, Wirtschaftsplan und Stand der Erhaltungsrücklage",
+            "Energieausweis, Wohnflächenberechnung und Lageplan",
+            "Grundbuchauszug, Flurkarte und Teilungserklärung ohne aktuelle Beschlüsse",
+            "Beschlüsse zeigen geplante oder beschlossene Maßnahmen. Wirtschaftsplan und Vermögensbericht helfen, laufende Vorschüsse und vorhandene Rücklagen einzuordnen (§§ 19 und 28 WEG)."
+          ],
+          [
+            "Für die gekaufte Wohnung muss das Paar laut Fall in acht Monaten 4.800 € Sonderumlage zahlen. Monatlich bleiben 285 € frei. Welcher Teil der Umlage ist nach acht Sparraten noch aus anderen Mitteln zu decken?",
+            "2.520 €",
+            "2.280 €",
+            "315 €",
+            "Acht Sparraten ergeben 8 × 285 € = 2.280 €. Es fehlen 4.800 € − 2.280 € = 2.520 €. Die monatliche Lücke von 315 € ist nur ein Achtel davon."
+          ]
+        ]
       }
     ]
   },
@@ -1012,6 +1313,49 @@
             "Für denselben Dollarbetrag braucht der Betrieb weniger Euro. Seine Maschinen werden für Kunden in den USA teurer, oder er bekommt umgerechnet weniger Euro. Billigere Importe dämpfen die Inflation. So wirkt Geldpolitik auch über den Wechselkurs."
           ]
         ]
+      },
+      {
+        "id": "10-9",
+        "title": "Strukturwandel in Stuttgart",
+        "region": "Stuttgart",
+        "note": "Ein vorübergehender gesamtwirtschaftlicher Nachfragerückgang wirkt konjunkturell. Verändern neue Technologien die benötigten Qualifikationen dauerhaft, liegt ein Strukturwandel vor. Für Banken zählt, wie stark verschiedene Kreditnehmer vom selben Auslöser abhängen.",
+        "q": [
+          [
+            "Ein fiktiver Autozulieferer in Stuttgart stellt von mechanischen Baugruppen auf Leistungselektronik um. Trotz guter Auftragslage bleiben Stellen offen, weil Fachkenntnisse fehlen. Was erklärt die gleichzeitige Arbeitslosigkeit früherer Beschäftigter am besten?",
+            "Strukturelle Arbeitslosigkeit durch unpassende Qualifikationen",
+            "Konjunkturelle Arbeitslosigkeit durch einen allgemeinen Nachfrageeinbruch",
+            "Saisonale Arbeitslosigkeit infolge regelmäßig wiederkehrender Auftragspausen",
+            "Die offenen Stellen verlangen andere Kenntnisse als die bisherigen Tätigkeiten. Dieser dauerhafte Unterschied zwischen Anforderungen und Qualifikation ist strukturell."
+          ],
+          [
+            "In einer Modellregion rund um Stuttgart sinken die Bestellungen branchenübergreifend für einige Quartale. Gleichzeitig werden Investitionen verschoben und freie Stellen gestrichen. Was spricht hier besonders für eine konjunkturelle Ursache?",
+            "Viele Branchen sind gleichzeitig von der vorübergehenden Nachfrageschwäche betroffen.",
+            "Ein einzelner Betrieb ersetzt dauerhaft einen Werkstoff.",
+            "Ein einzelner Beruf erfordert inzwischen eine neue technische Ausbildung.",
+            "Ein breiter, zeitlich begrenzter Rückgang der Nachfrage wirkt über mehrere Branchen. Dauerhafte Änderungen an Verfahren und Berufen sprechen eher für Strukturwandel."
+          ],
+          [
+            "In einer Modellregion sind 18.000 von 300.000 zivilen Erwerbspersonen arbeitslos. Ein Jahr später sind es bei unveränderter Bezugsgröße 21.000. Um wie viele Prozentpunkte steigt die Quote?",
+            "1 Prozentpunkt",
+            "7 Prozentpunkte",
+            "16,67 Prozentpunkte",
+            "18.000 ÷ 300.000 = 6 %, 21.000 ÷ 300.000 = 7 %. Die Differenz beträgt einen Prozentpunkt. Relativ zur Ausgangsquote entspricht das rund 16,67 %."
+          ],
+          [
+            "Mehrere Firmen im Raum Stuttgart suchen dauerhaft Fachkräfte für Leistungselektronik. Viele Bewerber bringen nur Erfahrung in der mechanischen Fertigung mit. Welche Maßnahme setzt am unmittelbarsten am Engpass an?",
+            "Praxisnahe Weiterbildungen mit den aufnehmenden Betrieben",
+            "Ein einmaliger allgemeiner Konsumzuschuss",
+            "Eine allgemeine Senkung des Leitzinses",
+            "Gezielte Qualifizierung baut die Lücke zwischen vorhandenen und gesuchten Fähigkeiten ab. Mehr Kaufkraft allein ändert diese Qualifikationen nicht."
+          ],
+          [
+            "Eine Regionalbank hat Kredite an zwölf rechtlich unabhängige Zulieferer vergeben. Fast alle hängen vom selben Fahrzeugmodell ab. Was kann die Risikosteuerung aus der Zahl der Firmen allein leicht übersehen?",
+            "Ein gemeinsamer Nachfrageschock kann viele Kredite zugleich treffen.",
+            "Mit zwölf Schuldnern ist das Branchenrisiko vollständig verteilt.",
+            "Unterschiedliche Rechtsformen schließen gleichzeitige Ausfälle aus.",
+            "Viele Verträge können sich auf denselben wirtschaftlichen Risikofaktor konzentrieren. Fällt das Fahrzeugmodell aus der Produktion, könnten mehrere Schuldner parallel in Schwierigkeiten geraten."
+          ]
+        ]
       }
     ]
   },
@@ -1099,6 +1443,49 @@
             "Währungsrisiko",
             "Kreditausfallrisiko",
             "Die Bank braucht sofort Geld, das in langen Krediten steckt. Das ist die Kehrseite, wenn kurzes Geld lang verliehen wird. Ein Ausfallrisiko läge vor, wenn Kreditnehmer nicht zahlen könnten."
+          ]
+        ]
+      },
+      {
+        "id": "11-9",
+        "title": "Belegservice in Heidelberg",
+        "region": "Heidelberg",
+        "note": "Vergleiche bei Eigenleistung und Fremdbezug die relevanten Gesamtkosten für dieselbe Menge. Die kritische Menge ergibt sich aus der Differenz der Fixkosten geteilt durch den gegenläufigen Unterschied der Stückkosten. Prüfe anschließend Kapazität und Datenschutz.",
+        "q": [
+          [
+            "Eine Heidelberger Bank prüft die interne Digitalisierung von Belegen. Monatliche Fixkosten von 1.200 € wären bei Fremdvergabe vollständig vermeidbar. Intern fallen zusätzlich 0,20 € je Beleg an. Was kosten 3.000 Belege intern insgesamt?",
+            "1.800 €",
+            "600 €",
+            "1.200 €",
+            "1.200 € + 3.000 × 0,20 € = 1.800 €. Für den Vergleich gehören hier die vollständig vermeidbaren Fixkosten dazu."
+          ],
+          [
+            "Die Eigenleistung kostet 1.200 € monatlich plus 0,20 € pro Beleg. Ein externer Dienst verlangt 0,60 € pro Beleg ohne Grundpreis. Bei welcher Monatsmenge sind beide Varianten gleich teuer?",
+            "3.000 Belege",
+            "2.000 Belege",
+            "6.000 Belege",
+            "1.200 € ÷ (0,60 € − 0,20 €) = 3.000. Bei dieser Menge kosten beide Varianten je 1.800 €. Oberhalb davon spricht der reine Kostenvergleich für die Eigenleistung."
+          ],
+          [
+            "Im nächsten Monat erwartet die Bank 4.500 Belege. Intern kosten sie 1.200 € fix plus 0,20 € je Stück. Extern fallen nur 0,60 € je Stück an. Die interne Kapazität reicht aus. Wie groß ist der Kostenvorteil der günstigeren Variante?",
+            "600 € zugunsten der Eigenleistung",
+            "600 € zugunsten des Fremdbezugs",
+            "1.800 € zugunsten der Eigenleistung",
+            "Intern entstehen 1.200 € + 900 € = 2.100 €. Extern wären es 4.500 × 0,60 € = 2.700 €. Die Differenz von 600 € spart die Bank intern."
+          ],
+          [
+            "Ein Scannervertrag der Filiale Heidelberg läuft noch sechs Monate. Die Miete von 1.200 € fällt in dieser Zeit bei beiden Varianten unverändert an. Wie behandelt die Bank sie im reinen Entscheidungsvergleich für diese sechs Monate?",
+            "Sie lässt den identischen Betrag auf beiden Seiten weg.",
+            "Sie rechnet die gesamte Miete nur der Eigenleistung zu.",
+            "Sie verteilt die Miete nur auf die extern bearbeiteten Belege.",
+            "Für den Unterschied zählen nur Kosten, die sich mit der Entscheidung ändern. Die Miete bleibt zahlungswirksam, hebt sich im Variantenvergleich aber auf."
+          ],
+          [
+            "Die Filiale verarbeitet höchstens 4.000 von 5.000 Belegen intern. Bei interner Bearbeitung fallen 1.200 € fix und 0,20 € je Stück an. Den Rest übernimmt ein Dienst für 0,60 € je Beleg. Was kostet diese Aufteilung bei voller interner Auslastung?",
+            "2.600 €",
+            "2.200 €",
+            "3.000 €",
+            "1.200 € + 4.000 × 0,20 € + 1.000 × 0,60 € = 2.600 €. Eine reine Eigenleistung wäre rechnerisch günstiger, überschreitet aber die Kapazität."
           ]
         ]
       }
@@ -1319,6 +1706,49 @@
             "Disagio: Bei der Auszahlung werden 2 % einbehalten.",
             "Tilgungsfreie Zeit: Zwei Jahre lang werden nur Zinsen gezahlt.",
             "Wird die vereinbarte Quote verfehlt, darf die Bank je nach Vertrag zum Beispiel neue Sicherheiten oder einen höheren Zins verlangen. So erfährt sie von Problemen, bevor Raten ausbleiben. Disagio und Tilgungspause betreffen nur Auszahlung und Rückzahlung."
+          ]
+        ]
+      },
+      {
+        "id": "13-10",
+        "title": "Messebau in Stuttgart",
+        "region": "Stuttgart",
+        "note": "Ein Aval bindet einen Teil der zugesagten Linie. Das Anzahlungsaval sichert eine mögliche Rückzahlung der Anzahlung, das Gewährleistungsaval bestimmte Mängelansprüche. Für die Avalprovision zählen der vereinbarte Satz, der Betrag und die Abrechnungszeit.",
+        "q": [
+          [
+            "Ein Messebauer auf den Fildern erhält für einen Auftrag über 240.000 € eine Anzahlung von 30 %. Der Veranstalter verlangt dafür ein Aval in voller Höhe der Anzahlung. Welcher Betrag belastet die Avallinie?",
+            "72.000 €",
+            "168.000 €",
+            "240.000 €",
+            "240.000 € × 0,30 = 72.000 €. Die Bank sichert die vereinbarte Anzahlung. Die übrigen 168.000 € sind kein Teil dieses Avals."
+          ],
+          [
+            "Die Bank sichert eine Anzahlung für einen Messestand in Stuttgart ab. Wer ist im Anzahlungsaval zugunsten des zahlenden Veranstalters der Begünstigte?",
+            "Der Veranstalter, der die Anzahlung leistet",
+            "Der Messebauer, der das Aval beauftragt",
+            "Die Bank, die die Avalurkunde ausstellt",
+            "Der Veranstalter soll seinen vertraglich erfassten Rückzahlungsanspruch absichern. Der Messebauer ist Avalauftraggeber, die Bank übernimmt die Haftung."
+          ],
+          [
+            "Ein Anzahlungsaval über 72.000 € besteht genau vier Monate. Die Bank vereinbart 1,5 % Avalprovision pro Jahr, zeitanteilig nach Monaten und ohne Mindestentgelt. Wie viel Provision fällt an?",
+            "360 €",
+            "1.080 €",
+            "90 €",
+            "72.000 € × 0,015 × 4/12 = 360 €. Die volle Jahresprovision wären 1.080 €, die Monatsprovision 90 €."
+          ],
+          [
+            "Die Avallinie eines Stuttgarter Messebauers beträgt 120.000 €. Andere Avale binden 25.000 €. Das Anzahlungsaval über 72.000 € ist noch nicht freigegeben. Ein neues Gewährleistungsaval über 12.000 € kommt hinzu. Wie viel bleibt frei?",
+            "11.000 €",
+            "23.000 €",
+            "83.000 €",
+            "120.000 € − 25.000 € − 72.000 € − 12.000 € = 11.000 €. Solange beide Verpflichtungen bestehen, beanspruchen sie gleichzeitig die Linie."
+          ],
+          [
+            "Nach Abnahme eines Messestands möchte der Auftraggeber einen vereinbarten Sicherheitseinbehalt auszahlen, wenn Mängelansprüche anderweitig gedeckt sind. Welches Instrument passt dafür am besten?",
+            "Ein Gewährleistungsaval zugunsten des Auftraggebers",
+            "Ein Anzahlungsaval für die bereits erbrachte Lieferung",
+            "Ein Bietungsaval für die abgeschlossene Ausschreibung",
+            "Ein Gewährleistungsaval kann den Sicherheitseinbehalt für vereinbarte Mängelansprüche ersetzen. So bekommt der Auftragnehmer den einbehaltenen Betrag früher ausgezahlt."
           ]
         ]
       }

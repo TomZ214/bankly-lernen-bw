@@ -75,7 +75,7 @@ try {
   await hit('.close-tip')
   await text('Lernfelder')
   await text('Neu')
-  assert.equal(await p.locator('.fresh .line').count(), 32)
+  assert.equal(await p.locator('.fresh .line').count(), 42)
   await text('Kartenmissbrauch & Phishing')
   await p.locator('dialog').waitFor()
   await hit('dialog .x')

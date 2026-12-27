@@ -7,11 +7,12 @@ import {
   ClipboardCheck,
   GraduationCap,
   Layers,
+  MapPin,
   RotateCcw,
   Search,
   X,
 } from 'lucide-react'
-import { fields, label, lessons, sample } from './model'
+import { fields, findField, label, lessons, sample } from './model'
 import { askedField, normal, searchKeys, teaches } from './search'
 import { FilmList } from './films'
 import { useKept } from './view'
@@ -28,14 +29,36 @@ export function schoolRound(selection, limit) {
   }
   return qs
 }
-function Group({ field, query, ids, change }) {
-  const [expanded, toggle] = useState(false)
-  const fullMatch =
-    askedField(query) === field.lf ||
-    normal(label(field.lf) + ' ' + field.title + ' ' + field.full).includes(query)
-  const visible = field.lessons.filter((l) => fullMatch || teaches(l, query))
-  if (!visible.length) return null
+const regions = [...new Set(lessons.map((l) => l.region).filter(Boolean))]
+
+function Topics({ visible, ids, change, filtered, regional }) {
   const all = visible.every((l) => ids.has(l.id))
+  const select = regional
+    ? visible.length === 1 ? 'Diesen Fall wählen' : 'Alle ' + visible.length + ' Fälle wählen'
+    : filtered ? 'Alle Treffer hier wählen' : 'Ganzes Lernfeld wählen'
+  return (
+    <>
+      <button className="selectall" onClick={() => change(visible, !all)}>
+        {all ? 'Auswahl hier aufheben' : select}
+      </button>
+      {visible.map((l) => (
+        <label key={l.id} className="topic-option">
+          <input type="checkbox" checked={ids.has(l.id)} onChange={(e) => change([l], e.target.checked)} />
+          <span>
+            {regional && (
+              <small className="eyebrow">
+                {label(l.lf)} · GAP {findField(l.lf).gap}
+              </small>
+            )}
+            {l.title}
+          </span>
+        </label>
+      ))}
+    </>
+  )
+}
+function Group({ field, visible, query, ids, change }) {
+  const [expanded, toggle] = useState(false)
   const count = field.lessons.filter((l) => ids.has(l.id)).length
   const open = expanded || !!query
   return (
@@ -54,19 +77,7 @@ function Group({ field, query, ids, change }) {
       </button>
       {open && (
         <div className="drawer">
-          <button className="selectall" onClick={() => change(visible, !all)}>
-            {all ? 'Auswahl hier aufheben' : query ? 'Alle Treffer hier wählen' : 'Ganzes Lernfeld wählen'}
-          </button>
-          {visible.map((l) => (
-            <label key={l.id} className="topic-option">
-              <input
-                type="checkbox"
-                checked={ids.has(l.id)}
-                onChange={(e) => change([l], e.target.checked)}
-              />
-              {l.title}
-            </label>
-          ))}
+          <Topics {...{ visible, ids, change }} filtered={!!query} />
         </div>
       )}
     </article>
@@ -170,6 +181,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
 }
 export function School({ data, update, begin, setModal, view }) {
   const [query, search] = useKept(view, 'query', '')
+  const [region, chooseRegion] = useKept(view, 'region', '')
   const ids = new Set(data.subjects)
   const selection = lessons.filter((l) => ids.has(l.id))
   const change = (group, add) => {
@@ -185,12 +197,13 @@ export function School({ data, update, begin, setModal, view }) {
     return <Study {...{ data, selection, begin, setModal, view }} edit={() => plan(false)} />
   const term = normal(query.trim())
   const asked = askedField(query)
-  const found = fields.filter((f) =>
-    asked
-      ? f.lf === asked
-      : normal(label(f.lf) + ' ' + f.title + ' ' + f.full).includes(term) ||
-        f.lessons.some((l) => teaches(l, term)),
-  )
+  const found = fields.flatMap((field) => {
+    if (asked && field.lf !== asked) return []
+    const whole = !term || field.lf === asked || normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
+    const visible = field.lessons.filter((l) => (!region || l.region === region) && (whole || teaches(l, term)))
+    return visible.length ? [{ field, visible }] : []
+  })
+  const cases = region ? found.flatMap((group) => group.visible) : []
   return (
     <div className="stack school-choose">
       <div className="tip">
@@ -199,8 +212,8 @@ export function School({ data, update, begin, setModal, view }) {
           Was kommt in der Arbeit dran?
         </h3>
         <p>
-          Wähle genau den Stoff aus deiner Berufsschule. Du kannst Themen aus verschiedenen Lernfeldern frei
-          kombinieren. Deine Auswahl bleibt gespeichert.
+          Kombiniere deine Schulthemen oder übe mit Praxisfällen aus deiner Region. Deine Auswahl bleibt
+          gespeichert.
         </p>
       </div>
       <div className="school-action">
@@ -233,10 +246,32 @@ export function School({ data, update, begin, setModal, view }) {
           onChange={(e) => search(e.target.value)}
         />
       </label>
-      {!found.length && <p>Kein Treffer. Probiere einen anderen Fachbegriff.</p>}
-      {found.map((f) => (
-        <Group key={f.lf} field={f} ids={ids} query={term} change={change} />
-      ))}
+      <div className="filters school-regions" role="group" aria-label="Praxisfälle nach Region">
+        {['', ...regions].map((city) => (
+          <button key={city} aria-pressed={region === city} onClick={() => chooseRegion(city)}>
+            {city && <MapPin size={16} aria-hidden="true" />}
+            {city || 'Alle'}
+          </button>
+        ))}
+      </div>
+      {!found.length ? (
+        <p role="status">
+          {region
+            ? 'Kein Treffer in ' + region + '. Wähle „Alle“ oder ändere den Suchbegriff.'
+            : 'Kein Treffer. Probiere einen anderen Fachbegriff.'}
+        </p>
+      ) : region ? (
+        <article className="box regional-cases">
+          <h3 aria-live="polite">
+            {cases.length === 1 ? 'Ein Praxisfall' : cases.length + ' Praxisfälle'} aus {region}
+          </h3>
+          <Topics visible={cases} {...{ ids, change }} filtered regional />
+        </article>
+      ) : (
+        found.map(({ field, visible }) => (
+          <Group key={field.lf} {...{ field, visible, ids, change }} query={term} />
+        ))
+      )}
     </div>
   )
 }
