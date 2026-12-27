@@ -18,7 +18,6 @@ import {
   Pencil,
   Check,
   Star,
-  LockKeyhole,
   Trophy,
   List,
   Menu,
@@ -407,7 +406,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
                 (i + 1) +
                 ' ' +
                 l.title +
-                (done ? ', geschafft' : now ? ', starten' : ', Vorschau')
+                (done ? ', geschafft' : now ? ', starten' : ', direkt üben')
               }
             >
               <span className="disc">
@@ -416,7 +415,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
                 ) : done ? (
                   <Check size={34} strokeWidth={4} />
                 ) : (
-                  <LockKeyhole size={27} strokeWidth={2.8} />
+                  <BookOpen size={27} strokeWidth={2.6} />
                 )}
               </span>
               <span className="caption">

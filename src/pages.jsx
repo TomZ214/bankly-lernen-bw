@@ -907,11 +907,11 @@ function Cards({ deck, close }) {
 }
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
-  const close = () => setModal(null)
+  const close = () => setModal(m.returnTo ?? null)
   if (m.guide) {
     const g = guides[m.guide]
     return (
-      <Dialog close={close}>
+      <Dialog key="guide" close={close}>
         <small className="eyebrow">{label(m.guide)} · Lernzettel</small>
         <h2 id="dialogtitle">{g.title}</h2>
         <p>{glue(g.intro)}</p>
@@ -932,7 +932,15 @@ export function Modal(ctx) {
           <summary>{g.check}</summary>
           <p>{glue(g.answer)}</p>
         </details>
-        <button className="primary wide" onClick={() => setModal({ challenge: m.guide })}>
+        {m.returnTo && (
+          <button className="primary wide" onClick={close}>
+            Zurück zur Lektion
+          </button>
+        )}
+        <button
+          className={m.returnTo ? 'secondary wide' : 'primary wide'}
+          onClick={() => setModal({ challenge: m.guide, returnTo: m.returnTo })}
+        >
           Profi-Fall ausprobieren <ArrowRight size={17} />
         </button>
       </Dialog>
@@ -1029,13 +1037,13 @@ export function Modal(ctx) {
         </button>
         <LessonFilms lesson={m} begin={begin} />
         {guides[m.lf] && (
-          <button className="secondary wide" onClick={() => setModal({ guide: m.lf })}>
+          <button className="secondary wide" onClick={() => setModal({ guide: m.lf, returnTo: m })}>
             <BookOpen size={18} />
             Lernzettel lesen
           </button>
         )}
         {challenges[m.lf] && (
-          <button className="secondary wide" onClick={() => setModal({ challenge: m.lf })}>
+          <button className="secondary wide" onClick={() => setModal({ challenge: m.lf, returnTo: m })}>
             <Calculator size={19} />
             Profi-Fall zum Lernfeld
           </button>
