@@ -57,13 +57,13 @@ const pieces = Array.from({ length: 20 }, (_, i) => {
     background: colors[i % colors.length],
   }
 })
-export function Cheer({ win }) {
+export function Cheer({ win, prize }) {
   return (
     <div className={'cheer' + (win ? ' win' : '')} aria-hidden="true">
       {win ? (
         <>
           <span className="cheer-rays" />
-          <Cup />
+          {prize || <Cup />}
           {pieces.map((style, i) => (
             <i key={i} style={style} />
           ))}

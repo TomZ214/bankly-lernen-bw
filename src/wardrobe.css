@@ -1,0 +1,511 @@
+.tier-rail {
+  --line: #ffffff40;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  margin: 0;
+  isolation: isolate;
+}
+.tier-rail li {
+  position: relative;
+  flex: 1;
+}
+.tier-rail li + li::before {
+  content: '';
+  position: absolute;
+  height: 3px;
+  inset: calc(50% - 1.5px) 50% auto -50%;
+  z-index: -1;
+  background: var(--line);
+}
+.tier-rail .rail-earned {
+  --line: #ffdb74;
+}
+.tier-rail button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: #e4efff;
+  width: 100%;
+  height: 46px;
+  padding: 0;
+}
+.tier-rail button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+.tier-rail button span {
+  width: 30px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #ffffff53;
+  background: #182f59;
+  font-size: 14px;
+  font-weight: 900;
+  transition: transform 0.18s ease-out;
+}
+.tier-rail .rail-earned span {
+  color: #704111;
+  border-color: #ffe486;
+  background: linear-gradient(155deg, #fffaaf, #ffbd45);
+  box-shadow: 0 2px 0 #ad5b14;
+}
+.tier-rail .rail-next span {
+  color: #10254d;
+  background: white;
+  border-color: white;
+  box-shadow:
+    0 0 0 4px #aeeaff38,
+    0 4px 12px #2a81dd57;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tier-rail button:hover span {
+    transform: translateY(-2px) scale(1.09);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tier-rail button:active span {
+    transform: scale(0.9);
+  }
+}
+.costumed {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  pointer-events: none;
+}
+.costumed > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  transform: none;
+  display: block;
+}
+.tier-bonus button,
+.tier-bonus span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 14px;
+}
+.tier-bonus button {
+  color: #5c3307;
+  background: linear-gradient(164deg, #fff4ad, #ffcb55);
+  border: 1px solid #fab542;
+  box-shadow:
+    inset 0 2px 0 #ffffe47d,
+    0 3px 0 #bf761b;
+}
+.tier-bonus button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bf761b;
+}
+
+/* The display figure previews the current outfit. Collection shows the worn set. */
+.season-intro {
+  padding-right: 42%;
+  min-height: 158px;
+}
+.season-intro h2 {
+  overflow-wrap: anywhere;
+}
+.season-model {
+  position: absolute;
+  right: 6%;
+  top: 5px;
+  width: min(35%, 154px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px #0f173964);
+}
+.season-banner .season-art .crest {
+  width: min(13%, 70px);
+  top: 46%;
+  right: min(29%, 195px);
+  z-index: 1;
+}
+.season-art > svg:first-child {
+  mask-image: linear-gradient(90deg, transparent, #0002 37%, #000 65%);
+}
+.reward-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene > .reward-sky {
+  width: 82%;
+}
+.riverside:has(.reward-sky.night) .moonlight:not(.stars) {
+  display: none;
+}
+.sky:has(.reward-sky) {
+  aspect-ratio: 1;
+}
+.season-banner .season-score {
+  z-index: 2;
+  padding-bottom: 12px;
+}
+.season-wallet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.season-wallet span,
+.season-wallet button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffdf86;
+  font-size: 15px;
+  font-weight: 900;
+}
+.season-wallet button {
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: white;
+  min-height: 44px;
+  font-size: 14px;
+  background: #ffffff21;
+}
+.season-wallet .collect-all {
+  width: 100%;
+  background: linear-gradient(165deg, #fff4ad, #ffcb55);
+  color: #5c3307;
+}
+.season-score:has(.tier-rail) {
+  padding-bottom: 6px;
+}
+.tier-rail {
+  margin-top: 4px;
+}
+.tier-rail button span {
+  color: #e4efff;
+}
+.pass .prizes {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.pass .prizes > li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 20px;
+  border: 1.5px solid var(--line);
+  padding: 15px;
+  margin: 0;
+  gap: 12px;
+  scroll-margin: 100px;
+  background: linear-gradient(130deg, color-mix(in srgb, var(--badge) 6%, var(--card)), var(--card) 65%);
+}
+.pass .prizes .up-next {
+  border-color: color-mix(in srgb, var(--badge) 70%, var(--line));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--badge) 18%, var(--card));
+}
+.pass .prizes > li:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.tier-header,
+.tier-header b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tier-header {
+  color: var(--copy);
+  font-size: 13px;
+  font-weight: 900;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tier-header b {
+  color: var(--teal);
+}
+.up-next .tier-header b {
+  color: var(--ink);
+}
+.tier-header b svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+.pass .try-prize {
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  width: 100%;
+}
+.prizes .prize-label {
+  display: grid;
+  gap: 4px;
+}
+.prizes .prize-label strong {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 950;
+}
+.prizes .prize-label small {
+  color: var(--copy);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.34;
+}
+.prizes .prize-label > span {
+  margin-top: 1px;
+  font-weight: 850;
+}
+.prizes .prize-art {
+  position: relative;
+  width: clamp(82px, 26%, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse at 60% 88%, #99f7ff6b, transparent 58%),
+    linear-gradient(160deg, #162e55, var(--badge));
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 2px #ffffff36,
+    0 3px 0 color-mix(in srgb, var(--badge) 25%, var(--line));
+}
+.prize-art.art-master {
+  background: radial-gradient(ellipse at 50% 70%, #ffe48e, #af5809);
+  box-shadow:
+    inset 0 0 0 3px #ffd063,
+    0 3px 0 #b46012;
+}
+.prize-art .costumed {
+  width: 95%;
+  top: 5%;
+}
+.prize-art .ticket-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.prize-art.art-shield .crest {
+  width: 48%;
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+}
+.prize-art .sky {
+  height: 100%;
+  border-radius: 0;
+}
+.prize-art .special-prize {
+  width: 73%;
+}
+.tier-actions,
+.unlock-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.tier-actions .wear {
+  flex: auto;
+  color: #fff;
+  background: #007b66;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: none;
+  box-shadow: 0 3px 0 #004f42;
+}
+.tier-actions .wear[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--teal);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--teal) 35%, transparent);
+}
+.tier-actions .tier-bonus {
+  flex: auto;
+}
+.tier-bonus button,
+.tier-bonus span {
+  width: 100%;
+}
+.tier-bonus span {
+  color: var(--teal);
+  padding-inline: 3px;
+}
+.coin-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  font-size: 13px;
+  color: var(--gold);
+  border-radius: 12px;
+  background: var(--gold-wash);
+  font-weight: 850;
+}
+.prize-display,
+.run-unlocked {
+  width: 144px;
+  border-radius: 50%;
+  height: 144px;
+  object-fit: cover;
+  background: radial-gradient(at 48% 24%, var(--badge, #2197db), #0b1738);
+  box-shadow:
+    0 0 0 4px #ffda63,
+    0 4px 0 5px #c77515,
+    0 10px 22px #ac640437;
+}
+.prize-display .costumed {
+  width: 106%;
+  margin: -10% 0 0 -3%;
+}
+.prize-unlock {
+  display: grid;
+  align-self: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--gold-wash));
+  border-radius: 21px;
+  background: var(--gold-wash);
+  width: min(100%, 450px);
+  padding: 2px 6px 11px;
+  margin: 14px auto;
+}
+.center .prize-unlock {
+  margin: 3px auto;
+}
+.prize-unlock .unlocked-prize {
+  margin: 0;
+  padding: 9px 7px 4px;
+  width: 100%;
+  gap: 10px;
+}
+.prize-unlock .unlocked-prize > span:not(:first-child) {
+  flex: 1;
+}
+.prize-unlock .unlocked-prize small {
+  font-size: 13px;
+  color: inherit;
+}
+.prize-unlock .unlocked-prize > svg {
+  flex: none;
+}
+.unlock-actions {
+  padding-inline: 6px;
+}
+.unlock-actions > button {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: #152e4e;
+  color: white;
+  font-weight: 900;
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 9px 12px;
+}
+.unlock-actions button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--teal);
+}
+.unlock-actions > button svg {
+  flex: none;
+}
+.showcase:has(.costumed) {
+  padding: 14px;
+  background: radial-gradient(at 40% 40%, color-mix(in srgb, var(--season) 30%, var(--soft)), var(--soft));
+}
+.showcase .costumed {
+  width: min(170px, 84%);
+}
+.framed .costumed {
+  width: 106%;
+  left: -3%;
+  top: 3%;
+}
+.space-fox .costumed {
+  top: 5%;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .season-intro {
+    min-height: 128px;
+  }
+  .season-model {
+    right: 4%;
+    top: 9px;
+    width: min(36%, 120px);
+  }
+  .season-banner .season-art .crest {
+    top: 39%;
+    right: min(28%, 115px);
+    width: min(13%, 52px);
+  }
+  .pass .prizes > li {
+    padding: 12px;
+  }
+  .pass .try-prize {
+    gap: 12px;
+  }
+  .pass .prize-label strong {
+    font-size: 16px;
+  }
+  .pass .prize-label small {
+    font-size: 13px;
+  }
+  .prizes .prize-art {
+    border-radius: 17px;
+  }
+}
+@media (max-width: 370px) {
+  .tier-header {
+    font-size: 12px;
+  }
+  .pass .prizes > li {
+    padding: 10px;
+  }
+  .pass .prizes .prize-art {
+    width: 68px;
+  }
+  .season-intro h2 {
+    font-size: 20px;
+  }
+  .season-model {
+    top: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prize-display,
+  .run-unlocked {
+    animation: outfit-bounce 0.58s cubic-bezier(0.15, 0.83, 0.26, 1.3) both;
+  }
+  @keyframes outfit-bounce {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.64) rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import films from './films.json'
 import { hats } from './run-hats'
 import { RUN, isBlitzId } from './run-deck'
 import { isNote } from './memory'
+import { canClaimBonus } from './season'
 import { Dialog } from './session'
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0
@@ -21,6 +22,7 @@ const ids = (list, pool) =>
 const known = new Set(questions.map((q) => q.id))
 const owns = (id) => Object.hasOwn(hats, id)
 const validRunner = (k, v) => {
+  if (k === 'bonuses') return Array.isArray(v) && new Set(v).size === v.length
   if (k === 'recent')
     return Array.isArray(v) && v.length <= RUN + 1 && new Set(v).size === v.length && v.every(isBlitzId)
   return ['mute', 'calm'].includes(k)
@@ -87,6 +89,7 @@ export function decode(raw) {
     !ids(p.mistakes, questions) ||
     !record(p.done, (id, n) => lessons.some((l) => l.id === id) && [4, 5].includes(n)) ||
     !record(p.days, (d, n) => isDay(d) && count(n)) ||
+    p.runner.bonuses?.some((id) => !canClaimBonus(p.days, id)) ||
     !record(p.solved, (lf, v) => /^([1-9]|1[0-3])$/.test(lf) && v === true) ||
     !record(p.vault, (gap, v) => ['1', '2'].includes(gap) && count(v.count) && count(v.best)) ||
     !Array.isArray(p.results) ||

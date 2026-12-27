@@ -65,6 +65,10 @@ Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufend
 
 Fino Run wird dauerhaft frei, sobald du in einem Monat Stufe 2 im Saisonpass erreichst (60 Saisonpunkte einschließlich Serienbonus). Auch frühere Monate und bereits gespielte Läufe zählen für den Zugang. Bis dahin führt die Spielkarte zum Pass, wo du direkt mit fünf Fragen Punkte sammeln kannst. Die anderen Lernspiele bleiben von Anfang an verfügbar.
 
+Im Saisonpass lassen sich Freischaltungen gleich nach einer Runde anlegen. Fino trägt sein Outfit auf der Startseite und im Lernpfad. Die saisonalen Outfits lassen sich mit der Krone und der goldenen Karte des Meisterfuchses kombinieren. Die Himmelskulissen ergänzen die Stadt um Ballons oder Polarlichter. Unter „Sammlung“ kannst du Extras aus verschiedenen Monaten kombinieren.
+
+Für Stufe 4 und 6 eines Monats kannst du einmalig 800 bzw. 1.700 Spielmünzen abholen, auch rückwirkend. Die Sammlung zeigt das Guthaben und öffnet direkt den Kleiderschrank von Fino Run. Die Sicherung speichert die abgeholten Stufen unter `runner.bonuses`. Ausgaben geben sie nicht erneut frei. Münzen bringen keine XP und verändern weder Rekorde noch Prüfungsergebnisse.
+
 Die Fragen sollen knifflig sein, aber im Laufen lösbar: Verstehen statt Rechnen. Kleine Rechnungen tragen in `src/blitz.json` das Feld `calc`. Pro Lauf kommen höchstens zwei Fragen mit Rechnung oder Prozent, nie hintereinander (`src/run-deck.js`).
 
 Fino läuft auf drei Spuren und muss durch das Tor mit der richtigen Antwort. Eine Runde hat zwölf verschiedene Torfragen und dauert gut drei Minuten. Gesteuert wird mit Wischen, Tippen oder den Pfeiltasten. Während eine Frage offen ist, lässt eine Wischbewegung nach oben Fino zum Tor sprinten. Nach einer falschen Antwort hält das Spiel an und erklärt die Lösung. Sind alle Herzen weg, bringt eine zusätzliche, nur dafür reservierte Frage Fino einmal pro Runde zurück. Für jedes richtige Tor gibt es 1 XP, dazu 3 XP im Ziel. Münzen lassen sich im Kleiderschrank ausgeben und haben keinen Einfluss auf XP oder Saisonpass.

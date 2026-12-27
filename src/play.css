@@ -259,11 +259,6 @@
   width: 100%;
   aspect-ratio: 1;
 }
-.framed img {
-  height: 113%;
-  width: 115%;
-  object-fit: cover;
-}
 .sky {
   display: block;
   width: 100%;
@@ -275,24 +270,6 @@
 }
 .sky.night {
   background: linear-gradient(40deg, var(--badge), #17203e);
-}
-.sky i {
-  position: absolute;
-  top: 5px;
-  left: 8px;
-  width: 14px;
-  height: 14px;
-  background: #fff2b0;
-  border-radius: 99px;
-}
-.sky b {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--badge);
-  clip-path: polygon(0 80%, 20% 43%, 30% 54%, 68% 28%, 100% 65%, 100% 100%, 0 100%);
 }
 .ribbon {
   display: grid;
@@ -349,7 +326,9 @@
 .hero.prize-scene .tint g[fill] path {
   fill: var(--badge);
 }
-.hero.prize-scene.night,
+.hero.prize-scene.night {
+  background: linear-gradient(115deg, #101d39 29%, var(--badge));
+}
 [data-theme='dark'] .hero.prize-scene.day {
   background:
     radial-gradient(circle at 85% 22%, #fff5b3 0 19px, transparent 20px),

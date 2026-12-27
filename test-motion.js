@@ -156,6 +156,7 @@ async function lesson(reduce) {
   await attempt(p, true)
   await p.locator('.day-goal.reached').waitFor()
   await p.locator('.unlocked-prize').waitFor()
+  await p.locator('.cheer .costumed').waitFor()
   assert.deepEqual(Object.values((await profile(p)).days), [30])
   if (reduce) {
     assert.equal(await p.locator('.icon-tile .goal-counting').isVisible(), false)
@@ -181,10 +182,15 @@ async function lesson(reduce) {
     'Final score must be visible',
   )
   await fit(p)
+  await p.locator('.unlock-actions button').click()
+  await p.locator('.unlock-actions button[aria-pressed=true]').waitFor()
+  assert.match((await profile(p)).worn.avatar, /-0$/)
+  assert.deepEqual(Object.values((await profile(p)).days), [30])
   if (reduce) {
     await p.locator('.unlocked-prize').click()
   } else {
     await p.getByRole('button', { name: 'Zum Lernpfad' }).click()
+    await p.locator('.fino-nod .fino-gear').waitFor()
     await seen(p, 'new-stop')
     await p.locator('.step.now:not(.new-stop)').waitFor()
     assert(await p.locator('.step.now').evaluate((el) => el === document.activeElement))
@@ -195,6 +201,7 @@ async function lesson(reduce) {
     await p.locator('.metrics').click()
   }
   await p.locator('.prizes .obtained').first().waitFor()
+  assert.equal(await p.locator('.prizes .wear[aria-pressed=true]').count(), 1)
   assert.deepEqual(Object.values((await profile(p)).days), [30])
   await p.close()
 }

@@ -34,7 +34,7 @@ import { School } from './school'
 import './style.css'
 import './theme.css'
 import './extras.css'
-import { Profile, PassLink, Pass, PriorDays } from './pass'
+import { Profile, PassLink, Pass, RewardContext } from './pass'
 import { canRun, equipment } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
@@ -57,6 +57,7 @@ import './depth.css'
 import './reward.css'
 import { arrive, celebrateStep, followTrail, interactive, panorama, useGlide } from './motion'
 import './motion.css'
+import './wardrobe.css'
 
 const tabs = [
   ['Lernpfad', Map],
@@ -255,7 +256,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
     size.observe(root)
     return () => size.disconnect()
   }, [f, data.done, data.clips])
-  const { scene, trail } = equipment(data)
+  const { scene, trail, avatar, title } = equipment(data)
   const total = f.lessons.length,
     count = score(f, data)
   const next = paths[data.gap]
@@ -296,8 +297,8 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
         className={'hero ' + (scene ? 'prize-scene ' + scene.style : '')}
         style={scene ? { '--badge': scene.color } : undefined}
       >
-        <Scenery />
-        <LiveFino className="fox" />
+        <Scenery scene={scene} />
+        <LiveFino className="fox" avatar={avatar} title={title} />
         <div className="fieldtools">
           <button className="fieldselect" onClick={() => setModal('fields')}>
             {label(f.lf)} <ChevronDown size={16} strokeWidth={3} />
@@ -648,7 +649,7 @@ function App({ account }) {
   if (session) {
     const Activity = session.game ? Game : session.film ? Film : session.vault ? Vault : Session
     return (
-      <PriorDays.Provider value={prior}>
+      <RewardContext.Provider value={{ prior, update }}>
         <Activity
           key={session.seq}
           {...ctx}
@@ -662,7 +663,7 @@ function App({ account }) {
             if (session.lessonVideo) setModal(session.lessonVideo)
           }}
         />
-      </PriorDays.Provider>
+      </RewardContext.Provider>
     )
   }
   if (landing)
@@ -700,20 +701,20 @@ function App({ account }) {
                 )}
               </div>
             )}
-            <PriorDays.Provider value={prior}>
+            <RewardContext.Provider value={{ prior, update }}>
               <Page
                 key={Page === Pass ? 'pass-' + passPanel : onHome || Page === SettingsPage ? page : data.gap}
                 {...ctx}
               />
-            </PriorDays.Provider>
+            </RewardContext.Provider>
           </main>
           {!onHome && <Right {...ctx} page={page} />}
         </div>
       </div>
       {modal && (
-        <PriorDays.Provider value={prior}>
+        <RewardContext.Provider value={{ prior, update }}>
           <Modal {...ctx} />
-        </PriorDays.Provider>
+        </RewardContext.Provider>
       )}
     </Covered>
   )

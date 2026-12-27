@@ -222,13 +222,6 @@
   border: 3px solid #7595c3;
   overflow: hidden;
 }
-.space-fox img {
-  position: absolute;
-  width: 94%;
-  top: 12%;
-  left: 0;
-  transform: rotate(-12deg);
-}
 .space-fox::after {
   content: '';
   position: absolute;
@@ -236,7 +229,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, #fcffff80 16%, transparent 35% 68%, #c2fffb66 80%);
 }
-.space-fox svg {
+.space-fox > svg {
   position: absolute;
   width: 34%;
   height: 34%;

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
-import { canRun, equipment, season, targets, runTarget } from './season'
+import { canRun, equipment, season, targets, runTarget, unclaimedCoins } from './season'
 import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
 import { HomeGreeting } from './fino'
@@ -88,7 +88,7 @@ export function Week({ data, go }) {
 }
 
 function Banner({ data, go, justOpened }) {
-  const { scene, trail } = equipment(data)
+  const { scene, trail, avatar, title } = equipment(data)
   const hour = new Date().getHours()
   const greeting = hour < 5 || hour >= 18 ? 'Guten Abend!' : hour < 12 ? 'Guten Morgen!' : 'Guten Tag!'
   const xp = data.days[day()] || 0
@@ -107,7 +107,7 @@ function Banner({ data, go, justOpened }) {
       className={'welcome-land' + (scene ? ' landscape-' + scene.style : '')}
       style={{ '--sky-tone': scene?.color, '--trail-tone': trail?.color }}
     >
-      <Riverside />
+      <Riverside scene={scene} />
       {trail && (
         <svg className="welcome-stars" viewBox="0 0 310 120" aria-hidden="true">
           <path
@@ -139,7 +139,7 @@ function Banner({ data, go, justOpened }) {
           ))}
         </svg>
       )}
-      <LiveFino className="welcome-fox" alt="Fino" />
+      <LiveFino className="welcome-fox" alt="Fino" avatar={avatar} title={title} />
       <div className="hello">
         <div className="home-date">
           <CalendarDays size={17} strokeWidth={2.5} />
@@ -195,19 +195,32 @@ function DailyGoal({ data, setModal }) {
 }
 
 export function SeasonCard({ data, go }) {
-  const { name, level, next, points, color } = season(data.days, day().slice(0, 7))
+  const month = day().slice(0, 7)
+  const { name, level, next, points, color } = season(data.days, month)
+  const due = unclaimedCoins(data, month)
   return (
-    <button className="home-pass" ref={arrive} {...interactive} onClick={() => go(8)} style={{ '--season': color }}>
+    <button
+      className="home-pass"
+      ref={arrive}
+      {...interactive}
+      onClick={() => go(8, due ? 2 : 0)}
+      style={{ '--season': color }}
+    >
       <Crest color={color} />
       <span>
         <small>Saisonpass · {name}</small>
         <b>Stufe {level}</b>
         <progress value={points} max={next?.target ?? targets.at(-1)} aria-label="Saisonfortschritt" />
         <small>{next ? points + ' / ' + next.target + ' Saisonpunkte' : 'Alle Stufen geschafft'}</small>
-        {next && (
-          <small className="next-prize">
-            Nächstes Extra · {next.target === runTarget && !canRun(data, next.month) ? 'Fino Run' : next.title}
-          </small>
+        {due > 0 ? (
+          <small className="next-prize">{due.toLocaleString('de-DE')} Münzen abholen</small>
+        ) : (
+          next && (
+            <small className="next-prize">
+              Nächstes Extra ·{' '}
+              {next.target === runTarget && !canRun(data, next.month) ? 'Fino Run' : next.title}
+            </small>
+          )
         )}
       </span>
       <ChevronRight size={20} />

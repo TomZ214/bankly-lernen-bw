@@ -83,6 +83,8 @@ const kind = (v) => (v === null ? 'null' : Array.isArray(v) ? 'list' : typeof v)
 function repair(saved) {
   const data = { ...defaults, ...saved }
   for (const k in defaults) if (kind(data[k]) !== kind(defaults[k])) data[k] = defaults[k]
+  if (data.runner.bonuses !== undefined && !Array.isArray(data.runner.bonuses))
+    data.runner = { ...data.runner, bonuses: [] }
   if (![1, 2].includes(data.gap)) data.gap = defaults.gap
   if (![1, 2].every((n) => paths[n].includes(data.view[n]))) data.view = defaults.view
   if (data.date && !isDay(data.date)) data.date = ''

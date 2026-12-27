@@ -1,5 +1,6 @@
 import React from 'react'
 import { Layer } from './layer'
+import { RewardSky } from './art'
 
 const river = [720, 260]
 const cloud = 'M0 23Q2 12 13 14Q20 -5 37 4Q51-5 60 11Q70 7 76 16Q89 14 92 23Z'
@@ -65,9 +66,10 @@ function Hands() {
 
 // The river and the town stay behind Fino as the banner changes width. What is far away moves more than what is near, as
 // if somebody walked slowly around Fino.
-export function Riverside() {
+export function Riverside({ scene }) {
   return (
     <div className="riverside" aria-hidden="true">
+      {scene && <RewardSky scene={scene} />}
       <div className="depth far">
         <Layer of={river} name="sunlight" box={[272, 11, 200, 200]}>
           <circle cx="372" cy="111" r="85" fill="#ffffdd" opacity=".24" />

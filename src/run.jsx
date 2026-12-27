@@ -361,7 +361,11 @@ export default function Run({ data, update, exit, go, setModal, session }) {
         frame = requestAnimationFrame((now) => {
           last = now
           tick(now)
-          change('menu')
+          // A run requested during loading still takes precedence.
+          if (session.wardrobe && !wished.current) {
+            stage.current.view = 'shop'
+            change('shop')
+          } else change('menu')
         })
       })
       .catch((error) => {

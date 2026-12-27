@@ -50,10 +50,106 @@ const coins = [
   [106, 28, 6.5, ' coin-side'],
   [387, 98, 7.5, ' coin-side'],
 ]
+// The same sky in the reward card, in its preview and over the two landscapes.
+export function RewardSky({ scene, thumbnail = false }) {
+  const id = React.useId()
+  const day = scene.style === 'day'
+  return (
+    <svg
+      className={'reward-sky ' + scene.style}
+      aria-hidden="true"
+      viewBox={thumbnail ? '36 0 132 132' : '0 0 280 128'}
+      preserveAspectRatio="xMidYMin meet"
+    >
+      {day ? (
+        [
+          [103, 39, 1],
+          [60, 54, 0.52],
+          [187, 26, 0.6],
+        ].map(([x, y, s]) => (
+          <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
+            <path d="M-9 22L-5 38H5L9 22" fill="none" stroke="#764221" strokeWidth="2" />
+            <path d="M-6 34L-5 42H5L6 34Z" fill="#c07931" />
+            <path d="M-8 26C-60-45 60-45 8 26Z" fill="#ffb639" />
+            <path d="M-6 26C-42-42 42-42 6 26Z" fill={scene.color} />
+            <path d="M-2 26C-17-41 17-41 2 26Z" fill="#fff2b0" />
+            <path
+              d="M-14-12Q-10-19-3-19"
+              fill="none"
+              stroke="#fff"
+              opacity=".65"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <path d="M-8 27H8" stroke="#964c1b" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        ))
+      ) : (
+        <>
+          <defs>
+            <linearGradient id={id} x1="0" x2=".18" y1="0" y2="1">
+              <stop stopColor="#0de0e0" stopOpacity="0" />
+              <stop offset=".6" stopColor="#4ddcce" stopOpacity=".4" />
+              <stop offset="1" stopColor="#a1ffd7" />
+            </linearGradient>
+          </defs>
+          <path d="M-20 62Q20 5 88 15T197 -14L260 5Q175 63 81 42T-20 83Z" fill={'url(#' + id + ')'} />
+          <path
+            d="M-6 64Q61 17 95 39T255 0L260 22Q146 86 83 55T-6 82Z"
+            fill={'url(#' + id + ')'}
+            opacity=".65"
+          />
+          {[
+            [31, 23, 1],
+            [56, 36, 0.4],
+            [81, 8, 0.45],
+            [113, 23, 0.68],
+            [147, 54, 1],
+            [170, 12, 0.54],
+            [202, 60, 0.75],
+            [223, 33, 0.52],
+            [81, 67, 0.85],
+          ].map(([x, y, s]) => (
+            <path
+              key={x + ':' + y}
+              d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7"
+              transform={`translate(${x} ${y}) scale(${s})`}
+              fill="#fffadc"
+            />
+          ))}
+          <path d="M139 8a13 13 0 1 0 14 17q-18 2-14-17" fill="#ffefae" />
+        </>
+      )}
+      {thumbnail && (
+        <>
+          <path d="M26 112L71 73L114 101L152 65L176 92V136H25Z" fill={scene.color} opacity=".82" />
+          <path d="M33 105L75 94L127 110L177 83V136H33Z" fill={day ? '#287b74' : '#0e2450'} />
+          <path
+            d="M71 121V93H85V121M89 123V87H111V123M132 123V98H148V123"
+            fill={day ? '#fff5cd' : '#3b5490'}
+          />
+          <path
+            d="M68 93L78 78L88 93ZM86 87L100 77L114 87ZM128 98L140 88L151 98Z"
+            fill={day ? '#eb8054' : '#233868'}
+          />
+          <path
+            d="M75 100H81M75 108H81M94 95H98M103 95H107M94 103H98M103 103H107M136 104H144M136 112H144"
+            stroke={day ? '#3e746f' : '#ffe587'}
+            strokeWidth="4"
+          />
+          <path d="M34 119H170V134H34Z" fill={day ? '#77daeb' : '#386ca6'} />
+          <path d="M54 124H115M105 128H159" stroke="#fff7c8" strokeWidth="2" opacity=".7" />
+        </>
+      )}
+    </svg>
+  )
+}
+
 // Far things move more than near ones, as if somebody walked slowly around Fino.
-export function Scenery() {
+export function Scenery({ scene }) {
   return (
     <div className="scene" aria-hidden="true">
+      {scene && <RewardSky scene={scene} />}
       <div className="scene-cover">
         <div className="scene-land">
           <Layer of={hills} name="clouds slow" box={[0, 10, 820, 62]}>

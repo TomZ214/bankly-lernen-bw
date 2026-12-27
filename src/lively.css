@@ -85,6 +85,7 @@
   aspect-ratio: 1;
 }
 .fino-still,
+.fino-live > .fino-gear,
 .fino-whole {
   position: absolute;
   bottom: 0;

@@ -4,8 +4,8 @@ import { sample, day, label, findField, glue, paths } from './model'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound } from './round'
 import { Fino } from './fino'
-import { Earned } from './pass'
-import { Cheer, DayGoal, Tally } from './reward'
+import { Earned, SeasonCheer } from './pass'
+import { DayGoal, Tally } from './reward'
 import { useBack } from './back'
 
 // Pass a question as "unsaved" while the dialog holds input that would be lost on closing.
@@ -245,7 +245,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     return (
       <main className="session results">
         <div className="center">
-          <Cheer win={pass} />
+          <SeasonCheer win={pass} data={data} />
           <small>{title}</small>
           <h1>
             {time === 0

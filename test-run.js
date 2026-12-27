@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
 import { deal, maths, MATHS, recentQuestions, RUN } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
-import { canRun, runTarget } from './src/season.js'
+import { canRun, runTarget, claimBonus, unclaimedCoins } from './src/season.js'
 import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
 const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
@@ -252,6 +252,83 @@ async function ticket(browser) {
   await p.locator('.lauf.menu').waitFor()
   return p
 }
+async function rewards(browser) {
+  const days = { '2025-11-30': 199, '2025-12-01': 445 }
+  const runner = { level: 0, coins: 3, best: 103 }
+  const profile = { ...start, runner, days }
+  for (const id of ['2025-11-3', '2025-12-2', '2025-13-3', '2025-12-6'])
+    assert.equal(claimBonus(profile, id), runner)
+  const first = claimBonus(profile, '2025-12-3')
+  assert.equal(unclaimedCoins(profile, '2025-11'), 0)
+  assert.equal(unclaimedCoins(profile, '2025-12'), 2500)
+  assert.equal(unclaimedCoins({ days, runner: first }, '2026-01'), 1700)
+  assert.equal(first.coins, 803)
+  assert.equal(claimBonus({ days, runner: first }, '2025-12-3'), first)
+
+  const p = await browser.newPage({
+    viewport: { width: 320, height: 740 },
+    colorScheme: 'dark',
+    reducedMotion: 'reduce',
+  })
+  p.setDefaultTimeout(20000)
+  p.errors = []
+  p.on('pageerror', (err) => p.errors.push(err.message))
+  const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))
+  await p.addInitScript((data) => {
+    if (!localStorage.getItem('bankly.de.v1')) localStorage.setItem('bankly.de.v1', JSON.stringify(data))
+  }, profile)
+  await p.goto(url)
+  await p.locator('.home-pass').getByText(/2\.500 Münzen abholen/).click()
+  await p.locator('.season-wallet .collect-all').waitFor()
+  await p.getByText('Stufen', { exact: true }).click()
+  await p.getByLabel('Saison wählen').selectOption('2025-12')
+  await p.locator('.tier-rail button').nth(3).click()
+  assert(await p.locator('#tier-3').evaluate((li) => document.activeElement === li))
+  await p.locator('#tier-3 .tier-bonus button').dblclick()
+  assert.deepEqual((await state()).runner, first)
+  await p.getByText('Sammlung', { exact: true }).click()
+  await p.locator('.season-wallet .collect-all').click()
+  assert.equal((await state()).runner.coins, 2503)
+  assert.equal(await p.locator('.tier-bonus button').count(), 0)
+  await p.reload()
+  assert.doesNotMatch(await p.locator('.home-pass').innerText(), /Münzen abholen/)
+  await p.locator('.metrics').click()
+  await p.getByText('Sammlung', { exact: true }).click()
+  await p.locator('.season-wallet').getByRole('button', { name: 'Kleiderschrank' }).click()
+  await p.locator('.lauf.shop').waitFor()
+  await p.getByText('Kopfhörer', { exact: true }).click()
+  await p.getByText('Kopfhörer kaufen', { exact: true }).click()
+  const after = await state()
+  assert.deepEqual(after.days, days)
+  assert.deepEqual(after.runner, {
+    ...runner,
+    bonuses: ['2025-12-3', '2025-12-5'],
+    hats: ['hoerer'],
+    hat: 'hoerer',
+  })
+  await p.reload()
+  await p.locator('.metrics').click()
+  await p.getByText('Sammlung', { exact: true }).click()
+  assert.equal(await p.locator('.tier-bonus button').count(), 0)
+  assert.equal(await p.locator('.tier-bonus span').count(), 2)
+  await p.locator('.profile').click()
+  const restore = async (data) =>
+    p.locator('input[type=file]').setInputFiles({
+      name: 'pass.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ version: 2, profile: data })),
+    })
+  await restore({ ...after, runner: { ...after.runner, bonuses: ['2025-11-3'] } })
+  await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  await restore({ ...after, runner: { ...after.runner, bonuses: ['2025-12-3', '2025-12-3'] } })
+  await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  await restore(after)
+  await p.getByText('Lernstand übernehmen', { exact: true }).click()
+  await p.getByText('Lernstand übernommen.').waitFor()
+  assert.deepEqual((await state()).runner, after.runner)
+  return p
+}
+
 async function open(browser, profile = {}, size = { width: 390, height: 844 }) {
   const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce' })
   const p = await context.newPage()
@@ -789,7 +866,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { ticket, win, lose, leave, lost, early, steady, offline, shaders, choice }
+  const all = { ticket, win, lose, leave, lost, early, steady, offline, shaders, choice, rewards }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []

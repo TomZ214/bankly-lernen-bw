@@ -11,13 +11,16 @@ import {
   PartyPopper,
   ChevronDown,
   Gamepad2,
+  Coins,
 } from 'lucide-react'
 import { day, plural } from './model'
-import { canRun, runTarget, season, equipment, targets } from './season'
-import { Avatar, Scenery } from './art'
+import { canRun, runTarget, season, equipment, targets, bonusAmount, claimBonus } from './season'
+import { Avatar, Scenery, RewardSky } from './art'
 import { CaseReward } from './month-case.jsx'
 import { Dialog } from './session'
-import { arrive, interactive, panorama } from './motion'
+import { FinoPortrait } from './outfits'
+import { Cheer } from './reward'
+import { arrive, interactive, panorama, reducedMotion } from './motion'
 
 const shieldShape = 'M64 6Q81 18 105 22V60Q105 94 64 115Q23 94 23 60V22Q47 18 64 6Z'
 export function Crest({ color }) {
@@ -68,7 +71,12 @@ export function Crest({ color }) {
       />
       <path d="M64 32v24l-15 6-10-11 17-3z" fill="#fff6bb" />
       <g clipPath={'url(#' + shield + ')'}>
-        <path className="crest-sheen" d="M-59 0h18l-44 122h-18zm23 0h6l-44 122h-6z" fill="#fff" opacity=".58" />
+        <path
+          className="crest-sheen"
+          d="M-59 0h18l-44 122h-18zm23 0h6l-44 122h-6z"
+          fill="#fff"
+          opacity=".58"
+        />
       </g>
       <path
         className="crest-glints"
@@ -82,13 +90,16 @@ function Prize({ r }) {
   if (r.style === 'space')
     return (
       <span className="space-fox" style={{ '--badge': r.color }}>
-        <img src="/fox.webp" alt="" />
+        <FinoPortrait avatar={r} />
         <Sparkles size={16} />
       </span>
     )
   if (r.style === 'burst' || r.style === 'trail')
     return (
-      <span className={'special-prize ' + (r.style === 'burst' ? 'burst' : 'stars')} style={{ '--badge': r.color }}>
+      <span
+        className={'special-prize ' + (r.style === 'burst' ? 'burst' : 'stars')}
+        style={{ '--badge': r.color }}
+      >
         {r.style === 'burst' ? <PartyPopper /> : <Sparkles />}
       </span>
     )
@@ -96,14 +107,13 @@ function Prize({ r }) {
   if (r.style === 'fino')
     return (
       <span className="framed" style={{ '--badge': r.color }}>
-        <img src="/fox.webp" alt="" />
+        <FinoPortrait avatar={r} />
       </span>
     )
   if (r.kind === 'scene')
     return (
       <span style={{ '--badge': r.color }} className={'sky ' + r.style}>
-        <i />
-        <b />
+        <RewardSky scene={r} thumbnail />
       </span>
     )
   return (
@@ -137,7 +147,7 @@ export function PassLink({ go, data }) {
     </button>
   )
 }
-export const PriorDays = React.createContext({})
+export const RewardContext = React.createContext({ prior: {} })
 function StarShower({ reward, preview = false }) {
   return (
     <div aria-hidden="true" className={'star-shower' + (preview ? ' sample-shower' : '')}>
@@ -157,26 +167,82 @@ function StarShower({ reward, preview = false }) {
     </div>
   )
 }
-export function Earned({ data, xp, go }) {
-  const before = React.useContext(PriorDays)
+function useUnlocks(data) {
+  const { prior, update } = React.useContext(RewardContext)
   const month = day().slice(0, 7)
-  const previous = season(before, month)
+  const previous = season(prior, month)
   const unlocked = season(data.days, month).rewards.filter((r, i) => r.open && !previous.rewards[i].open)
-  const firstRun = unlocked.some((r) => r.target === runTarget) && !canRun({ ...data, days: before }, month)
+  const firstRun = unlocked.some((r) => r.target === runTarget) && !canRun({ ...data, days: prior }, month)
+  return { unlocked, firstRun, update }
+}
+
+export function SeasonCheer({ data, win }) {
+  const { unlocked, firstRun } = useUnlocks(data)
+  const outfit = unlocked.find((r) => r.kind === 'avatar')
+  const master = unlocked.find((r) => r.style === 'master')
+  const art = firstRun ? (
+    <img className="run-unlocked" src="/lauf/karte.webp" alt="" />
+  ) : (
+    (outfit || master) && (
+      <span className="prize-display" style={{ '--badge': (master || outfit).color }}>
+        <FinoPortrait avatar={outfit || equipment(data).avatar} title={master} />
+      </span>
+    )
+  )
+  return <Cheer win={win} prize={art} />
+}
+
+function toggleReward(data, r, update) {
+  if (!r.open) return
+  const worn = data.worn[r.kind] === r.id
+  update({ worn: { ...data.worn, [r.kind]: worn ? null : r.id } })
+}
+
+export function Earned({ data, xp, go }) {
+  const { unlocked, firstRun, update } = useUnlocks(data)
   const { celebration } = equipment(data)
   return (
     <>
       {xp > 0 && celebration && <StarShower reward={celebration} />}
       {unlocked.length > 0 && (
-        <button className="unlocked-prize" onClick={() => go(8, unlocked.some((r) => r.task) ? 1 : 0)}>
-          <Prize r={unlocked.at(-1)} />
-          <span>
-            <small>Saisonpass · Freigeschaltet</small>
-            {firstRun && <strong>Fino Run dauerhaft freigeschaltet! </strong>}
-            {unlocked.map((r) => (r.target === 60 ? r.title + ' + Monatsfall' : r.title)).join(' und ')}
-          </span>
-          <ChevronRight />
-        </button>
+        <div className="prize-unlock">
+          <button
+            className="unlocked-prize"
+            onClick={() => go(8, !firstRun && unlocked.every((r) => r.task) ? 1 : 0)}
+          >
+            {firstRun ? <Gamepad2 /> : <Prize r={unlocked.at(-1)} />}
+            <span>
+              <small>Saisonpass · Freigeschaltet</small>
+              {firstRun && <strong>Fino Run dauerhaft freigeschaltet! </strong>}
+              {unlocked.map((r) => r.title + (r.target === runTarget ? ' + Monatsfall' : '')).join(' und ')}
+            </span>
+            <ChevronRight />
+          </button>
+          {unlocked.map((r) => {
+            const on = data.worn[r.kind] === r.id
+            return (
+              <div className="unlock-actions" key={r.id}>
+                <button
+                  aria-pressed={on}
+                  aria-label={r.title + (on ? ' ablegen' : ' anlegen')}
+                  onClick={() => toggleReward(data, r, update)}
+                >
+                  {on ? (
+                    <>
+                      <Check size={17} /> Angelegt
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles size={16} /> Anlegen
+                    </>
+                  )}
+                  {unlocked.length > 1 && <span> · {r.title}</span>}
+                </button>
+                <RewardActions r={r} data={data} update={update} />
+              </div>
+            )
+          })}
+        </div>
       )}
     </>
   )
@@ -186,8 +252,18 @@ export function SeasonArt({ color }) {
   return (
     <div className="season-art" aria-hidden="true">
       <svg viewBox="0 0 640 240" preserveAspectRatio="xMaxYMid slice">
-        <path className="aurora" d="M75 143Q338 62 418 72T676 -35L663 76Q484 75 440 97T75 143" fill="#6ffffd" opacity=".14" />
-        <path className="aurora" d="M178 108Q386 132 470 89T703 8L698 52Q517 62 483 100T178 108" fill="#cefff4" opacity=".18" />
+        <path
+          className="aurora"
+          d="M75 143Q338 62 418 72T676 -35L663 76Q484 75 440 97T75 143"
+          fill="#6ffffd"
+          opacity=".14"
+        />
+        <path
+          className="aurora"
+          d="M178 108Q386 132 470 89T703 8L698 52Q517 62 483 100T178 108"
+          fill="#cefff4"
+          opacity=".18"
+        />
         <path
           d="M-20 177 92 141 146 159 257 104 304 136 334 120 430 171 488 152 589 101 670 135V254H-5"
           fill="#182652"
@@ -238,8 +314,10 @@ function Sample({ r, data }) {
   if (r.kind === 'scene')
     return (
       <div className={'hero prize-scene ' + r.style} style={{ '--badge': r.color }}>
-        <Scenery />
-        <img className="fox" src="/fox.webp" alt="" />
+        <Scenery scene={r} />
+        <span className="fox">
+          <FinoPortrait avatar={avatar} title={title} />
+        </span>
         <h2>Dein Lernpfad</h2>
       </div>
     )
@@ -279,7 +357,7 @@ function Sample({ r, data }) {
         </>
       ) : (
         <>
-          <span className="identity">{avatar ? <Prize r={avatar} /> : <Avatar />}</span>
+          <FinoPortrait avatar={avatar} title={title} />
           {title && <strong className={'honor ' + title.style}>{title.title}</strong>}
         </>
       )}
@@ -291,6 +369,83 @@ function condition(r, s) {
     ? r.task + ' (' + r.amount + '/' + r.goal + ' ' + r.unit + ')'
     : 'Noch ' + plural(r.target - s.points, 'Saisonpunkt', 'Saisonpunkte') + ' bis zur Freischaltung.'
 }
+function TierRail({ levels, active }) {
+  const jump = (i) => {
+    const item = document.getElementById('tier-' + i)
+    if (!item) return
+    item.focus({ preventScroll: true })
+    item.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+  }
+  return (
+    <ol className="tier-rail" aria-label="Zu einer Stufe springen">
+      {levels.map((level, i) => (
+        <li className={i < active ? 'rail-earned' : i === active ? 'rail-next' : ''} key={level.id}>
+          <button
+            type="button"
+            aria-label={`Stufe ${i + 1}, ${level.title}${i < active ? ', erreicht' : ''}`}
+            aria-current={i === active ? 'step' : undefined}
+            onClick={() => jump(i)}
+          >
+            <span>{i < active ? <Check strokeWidth={3} size={17} /> : i + 1}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function RewardActions({ data, r, update }) {
+  const amount = bonusAmount(r.id)
+  if (!amount) return null
+  const received = data.runner?.bonuses?.includes(r.id)
+  return (
+    <div className="tier-bonus" aria-live="polite">
+      {received ? (
+        <span>
+          <Check size={16} /> {amount.toLocaleString('de-DE')} Münzen erhalten
+        </span>
+      ) : (
+        <button type="button" onClick={() => update({ runner: claimBonus(data, r.id) })}>
+          <Coins size={18} />
+          {amount.toLocaleString('de-DE')} Münzen abholen
+        </button>
+      )}
+    </div>
+  )
+}
+
+function Wallet({ collection, data, update, begin }) {
+  const claimed = new Set(data.runner.bonuses)
+  const pending = collection.filter((r) => bonusAmount(r.id) && !claimed.has(r.id))
+  const total = pending.reduce((sum, r) => sum + bonusAmount(r.id), 0)
+  return (
+    <div className="season-wallet">
+      <span aria-live="polite">
+        <Coins size={19} />
+        {data.runner.coins === 1 ? '1 Münze' : (data.runner.coins || 0).toLocaleString('de-DE') + ' Münzen'}
+      </span>
+      <button onClick={() => begin({ game: 'run', wardrobe: true })}>
+        Kleiderschrank <ChevronRight size={17} />
+      </button>
+      {total > 0 && (
+        <button
+          className="collect-all"
+          onClick={() =>
+            update({
+              runner: pending.reduce(
+                (runner, r) => claimBonus({ days: data.days, runner }, r.id),
+                data.runner,
+              ),
+            })
+          }
+        >
+          {total.toLocaleString('de-DE')} Münzen abholen
+        </button>
+      )}
+    </div>
+  )
+}
+
 function RunTicket({ points, unlocked, begin, quick }) {
   return (
     <button className="run-ticket" onClick={unlocked ? () => begin({ game: 'run' }) : quick}>
@@ -299,7 +454,9 @@ function RunTicket({ points, unlocked, begin, quick }) {
         <small>
           <Gamepad2 size={17} /> {unlocked ? 'Dauerhaft freigeschaltet' : 'Fino Run · Stufe 2'}
         </small>
-        <strong>{unlocked ? 'Fino Run starten' : 'Noch ' + plural(runTarget - points, 'Punkt', 'Punkte')}</strong>
+        <strong>
+          {unlocked ? 'Fino Run starten' : 'Noch ' + plural(runTarget - points, 'Punkt', 'Punkte')}
+        </strong>
         {!unlocked && (
           <>
             <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />
@@ -309,6 +466,126 @@ function RunTicket({ points, unlocked, begin, quick }) {
       </span>
       <ChevronRight size={20} />
     </button>
+  )
+}
+
+function benefit(r) {
+  switch (r.style) {
+    case 'fino': {
+      const m = Number(r.month.slice(5, 7))
+      const hat = m < 3 || m === 12 ? 'Wintermütze' : m < 6 ? 'Cap' : m < 9 ? 'Sonnenblende' : 'Entdeckerhut'
+      return hat + ' und Halstuch für Fino auf der Startseite und im Lernpfad.'
+    }
+    case 'shield':
+      return 'Fino trägt eine Fliegerbrille. Dein Profil bekommt das Wappen.'
+    case 'space':
+      return 'Fino trägt einen Weltraumhelm auf der Startseite und im Lernpfad.'
+    case 'name':
+      return 'Dein Profiltitel. Dazu kommen Fino Run und der Monatsfall.'
+    case 'day':
+      return 'Heißluftballons über Startseite und Lernpfad.'
+    case 'night':
+      return 'Polarlichter über Startseite und Lernpfad.'
+    case 'master':
+      return 'Goldtitel im Profil, Krone und goldene Bankkarte für Fino.'
+    case 'trail':
+      return 'Folg der Sternenspur von Lektion zu Lektion.'
+    case 'burst':
+      return 'Ein Sternenregen feiert deine verdienten XP.'
+  }
+}
+
+function TierArt({ r }) {
+  if (r.style === 'name') return <img className="ticket-picture" src="/lauf/karte.webp" alt="" />
+  if (r.kind === 'avatar' || r.style === 'master')
+    return (
+      <>
+        <FinoPortrait
+          avatar={r.kind === 'avatar' ? r : undefined}
+          title={r.style === 'master' ? r : undefined}
+        />
+        {r.style === 'shield' && <Crest color={r.color} />}
+      </>
+    )
+  return <Prize r={r} />
+}
+
+function PrizeCard({ r, i, panel, selected, next, peek, equip, data, update }) {
+  const coins = bonusAmount(r.id)
+  return (
+    <li
+      ref={arrive}
+      id={panel === 0 ? 'tier-' + i : undefined}
+      tabIndex={panel === 0 ? -1 : undefined}
+      className={r.open ? 'obtained' : next ? 'up-next' : ''}
+      style={{ '--badge': r.color }}
+    >
+      <div className="tier-header">
+        <span>
+          {panel === 2
+            ? season(data.days, r.month).label
+            : r.target
+              ? 'Stufe ' + (i + 1) + ' · ' + r.target + ' Punkte'
+              : 'Mission ' + (i + 1)}
+        </span>
+        {selected ? (
+          <b>
+            <Check />
+            Angelegt
+          </b>
+        ) : r.open ? (
+          <b>
+            <Check />
+            Verdient
+          </b>
+        ) : next ? (
+          <b>Als Nächstes</b>
+        ) : (
+          <LockKeyhole size={15} aria-label="Gesperrt" />
+        )}
+      </div>
+      <button className="try-prize" aria-label={r.title + ' ansehen'} onClick={() => peek(r)}>
+        <span className={'prize-art art-' + r.style} aria-hidden="true">
+          <TierArt r={r} />
+        </span>
+        <span className="prize-label">
+          <strong>{r.title}</strong>
+          <small>{benefit(r)}</small>
+          <span>
+            <Eye size={14} />
+            Vorschau
+          </span>
+        </span>
+      </button>
+      {panel === 1 && (
+        <div className="mission">
+          <span>{r.task}</span>
+          <b>
+            {r.amount}/{r.goal} {r.unit}
+          </b>
+          <progress aria-label={r.task} max={r.goal} value={r.amount} />
+        </div>
+      )}
+      {r.open ? (
+        <div className="tier-actions">
+          <button
+            aria-pressed={selected}
+            className="wear"
+            aria-label={r.title + (selected ? ' ablegen' : ' anlegen')}
+            onClick={() => equip(r)}
+          >
+            {selected ? 'Ablegen' : 'Anlegen'}
+          </button>
+          <RewardActions r={r} data={data} update={update} />
+        </div>
+      ) : (
+        coins > 0 && (
+          <span className="coin-preview">
+            <Coins size={18} />+ {coins.toLocaleString('de-DE')} Münzen für Fino Run
+          </span>
+        )
+      )}
+    </li>
   )
 }
 
@@ -335,8 +612,7 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
   const items = [s.prizes, s.missions, collection][panel]
   const active = (r) => worn[r.kind]?.id === r.id
   const equip = (r) => {
-    if (!r.open) return
-    update({ worn: { ...data.worn, [r.kind]: active(r) ? null : r.id } })
+    toggleReward(data, r, update)
     peek(null)
   }
   const prev = targets[s.level - 1] || 0
@@ -349,47 +625,63 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
     <div className="stack pass" style={{ '--season': s.color }}>
       <div className="season-banner" ref={panorama} {...interactive}>
         <SeasonArt color={s.color} />
+        <div className="season-model">
+          <FinoPortrait
+            avatar={panel === 2 ? worn.avatar : worn.avatar?.month === month ? worn.avatar : s.prizes[0]}
+            title={
+              panel === 2 || worn.title?.month === month ? worn.title : s.level === 6 ? s.prizes[5] : null
+            }
+          />
+        </div>
         <div className="season-intro">
-          <small>{s.label}</small>
-          <h2>{s.name}</h2>
-          <span className="level-chip">
-            <Star size={15} fill="currentColor" />
-            Stufe {s.level} von 6
-          </span>
+          <small>{panel === 2 ? 'Deine Sammlung' : s.label}</small>
+          <h2>{panel === 2 ? 'Dein Fino' : s.name}</h2>
+          {panel === 2 ? (
+            <span className="level-chip">{worn.title?.title || 'Fino · Bankly'}</span>
+          ) : (
+            <span className="level-chip">
+              <Star size={15} fill="currentColor" />
+              Stufe {s.level} von 6
+            </span>
+          )}
         </div>
         <div className="season-score">
-          <div className="between">
-            <strong>{s.points} Saisonpunkte</strong>
-            <span>
-              {!now
-                ? 'Beendet'
-                : remaining === 0
-                  ? 'Letzter Tag'
-                  : 'Noch ' + remaining + (remaining === 1 ? ' Tag' : ' Tage')}
-            </span>
-          </div>
-          <progress
-            aria-label="Fortschritt zur nächsten Stufe"
-            max={next ? next.target - prev : 1}
-            value={next ? s.points - prev : 1}
-          />
-          <div className="points">
-            {s.xp} XP + {s.bonus} Serienbonus
-          </div>
+          {panel === 2 ? (
+            unlocked ? (
+              <Wallet {...{ collection, data, update, begin }} />
+            ) : (
+              <strong>Fino Run und Kleiderschrank ab Stufe 2</strong>
+            )
+          ) : (
+            <>
+              <div className="between">
+                <strong>{s.points} Saisonpunkte</strong>
+                <span>
+                  {!now
+                    ? 'Beendet'
+                    : remaining === 0
+                      ? 'Letzter Tag'
+                      : 'Noch ' + remaining + (remaining === 1 ? ' Tag' : ' Tage')}
+                </span>
+              </div>
+              <progress
+                aria-label="Fortschritt zur nächsten Stufe"
+                max={next ? next.target - prev : 1}
+                value={next ? s.points - prev : 1}
+              />
+              <div className="points">
+                {s.xp} XP + {s.bonus} Serienbonus
+              </div>
+              {panel === 0 && <TierRail active={s.level} levels={s.prizes} />}
+            </>
+          )}
         </div>
       </div>
       {now && panel === 0 && <RunTicket points={s.points} {...{ unlocked, begin, quick }} />}
-      {months.length > 1 && (
+      {months.length > 1 && panel !== 2 && (
         <label className="season-choice">
           Saison
-          <select
-            value={month}
-            onChange={(e) => {
-              choose(e.target.value)
-              if (panel === 2) switchTo(0)
-            }}
-            aria-label="Saison wählen"
-          >
+          <select value={month} onChange={(e) => choose(e.target.value)} aria-label="Saison wählen">
             {months.map((m) => (
               <option key={m} value={m}>
                 {season(data.days, m).label}
@@ -414,7 +706,10 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
               {!now
                 ? 'Saison beendet'
                 : next
-                  ? 'Noch ' + plural(next.target - s.points, 'Punkt', 'Punkte') + ' bis Stufe ' + (s.level + 1)
+                  ? 'Noch ' +
+                    plural(next.target - s.points, 'Punkt', 'Punkte') +
+                    ' bis Stufe ' +
+                    (s.level + 1)
                   : 'Alle sechs Stufen geschafft!'}
             </h3>
             <p>
@@ -444,68 +739,19 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
             <h3>Deine Sammlung · {items.length}</h3>
             <p>
               {items.length
-                ? 'Kombiniere Extras aus allen Monaten. Pro Kategorie kannst du eines tragen.'
+                ? 'Kombiniere Outfits, Titel und Landschaften aus allen Monaten. Deinen Look siehst du auf der Startseite und im Lernpfad.'
                 : 'Hier landen deine verdienten Extras aus allen Monaten. Für die erste Stufe brauchst du 20 Saisonpunkte.'}
             </p>
           </>
         )}
         <ol className="prizes">
-          {items.map((r) => (
-            <li
+          {items.map((r, i) => (
+            <PrizeCard
               key={r.id}
-              ref={arrive}
-              className={r.open ? 'obtained' : panel === 0 && r === next && now ? 'up-next' : ''}
-            >
-              <button className="try-prize" aria-label={r.title + ' ansehen'} onClick={() => peek(r)}>
-                <span className="prize-art">
-                  <Prize r={r} />
-                </span>
-                <span className="prize-label">
-                  <small>
-                    {panel === 2
-                      ? season(data.days, r.month).label + ' · '
-                      : r.target
-                        ? r.target + ' Punkte · '
-                        : ''}
-                    {r.type}
-                  </small>
-                  <strong>{r.title}</strong>
-                  {r.target === runTarget && panel === 0 && <small>+ Fino Run und Monatsfall</small>}
-                  <span>
-                    <Eye size={14} />
-                    Vorschau
-                  </span>
-                </span>
-              </button>
-              {r.open ? (
-                <button
-                  aria-pressed={active(r)}
-                  className="wear"
-                  aria-label={r.title + (active(r) ? ' ablegen' : ' anlegen')}
-                  onClick={() => equip(r)}
-                >
-                  {active(r) ? (
-                    <>
-                      <Check size={15} />
-                      Ablegen
-                    </>
-                  ) : (
-                    'Anlegen'
-                  )}
-                </button>
-              ) : (
-                <LockKeyhole size={18} aria-label="Gesperrt" />
-              )}
-              {panel === 1 && (
-                <div className="mission">
-                  <span>{r.task}</span>
-                  <b>
-                    {r.amount}/{r.goal} {r.unit}
-                  </b>
-                  <progress aria-label={r.task} max={r.goal} value={r.amount} />
-                </div>
-              )}
-            </li>
+              {...{ r, i, panel, data, update, equip, peek }}
+              selected={active(r)}
+              next={panel === 0 && r === next && now}
+            />
           ))}
         </ol>
         {panel === 0 && <CaseReward key={month} month={month} season={s} {...{ data, update, go }} />}
@@ -540,6 +786,13 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
             {preview.type} · {season(data.days, preview.month).label}
           </p>
           <Sample r={preview} data={data} />
+          {preview.kind !== 'celebration' && <p>{benefit(preview)}</p>}
+          {bonusAmount(preview.id) > 0 && (
+            <p>
+              Zusätzlich erhältst du {bonusAmount(preview.id).toLocaleString('de-DE')} Münzen für den
+              Kleiderschrank in Fino Run.
+            </p>
+          )}
           {preview.kind === 'celebration' && (
             <p>
               Sterne nach einer Runde mit XP. Bei reduzierter Bewegung bleiben sie in der Vorschau stehen und

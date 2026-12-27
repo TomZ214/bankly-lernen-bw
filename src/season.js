@@ -35,15 +35,18 @@ export function canRun({ days, arcade, runner }, currentMonth) {
     runner?.recent?.length ||
     runner?.hats?.length
   ) return true
+  return [...monthlyPoints(days, currentMonth).values()].some((points) => points >= runTarget)
+}
+
+function monthlyPoints(days, currentMonth) {
   const totals = new Map()
   for (const [date, xp] of Object.entries(days)) {
     const month = date.slice(0, 7)
     if (month > currentMonth) continue
     const points = (totals.get(month) || 0) + xp + streakBonus(days, date)
-    if (points >= runTarget) return true
     totals.set(month, points)
   }
-  return false
+  return totals
 }
 
 export function season(days, month) {
@@ -61,10 +64,10 @@ export function season(days, month) {
   }
   const points = xp + bonus
   const prizes = [
-    ['avatar', 'Fino in ' + shade, 'Profilbild', 'fino'],
+    ['avatar', 'Fino in ' + shade, 'Outfit', 'fino'],
     ['title', fox, 'Profiltitel', 'name'],
     ['scene', name + ' über der Stadt', 'Lernpfad', 'day'],
-    ['avatar', name + '-Wappen', 'Profilbild', 'shield'],
+    ['avatar', name + '-Wappen', 'Fliegeroutfit', 'shield'],
     ['scene', 'Nacht in ' + shade, 'Lernpfad', 'night'],
     [
       'title',
@@ -88,7 +91,7 @@ export function season(days, month) {
     [
       'avatar',
       'Fino im All',
-      'Profilbild',
+      'Raumanzug',
       'space',
       'Verdiene 50 XP an einem Tag.',
       Math.max(0, ...daily),
@@ -151,4 +154,36 @@ export function equipment(data) {
     if (reward.open && reward.kind === kind) worn[kind] = reward
   }
   return worn
+}
+
+// Each award is linked to its original month, independent of the current
+// balance. Buying an item can never make a spent bonus available again.
+export function bonusAmount(id) {
+  if (typeof id !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])-[35]$/.test(id)) return 0
+  return id.endsWith('-3') ? 800 : 1700
+}
+
+export function canClaimBonus(days, id) {
+  return !!bonusAmount(id) && season(days, id.slice(0, 7)).prizes[Number(id.at(-1))].open
+}
+
+// One pass over the ledger, including earlier seasons, for the home shortcut.
+export function unclaimedCoins({ days, runner }, month) {
+  const claimed = new Set(runner.bonuses)
+  let amount = 0
+  for (const [key, points] of monthlyPoints(days, month)) {
+    for (const tier of [3, 5]) {
+      const id = key + '-' + tier
+      if (points >= targets[tier] && !claimed.has(id)) amount += bonusAmount(id)
+    }
+  }
+  return amount
+}
+
+export function claimBonus({ days, runner = {} }, id) {
+  const { bonuses = [], coins = 0 } = runner
+  if (bonuses.includes(id) || !canClaimBonus(days, id)) return runner
+  const balance = coins + bonusAmount(id)
+  if (!Number.isSafeInteger(balance)) return runner
+  return { ...runner, coins: balance, bonuses: [...bonuses, id] }
 }

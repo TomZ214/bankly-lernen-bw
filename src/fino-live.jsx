@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { reducedMotion } from './motion'
+import { GoldCard, Headwear, Scarf } from './outfits'
 import './lively.css'
 
 // True while the launch covers the app. The banner waits until it is over, or it would cost the launch its pictures.
@@ -48,7 +49,7 @@ function Lids({ kind, lines, cover }) {
   )
 }
 
-export function LiveFino({ className, alt = '' }) {
+export function LiveFino({ className, alt = '', avatar, title }) {
   const box = useRef(null)
   const [ready, setReady] = useState(false)
   const [glad, cheer] = useState(0)
@@ -98,12 +99,20 @@ export function LiveFino({ className, alt = '' }) {
   return (
     <div ref={box} className={className + ' fino-live' + (ready ? ' ready' : '') + (glad ? ' glad' : '')}>
       <img className="fino-still" src="/fox.webp" alt={alt} fetchPriority="high" />
+      {!ready && (
+        <>
+          <Scarf avatar={avatar} className="fino-gear" />
+          <Headwear avatar={avatar} title={title} className="fino-gear" />
+          <GoldCard title={title} className="fino-gear" />
+        </>
+      )}
       {ready && (
         <div className="fino-whole" key={glad}>
           <div className="fino-tail">
             <Part name="schweif" />
           </div>
           <Part name="rumpf" />
+          <Scarf avatar={avatar} />
           <div className="fino-head">
             <div className="fino-look">
               <div className="fino-nod">
@@ -117,12 +126,14 @@ export function LiveFino({ className, alt = '' }) {
                 <Lids kind="half" cover="M190 180H290V238Q246 252 200 250ZM340 200H440V272Q390 276 340 262Z" lines="M212 250Q246 253 276 240M355 264Q390 277 425 272" />
                 <Lids kind="shut" cover="M190 180H450V320H190Z" lines="M213 252Q242 278 274 250M356 280Q388 304 424 274" />
                 <Lids kind="joy" cover="M190 180H450V320H190Z" lines="M214 258Q240 214 275 250M357 286Q386 236 425 274" />
+                <Headwear avatar={avatar} title={title} className="fino-gear" />
               </div>
             </div>
           </div>
           <div className="fino-arm">
             <div className="fino-wave">
               <Part name="arm" />
+              <GoldCard title={title} />
               <svg viewBox="0 0 600 600" aria-hidden="true">
                 <clipPath id="fino-card">
                   <path d="M26 236L164 206.5Q180 206 184 223L202 317Q204 334 190 339L136 350Q130 330 104 330Q74 334 60 362L44 366Q27 368 23 350L7 262Q4 243 26 236Z" />
