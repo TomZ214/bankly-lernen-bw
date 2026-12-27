@@ -28,7 +28,7 @@ import { inside, play, quiet } from './run-sound'
 import { grades } from './run-grades'
 import { called, guess, painted, Tuner } from './run-tune'
 import { GapSwitch } from './home'
-import { day, findField, label, lessons, plural } from './model'
+import { day, findField, label, lessons, plural, sample } from './model'
 import { Earned } from './pass'
 import { Bolt } from './art'
 import { useBack } from './back'
@@ -98,6 +98,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   const canvas = useRef(null)
   const stage = useRef(null)
   const course = useRef(null)
+  const recent = useRef(new Set())
   const mode = useRef('load')
   const [view, setView] = useState('load')
   const [hud, setHud] = useState(null)
@@ -143,6 +144,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     const c = course.current
     if (c.saved) return
     c.saved = true
+    if (c.answers.length) recent.current = new Set(c.answers.map(({ q }) => q.id))
     const key = day()
     const record = 'run-' + gap
     const old = data.arcade[record]
@@ -200,7 +202,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       // Not the question whose answer was just explained
       const missed = c.answers.filter((a) => !a.ok).map((a) => a.q)
       const q = missed.filter((m) => m !== missed.at(-1)).at(-1) || c.next()
-      const options = [0, 1, 2].sort(() => Math.random() - 0.5)
+      const options = sample([0, 1, 2])
       setCard({ q, options, picked: null })
       wait(() => change('chance'), mode.current === 'explain' ? 0 : 650)
       return
@@ -384,7 +386,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   }, [attempt])
 
   function fresh() {
-    course.current = new Course({ next: deck(gap, chosen, data.flash), calm: !!settings.calm })
+    course.current = new Course({ next: deck(gap, chosen, data.flash, recent.current), calm: !!settings.calm })
     canvas.current.course = course.current
   }
   function prepare() {
@@ -826,8 +828,8 @@ function Keys() {
 }
 
 function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, sound, record, shop, wish, loading }) {
-  const all = pool(gap).length
-  const safe = learned(gap, data.flash)
+  const all = pool(gap, chosen).length
+  const safe = learned(gap, data.flash, chosen)
   return (
     <div className="run-menu">
       <div className="run-menubar">
@@ -866,11 +868,11 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
         </div>
         <label className="run-field">
           <span>Thema</span>
-          <select value={chosen} onChange={(e) => setLf(Number(e.target.value))}>
+          <select value={chosen} onChange={(e) => setLf(fields.find((id) => String(id) === e.target.value) ?? 0)}>
             <option value="0">Alles aus GAP {gap}</option>
             {fields.map((lf) => (
               <option key={lf} value={lf}>
-                LF {lf} · {findField(lf).title}
+                {lf === 'W' ? label(lf) : 'LF ' + lf + ' · ' + findField(lf).title}
               </option>
             ))}
           </select>

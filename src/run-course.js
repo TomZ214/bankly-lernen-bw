@@ -169,6 +169,13 @@ export class Course {
       const j = Math.floor(this.random() * (i + 1))
       ;[order[i], order[j]] = [order[j], order[i]]
     }
+    // Break long streaks of correct answers on the same lane without
+    // assigning the lanes a predictable rotation.
+    const right = order.indexOf(0)
+    if (this.gates.at(-1)?.right === right && this.gates.at(-2)?.right === right) {
+      const other = (right + this.pick([1, 2])) % 3
+      ;[order[right], order[other]] = [order[other], order[right]]
+    }
     const show = z + speed * 0.3
     const gate = show + speed * readingTime(q, this.calm)
     this.gates.push({ q, options: order.map((i) => q.options[i]), right: order.indexOf(0), show, z: gate, again: !!again, leg: n })

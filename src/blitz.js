@@ -13,10 +13,10 @@ export const pool = (gap, lf) =>
   blitz.filter((q) => (lf ? q.lf === lf : findField(q.lf).gap === gap))
 // A field needs enough questions for a whole run without repetition.
 export const runFields = (gap) => paths[gap].filter((lf) => pool(gap, lf).length >= 16)
-export const learned = (gap, flash) => pool(gap).filter((q) => flash[q.id] >= LEARNED).length
+export const learned = (gap, flash, lf) => pool(gap, lf).filter((q) => flash[q.id] >= LEARNED).length
 
-export function deck(gap, lf, flash) {
-  const cards = deal(pool(gap, lf), flash)
+export function deck(gap, lf, flash, recent) {
+  const cards = deal(pool(gap, lf), flash, recent)
   let i = 0
   return () => cards[i++ % cards.length]
 }

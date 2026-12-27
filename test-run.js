@@ -14,7 +14,11 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 240)
+  assert.equal(blitz.length, 280)
+  const covered = new Set(blitz.map((q) => q.lesson))
+  for (const { id, lf } of lessons) {
+    if (typeof lf === 'number' || lf === 'W') assert(covered.has(id), id)
+  }
   assert.equal(new Set(blitz.map((q) => q.id)).size, blitz.length)
   for (const { id, lf, lesson, q } of blitz) {
     assert.match(id, new RegExp('^b' + lf + '-\\d+$'))
@@ -36,11 +40,22 @@ function content() {
 // Questions have to be answered while running, so only a few may ask for sums or percentages.
 function balance() {
   const all = blitz.map(({ q, calc, ...rest }) => ({ ...rest, calc, options: q.slice(1, 4) }))
-  const gaps = [[1, 2, 3, 4, 5, 'W'], [6, 7, 8, 9, 10, 11, 12, 13, 'W']]
+  const gaps = [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12, 13, 'W']]
   for (const lf of new Set(all.map((q) => q.lf))) assert(all.filter((q) => q.lf === lf && q.calc).length <= 2, 'LF ' + lf)
   assert(all.filter(maths).length <= all.length * 0.12)
-  const pools = [...gaps.map((g) => all.filter((q) => g.includes(q.lf))), ...Array.from({ length: 13 }, (_, i) => all.filter((q) => q.lf === i + 1))]
+  const pools = [...gaps.map((g) => all.filter((q) => g.includes(q.lf))), ...gaps.flat().map((lf) => all.filter((q) => q.lf === lf))]
   for (const pool of pools) {
+    assert(pool.length >= 16)
+    const fields = new Set(pool.map((q) => q.lf))
+    const secure = Object.fromEntries(pool.map((q) => [q.id, 3]))
+    const previous = new Set(deal(pool, secure).slice(0, RUN).map((q) => q.id))
+    const replay = deal(pool, secure, previous).slice(0, RUN)
+    if (fields.size > 1) {
+      assert(replay.every((q) => !previous.has(q.id)))
+      assert.equal(new Set(replay.map((q) => q.lf)).size, fields.size)
+    }
+    const manyErrors = Object.fromEntries(pool.filter((q) => !maths(q)).slice(0, 7).map((q) => [q.id, 0]))
+    assert.equal(deal(pool, manyErrors).slice(0, RUN).filter((q) => manyErrors[q.id] === 0).length, 4)
     for (let n = 0; n < 60; n++) {
       const flash = Object.fromEntries(pool.filter(() => Math.random() < 0.6).map((q) => [q.id, Math.floor(Math.random() * 4)]))
       const cards = deal(pool, flash)
@@ -119,6 +134,10 @@ function rules() {
     assert.equal(c.phase, 'done', 'seed ' + seed)
     assert.equal(c.firstTry, LEGS)
     assert.equal(c.xp, 15)
+    for (const [i, gate] of c.gates.entries()) {
+      assert.equal(gate.options[gate.right], gate.q.options[0])
+      assert(i < 2 || gate.right !== c.gates[i - 1].right || gate.right !== c.gates[i - 2].right)
+    }
     assert(Math.min(...reading) > 3.5)
     bumps += 3 - c.hearts
   }
@@ -357,6 +376,8 @@ async function shaders(browser) {
 
 async function lose(browser) {
   const p = await open(browser, { gap: 2, theme: 'dark' }, { width: 844, height: 390 })
+  await p.getByRole('combobox', { name: 'Thema' }).selectOption({ label: 'WiSo BW' })
+  await p.getByText('0 von 16 Fragen sicher', { exact: false }).waitFor()
   await begin(p)
   for (let i = 0; i < 3; i++) {
     await p.gates(1, false)
@@ -387,6 +408,7 @@ async function lose(browser) {
   assert((await p.locator('.run-missed article').count()) >= 3)
   const data = await p.state()
   assert.equal(data.arcade['run-2'].count, 1)
+  assert(Object.keys(data.flash).length >= 3 && Object.keys(data.flash).every((id) => id.startsWith('bW-')))
   assert(Object.values(data.flash).every((n) => n === 0))
   // From the result straight to the matching lesson
   await p.locator('.run-missed button').first().click()
@@ -637,7 +659,7 @@ try {
   done.forEach((r, i) => r.status === 'rejected' && console.error(names[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   for (const { value: p } of done) assert.deepEqual(p.errors, [])
-  console.log('Fino Run OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht, Grafikwahl und fehlende Verbindung')
+  console.log('Fino Run OK:', blitz.length, 'Blitzfragen, 30 Strecken und', names.join(', '))
 } finally {
   await Promise.all(browsers.map((b) => b.close()))
 }

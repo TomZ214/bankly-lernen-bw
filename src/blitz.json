@@ -2895,5 +2895,485 @@
    "Degression",
    "Bei der Lohn- und Einkommen­steuer steigt der Satz mit dem Einkommen bis zum Spitzen­steuersatz."
   ]
+ },
+ {
+  "id": "b1-31",
+  "lf": 1,
+  "lesson": "1-5",
+  "q": [
+   "Ein Kunde ändert den Preis bei der Annahme. Was ist seine Antwort?",
+   "Neuer Antrag",
+   "Wirksame Annahme",
+   "Widerruf",
+   "Wer den Preis ändert, lehnt das ursprüngliche Angebot ab und stellt einen neuen Antrag (§ 150 Abs. 2 BGB)."
+  ]
+ },
+ {
+  "id": "b1-32",
+  "lf": 1,
+  "lesson": "1-7",
+  "q": [
+   "Was bestimmt bei parallelen Aufgaben die kürzeste Projektdauer?",
+   "Kritischer Pfad",
+   "Teuerste Aufgaben",
+   "Kürzester Pfad",
+   "Der kritische Pfad ist die längste Kette voneinander abhängiger Aufgaben. Eine Verzögerung dort verschiebt ohne Gegenmaßnahmen das Projektende."
+  ]
+ },
+ {
+  "id": "b2-31",
+  "lf": 2,
+  "lesson": "2-0",
+  "q": [
+   "Viele Aufträge auf Papier. Was zählt beim Kontopreis pro Monat?",
+   "Grundpreis plus Entgelte",
+   "Nur die Grundgebühr",
+   "Nur der Preis je Beleg",
+   "Multipliziere die Zahl der kostenpflichtigen Belegaufträge mit dem Stückpreis und addiere die Grundgebühr für denselben Zeitraum."
+  ]
+ },
+ {
+  "id": "b2-32",
+  "lf": 2,
+  "lesson": "2-8",
+  "q": [
+   "Buchung am 3., Wertstellung am 2. Ab wann zählt die Gutschrift für Zinsen?",
+   "Ab dem 2.",
+   "Ab dem 3.",
+   "Ab dem 4.",
+   "Für die Zinsrechnung zählt die Wertstellung, auch Valuta genannt. Der Buchungstag kann davon abweichen."
+  ]
+ },
+ {
+  "id": "b2-33",
+  "lf": 2,
+  "lesson": "2-10",
+  "q": [
+   "Ein US-Shop bietet am Terminal Euro statt Dollar an. Wer rechnet um?",
+   "Anbieter des Händlers",
+   "Immer die Hausbank",
+   "Immer die EZB",
+   "Bei der dynamischen Währungsumrechnung legt der Händler oder sein Dienstleister den Umrechnungskurs fest. Der Eurobetrag kann einen Aufschlag enthalten."
+  ]
+ },
+ {
+  "id": "b3-31",
+  "lf": 3,
+  "lesson": "3-5",
+  "q": [
+   "Im Register steht Gesamtprokura zu zweit. Wer zeichnet per Prokura?",
+   "Beide gemeinsam",
+   "Jeder einzeln",
+   "Nur der Dienstältere",
+   "Bei dieser Gesamtprokura müssen beide Prokuristen zusammen handeln. Eine Einzelprokura würde eigenständiges Handeln erlauben."
+  ]
+ },
+ {
+  "id": "b3-32",
+  "lf": 3,
+  "lesson": "3-6",
+  "q": [
+   "Vier-Augen-Prinzip bei Überweisungen. Was darf der Erfasser allein?",
+   "Auftrag vorbereiten",
+   "Zahlung freigeben",
+   "Beide Rollen übernehmen",
+   "Der Erfasser gibt die Zahlungsdaten ein. Eine zweite berechtigte Person prüft den Auftrag und gibt ihn frei."
+  ]
+ },
+ {
+  "id": "b3-33",
+  "lf": 3,
+  "lesson": "3-7",
+  "q": [
+   "Eurokonto, ungesicherte US-Dollar-Rechnung. Der Dollar steigt. Folge?",
+   "Mehr Euro nötig",
+   "Weniger Euro nötig",
+   "Eurobetrag bleibt gleich",
+   "Für einen festen, ungesicherten Dollarbetrag muss der Importeur mehr Euro aufwenden, wenn der Dollar zum Euro aufwertet."
+  ]
+ },
+ {
+  "id": "b4-31",
+  "lf": 4,
+  "lesson": "4-5",
+  "q": [
+   "Höherer Zins nur für den Teil über 5.000 €. Was gilt darunter?",
+   "Unterer Zinssatz",
+   "Oberer Zinssatz",
+   "Beide Sätze addiert",
+   "Bei einer Staffel nach Teilbeträgen gilt der höhere Satz nur für den Mehrbetrag. Die ersten 5.000 € behalten den unteren Zinssatz."
+  ]
+ },
+ {
+  "id": "b4-32",
+  "lf": 4,
+  "lesson": "4-8",
+  "q": [
+   "Welchen Vorteil bringt eine Festgeldleiter gegenüber nur einem Termin?",
+   "Verteilte Fälligkeiten",
+   "Täglicher Zugriff",
+   "Garantierter Mehrertrag",
+   "Die Teilbeträge werden zu verschiedenen Terminen frei. So lässt sich das Geld nacheinander einsetzen oder neu anlegen."
+  ]
+ },
+ {
+  "id": "b4-33",
+  "lf": 4,
+  "lesson": "4-9",
+  "q": [
+   "Gleicher Sparplan mit positivem Zins. Was bringt mehr Zinsen?",
+   "Rate am Monats­anfang",
+   "Rate am Monats­ende",
+   "Zeitpunkt ist egal",
+   "Bei gleichem Endtermin und gleicher Zahl von Raten wird jede Einzahlung zu Monatsbeginn länger verzinst."
+  ]
+ },
+ {
+  "id": "b5-31",
+  "lf": 5,
+  "lesson": "5-0",
+  "q": [
+   "Ein Auto wird geleast. Wer bleibt im Regelfall rechtlicher Eigentümer?",
+   "Leasing­geber",
+   "Leasing­nehmer",
+   "Der Fahrer",
+   "Der Leasinggeber überlässt das Fahrzeug zur Nutzung. Eigentum geht durch die Zahlung von Leasingraten allein nicht über."
+  ]
+ },
+ {
+  "id": "b5-32",
+  "lf": 5,
+  "lesson": "5-1",
+  "q": [
+   "Kein Einkommen trotz voller Geschäftsfähigkeit. Was kann darunter leiden?",
+   "Kredit­würdigkeit",
+   "Kredit­fähigkeit",
+   "Geschäfts­fähigkeit",
+   "Fehlende laufende Einnahmen können die Rückzahlung erschweren. Sie ändern für sich genommen nichts an der Fähigkeit, wirksam einen Kreditvertrag zu schließen."
+  ]
+ },
+ {
+  "id": "b5-33",
+  "lf": 5,
+  "lesson": "5-5",
+  "q": [
+   "Die Bank duldet einmal ein Minus über dem Dispo. Was gilt danach?",
+   "Limit bleibt gleich",
+   "Ein höherer Dispo",
+   "Ein fester Raten­plan",
+   "Einmaliges Dulden eines Betrags über dem vereinbarten Limit verschafft keinen Anspruch auf dieselbe Überschreitung in Zukunft."
+  ]
+ },
+ {
+  "id": "b5-34",
+  "lf": 5,
+  "lesson": "5-6",
+  "q": [
+   "Kleine Monatsraten beim Ballonkredit. Was ist am Ende einzuplanen?",
+   "Hohe Schluss­rate",
+   "Neue Anzahlung",
+   "Erstattung aller Zinsen",
+   "Während der Laufzeit wird weniger getilgt. Der noch offene Betrag ist am Ende zu zahlen oder neu zu finanzieren."
+  ]
+ },
+ {
+  "id": "b5-35",
+  "lf": 5,
+  "lesson": "5-9",
+  "q": [
+   "Welche Zahlungen lässt du beim Umschuldungsvergleich heute außen vor?",
+   "Bereits gezahlte Raten",
+   "Künftige Raten",
+   "Kosten der Ablösung",
+   "Bereits geleistete Zahlungen fallen in beiden Alternativen gleich aus. Vergleiche die ab heute noch anfallenden Zahlungen einschließlich der Wechselkosten."
+  ]
+ },
+ {
+  "id": "b6-31",
+  "lf": 6,
+  "lesson": "6-3",
+  "q": [
+   "Nur der Preis des Gutes sinkt. Wie liest du die Nachfrage ab?",
+   "Bewegung auf der Kurve",
+   "Kurve nach rechts",
+   "Kurve nach links",
+   "Ändert sich allein der eigene Preis, wandert der Punkt auf der bestehenden Nachfragekurve. Andere Faktoren wie ein geänderter Geschmack können die Kurve verschieben."
+  ]
+ },
+ {
+  "id": "b7-31",
+  "lf": 7,
+  "lesson": "7-5",
+  "q": [
+   "Welche Größe zählt bei der Sicherheit für die Einzelwertberichtigung?",
+   "Erzielbarer Netto­erlös",
+   "Nennwert der Sicherheit",
+   "Ursprüngliche Kredithöhe",
+   "Maßgeblich ist der realistisch erzielbare Erlös aus der Sicherheit nach Abzug der Verwertungskosten. Ein hoher Nennwert allein schützt die Bank nicht."
+  ]
+ },
+ {
+  "id": "b8-31",
+  "lf": 8,
+  "lesson": "8-4",
+  "q": [
+   "Gleiche Stimmrechte. Wovor schützt die volle Ausübung der Bezugsrechte?",
+   "Sinkendem Stimm­anteil",
+   "Jedem Kursverlust",
+   "Sinkender Dividende",
+   "Wer bei gleichen Stimmrechten entsprechend seinem bisherigen Anteil neue Aktien bezieht, hält seine Stimmquote. Kurs und Dividende bleiben unsicher."
+  ]
+ },
+ {
+  "id": "b8-32",
+  "lf": 8,
+  "lesson": "8-7",
+  "q": [
+   "Aus jeder Aktie werden zwei. Was passiert rechnerisch mit dem Stückkurs?",
+   "Er halbiert sich",
+   "Er verdoppelt sich",
+   "Er bleibt gleich",
+   "Ein Aktiensplit verteilt denselben Unternehmenswert auf mehr Aktien. Der rechnerische Depotwert bleibt unmittelbar durch den Split unverändert."
+  ]
+ },
+ {
+  "id": "b9-31",
+  "lf": 9,
+  "lesson": "9-0",
+  "q": [
+   "Die Notreserve bleibt unangetastet. Wie zählt sie im Finanzierungsplan?",
+   "Nicht als Eigen­einsatz",
+   "Als volle Anzahlung",
+   "Als Kauf­neben­kosten",
+   "Für den Finanzierungsplan zählt nur das tatsächlich eingesetzte Eigenkapital. Ein zurückbehaltener Notgroschen bezahlt keinen Teil des Kaufpreises."
+  ]
+ },
+ {
+  "id": "b9-32",
+  "lf": 9,
+  "lesson": "9-4",
+  "q": [
+   "Was ziehst du vom Reinertrag ab, um den Gebäudeertrag zu erhalten?",
+   "Bodenwert­verzinsung",
+   "Gesamten Bodenwert",
+   "Gebäude­wert",
+   "Im gespaltenen Ertragswertverfahren ziehst du die jährliche Bodenwertverzinsung vom jährlichen Reinertrag ab. Der Bodenwert selbst ist ein Kapitalbetrag."
+  ]
+ },
+ {
+  "id": "b10-31",
+  "lf": 10,
+  "lesson": "10-6",
+  "q": [
+   "Produktionswert minus Vorleistungen ergibt welche Größe?",
+   "Bruttowert­schöpfung",
+   "Netto­gewinn",
+   "Verfügbares Einkommen",
+   "Vorleistungen wie eingekauftes Material stecken schon im Produktionswert. Ihr Abzug zeigt, welcher Wert im Betrieb neu entstanden ist."
+  ]
+ },
+ {
+  "id": "b11-31",
+  "lf": 11,
+  "lesson": "11-7",
+  "q": [
+   "Zinsüberschuss gleich, mittlere Bilanzsumme steigt. Die Bruttozinsspanne …",
+   "sinkt",
+   "steigt",
+   "bleibt gleich",
+   "Teile den Zinsüberschuss durch die durchschnittliche Bilanzsumme. Bei gleichbleibendem Zähler und größerem Nenner sinkt die Spanne."
+  ]
+ },
+ {
+  "id": "b12-31",
+  "lf": 12,
+  "lesson": "12-3",
+  "q": [
+   "Höherer Selbstbehalt. Was kann im Schadenfall steigen?",
+   "Eigener Kosten­anteil",
+   "Versicherungs­summe",
+   "Garantierte Leistung",
+   "Beim Selbstbehalt übernimmt die versicherte Person den vereinbarten Teil eines gedeckten Schadens selbst, höchstens den tatsächlichen Schaden."
+  ]
+ },
+ {
+  "id": "b12-32",
+  "lf": 12,
+  "lesson": "12-4",
+  "q": [
+   "Waisenrente entfällt bei gleichem Bedarf. Die Versorgungslücke …",
+   "wächst",
+   "schrumpft",
+   "bleibt gleich",
+   "Fällt bei unverändertem Bedarf und sonst gleichen Einnahmen eine laufende Leistung weg, wächst die monatliche Versorgungslücke um diesen Betrag."
+  ]
+ },
+ {
+  "id": "b12-33",
+  "lf": 12,
+  "lesson": "12-6",
+  "q": [
+   "Was gibt ein Rentenfaktor je 10.000 € Vertragskapital an?",
+   "Monatliche Rente",
+   "Jahres­zins in Euro",
+   "Restlaufzeit in Jahren",
+   "Der Faktor übersetzt das angesparte Kapital in eine monatliche Rente. Prüfe, ob er garantiert oder nur prognostiziert ist."
+  ]
+ },
+ {
+  "id": "b13-31",
+  "lf": 13,
+  "lesson": "13-4",
+  "q": [
+   "Abnehmer zahlen später, Lieferanten wie bisher. Was braucht die Firma?",
+   "Mehr Vor­finanzierung",
+   "Weniger Liquidität",
+   "Kürzere Vor­finanzierung",
+   "Zwischen Auszahlungen und dem Eingang der Kundengelder liegt mehr Zeit. Die Firma muss die Lücke länger finanzieren."
+  ]
+ },
+ {
+  "id": "b13-32",
+  "lf": 13,
+  "lesson": "13-5",
+  "q": [
+   "Nach Verwertung der Sicherheit gilt die Insolvenzquote für den …",
+   "ungedeckten Rest",
+   "gesamten Kredit",
+   "erzielten Erlös",
+   "Bei einem absonderungsberechtigten Gläubiger nimmt grundsätzlich nur der ungedeckte Ausfall an der quotalen Verteilung teil (§ 52 InsO)."
+  ]
+ },
+ {
+  "id": "b13-33",
+  "lf": 13,
+  "lesson": "13-7",
+  "q": [
+   "Was verkürzt bei gleichem Einsatz die statische Amortisationsdauer?",
+   "Höherer Rückfluss",
+   "Höherer Kreditzins",
+   "Längere Nutzungs­dauer",
+   "Bei gleichmäßigen Rückflüssen teilst du den Kapitaleinsatz durch den jährlichen Rückfluss. Ein höherer Rückfluss verkürzt die rechnerische Dauer."
+  ]
+ },
+ {
+  "id": "bW-31",
+  "lf": "W",
+  "lesson": "W-0",
+  "q": [
+   "Wer trägt die Beiträge zur gesetzlichen Unfallversicherung im Betrieb?",
+   "Arbeitgeber allein",
+   "Azubi allein",
+   "Beide je zur Hälfte",
+   "In der gewerblichen Wirtschaft finanzieren die Arbeitgeber die gesetzliche Unfallversicherung. Vom Azubigehalt wird dafür kein Beitrag abgezogen."
+  ]
+ },
+ {
+  "id": "bW-32",
+  "lf": "W",
+  "lesson": "W-0",
+  "q": [
+   "Wer wählt den Betriebsrat?",
+   "Wahl­berechtigte im Betrieb",
+   "Nur Gewerk­schafts­mitglieder",
+   "Nur Führungs­kräfte",
+   "Das Wahlrecht richtet sich nach § 7 BetrVG. Eine Mitgliedschaft in der Gewerkschaft ist dafür nicht erforderlich."
+  ]
+ },
+ {
+  "id": "bW-33",
+  "lf": "W",
+  "lesson": "W-0",
+  "q": [
+   "Tarif gilt direkt, Vertrag gewährt mehr Urlaub. Welches Prinzip greift?",
+   "Günstigkeits­prinzip",
+   "Solidar­prinzip",
+   "Mehrheits­prinzip",
+   "Bei unmittelbar geltendem Tarifvertrag erlaubt das Günstigkeitsprinzip eine für den Beschäftigten günstigere Abweichung im Arbeitsvertrag (§ 4 Abs. 3 TVG)."
+  ]
+ },
+ {
+  "id": "bW-34",
+  "lf": "W",
+  "lesson": "W-1",
+  "q": [
+   "Was ist ein Beispiel für staatliche Umverteilung?",
+   "Wohngeld",
+   "Privater Preis­nachlass",
+   "Rückzahlung eines Kredits",
+   "Der Staat finanziert Wohngeld aus öffentlichen Mitteln und unterstützt gezielt Haushalte mit niedrigem Einkommen."
+  ]
+ },
+ {
+  "id": "bW-35",
+  "lf": "W",
+  "lesson": "W-1",
+  "q": [
+   "Ein freier Termin, Erlös höher als Zusatzkosten. Der Zusatzauftrag …",
+   "erhöht den Gewinn",
+   "senkt den Gewinn",
+   "ändert den Gewinn nicht",
+   "Die zusätzlichen Erlöse übersteigen die zusätzlichen Kosten. Ohne Verdrängung anderer Aufträge erhöht die Differenz den Gewinn."
+  ]
+ },
+ {
+  "id": "bW-36",
+  "lf": "W",
+  "lesson": "W-1",
+  "q": [
+   "Viele Käufer, nur ein Anbieter auf dem Markt. Welche Marktform liegt vor?",
+   "Angebots­monopol",
+   "Nachfrage­monopol",
+   "Angebots­oligopol",
+   "Ein Angebotsmonopol hat nur einen Anbieter. Beim Nachfrage­monopol steht vielen Anbietern ein einziger Nachfrager gegenüber."
+  ]
+ },
+ {
+  "id": "bW-37",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Welche Maßnahme ist expansive Fiskalpolitik in der Rezession?",
+   "Mehr Staats­aufträge",
+   "Höhere Leitzinsen",
+   "Weniger Staats­ausgaben",
+   "Zusätzliche öffentliche Aufträge stützen die gesamtwirtschaftliche Nachfrage. Leitzinsen gehören zur Geldpolitik."
+  ]
+ },
+ {
+  "id": "bW-38",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Welcher Wert deutet früh auf die künftige Produktion hin?",
+   "Neue Aufträge",
+   "Zahl der Arbeitslosen",
+   "Vorjahres­produktion",
+   "Auftragseingänge gelten als Frühindikator, da viele Bestellungen erst später produziert werden. Die Arbeitslosigkeit reagiert oft verzögert."
+  ]
+ },
+ {
+  "id": "bW-39",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Preise steigen weiter, die Inflationsrate sinkt. Wie heißt das?",
+   "Disinflation",
+   "Deflation",
+   "Hyper­inflation",
+   "Bei Disinflation sinkt die positive Inflationsrate. Erst ein allgemeiner, anhaltender Rückgang des Preisniveaus wäre Deflation."
+  ]
+ },
+ {
+  "id": "bW-40",
+  "lf": "W",
+  "lesson": "W-2",
+  "q": [
+   "Was wirkt bei zunehmender Arbeitslosigkeit als automatischer Stabilisator?",
+   "Arbeitslosen­geld",
+   "Private Sparrate",
+   "Aktien­dividende",
+   "Arbeitslosengeld stützt bei erfüllten Voraussetzungen das Einkommen und damit den Konsum, ohne dass für jede Rezession ein neues Gesetz nötig wird."
+  ]
  }
 ]
