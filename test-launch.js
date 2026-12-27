@@ -1,23 +1,97 @@
-import { chromium } from 'playwright-core'
+import { chromium, webkit } from 'playwright-core'
 import assert from 'node:assert/strict'
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-  args: ['--no-sandbox'],
-})
+const browser = process.argv.includes('--webkit')
+  ? await webkit.launch({ executablePath: webkit.executablePath() })
+  : await chromium.launch({
+      executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+      args: ['--no-sandbox'],
+    })
+const errors = []
+
+// Inspect the actual CSS motion at fixed times, independent of the test
+// machine's frame rate. The uninterrupted playback is checked separately.
+async function checkDock(width, height, target, colorScheme, guest = false) {
+  const resize = target.startsWith('aside')
+  const viewport = resize ? { width: 375, height: 812 } : { width, height }
+  const page = await browser.newPage({ viewport, reducedMotion: 'no-preference', colorScheme })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.setDefaultTimeout(7500)
+  await page.clock.install({ time: new Date('2026-03-01T10:00:00Z') })
+  await page.clock.pauseAt(new Date('2026-03-01T10:00:01Z'))
+  await page.goto(guest ? new URL('/', url).href : url, { waitUntil: 'domcontentloaded' })
+  const dialog = page.locator('.bankly-launch[open]')
+  await dialog.waitFor()
+  await page.evaluate(async () => {
+    window.effects = document.getAnimations()
+    for (const effect of window.effects) effect.pause()
+    await document.fonts.ready
+  })
+  if (resize) {
+    assert.equal(await dialog.getAttribute('data-dock'), 'word')
+    await page.setViewportSize({ width, height })
+    await page.locator('.bankly-launch[data-dock="mark"]').waitFor()
+  }
+  const frame = (ms) =>
+    page.evaluate(({ ms, target }) => {
+      for (const effect of window.effects) effect.currentTime = ms
+      const rect = (selector) => document.querySelector(selector).getBoundingClientRect()
+      const center = (r) => [r.x + r.width / 2, r.y + r.height / 2, r.width]
+      const logo = document.querySelector('.brand-flight img')
+      return {
+        coverTop: rect('.brand-crest').top,
+        skyTop: rect('.brand-sky').top,
+        logo: center(logo.getBoundingClientRect()),
+        target: center(rect(target)),
+        dock: document.querySelector('.bankly-launch').dataset.dock,
+        markOpacity: Number(getComputedStyle(logo.parentElement).opacity),
+        fox: getComputedStyle(document.querySelector('.welcome-fox')).transform,
+        grid: getComputedStyle(document.querySelector('.home-grid, .landing-grid')).opacity,
+      }
+    }, { ms, target })
+  const start = await frame(1890)
+  assert.equal(start.skyTop, 0)
+  assert(Math.abs(start.logo[0] - width / 2) < 1 && Math.abs(start.logo[1] - height / 2) < 1)
+  const reveal = await frame(2290)
+  assert(reveal.coverTop > 0 && reveal.skyTop < height, 'The wave must expose part of the page during the flight')
+  assert(reveal.logo[1] < start.logo[1] && reveal.logo[1] > reveal.target[1])
+  assert.notEqual(reveal.fox, 'none')
+  const end = await frame(2450)
+  if (target.endsWith('img')) {
+    assert.equal(end.dock, 'mark')
+    assert(end.logo.every((value, i) => Math.abs(value - end.target[i]) < 1), 'Logo lands on the real icon')
+  } else {
+    assert.equal(end.dock, 'word')
+    assert.equal(end.markOpacity, 0, 'No icon over the B on narrow phones')
+  }
+  const settled = await frame(2660)
+  assert(settled.coverTop >= height - 1)
+  assert.equal(settled.grid, '1')
+  assert.equal(settled.fox, 'none')
+  // Both a mid-play preference change and a lost animationend must release the page.
+  if (resize) await page.emulateMedia({ reducedMotion: 'reduce' })
+  else await page.clock.fastForward(3200)
+  await dialog.waitFor({ state: 'detached' })
+  assert.equal(await page.locator('html.launching').count(), 0)
+  await page.close()
+}
 try {
   const page = await browser.newPage({
     viewport: { width: 375, height: 812 },
     reducedMotion: 'no-preference',
     colorScheme: 'light',
   })
-  const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.setDefaultTimeout(7500)
   await page.addInitScript(() => {
     window.transitions = []
-    document.addEventListener('animationstart', (e) => window.transitions.push(e.animationName))
+    document.addEventListener('animationstart', (e) => {
+      window.transitions.push(e.animationName)
+      if (e.animationName === 'home-fox') {
+        window.revealColor = document.querySelector('meta[name="theme-color"]').content
+      }
+    })
   })
   const dialog = page.locator('.bankly-launch[open]')
   const speaker = page.locator('.fino-voice')
@@ -54,7 +128,11 @@ try {
   )
   assert.equal(await page.locator('.fino-whole').count(), 0, 'The parts of Fino load after the launch')
   await dialog.waitFor({ state: 'detached', timeout: 3650 })
-  assert(await page.evaluate(() => window.transitions.includes('brand-fade')))
+  const played = await page.evaluate(() => window.transitions)
+  assert.equal(await page.evaluate(() => window.revealColor), '#ffffff', 'The status bar follows the wave')
+  for (const animation of ['brand-up', 'brand-uncover', 'brand-arrive', 'home-fox', 'home-hello', 'home-bar']) {
+    assert(played.includes(animation), animation + ' missing')
+  }
   await page.locator('.welcome-land .fino-whole').waitFor()
   assert(
     await page.evaluate(() => document.querySelector('.welcome-land').getAnimations({ subtree: true }).length > 10),
@@ -109,9 +187,14 @@ try {
   await dialog.locator('.skip-launch').click()
   await dialog.waitFor({ state: 'detached' })
   assert.equal(await theme(), '#0f1929')
+  await page.close()
+  await checkDock(320, 650, 'header .brand', 'dark')
+  await checkDock(390, 844, 'header .brand img', 'light')
+  await checkDock(1366, 840, 'aside .brand img', 'dark')
+  await checkDock(412, 915, '.landing-top .brand img', 'light', true)
   assert.deepEqual(errors, [])
   console.log(
-    'Startanimation, umgekehrte Welle, Seitenwechsel, Finos Stimme, Einstellungen und reduzierte Bewegung OK',
+    'Startanimation, Logoübergang auf Handy, Desktop und Willkommensseite, Abbruch, Finos Stimme und reduzierte Bewegung OK',
   )
 } finally {
   await browser.close()

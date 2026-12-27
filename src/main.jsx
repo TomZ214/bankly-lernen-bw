@@ -38,7 +38,7 @@ import { Game } from './games.jsx'
 import { Film } from './films'
 import films from './films.json'
 import { Welcome } from './fino'
-import { BrandLaunch, shouldLaunch } from './launch'
+import { BrandLaunch, shouldLaunch, syncThemeColor } from './launch'
 import './play.css'
 import { Vault, VaultTeaser } from './vault'
 
@@ -498,11 +498,7 @@ function App({ account }) {
     const sync = () => {
       const current = data.theme === 'system' ? (device.matches ? 'dark' : 'light') : data.theme
       document.documentElement.dataset.theme = current
-      document.querySelector('meta[name="theme-color"]').content = launching
-        ? '#081424'
-        : current === 'dark'
-          ? '#0f1929'
-          : '#ffffff'
+      syncThemeColor(launching)
     }
     sync()
     device.addEventListener('change', sync)
