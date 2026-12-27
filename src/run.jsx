@@ -849,7 +849,7 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
         </button>
       </div>
       <section className="run-start">
-        <h1>Fino rennt</h1>
+        <h1>Fino Run</h1>
         <p>Lauf durch das Tor mit der richtigen Antwort. Nach zwölf Toren bist du am Tresor.</p>
         <div className="run-set">
           <GapSwitch gap={gap} change={(n) => update({ gap: n })} />

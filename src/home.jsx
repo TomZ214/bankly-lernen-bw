@@ -30,7 +30,7 @@ import './home.css'
 const dateLabel = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
 const shortDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long' })
 const rotation = [
-  ['run', 'Fino rennt', '12 Tore'],
+  ['run', 'Fino Run', '12 Tore'],
   ['inbox', 'Finos Postfach', '5 Briefe'],
   ['order', 'Ablauf-Puzzle', '3 Runden'],
   ['counter', 'Am Schalter', '3 Antworten'],

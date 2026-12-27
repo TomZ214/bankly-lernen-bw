@@ -6,7 +6,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
 - 152 Lektionen mit 760 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino rennt“, ein 3D-Laufspiel mit 240 Blitzfragen, vier Etappen von Schwarzwald bis Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- „Fino Run“, ein 3D-Laufspiel mit 240 Blitzfragen, vier Etappen von Schwarzwald bis Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -53,7 +53,7 @@ Jede beantwortete Quizfrage bekommt einen Termin (`memo` im Lernstand, `src/memo
 
 Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufende Runde unter `bankly.runde:<Konto>` fest, getrennt vom Lernstand. Beim nächsten Öffnen steht sie bis zu 36 Stunden lang auf der Startseite. Bei Kurztests und Probeprüfungen läuft die Zeit weiter. Ist sie abgelaufen, öffnet die Karte die Auswertung. Ein bewusster Abbruch verwirft die Runde.
 
-## Fino rennt
+## Fino Run
 
 Die Fragen sollen knifflig sein, aber im Laufen lösbar: Verstehen statt Rechnen. Kleine Rechnungen tragen in `src/blitz.json` das Feld `calc`. Pro Lauf kommen höchstens zwei Fragen mit Rechnung oder Prozent, nie hintereinander (`src/run-deck.js`).
 
@@ -87,7 +87,7 @@ Die Regeln stehen ohne Grafik in `src/run-course.js`, die Oberfläche in `src/ru
 - `run-light-still.js` ruhige Kanten über die Zeit, Bewegungsunschärfe im Sprint
 - `run-light-eye.js` Auge, das sich an hell und dunkel gewöhnt, Staub auf der Linse
 
-Beim Öffnen von „Fino rennt“ lädt Bankly den Spielcode und die vier Startmodelle parallel. Wer „Üben“ für andere Lernformen öffnet, spart sich diesen Download. Zuerst werden die im Spielmenü sichtbaren Shader übersetzt. Die übrigen folgen im Hintergrund (`run-warm.js`). Wer vorher auf „Loslaufen“ tippt, startet automatisch, sobald alles bereit ist.
+Beim Öffnen von „Fino Run“ lädt Bankly den Spielcode und die vier Startmodelle parallel. Wer „Üben“ für andere Lernformen öffnet, spart sich diesen Download. Zuerst werden die im Spielmenü sichtbaren Shader übersetzt. Die übrigen folgen im Hintergrund (`run-warm.js`). Wer vorher auf „Loslaufen“ tippt, startet automatisch, sobald alles bereit ist.
 
 Im Modus „Auto“ wählt `run-tune.js` eine der vier Grafikstufen anhand des Grafikchips und der gemessenen Bildrate. Bei anhaltend niedriger Bildrate senkt die App zuerst die Stufe und auf „Einfach“ bei Bedarf die 3D-Auflösung. Text und Bedienung bleiben in voller Auflösung. Die App merkt sich die gemessene Stufe eine Woche lang unter `bankly.fino`. In der Pause und in den Einstellungen der App lässt sich die Grafik auch fest einstellen, in der Pause stehen darunter Stufe, Bildpunkte, Bilder je Sekunde und Grafikchip. Mit reduzierter Bewegung entfallen Wackeln, Zoom, Zeitlupe und Blitze, und es fliegt weniger Konfetti. Die Fragen liegen in `src/blitz.json`. Jeder Eintrag nennt eine feste `id`, das Lernfeld, die passende Lektion und Frage, richtige Antwort, zwei falsche Antworten und Erklärung. Fragen haben höchstens 74, Antworten höchstens 27 Zeichen. Lange Wörter brauchen weiche Trennzeichen, damit sie auf die Schilder passen. `test-run.js` prüft das und spielt 30 zufällige Strecken durch. Die Modelle entstehen aus den Skripten in `media/3d`, siehe [Produktionshinweise](media/README.md).
 
@@ -103,7 +103,7 @@ Wer angemeldet ist, bleibt es, bis er sich abmeldet oder der Server die Sitzung 
 
 In Safari auf dem iPhone über „Teilen“ und „Zum Home-Bildschirm“ hinzufügen. In Chrome auf Android „Zum Startbildschirm hinzufügen“ wählen. Das Webmanifest liefert PNGs mit 192 und 512 Pixeln, Safari bekommt ein Apple-Touch-Icon mit 180 Pixeln. Bei älteren Verknüpfungen kann das alte Symbol zwischengespeichert sein. Vor dem erneuten Hinzufügen in den Einstellungen den Lernstand als JSON-Datei sichern. Die installierte App kann einen eigenen Speicher verwenden. Das Laden einer Sicherung ersetzt nach Bestätigung den dortigen Lernstand. Die Datei enthält auch Einstellungen und gegebenenfalls das Prüfungsdatum.
 
-Der automatische Dunkelmodus folgt der Geräteeinstellung. Unter „Darstellung“ lässt sich das Farbschema fest einstellen. Nach dem ersten Besuch startet Bankly auch ohne Internetverbindung (`public/sw.js`, angemeldet in `src/offline.js`, nur unter HTTPS). Lektionen, Tests, Karten und die kleinen Spiele funktionieren dann vollständig, „Fino rennt“ nur nach einem früheren Lauf auf dem Gerät. Videos und Konto brauchen das Netz. Mit Verbindung kommt die Seite immer vom Server, eine neue Version ist also sofort da. Dateien unter `/assets` tragen ihren Inhalt im Namen und kommen danach aus dem Speicher des Geräts. `/sw.js` darf deshalb nie einfach fehlen: Eine Version ohne Offline-Start braucht eine `sw.js`, die alle Caches leert und `registration.unregister()` aufruft.
+Der automatische Dunkelmodus folgt der Geräteeinstellung. Unter „Darstellung“ lässt sich das Farbschema fest einstellen. Nach dem ersten Besuch startet Bankly auch ohne Internetverbindung (`public/sw.js`, angemeldet in `src/offline.js`, nur unter HTTPS). Lektionen, Tests, Karten und die kleinen Spiele funktionieren dann vollständig, „Fino Run“ nur nach einem früheren Lauf auf dem Gerät. Videos und Konto brauchen das Netz. Mit Verbindung kommt die Seite immer vom Server, eine neue Version ist also sofort da. Dateien unter `/assets` tragen ihren Inhalt im Namen und kommen danach aus dem Speicher des Geräts. `/sw.js` darf deshalb nie einfach fehlen: Eine Version ohne Offline-Start braucht eine `sw.js`, die alle Caches leert und `registration.unregister()` aufruft.
 
 ## Lokal starten
 

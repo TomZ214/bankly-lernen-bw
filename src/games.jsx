@@ -103,7 +103,7 @@ export function Games({ begin, data }) {
       <button className="run-promo" onClick={startRun}>
         <span>
           <small>Neu · 3D-Laufspiel</small>
-          <strong>Fino rennt</strong>
+          <strong>Fino Run</strong>
           <span>Lauf durch Baden-Württemberg und nimm das Tor mit der richtigen Antwort.</span>
           <b>
             Loslaufen <ArrowRight size={17} />

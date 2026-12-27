@@ -1,4 +1,4 @@
-// Rules of "Fino rennt" without graphics. The scene only draws this state, so tests can play whole runs in Node.
+// Rules of "Fino Run" without graphics. The scene only draws this state, so tests can play whole runs in Node.
 export const LANE = 2.3
 export const LEGS = 12
 export const stages = ['Schwarzwald', 'Stuttgart', 'Ulm', 'Bodensee']

@@ -1,4 +1,4 @@
-// Picture quality of "Fino rennt". Without a choice the game finds out by itself what the device can draw smoothly.
+// Picture quality of "Fino Run". Without a choice the game finds out by itself what the device can draw smoothly.
 export const grades = [
   [undefined, 'Auto', 'Das Spiel misst selbst, was auf deinem Gerät flüssig läuft.'],
   [0, 'Einfach', 'Schlichtes Licht und wenig Details. Schont den Akku und passt für ältere Geräte.'],

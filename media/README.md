@@ -28,7 +28,7 @@ Die fünf Begrüßungen in `src/greetings.json` liefern sowohl den angezeigten T
 python3 media/greetings.py /pfad/zu/de_DE-thorsten-medium.onnx
 ```
 
-## 3D-Modelle und Oberflächen für „Fino rennt“
+## 3D-Modelle und Oberflächen für „Fino Run“
 
 Alle Modelle und Oberflächen sind in Python beschrieben. Es werden keine fremden Modelle oder Texturen verwendet. Benötigt werden `bpy`, `numpy`, `scipy`, `scikit-image`, `fast-simplification` und `pillow`.
 

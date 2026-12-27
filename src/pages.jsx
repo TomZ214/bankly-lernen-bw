@@ -523,8 +523,8 @@ function RunSettings({ data, update }) {
   const found = grades.find(([n]) => n === measured())
   return (
     <article className="box">
-      <h3>Grafik in „Fino rennt“</h3>
-      <div className="goals grades" role="group" aria-label="Grafik in „Fino rennt“">
+      <h3>Grafik in „Fino Run“</h3>
+      <div className="goals grades" role="group" aria-label="Grafik in „Fino Run“">
         {grades.map(([n, name]) => (
           <button
             key={name}

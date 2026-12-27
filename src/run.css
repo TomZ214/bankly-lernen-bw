@@ -9,30 +9,26 @@ html.running body {
   z-index: 40;
   overflow: hidden;
   background: linear-gradient(#59b7f2, #dff4ff 62%, #8fcf8c 62.2%);
-  color: #16304a;
-  /* The game always takes place in daylight, also in dark mode. */
-  --ink: #16304a;
-  --copy: #47607a;
-  --muted: #47607a;
-  --card: #fff;
-  --canvas: #fff;
-  --soft: #f0f3f6;
-  --line: #dbe5ee;
-  --hover: #f1f7f8;
-  --teal: #008b73;
-  --strong: #00b892;
-  --pale: #e2f8f2;
-  --violet: #6841c6;
-  --violet-wash: #f0ecff;
-  --gold: #925610;
-  --gold-wash: #fff7d9;
-  --run-edge: #dbe5ee;
-  --edge: #dbe3eb;
-  --gold-edge: #f6dc94;
-  --sheen: linear-gradient(#ffffff80, #fff0 90px);
+  color: var(--ink);
+  --run-edge: var(--line);
+  --on-lane: #fff;
+  --run-rest: #ffffffa8;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+/* The interface follows Bankly. The course keeps its time of day. */
+[data-theme='dark'] .lauf {
+  background: var(--canvas);
+  --run-edge: #0c192c;
+  --on-lane: #10233b;
+  --run-rest: #192b42cc;
+}
+[data-theme='dark'] .run-load {
+  background-image: linear-gradient(#0d1b3280, #0d1b32b3), url('/lauf/karte.webp');
+}
+[data-theme='dark'] .run-sheet {
+  background: #060e20a3;
 }
 .lauf canvas {
   position: absolute;
@@ -103,8 +99,8 @@ html.running body {
   display: grid;
   place-items: center;
   border-radius: 15px;
-  background: #fff;
-  color: #16304a;
+  background: var(--card);
+  color: var(--ink);
   box-shadow: 0 4px var(--run-edge);
 }
 .run-round svg {
@@ -122,7 +118,7 @@ html.running body {
   gap: 3px;
   padding: 0 12px;
   border-radius: 15px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 4px var(--run-edge);
   font-weight: 900;
   font-size: 18px;
@@ -150,7 +146,7 @@ html.running body {
   transition: color 0.3s, transform 0.3s;
 }
 .run-hearts .lost {
-  color: #d5dee7;
+  color: var(--line);
   transform: scale(0.82);
 }
 .run-way {
@@ -164,7 +160,7 @@ html.running body {
   max-width: 24px;
   height: 9px;
   border-radius: 6px;
-  background: #ffffffa8;
+  background: var(--run-rest);
   transition: background 0.3s;
 }
 .run-way .good {
@@ -186,7 +182,7 @@ html.running body {
     height: 44px;
     padding: 0 12px;
     border-radius: 15px;
-    background: #fff;
+    background: var(--card);
     box-shadow: 0 4px var(--run-edge);
     font-size: 17px;
     font-weight: 900;
@@ -237,7 +233,7 @@ html.running body {
   padding: 14px 9px 10px;
   border-radius: 22px;
   container-type: inline-size;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 5px var(--run-edge);
   animation: run-drop 0.28s cubic-bezier(0.2, 1.3, 0.5, 1);
 }
@@ -289,8 +285,23 @@ html.running body {
   --wash: #fff0e0;
   --edge: #f8cfa4;
 }
+[data-theme='dark'] .lane0 {
+  --lane: var(--success);
+  --wash: var(--pale);
+  --edge: var(--pale-edge);
+}
+[data-theme='dark'] .lane1 {
+  --lane: var(--violet);
+  --wash: var(--violet-wash);
+  --edge: var(--violet-edge);
+}
+[data-theme='dark'] .lane2 {
+  --lane: #ffc287;
+  --wash: #4a2d1f;
+  --edge: #965c35;
+}
 .run-ask .here {
-  color: #fff;
+  color: var(--on-lane);
   background: var(--lane);
   border-color: var(--lane);
 }
@@ -306,7 +317,7 @@ html.running body {
   border: 0;
   background: none;
   font-size: 15px;
-  color: #00725e;
+  color: var(--success);
   transition: opacity 0.2s;
 }
 .run-ask .run-rush:disabled:not(.fast) {
@@ -445,7 +456,7 @@ html.running body {
   max-width: 440px;
   padding: 19px 19px 17px;
   border-radius: 27px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 6px var(--run-edge);
   display: flex;
   flex-direction: column;
@@ -460,13 +471,13 @@ html.running body {
 .run-start p {
   font-size: 16px;
   line-height: 1.4;
-  color: #47607a;
+  color: var(--copy);
   font-weight: 700;
 }
 .lauf .switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #edf2f6;
+  background: var(--soft);
   border: 0;
   border-radius: 14px;
   padding: 4px;
@@ -479,12 +490,12 @@ html.running body {
   border-radius: 11px;
   font-weight: 900;
   font-size: 15px;
-  color: #47607a;
+  color: var(--copy);
 }
 .lauf .switch button[aria-pressed='true'] {
-  background: #fff;
-  color: #00725e;
-  box-shadow: 0 2px #cfdbe5;
+  background: var(--card);
+  color: var(--success);
+  box-shadow: 0 2px var(--edge);
 }
 .run-set {
   display: grid;
@@ -508,9 +519,9 @@ html.running body {
   width: 100%;
   height: 46px;
   border-radius: 14px;
-  border: 2px solid #dbe5ee;
-  background: #fff;
-  color: #16304a;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
   font: inherit;
   font-size: 16px;
   font-weight: 800;
@@ -524,26 +535,28 @@ html.running body {
   justify-content: center;
 }
 .lauf.lauf .primary:not(:disabled):not(.danger) {
-  color: #fff;
-  background: #00836f;
-  box-shadow: 0 4px #006658;
+  color: var(--on-action);
+  background: var(--action);
+  box-shadow: 0 4px var(--action-edge);
 }
-.lauf.lauf .primary:not(:disabled):not(.danger):hover {
-  background: #007866;
+@media (hover: hover) {
+  .lauf.lauf .primary:not(:disabled):not(.danger):hover {
+    filter: brightness(1.05);
+  }
 }
 .lauf.lauf .primary:active:not(:disabled):not(.danger) {
   transform: translateY(3px);
-  box-shadow: 0 1px #006658;
+  box-shadow: 0 1px var(--action-edge);
 }
 .lauf.lauf .primary:disabled {
-  color: #47607a;
-  background: #dfe7ee;
-  box-shadow: 0 4px #c9d5df;
+  color: var(--copy);
+  background: var(--soft);
+  box-shadow: 0 4px var(--edge);
 }
 .lauf .secondary {
-  color: #16304a;
-  background: #fff;
-  border: 2px solid #dbe5ee;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
   min-height: 48px;
   border-radius: 14px;
   font-weight: 900;
@@ -556,7 +569,7 @@ html.running body {
   flex-wrap: wrap;
   font-size: 13.5px;
   font-weight: 800;
-  color: #47607a;
+  color: var(--copy);
 }
 .run-keys span {
   display: flex;
@@ -568,8 +581,8 @@ html.running body {
   height: 26px;
   padding: 5px;
   border-radius: 9px;
-  background: #e2f8f2;
-  color: #00725e;
+  background: var(--pale);
+  color: var(--success);
   stroke-width: 3;
 }
 .lauf .run-stand {
@@ -597,13 +610,13 @@ html.running body {
 .run-quality small {
   font-size: 12px;
   font-weight: 700;
-  color: #4a6076;
+  color: var(--copy);
   text-wrap: balance;
 }
 .run-keys b {
   width: 100%;
   font-weight: 900;
-  color: #16304a;
+  color: var(--ink);
 }
 .run-shop > div {
   display: grid;
@@ -616,15 +629,15 @@ html.running body {
   align-items: center;
   padding: 8px 4px 9px;
   border-radius: 17px;
-  border: 2px solid #dbe5ee;
-  box-shadow: 0 3px #dbe5ee;
-  background: #fff;
-  color: #16304a;
+  border: 2px solid var(--line);
+  box-shadow: 0 3px var(--line);
+  background: var(--card);
+  color: var(--ink);
 }
 .run-shop div button[aria-pressed='true'] {
   border-color: #00a884;
   box-shadow: 0 3px #00a884;
-  background: #eafaf5;
+  background: var(--pale);
 }
 .run-shop img {
   width: 62px;
@@ -641,10 +654,10 @@ html.running body {
   min-height: 22px;
   font-size: 13.5px;
   font-weight: 800;
-  color: #47607a;
+  color: var(--copy);
 }
 .run-shop .owned span {
-  color: #00725e;
+  color: var(--success);
 }
 /* On low screens the hats form one row, so that Fino can be seen while he tries them on. */
 @media (max-height: 760px) and (orientation: portrait), (max-height: 520px) {
@@ -678,7 +691,7 @@ html.running body {
   max-width: 500px;
   padding: 20px;
   border-radius: 26px;
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 6px var(--run-edge);
   display: flex;
   flex-direction: column;
@@ -708,7 +721,7 @@ html.running body {
   font-size: 17px;
   line-height: 1.45;
   font-weight: 700;
-  color: #34506b;
+  color: var(--copy);
 }
 .run-card small {
   display: flex;
@@ -718,10 +731,10 @@ html.running body {
   font-weight: 900;
 }
 .run-no {
-  color: #b63836;
+  color: var(--danger);
 }
 .run-again {
-  color: #6841c6;
+  color: var(--violet);
 }
 .run-card small svg {
   width: 19px;
@@ -734,16 +747,16 @@ html.running body {
 .run-pair b {
   padding: 10px 14px;
   border-radius: 13px;
-  background: #fff0ef;
-  color: #a5302e;
+  background: var(--mist);
+  color: var(--danger);
   font-weight: 800;
 }
 .run-pair b {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #e0f7ef;
-  color: #00664f;
+  background: var(--pale);
+  color: var(--success);
   font-weight: 900;
 }
 .run-options {
@@ -754,23 +767,23 @@ html.running body {
   min-height: 52px;
   padding: 8px 16px;
   border-radius: 15px;
-  border: 2px solid #dbe5ee;
-  box-shadow: 0 3px #dbe5ee;
+  border: 2px solid var(--line);
+  box-shadow: 0 3px var(--line);
   font-weight: 900;
   font-size: 18px;
   text-align: left;
-  color: #16304a;
-  background: #fff;
+  color: var(--ink);
+  background: var(--card);
 }
 .run-options .right {
-  background: #e0f7ef;
+  background: var(--pale);
   border-color: #00a884;
-  color: #00664f;
+  color: var(--success);
 }
 .run-options .wrong {
-  background: #fff0ef;
+  background: var(--mist);
   border-color: #e0605c;
-  color: #a5302e;
+  color: var(--danger);
 }
 .run-end {
   overflow: auto;
@@ -792,8 +805,8 @@ html.running body {
 .run-stars svg {
   width: 68px;
   height: 68px;
-  color: #dbe5ee;
-  stroke: #fff;
+  color: var(--line);
+  stroke: var(--card);
   stroke-width: 1.6;
 }
 .run-stars svg:nth-child(2) {
@@ -829,8 +842,8 @@ html.running body {
   border-radius: 15px;
   font-size: 13px;
   font-weight: 800;
-  color: #47607a;
-  background: #f3f7fa;
+  color: var(--copy);
+  background: var(--soft);
 }
 .run-sums b {
   display: flex;
@@ -838,7 +851,7 @@ html.running body {
   gap: 4px;
   font-size: 20px;
   font-weight: 900;
-  color: #16304a;
+  color: var(--ink);
 }
 .lauf .run-goal {
   text-align: center;
@@ -863,7 +876,7 @@ html.running body {
 }
 .run-missed article {
   padding: 13px 0;
-  border-top: 2px solid #edf2f6;
+  border-top: 2px solid var(--soft);
   display: grid;
   gap: 5px;
   font-size: 16px;
@@ -875,7 +888,7 @@ html.running body {
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #00664f;
+  color: var(--success);
 }
 .run-missed button {
   justify-self: start;
@@ -885,7 +898,7 @@ html.running body {
   min-height: 40px;
   font-weight: 900;
   font-size: 15px;
-  color: #00725e;
+  color: var(--success);
   text-align: left;
 }
 .run-missed svg {

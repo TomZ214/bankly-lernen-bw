@@ -179,8 +179,20 @@ const begin = async (p) => {
   await p.locator('.lauf.run').waitFor()
 }
 
+async function darkCard(p, selector) {
+  await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
+  const [background, foreground] = await p.locator(selector).first().evaluate((panel) => {
+    const style = getComputedStyle(panel)
+    return [style.backgroundColor, style.color].map((c) => c.match(/\d+/g).slice(0, 3).map(Number))
+  })
+  assert(Math.max(...background) < 110 && Math.min(...foreground) > 180, selector)
+}
+
 async function win(browser) {
   const p = await open(browser)
+  await p.getByRole('heading', { name: 'Fino Run' }).waitFor()
+  await p.emulateMedia({ colorScheme: 'dark' })
+  await darkCard(p, '.run-start')
   await begin(p)
   await p.gates(3)
   await p.locator('.run-way .good').nth(2).waitFor({ state: 'attached' })
@@ -194,6 +206,7 @@ async function win(browser) {
     }
   })
   await p.locator('.run-ask').waitFor()
+  await darkCard(p, '.run-ask')
   // The keyboard steers, the button of a lane as well.
   const lane = () => p.evaluate(() => document.querySelector('.lauf canvas').course.lane)
   await p.locator('.run-ask button').nth(0).click()
@@ -209,6 +222,7 @@ async function win(browser) {
     }
   })
   await p.locator('.lauf.end').waitFor()
+  await darkCard(p, '.run-end .run-start')
   const data = await p.state()
   assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 15 } })
   assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), 15)
@@ -342,11 +356,12 @@ async function shaders(browser) {
 }
 
 async function lose(browser) {
-  const p = await open(browser, { gap: 2 }, { width: 844, height: 390 })
+  const p = await open(browser, { gap: 2, theme: 'dark' }, { width: 844, height: 390 })
   await begin(p)
   for (let i = 0; i < 3; i++) {
     await p.gates(1, false)
     await p.locator('.lauf.explain').waitFor()
+    await darkCard(p, '.run-card')
     const prompt = await p.locator('#run-why').textContent()
     const q = blitz.find(({ q }) => q[0].replace(/ (?=[€%])/g, '\u00a0') === prompt)
     assert.equal((await p.locator('.run-pair b').textContent()).trim().replace(/\u00a0/g, ' '), 'Richtig: ' + q.q[1])
@@ -354,6 +369,7 @@ async function lose(browser) {
     await p.locator('.run-card .primary').click()
   }
   await p.locator('.lauf.chance').waitFor()
+  await darkCard(p, '.run-card')
   await p.waitForTimeout(450)
   const asked = (await p.locator('#run-chance').textContent()).replace(/\u00a0/g, ' ')
   const answer = blitz.find(({ q }) => q[0] === asked).q[1].replaceAll('\u00ad', '')
@@ -492,7 +508,7 @@ async function choice(browser) {
   p.on('pageerror', (e) => p.errors.push(e))
   await p.goto(url)
   const level = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).runner.level)
-  const box = p.getByRole('group', { name: 'Grafik in „Fino rennt“' })
+  const box = p.getByRole('group', { name: 'Grafik in „Fino Run“' })
   await p.locator('.profile').click()
   assert.equal(await box.getByRole('button', { name: 'Auto' }).getAttribute('aria-pressed'), 'true')
   for (const [i, name] of ['Einfach', 'Mittel', 'Hoch', 'Ultra'].entries()) {
@@ -621,7 +637,7 @@ try {
   done.forEach((r, i) => r.status === 'rejected' && console.error(names[i], r.reason))
   assert(done.every((r) => r.status === 'fulfilled'))
   for (const { value: p } of done) assert.deepEqual(p.errors, [])
-  console.log('Fino rennt OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht, Grafikwahl und fehlende Verbindung')
+  console.log('Fino Run OK: 240 Blitzfragen, 30 Strecken, Sieg, Fehler, zweite Chance, Kleiderschrank, Pause, Zurück, Import, Grafikverlust, Shader aller Stufen, Schärfe, ruhiges Licht, Grafikwahl und fehlende Verbindung')
 } finally {
   await Promise.all(browsers.map((b) => b.close()))
 }

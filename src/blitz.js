@@ -2,7 +2,7 @@ import list from './blitz.json'
 import { findField, paths } from './model'
 import { deal } from './run-deck.js'
 
-// Short questions for "Fino rennt". Saved progress refers to the IDs. Never change or reuse an ID.
+// Short questions for "Fino Run". Saved progress refers to the IDs. Never change or reuse an ID.
 const tight = (text) => text.replace(/ (?=[€%])/g, '\u00a0')
 export const blitz = list.map(({ id, lf, lesson, calc = false, q }) => {
   const [prompt, a, b, c, explanation] = q.map(tight)
