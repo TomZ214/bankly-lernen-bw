@@ -27,7 +27,7 @@ import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
 import { inside, play, quiet } from './run-sound'
 import { grades } from './run-grades'
-import { called, guess, painted, Tuner } from './run-tune'
+import { called, guess, Tuner } from './run-tune'
 import { GapSwitch } from './home'
 import { day, findField, label, lessons, plural, sample } from './model'
 import { Earned } from './pass'
@@ -255,7 +255,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       // Query the chip once per context. A synchronous WebGL query during a pause
       // can block the menu while the renderer finishes pending frames.
       const gl = s.renderer.getContext()
-      const device = painted(gl) ? 'ohne Grafikchip' : called(gl)
+      const device = s.software ? 'ohne Grafikchip' : called(gl)
       live.current.info = () => {
         return [
           grades[s.level + 1][1],
@@ -267,7 +267,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       making = s
       live.current.tune = (level) => {
         tuner = new Tuner(setLevel, level ?? guess(s.renderer.getContext()), level !== undefined)
-        setLevel(tuner.level, tuner.soft)
+        setLevel(tuner.level, tuner.soft, level === undefined)
         if (mode.current === 'pause') s.frame(0)
       }
       try {
@@ -331,7 +331,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       if (mode.current !== 'pause' && c.phase !== 'run' && c.y > 0) c.fall(dt)
       if (c.events.length) for (const e of c.events.splice(0)) handle(e)
       // A deliberately throttled menu is not evidence that the game runs slowly.
-      if (mode.current === 'menu' && !idle && !s.painted && !s.building) tuner.frame(ms, true, s.busy)
+      if (mode.current === 'menu' && !idle && s.auto && !s.painted && !s.building) tuner.frame(ms, true, s.busy)
       // The last shaders are only waited for as long as somebody has patience.
       if (mode.current === 'menu' && wished.current && (s.complete || now - wished.current > 9000)) live.current.start()
       if (mode.current !== 'pause') s.frame(dt)

@@ -51,14 +51,19 @@ const SLOW = 21
 // Below this rate the next level will not be smooth either.
 const CRAWL = 47
 const COUNT = 50
-// Share of the pixels that is drawn. Sharpness is given up last and only on the economical level: a simple picture that is
-// sharp looks better than a rich one that is blurred.
+// In Auto give up sharpness last, on the economical level.
 export const SHARP = [1, 0.8, 0.6]
 // Only the 3D canvas uses this budget. HUD, questions and controls stay at native resolution.
-const ratios = [1.25, 1.5, 2, 3]
+const ratios = [1.6, 1.875, 2, 3]
+const standard = [1.25, 1.5]
 const pixels = [950000, 1550000, 4200000, 6000000]
-export function renderRatio(level, soft, dpr, area) {
-  return Math.min(dpr, ratios[level], Math.sqrt(pixels[level] / area)) * Math.sqrt(SHARP[soft])
+export function renderRatio(level, soft, dpr, area, auto = true) {
+  const full = Math.min(dpr, ratios[level], Math.sqrt(pixels[level] / area))
+  if (!soft) return full
+  // A fixed preset can only give back the extra pixels on dense displays.
+  const base = Math.min(full, standard[level] ?? full)
+  if (!auto && level < standard.length) return base
+  return Math.min(base, (soft === 1 ? full : base) * Math.sqrt(SHARP[soft]))
 }
 // Milliseconds between two changes, and how long one waits for a calm moment at most
 const PAUSE = 3000
@@ -66,12 +71,13 @@ const PATIENCE = 9000
 let kept = 0
 
 export class Tuner {
-  // set(level, soft) changes the picture. "fixed": the player chose the level, then nothing changes.
+  // A fixed preset always keeps the level and all its effects.
   constructor(set, level, fixed = false) {
     this.set = set
     this.level = level
     this.soft = level || fixed ? 0 : kept
-    this.settled = fixed
+    this.fixed = fixed
+    this.settled = fixed && level >= standard.length
     this.first = null
     this.next = null
     this.rest = PAUSE
@@ -92,7 +98,7 @@ export class Tuner {
     this.rest += ms
     if (this.next) {
       this.late += ms
-      if (this.rest > PAUSE && (calm || this.late > PATIENCE)) this.change()
+      if (this.rest > PAUSE && (calm || (!this.fixed && this.late > PATIENCE))) this.change()
       return
     }
     if (busy) return
@@ -111,6 +117,14 @@ export class Tuner {
     const avg = usual.reduce((a, b) => a + b) / usual.length
     this.reset(24)
     const { level, soft } = this
+    const plan = (level, soft = 0, last = false) => (this.next = { level, soft, last })
+    this.late = 0
+    if (this.fixed) {
+      // Only after sustained drops below 25 fps, never for a 30 fps cap.
+      // Wait until the current question is over, without touching Auto's memory.
+      if (avg > 40) plan(level, 1, true)
+      return
+    }
     if (avg <= SLOW) {
       keep(level)
       kept = soft
@@ -121,8 +135,6 @@ export class Tuner {
     // save power.
     const { first } = this
     const limited = first.avg > 28 && first.avg < 40 && avg > 28 && avg < 40 && avg > first.avg * 0.9 && (first.level > level || first.soft < soft)
-    const plan = (level, soft = 0, last = false) => (this.next = { level, soft, last })
-    this.late = 0
     if (limited) plan(first.level, 0, true)
     else if (level > 0) {
       const skipLevel = (level > 2 && avg > CRAWL) || (level === 2 && avg > 80)
@@ -141,8 +153,9 @@ export class Tuner {
     if (last) this.end()
   }
   end() {
+    this.settled = true
+    if (this.fixed) return
     keep(this.level)
     kept = this.level ? 0 : this.soft
-    this.settled = true
   }
 }

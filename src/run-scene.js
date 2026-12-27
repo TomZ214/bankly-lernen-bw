@@ -35,7 +35,8 @@ export class Stage {
     // Higher levels smooth their own render targets. The simple level goes
     // straight to the screen, including after an automatic quality change.
     const renderer = (this.renderer = new WebGLRenderer({ canvas, powerPreference: 'high-performance' }))
-    this.painted = level === undefined && painted(renderer.getContext())
+    this.software = painted(renderer.getContext())
+    this.auto = level === undefined
     // Each question about errors makes the page wait for the graphics chip, three times for every shader.
     renderer.debug.checkShaderErrors = import.meta.env.DEV
     renderer.shadowMap.type = PCFShadowMap
@@ -108,11 +109,16 @@ export class Stage {
   get complete() {
     return !this.building && !this.warm.early && (this.level < 2 || !!this.track.fetched)
   }
+  // A manual choice in the pause menu must use the same resolution as a fresh start.
+  get painted() {
+    return this.auto && this.software
+  }
   // "soft" is the last resort for very slow devices: fewer pixels, see SHARP in run-tune.js. It needs new pictures to draw
   // into but no new shaders.
-  setLevel(level, soft = 0) {
+  setLevel(level, soft = 0, auto = this.auto) {
     const same = level === this.level
-    if (same && soft === this.soft) return
+    if (same && soft === this.soft && auto === this.auto) return
+    this.auto = auto
     this.level = level
     this.soft = soft
     if (same) return this.resize()
@@ -143,7 +149,7 @@ export class Stage {
   resize(qualityChanged = false) {
     const w = this.canvas.clientWidth || innerWidth
     const h = this.canvas.clientHeight || innerHeight
-    const dpr = renderRatio(this.level, this.soft, this.painted ? 1 : devicePixelRatio || 1, w * h)
+    const dpr = renderRatio(this.level, this.soft, this.painted ? 1 : devicePixelRatio || 1, w * h, this.auto)
     if (this.width !== w || this.height !== h || this.dpr !== dpr) {
       this.renderer.setDrawingBufferSize(w, h, dpr)
       this.dpr = dpr

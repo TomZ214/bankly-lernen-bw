@@ -526,7 +526,9 @@ export class Post {
       u.airSize.value.set(air.now.width, air.now.height)
     }
     u.rain.value = fx.rain
-    u.sharp.value = best ? 0.42 : 0.18
+    // On Medium recover fine texture contrast using the four taps above.
+    // Smoothed silhouettes keep their antialiasing.
+    u.sharp.value = best ? 0.42 : level === 1 ? 0.3 : 0.18
     u.flare.value = beams && fx.flare ? inView * (1 - look.now.night * 0.7) : 0
     u.sunColor.value.set(look.now.sun.r, look.now.sun.g, look.now.sun.b).multiplyScalar(look.now.power * 0.5)
     u.wide.value = camera.aspect

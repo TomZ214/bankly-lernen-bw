@@ -297,9 +297,17 @@ function tuning() {
   assert.equal(chip('Apple GPU'), 1)
   assert.equal(chip('Adreno (TM) 750'), 2)
   const phone = 390 * 844
-  assert.deepEqual([0, 1, 2, 3].map((level) => renderRatio(level, 0, 3, phone)), [1.25, 1.5, 2, 3])
+  assert.deepEqual([0, 1, 2, 3].map((level) => renderRatio(level, 0, 3, phone)), [1.6, 1.875, 2, 3])
+  assert.equal(renderRatio(0, 1, 3, phone), 1.25)
+  assert.equal(renderRatio(0, 2, 3, phone), 1.25 * Math.sqrt(0.6))
+  assert.equal(renderRatio(0, 1, 3, phone, false), 1.25)
+  assert.equal(renderRatio(1, 1, 3, phone, false), 1.5)
+  assert.equal(renderRatio(0, 1, 1, phone, false), 1)
+  assert.equal(renderRatio(1, 1, 1, phone, false), 1)
+  assert.equal(renderRatio(0, 0, 1, phone), 1)
   assert.equal(renderRatio(1, 0, 1, phone), 1)
   assert(renderRatio(0, 0, 2, 3840 * 2160) ** 2 * 3840 * 2160 <= 950001)
+  assert(renderRatio(1, 0, 2, 3840 * 2160) ** 2 * 3840 * 2160 <= 1550001)
   assert.equal(called(gl('ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)')), 'Apple M1')
   assert.equal(called(gl('ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)')), 'NVIDIA GeForce RTX 3060')
   assert.equal(called(gl('ANGLE (Qualcomm, Adreno (TM) 650, OpenGL ES 3.2 V@0502.0 (GIT@c1af4d2))')), 'Adreno (TM) 650')
@@ -342,6 +350,11 @@ function tuning() {
   assert.deepEqual(watch(1, [5, 8, 15, 20], { cap: 33 }).steps, [[0, 0], [1, 0]])
   // What a player chose stays.
   assert.deepEqual(watch(3, [6, 10, 25, 60], { fixed: true }).steps, [])
+  assert.deepEqual(watch(1, [6, 10], { fixed: true, cap: 33, odd: 180 }).steps, [])
+  assert.deepEqual(watch(1, [33, 55], { fixed: true }).steps, [[1, 1]])
+  const slow = watch(0, [48], { fixed: true, asked: 14000 })
+  assert.deepEqual(slow.steps, [[0, 1]])
+  assert(slow.first > 14000)
 }
 
 // Every shader has to work at every quality level.
@@ -555,8 +568,8 @@ async function early(browser) {
 }
 // The choice in the settings of the app is the one the game starts with.
 async function choice(browser) {
-  const p = await browser.newPage({ viewport: { width: 390, height: 844 } })
-  p.setDefaultTimeout(20000)
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 })
+  p.setDefaultTimeout(45000)
   p.errors = []
   p.on('pageerror', (e) => p.errors.push(e))
   await p.goto(url)
@@ -587,6 +600,20 @@ async function choice(browser) {
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
   await p.locator('.run-promo').click()
   await p.waitForFunction(() => document.querySelector('.lauf canvas')?.stage?.level === 1)
+  const pixels = () => p.locator('.lauf canvas').evaluate((c) => [c.width, c.height, c.stage.renderer.getContext().getError()])
+  assert.deepEqual(await pixels(), [731, 1582, 0])
+  await begin(p)
+  await p.keyboard.press('Escape')
+  const quality = p.locator('.lauf.pause .run-quality')
+  await quality.getByRole('button', { name: 'Auto' }).click()
+  await quality.getByRole('button', { name: 'Einfach' }).click()
+  assert.deepEqual(await pixels(), [624, 1350, 0])
+  await p.setViewportSize({ width: 844, height: 390 })
+  await p.waitForFunction(() => document.querySelector('.lauf canvas').height === 624)
+  assert.deepEqual(await pixels(), [1350, 624, 0])
+  await quality.getByRole('button', { name: 'Mittel' }).click()
+  assert.deepEqual(await pixels(), [1582, 731, 0])
+  assert.equal(await level(), 1)
   return p
 }
 // Trees and houses must not jump from light to dark when the street is laid out again every 5.4 m. The same place is drawn
