@@ -178,21 +178,21 @@
       {
         "id": "2-12",
         "title": "Kartenmissbrauch & Phishing",
-        "note": "Kläre zuerst, ob der Kunde der Zahlung selbst zugestimmt hat. Fehlt die Zustimmung, muss die Bank grundsätzlich erstatten. Ob der Kunde etwas mitträgt, hängt vom Grad seines Verschuldens, vom Zeitpunkt der Sperranzeige und von der starken Kundenauthentifizierung ab.",
+        "note": "Prüfe zwei Ansprüche getrennt. Hat der Kunde der Zahlung zugestimmt? Falls nicht, muss die Bank grundsätzlich den vollen Betrag erstatten (§ 675u BGB). Kann die Bank ihrerseits Schadenersatz verlangen? Dafür zählen unter anderem der Zeitpunkt der Sperranzeige, die Erkennbarkeit des Verlusts, das Verschulden und die starke Kundenauthentifizierung (§ 675v BGB).",
         "q": [
           [
-            "Ein Dieb späht an der Kasse die PIN aus, stiehlt die Karte und hebt 640 € ab. Der Kunde war nur leicht fahrlässig, hätte den Diebstahl aber vorher bemerken können. Gleich nach der Entdeckung lässt er die Karte sperren. Wie viel muss die Bank mindestens erstatten?",
+            "Ein Dieb hebt mit gestohlener Karte und ausgespähter PIN 640 € ab. Der Kunde hätte den Diebstahl vorher bemerken können, war aber nur leicht fahrlässig. Gleich nach der Entdeckung meldet er den Verlust. Die Bank fordert den höchstmöglichen Schadenersatz nach § 675v BGB. Wie viel bleibt dem Kunden von der Erstattung, wenn er den Schadenersatz bezahlt hat?",
             "590 €",
             "640 €",
             "490 €",
-            "Vor der Sperranzeige kann die Bank bei leichter Fahrlässigkeit höchstens 50 € vom Kunden verlangen (§ 675v BGB). 640 € − 50 € = 590 €. Die alte Grenze von 150 € gilt seit 2018 nicht mehr."
+            "Die Bank muss die nicht autorisierte Abhebung von 640 € vollständig erstatten (§ 675u BGB). Die Abhebung mit Karte und PIN lag vor der Sperranzeige. In diesem Fall darf die Bank separat bis zu 50 € verlangen (§ 675v BGB). Dem Kunden bleiben 640 € − 50 € = 590 €."
           ],
           [
-            "Eine Kundin trägt ihre PIN auf einem Zettel im Geldbeutel bei der Karte. Beides wird gestohlen. Vor der Sperranzeige hebt der Dieb mit Karte und PIN 900 € ab, danach noch 300 €. Wie viel trägt sie nach dem BGB grundsätzlich selbst?",
+            "Eine Kundin bewahrt ihre PIN lesbar direkt bei der Karte auf. Im Fall steht fest, dass sie dadurch grob fahrlässig den Schaden verursacht hat. Mit der gestohlenen Karte und der PIN hebt der Dieb vor der Sperranzeige 900 € ab, danach noch 300 €. Wie viel trägt die Kundin nach dem BGB selbst?",
             "900 €",
             "1.200 €",
             "50 €",
-            "Die PIN bei der Karte aufzubewahren ist grob fahrlässig. Dann gilt die Grenze von 50 € nicht und sie haftet für die 900 €. Für Schäden nach der Sperranzeige haftet sie nicht mehr (§ 675v BGB)."
+            "Wegen der hier feststehenden groben Fahrlässigkeit haftet die Kundin für die vollen 900 € vor der Anzeige (§ 675v Abs. 3 BGB). Für die spätere Abhebung von 300 € haftet sie ohne eigene Betrugsabsicht nicht (§ 675v Abs. 5 BGB)."
           ],
           [
             "Ein Kunde gibt seine Kartendaten grob fahrlässig auf einer gefälschten Seite ein. Betrüger kaufen damit online für 420 € ein. Die Bank hat dabei keine starke Kundenauthentifizierung verlangt. Wie viel trägt der ehrliche Kunde selbst?",

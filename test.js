@@ -35,6 +35,13 @@ for (const field of fields) {
   }
 }
 assert.equal(prompts.size, 810)
+const theft = topics.find((l) => l.id === '2-12')
+const fmtEuro = (amount) => amount.toLocaleString('de-DE') + ' €'
+assert.match(theft.q[0][0], /Schadenersatz bezahlt/)
+assert.equal(theft.q[0][1], fmtEuro(640 - Math.min(50, 640)))
+assert.match(theft.q[0][4], /640 € vollständig erstatten/)
+assert.equal(theft.q[1][1], fmtEuro(900))
+assert.equal(theft.q[2][1], fmtEuro(0))
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',

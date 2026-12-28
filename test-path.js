@@ -108,12 +108,15 @@ try {
     await p.reload()
     await text('Lernpfad')
     await loc('.step.now').waitFor()
-    if (lf === 4 || lf === 7) {
+    const example = {
+      2: ['karte', '510', /zu hoch.*Schadenersatz/, '460,00', 'Kartenmissbrauch & Phishing'],
+      4: ['schutz', '200.000', /zu hoch.*Spielraum/, '188.000,00', 'Einlagensicherung im Ernstfall'],
+      7: ['miete', '5.130', /zu hoch.*Kaution/, '4.410,00', 'Periodengerechte Abgrenzung'],
+    }[lf]
+    if (example) {
       await p.setViewportSize({ width: 320, height: 700 })
       await p.emulateMedia({ colorScheme: 'dark' })
-      const [key, wrong, hint, right, lesson] = lf === 4
-        ? ['schutz', '200.000', /zu hoch.*Spielraum/, '188.000,00', 'Einlagensicherung im Ernstfall']
-        : ['miete', '5.130', /zu hoch.*Kaution/, '4.410,00', 'Periodengerechte Abgrenzung']
+      const [key, wrong, hint, right, lesson] = example
       const station = loc('[data-clip=' + key + ']')
       await station.click()
       await input.fill(wrong)

@@ -17,6 +17,7 @@ import { askedField, normal, searchKeys } from './search'
 import films from './films.json'
 import { useBack } from './back'
 import { useKept } from './view'
+import { FilmPlayer } from './film-player'
 
 const entries = Object.entries(films)
 const nameOf = (lf) =>
@@ -274,6 +275,19 @@ export function Film({ session, data, update, exit, go }) {
       if (n === 100000) return 'Diese Grenze gilt je Person. Addiere noch den gedeckten Betrag von Mira.'
       if (n === 12000) return 'So viel liegt bei Ben über der Grenze. Ziehe den Betrag von der Summe aller Einlagen ab.'
     }
+    if (key === 'karte') {
+      if (n === 510)
+        return 'Die volle Erstattung stimmt. Jetzt fehlt der getrennte Schadenersatz für die Abhebung vor der Sperranzeige.'
+      if (n === 370)
+        return 'Für die erste Abhebung stimmt dein Ergebnis. Die Bank erstattet auch die 90 € nach der Sperranzeige.'
+      if (n === 410)
+        return 'Du hast zweimal 50 € abgezogen. Für die zweite Abhebung nach der Sperranzeige haftet Nina hier nicht.'
+      if (n === 50)
+        return 'Der Schadenersatz stimmt. Gesucht ist, was Nina von der gesamten Erstattung nach dieser Zahlung bleibt.'
+      if (n === 330) return 'Das passt zu Mara im Film. Bei Nina gibt es zwei Abhebungen mit anderen Beträgen.'
+      if (n === 0 || n === 90)
+        return 'Für die 90 € nach der Anzeige haftet Nina hier nicht. Berücksichtige auch die erste Abhebung und die Haftungsgrenze.'
+    }
     return f.hint
   }
   const check = (e) => {
@@ -342,9 +356,7 @@ export function Film({ session, data, update, exit, go }) {
         </small>
       </div>
       <h1>{f.title}</h1>
-      <video controls playsInline preload="metadata" poster={src + '.jpg'} src={src + '.mp4'}>
-        <track kind="captions" label="Deutsch" srcLang="de" src={src + '.vtt'} default />
-      </video>
+      <FilmPlayer key={src} src={src} title={f.title} />
       <details className="film-notes">
         <summary>Zum Nachlesen · KI-Stimme</summary>
         <p>{f.transcript}</p>

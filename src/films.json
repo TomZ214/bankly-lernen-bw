@@ -362,5 +362,19 @@
     "hint": "Teile das Gemeinschaftsguthaben auf. Addiere für jede Person ihren Anteil zum eigenen Kontostand und prüfe die Grenze von 100.000 € für beide getrennt. Fondsanteile sind keine Einlagen.",
     "why": "Mira kommt auf 68.000 € + 20.000 € = 88.000 €. Dieser Betrag ist ganz gedeckt. Ben kommt auf 92.000 € + 20.000 € = 112.000 €. Davon sind 100.000 € gedeckt. Miras Fondsanteile sind keine Einlagen. Zusammen ergibt das 88.000 € + 100.000 € = 188.000 €.",
     "transcript": "Lea und Tim haben bei derselben Bank in Mannheim insgesamt 175.000 € einschließlich Zinsen. Die 60.000 € auf dem Gemeinschaftskonto gehören ihnen je zur Hälfte. Lea hat damit 85.000 € + 30.000 € = 115.000 €, Tim hat 30.000 € + 30.000 € = 60.000 €. Die gesetzliche Einlagensicherung deckt im Regelfall bis zu 100.000 € je Person und Institut (§ 7 Abs. 2–4 und § 8 Abs. 1 EinSiG). Tim kann seinen freien Spielraum nicht auf Lea übertragen. Von Leas Guthaben liegen 15.000 € über der Grenze. Geschützt sind zusammen 100.000 € + 60.000 € = 160.000 €."
+  },
+  "karte": {
+    "title": "Karte gestohlen. Wer zahlt?",
+    "duration": "0:55",
+    "topic": "Kartenmissbrauch und Sperranzeige",
+    "lf": 2,
+    "lessons": [
+      "2-12"
+    ],
+    "question": "Mit einer gestohlenen Karte und ausgespähter PIN hebt ein Dieb vor der Sperranzeige 420 € ab, danach weitere 90 €. Nina hat keiner Abhebung zugestimmt. Sie hätte den Diebstahl vorher bemerken können und war nur leicht fahrlässig. Die Bank verlangt den höchstmöglichen Schadenersatz. Wie viel bleibt Nina von beiden Erstattungen nach ihrer Zahlung an die Bank?",
+    "answer": 460,
+    "hint": "Addiere zuerst die beiden nicht autorisierten Abhebungen. Prüfe dann, für welche davon die Bank Schadenersatz verlangen darf. Welche Obergrenze gilt hier?",
+    "why": "Die Bank erstattet beide Abhebungen in voller Höhe. Das sind 420 € + 90 € = 510 €. Für die erste kann sie hier 50 € Schadenersatz verlangen. Für die zweite haftet Nina nach der Sperranzeige nicht. Ihr bleiben 510 € − 50 € = 460 €.",
+    "transcript": "Um 10:10 Uhr hebt ein Dieb mit Maras Karte und der ausgespähten PIN 380 € ab. Die PIN allein belegt hier keine Zustimmung (§ 675w BGB). Die Bank muss die nicht autorisierte Abhebung vollständig erstatten (§ 675u BGB). Um 10:15 Uhr meldet Mara den Diebstahl. Sie hätte ihn bereits vor der Abhebung bemerken können und war nur leicht fahrlässig. Bei dieser Abhebung mit Karte und PIN darf die Bank bis zu 50 € Schadenersatz verlangen (§ 675v BGB). Sie fordert den Höchstbetrag. Von der Erstattung bleiben Mara 380 € − 50 € = 330 €. Für einen weiteren Missbrauch um 10:20 Uhr haftet Mara nach der Sperranzeige ohne eigene Betrugsabsicht nicht."
   }
 }

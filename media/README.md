@@ -20,6 +20,8 @@ Die optionale Auswahl hinter dem Arbeitsordner beschränkt die Produktion auf di
 
 Für neue Videos zuerst mit `node media/coverage.mjs` eine noch offene Lektion bestimmen. Die Grafiken in `render.mjs` sind auf die jeweiligen Rechenbeispiele abgestimmt. Bei neuen Werten auch die Beschriftung, Proportionen und Übergänge in allen sieben Szenen kontrollieren. Die App liest Aufgaben, Laufzeiten und Lektionszuordnungen aus `src/films.json`. Nur fachlich passende Lektionen verknüpfen. Die Lösung in `test-films.js` unabhängig nachrechnen und ergänzen. Nach dem Build den Vite-Server mit Unterstützung für HTTP-Bereichsanfragen starten und `node test-films.js` ausführen. Sprechtempo, Zahlen, Termine, Textumbruch und Untertitel im Browser prüfen.
 
+Für Szenen mit ausgeschriebenen Zahlwörtern in der Tonspur kann im Film `"sentenceCues": true` gesetzt werden. Dann nutzt `voices.py` für die Untertitel die tatsächlichen Satzgrenzen von Piper. Sprechtext und Untertitel müssen dieselben Sätze enthalten. Abkürzungen oder andere abweichende Satzgrenzen bitte bei der Produktion prüfen.
+
 ## Finos Begrüßung
 
 Die fünf Begrüßungen in `src/greetings.json` liefern sowohl den angezeigten Text als auch die Vorlage für die Tonaufnahmen. Nur für die Sprachausgabe erhält Piper die englische Aussprache von Bankly als Lautschrift `/ˈbæŋkli/`, mit demselben Vokal wie in „Banking“. Der folgende Aufruf erzeugt mit demselben lokalen Sprachmodell und FFmpeg die MP3-Dateien in `public/fino`. Die Tonhöhe ist für Fino leicht angehoben.

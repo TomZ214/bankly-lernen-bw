@@ -1,0 +1,103 @@
+.learning-player {
+  container-type: inline-size;
+  margin: 16px 0 8px;
+}
+.clip-frame {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #101f36;
+  box-shadow: 0 4px 12px #1129411a;
+}
+.clip-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  max-height: 62svh;
+}
+.clip-frame video:focus-visible {
+  outline-offset: -4px;
+}
+.clip-caption {
+  display: grid;
+  align-items: center;
+  min-height: calc(2.7em + 20px);
+  padding: 10px 15px;
+  border-top: 1px solid #ffffff24;
+  background: #112941;
+  color: #fff;
+  font-size: clamp(15px, 4.2cqw, 18px);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font-weight: 720;
+}
+.clip-caption > span {
+  grid-area: 1 / 1;
+}
+.clip-caption [data-size] {
+  visibility: hidden;
+}
+.clip-caption [data-size]::before {
+  content: attr(data-size);
+}
+.clip-tools {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+  justify-content: center;
+}
+.clip-tools button,
+.clip-tools select {
+  min-height: 44px;
+  margin: 0;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  background-color: var(--card);
+  border-radius: 13px;
+  box-shadow: 0 2px var(--edge);
+  color: var(--copy);
+  font-weight: 850;
+  white-space: nowrap;
+}
+.clip-tools button {
+  flex: 1;
+  font-size: 15px;
+  padding: 6px;
+}
+.clip-tools button[aria-pressed] {
+  flex: 1.5;
+}
+.clip-tools button[aria-pressed='true'] {
+  color: var(--teal);
+  background: var(--pale);
+  border-color: var(--teal);
+  box-shadow: 0 2px var(--teal);
+}
+.clip-tools select {
+  width: clamp(90px, 23cqw, 150px);
+  font-size: 16px;
+  padding: 6px 25px 6px 9px;
+  text-align: center;
+  text-align-last: center;
+  background-position: right 6px center;
+}
+@container (max-width: 325px) {
+  .clip-tools {
+    gap: 5px;
+  }
+  .clip-tools button {
+    gap: 4px;
+    font-size: 14px;
+    padding: 6px 3px;
+  }
+  .clip-caption {
+    padding-inline: 9px;
+  }
+}
+@media (forced-colors: active) {
+  .clip-tools button[aria-pressed='true'] {
+    outline: 3px solid Highlight;
+    outline-offset: -5px;
+  }
+}

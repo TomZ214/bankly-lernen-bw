@@ -372,5 +372,23 @@
       ["Wie viel ist zusammen geschützt?", "Nur die gedeckten Beträge zählen", "100.000 € + 60.000 €", "= 160.000 €", "Für Lea zählen 100.000 €, für Tim 60.000 €. Zusammen sind also 160.000 € geschützt.", "Für Lea zählen hunderttausend Euro, für Tim sechzigtausend Euro. Zusammen sind also hundertsechzigtausend Euro geschützt."],
       ["Jetzt kommt ein Depot dazu", "Mira und Ben bei einer Bank", "Konten und Fondsanteile", "Was zählt mit?", "Mira und Ben haben auch Fondsanteile im Depot. Welche Beträge zählen für die Einlagensicherung?"]
     ]
+  },
+  "karte": {
+    "chapter": "GAP 1    /    KARTENMISSBRAUCH",
+    "symbol": "§",
+    "kind": "card",
+    "sentenceCues": true,
+    "captionLine": 66,
+    "graph": [380, 50],
+    "revealAt": [0.85, 3.2, 3.8, 4.6, 6.1, 4.15, 3.6],
+    "scenes": [
+      ["Karte gestohlen. Wer zahlt?", "Abhebung am Automaten", "Karte und PIN", "−380 €", "Mara fehlen 380 € auf dem Konto. Jemand hat ihre Karte gestohlen und mit der ausgespähten PIN Geld abgehoben.", "Mara fehlen dreihundertachtzig Euro auf dem Konto. Jemand hat ihre Karte gestohlen und mit der ausgespähten Pin Geld abgehoben."],
+      ["Hat Mara zugestimmt?", "1 · Die Abhebung prüfen", "Die PIN war richtig.", "Zustimmung fehlt", "Prüfe zuerst, ob Mara der Abhebung zugestimmt hat. Das hat sie hier nicht. Die richtige PIN allein ist keine Zustimmung.", "Prüfe zuerst, ob Mara der Abhebung zugestimmt hat. Das hat sie hier nicht. Die richtige Pin allein ist keine Zustimmung."],
+      ["Die Bank erstattet den Betrag", "Erstattung · § 675u BGB", "Nicht autorisiert", "+380 €", "Die Abhebung war nicht autorisiert. Deshalb muss die Bank Mara die vollen 380 € erstatten.", "Die Abhebung war nicht autorisiert. Deshalb muss die Bank Mara die vollen dreihundertachtzig Euro erstatten."],
+      ["Wann wurde die Karte gemeldet?", "2 · Schadenersatz prüfen", "Zeitpunkt der Abhebung", "Vor der Anzeige", "Muss Mara der Bank etwas ersetzen? Schau auf die Uhr. Der Dieb hebt das Geld fünf Minuten vor der Sperranzeige ab."],
+      ["Was darf die Bank verlangen?", "Schadenersatz · § 675v BGB", "Leichte Fahrlässigkeit", "Bis zu 50 €", "Mara hätte den Diebstahl vor der Abhebung bemerken können. Sie war nur leicht fahrlässig. Hier darf die Bank höchstens 50 € verlangen.", "Mara hätte den Diebstahl vor der Abhebung bemerken können. Sie war nur leicht fahrlässig. Hier darf die Bank höchstens fünfzig Euro verlangen."],
+      ["Wie viel bleibt Mara?", "Die Bank verlangt den Höchstbetrag", "380 € − 50 €", "= 330 €", "Die Bank fordert diese 50 € ein. Von der Erstattung bleiben Mara also 330 €.", "Die Bank fordert diese fünfzig Euro ein. Von der Erstattung bleiben Mara also dreihundertdreißig Euro."],
+      ["Nach der Sperranzeige", "Erneuter Missbrauch der Karte", "Kein Betrug durch Mara", "Mara zahlt 0 €", "Nach der Sperranzeige wird die Karte erneut benutzt. Dafür haftet Mara nicht. Anders wäre es, wenn sie selbst betrügt."]
+    ]
   }
 }

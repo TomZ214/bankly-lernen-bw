@@ -1,5 +1,5 @@
 """Generate voice, captions and cue times with Piper's de_DE-thorsten-medium model."""
-import json, sys, wave
+import json, re, sys, wave
 import numpy as np
 from textwrap import fill
 from pathlib import Path
@@ -56,7 +56,7 @@ def caption_blocks(text, start, end, samples, hz):
     return (caption_blocks(text[:cut],start,split,samples,hz) +
             caption_blocks(text[cut+1:],split,end,samples,hz))
 
-def subtitles(name, cues, audio, hz):
+def subtitles(name, cues, audio, hz, sentences):
     captions = ['WEBVTT','']
     line = chapters.get(name, {}).get('captionLine')
     position = f' line:{line}%' if line is not None else ''
@@ -65,7 +65,18 @@ def subtitles(name, cues, audio, hz):
     for i,(text,_) in enumerate(pairs):
         start = cues[i]+.15
         end = cues[i+1]-(1.15 if i in (0,len(pairs)-1) else .28)
-        blocks = caption_blocks(text,start,end,samples,hz) if name in chapters else [(start,end,fill(text,width=45))]
+        if chapters.get(name, {}).get('sentenceCues'):
+            # Piper returns a separate audio chunk per sentence. Spoken numbers can
+            # take much longer than their caption suggests, so use the real cuts.
+            phrases = re.split(r'(?<=[.!?]) ', text)
+            if len(phrases) != len(sentences[i]):
+                raise ValueError(f'Check sentence boundaries for {name}, scene {i + 1}')
+            times = [start, *sentences[i][1:], end]
+            blocks = []
+            for phrase, a, b in zip(phrases, times, times[1:]):
+                blocks.extend(caption_blocks(phrase, a, b, samples, hz))
+        else:
+            blocks = caption_blocks(text,start,end,samples,hz) if name in chapters else [(start,end,fill(text,width=45))]
         for a,b,lines in blocks:
             captions.extend([f'{timestamp(a)} --> {timestamp(b)} size:94%{position}',lines,''])
     Path('public/filme',name+'.vtt').write_text('\n'.join(captions))
@@ -79,12 +90,15 @@ if __name__ == '__main__':
     for name in sys.argv[3:] or scripts:
         pairs = scripts[name]
         cues=[]
+        sentences=[]
         sound=bytearray()
         for i,(text,speech) in enumerate(pairs):
             t=len(sound)/(2*hz)
             cues.append(round(t,3))
             sound.extend(bytes(2*round(.3*hz)))
+            sentences.append([])
             for chunk in voice.synthesize(speech,syn_config=cfg):
+                sentences[-1].append(len(sound)/(2*hz))
                 sound.extend(chunk.audio_int16_bytes)
             end=len(sound)/(2*hz)
             sound.extend(bytes(2*round((1.45 if i in (0,len(pairs)-1) else .58)*hz)))
@@ -94,4 +108,4 @@ if __name__ == '__main__':
             out.setparams((1,2,hz,0,'NONE','not compressed'))
             out.writeframes(sound)
         (root/(name+'.json')).write_text(json.dumps(cues))
-        subtitles(name, cues, sound, hz)
+        subtitles(name, cues, sound, hz, sentences)

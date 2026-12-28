@@ -19,6 +19,7 @@ function draw({ t, marks, name, chapter }) {
           overdraft: '#71e9d6',
           rent: '#99eaff',
           deposits: '#78f0ce',
+          card: '#72efd6',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -76,6 +77,7 @@ function draw({ t, marks, name, chapter }) {
           overdraft: '#164963',
           rent: '#323962',
           deposits: '#15425e',
+          card: '#224269',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -119,7 +121,7 @@ function draw({ t, marks, name, chapter }) {
       mid = 280
     const [heading, label, formula, outcome] = chapter.scenes[phase]
     // Keep the calculation above the two caption lines, even with mobile controls open.
-    const lift = kind === 'deposits' ? 70 : 0
+    const lift = chapter.captionLine === 66 ? 70 : 0
     animate(0, () => fit(heading, 60, 195 - lift / 2, 66, '#fff', 'left', 1080))
     animate(0.26, () => fit(label, 565, 348 - lift, 34, dim, 'left', 560, 760))
     animate(0.7, () => fit(formula, 565, 432 - lift, 47, '#ffffff', 'left', 566))
@@ -130,7 +132,8 @@ function draw({ t, marks, name, chapter }) {
         : Math.min(2.35, (marks[phase + 1] - marks[phase]) * 0.43))
     animate(wait, () => {
       rect(565, 497 - lift, 565, 118, 26, '#ffffff12')
-      fit(outcome, 594, 560 - lift, 54, accent, 'left', 507, 970)
+      const tone = kind === 'card' && phase === 0 ? '#ffb49d' : accent
+      fit(outcome, 594, 560 - lift, 54, tone, 'left', 507, 970)
     })
     function meter(y, n, max, title, value, color, part) {
       fit(title, left, y, 33, dim, 'left', 260, 780)
@@ -139,7 +142,105 @@ function draw({ t, marks, name, chapter }) {
       if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
     const intro = ease(t / 1.05)
-    if (kind === 'deposits') {
+    if (kind === 'card') {
+      const [amount, claim] = graph
+      const coral = '#ffab92'
+      const dot = (x, y, r, color) => rect(x - r, y - r, r * 2, r * 2, r, color)
+      const row = (y, label, value, color, delay) => animate(delay, () => {
+        rect(left, y - 45, 432, 90, 21, soft)
+        fit(label, 87, y + 2, 34, '#fff', 'left', 205)
+        fit(value, 472, y + 2, 42, color, 'right', 168)
+      })
+      if (phase === 0) {
+        // A fictional card. The warning appears as the narration reaches the theft.
+        g.save()
+        g.translate(266, 389 + 60 * (1 - intro) + 6 * Math.sin(time * 1.7))
+        g.rotate(-0.09 + 0.26 * (1 - intro) + 0.024 * Math.sin(time * 1.25))
+        const face = g.createLinearGradient(-192, -117, 180, 118)
+        face.addColorStop(0, '#aaffea')
+        face.addColorStop(1, '#16c9b0')
+        rect(-193, -108, 386, 242, 30, '#07182e80')
+        rect(-193, -119, 386, 242, 30, '#16899a')
+        rect(-193, -122, 386, 238, 30, face)
+        g.save()
+        g.clip()
+        for (let i = 0; i < 6; i++) arc(195, -4, 66 + i * 19, 9, '#ffffff38')
+        rect(-392 + 794 * reveal(0.25, 2.8), -175, 75, 350, 8, '#ffffff40')
+        g.restore()
+        rect(-153, -43, 76, 57, 11, '#b57528')
+        rect(-153, -46, 76, 57, 11, '#ffde8a')
+        rect(-153, -20, 76, 5, 2, '#c58632')
+        rect(-131, -46, 32, 57, 7, '#c58632')
+        rect(-126, -46, 22, 57, 6, '#ffe8ad')
+        for (let i = 0; i < 4; i++) dot(-145 + 27 * i, 69, 8, navy)
+        text('MARA', 151, 70, 32, navy, 'right')
+        g.restore()
+        const alert = reveal(3.35)
+        if (alert) {
+          dot(432, 273, 61 * alert, navy)
+          dot(432, 273, 53 * alert, amber)
+          text('!', 432, 279, 76 * alert, navy)
+        }
+      } else if (phase === 1) {
+        animate(0.15, () => {
+          rect(left, 241, 432, 128, 24, soft)
+          text('PIN', 100, 308, 44, '#fff', 'left')
+          for (let i = 0; i < 4; i++) {
+            const x = 238 + 64 * i
+            dot(x, 305, 23, navy)
+            dot(x, 305, 16 * reveal(0.45 + i * 0.29, 0.38), accent)
+          }
+        })
+        row(466, 'Zustimmung', 'Nein', coral, wait)
+      } else if (phase === 2) {
+        row(279, 'Abhebung', '−' + euro(amount), coral, 0)
+        row(391, 'Erstattung', '+' + euro(amount), accent, 2.2)
+        animate(wait, () => {
+          rect(left, 471, 432 * reveal(wait), 5, 2, pen)
+          text('Differenz', 87, 521, 34, dim, 'left')
+          text(euro(0), 472, 521, 42, '#fff', 'right')
+        })
+      } else if (phase === 3 || phase === 6) {
+        // Use the same point on the time line for the report in both scenes.
+        const after = phase === 6
+        const first = after ? 383 : 258
+        const last = first + 125
+        const color = after ? accent : amber
+        const part = reveal(after ? 0.3 : 1.65, 1.65)
+        rect(104, 255, 9, 258, 5, soft)
+        rect(104, first, 9, part * 125, 5, color)
+        for (const [y, time, label] of [[258, '10:10', 'Abhebung'], [383, '10:15', 'Sperranzeige'], [508, '10:20', 'Neue Nutzung']]) {
+          const active = y >= first && y <= last
+          const tone = active ? color : pen
+          animate(y === last ? (after ? 1.2 : 2.6) : 0, () => {
+            dot(109, y, 23, navy)
+            dot(109, y, 16, tone)
+            fit(time, 145, y + 1, 38, tone, 'left', 100)
+            fit(label, 260, y + 1, 34, active ? '#fff' : dim, 'left', 239)
+          })
+        }
+      } else if (phase === 4) {
+        for (const [i, label] of ['Karte und PIN', 'Verlust erkennbar', 'Nur leicht fahrlässig'].entries()) {
+          animate([0.15, 1.8, 3.75][i], () => {
+            const y = 273 + 112 * i
+            rect(left, y - 45, 432, 90, 21, soft)
+            dot(111, y, 27, accent)
+            text(String(i + 1), 111, y + 2, 35, navy)
+            fit(label, 160, y + 1, 33, '#fff', 'left', 319)
+          })
+        }
+      } else {
+        // The golden part is a separate claim, on the same scale as the refund.
+        const scale = 432 / amount
+        const split = reveal(1.05, 1.45)
+        const cut = claim * scale
+        row(273, 'Erstattung', '+' + euro(amount), accent, 0)
+        rect(left, 356, 432 - cut, 72, [14, 0, 0, 14], accent)
+        rect(496 - cut, 356 + 104 * split, cut, 72, [0, 14, 14, 0], amber)
+        animate(2.35, () => fit('Schadenersatz  −' + euro(claim), left, 497, 35, amber, 'left', 352))
+        animate(wait, () => text(euro(amount - claim), left + (432 - cut) / 2, 393, 44, navy))
+      }
+    } else if (kind === 'deposits') {
       g.save()
       g.translate(0, -lift)
       const [lea, tim, joint, limit] = graph

@@ -30,6 +30,8 @@ const solutions = {
   // Subtract the earned share of rent; the refundable deposit is a separate liability.
   miete: 7350 - (7350 * 4) / 10,
   schutz: [68000, 92000].reduce((sum, own) => sum + Math.min(100000, own + 40000 / 2), 0),
+  // Both debits are reversed. Only the pre-notification loss gives rise to a claim here.
+  karte: (420 - Math.min(420, 50)) + 90,
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -184,7 +186,7 @@ try {
       await check('6', /passen zum Video/)
       assert.equal((await state()).clips.bezug, undefined)
     }
-    if (key === 'dispo' || key === 'miete' || key === 'schutz') {
+    if (['dispo', 'miete', 'schutz', 'karte'].includes(key)) {
       await snap(key + '-caption', '.film video')
       const captions = await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues, (c) => [c.startTime, c.endTime, c.text]),
@@ -199,10 +201,23 @@ try {
         assert(lines.split('\n').length <= 2)
       }
     }
-    if (key === 'schutz') {
+    if (key === 'schutz' || key === 'karte') {
       assert(await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues).every((cue) => !cue.snapToLines && cue.line === 66),
       ), 'Untertitel unter dem Diagramm')
+    }
+    if (key === 'karte') {
+      assert.deepEqual(f.lessons, ['2-12'])
+      await check('510', /zu hoch.*volle Erstattung stimmt/)
+      await check('370,00 €', /erste Abhebung.*90 € nach/)
+      await check('410', /zweimal 50 €/)
+      await check('50', /Schadenersatz stimmt/)
+      await check('330', /Mara im Film/)
+      await check('90', /erste Abhebung und die Haftungsgrenze/)
+      await check('0', /haftet Nina hier nicht/)
+      assert.equal((await state()).clips.karte, undefined)
+    }
+    if (key === 'schutz') {
       await check('200.000,00 €', /zu hoch.*nicht übertragen/)
       await check('210000', /Fondsanteile/)
       await check('198 000 Euro', /Fondsanteile/)
@@ -275,6 +290,7 @@ try {
     'Rechnungsabschluss mit Wertstellung',
     'Periodengerechte Abgrenzung',
     'Einlagensicherung im Ernstfall',
+    'Kartenmissbrauch & Phishing',
   ]) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
@@ -283,8 +299,12 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['bezug', 'dispo', 'import', 'konto', 'miete', 'schutz'],
+    ['bezug', 'dispo', 'import', 'karte', 'konto', 'miete', 'schutz'],
   )
+  await play('karte')
+  await check('460,00 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
+  await fit()
+  await text('Fertig')
   await play('schutz')
   await check('188 000 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
   await fit()

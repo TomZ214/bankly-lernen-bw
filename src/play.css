@@ -454,18 +454,6 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.film video {
-  border-radius: 16px;
-  background: #14243b;
-  width: 100%;
-  aspect-ratio: 4/3;
-  max-height: 62svh;
-  display: block;
-  margin: 16px 0 12px;
-}
-.film video::cue {
-  font-size: 90%;
-}
 .film-notes {
   margin: 4px 0 18px;
 }

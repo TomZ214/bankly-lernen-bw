@@ -526,6 +526,9 @@ const sources = [
   ['BankkflAusbV · §§ 7–16 und Ausbildungsrahmenplan', 'https://www.gesetze-im-internet.de/bankkflausbv/'],
   ['Blockunterricht · § 15 BBiG', 'https://www.gesetze-im-internet.de/bbig_2005/__15.html'],
   ['Mietkaution · § 551 BGB', 'https://www.gesetze-im-internet.de/bgb/__551.html'],
+  ['Nicht autorisierte Zahlungen · § 675u BGB', 'https://www.gesetze-im-internet.de/bgb/__675u.html'],
+  ['Haftung bei Kartenmissbrauch · § 675v BGB', 'https://www.gesetze-im-internet.de/bgb/__675v.html'],
+  ['Nachweis der Authentifizierung · § 675w BGB', 'https://www.gesetze-im-internet.de/bgb/__675w.html'],
   ['Anschaffungskosten · § 255 HGB', 'https://www.gesetze-im-internet.de/hgb/__255.html'],
   ['Hausgeld und Wirtschaftsplan · § 28 WEG', 'https://www.gesetze-im-internet.de/woeigg/__28.html'],
   [
