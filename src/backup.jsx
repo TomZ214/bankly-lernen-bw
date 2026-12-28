@@ -71,7 +71,8 @@ export function decode(raw) {
     !record(
       p.arcade,
       (k, v) =>
-        /^(check|order|inbox|counter|run)-[12]$/.test(k) && count(v.count) && count(v.best) && v.best <= 15,
+        (k === 'ledger-7' || /^(check|order|inbox|counter|run)-[12]$/.test(k)) &&
+        count(v.count) && count(v.best) && v.best <= 15,
     ) ||
     !record(p.flash, (id, n) => isBlitzId(id) && count(n) && n <= 3) ||
     !record(p.runner, validRunner) ||

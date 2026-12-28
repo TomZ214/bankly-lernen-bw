@@ -664,7 +664,7 @@ function App({ account }) {
             // Videos find their own way back.
             if (!session.film) back.current = place.current
             if (session.pathLesson && next === 'lesson') setModal(session.pathLesson)
-            if (session.lessonVideo) setModal(session.lessonVideo)
+            if (session.returnLesson) setModal(session.returnLesson)
             if (session.book) setModal({ book: session.book })
           }}
         />

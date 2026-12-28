@@ -3,6 +3,7 @@ import { canRun, runTarget, season } from './season'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
+import { Ledger, LedgerCard } from './ledger.jsx'
 import { gameRounds } from './games'
 import { day, plural } from './model'
 import { Dialog } from './session'
@@ -120,6 +121,7 @@ export function Games({ begin, data }) {
         </span>
         <img src="/lauf/karte.webp" alt="" />
       </button>
+      <LedgerCard begin={begin} data={data} />
       {Object.entries(names).map(([id, name]) => {
         const record = data.arcade[id + '-' + data.gap]
         return (
@@ -145,6 +147,7 @@ export function Games({ begin, data }) {
 }
 
 export function Game(props) {
+  if (props.session.game === 'ledger') return <Ledger {...props} />
   if (props.session.game === 'counter') return <Counter {...props} />
   if (props.session.game === 'inbox') return <Inbox {...props} />
   if (props.session.game === 'run')

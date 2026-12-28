@@ -608,6 +608,12 @@ export function Help({ showLanding }) {
           passender Antwort 5 XP.
         </p>
         <p>
+          In der Buchungswerkstatt für Lernfeld 7 bearbeitest du fünf Belege aus Sicht der Bank.
+          Wähle zuerst ein Sollkonto und dann ein Habenkonto. Mit dem Doppelpfeil kannst du sie tauschen.
+          Die erste richtige Buchung bringt 3 XP, eine Korrektur nach einem Hinweis 1 XP.
+          Die Kontenhilfe darfst du immer nutzen.
+        </p>
+        <p>
           Die Aufgabe zu jedem Video bringt beim ersten selbstständigen Lösen 10 XP. Mit „Lösung anzeigen“
           kannst du den Rechenweg ohne XP ansehen und anschließend weiterüben.
         </p>
@@ -936,6 +942,12 @@ export function Modal(ctx) {
           <ArrowRight size={19} />
         </button>
         <LessonFilms lesson={m} begin={begin} />
+        {['7-0', '7-1', '7-4', '7-7'].includes(m.id) && (
+          <button className="secondary wide" onClick={() => begin({ game: 'ledger', returnLesson: m })}>
+            <BookOpen size={19} />
+            Spiel · Buchungswerkstatt
+          </button>
+        )}
         {guides[m.lf] && (
           <button className="secondary wide" onClick={() => setModal({ guide: m.lf, returnTo: m })}>
             <BookOpen size={18} />

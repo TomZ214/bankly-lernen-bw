@@ -1,0 +1,341 @@
+.game-card.ledger-card {
+  --tap-edge: var(--blue-edge);
+  grid-column: 1 / -1;
+  background: radial-gradient(circle at 85% 50%, #508fed22, transparent 40%), var(--blue-wash);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  padding-right: 36%;
+  overflow: hidden;
+}
+.ledger-card .ledger-art {
+  position: absolute;
+  width: 30%;
+  max-height: 84%;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%) rotate(2deg);
+  filter: drop-shadow(0 10px 12px #22477620);
+  z-index: -1;
+}
+.game-card.ledger-card b {
+  background: #255dbc;
+  box-shadow: 0 3px #1c4288;
+}
+.ledger-card small:first-of-type {
+  color: var(--copy);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.ledger-card strong {
+  overflow-wrap: anywhere;
+}
+.session.office.ledger {
+  padding: 22px 0 44px;
+}
+.ledger .sessionbar {
+  margin-bottom: 13px;
+}
+.ledger-slip {
+  position: relative;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold-wash);
+  color: var(--gold);
+  border-radius: 14px;
+  border: 1.5px solid var(--gold-edge);
+  box-shadow: 0 3px var(--gold-edge);
+  padding: 16px 18px;
+}
+.ledger-slip > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 880;
+  font-size: 15px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ledger-slip svg {
+  flex-shrink: 0;
+}
+.ledger-slip > strong {
+  font-size: 19px;
+  font-weight: 950;
+}
+.ledger-slip p {
+  grid-column: 1/-1;
+  border-top: 1.5px dashed var(--gold-edge);
+  padding-top: 9px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.44;
+}
+.ledger-slip:has(.ledger-stamp) {
+  padding-bottom: 23px;
+}
+.ledger-status + .ledger-pair {
+  margin-top: 0;
+}
+.ledger-stamp {
+  position: absolute;
+  bottom: -16px;
+  right: 18px;
+  border-radius: 7px;
+  border: 2px solid currentColor;
+  background: var(--pale);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  font-weight: 950;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  gap: 6px;
+  padding: 3px 8px;
+  transform-origin: 75% 50%;
+  transform: rotate(-6deg);
+}
+.ledger-pair, .ledger-options {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ledger-pair {
+  margin-top: 22px;
+  gap: 32px;
+}
+.ledger-pair button:not(.ledger-swap),
+.ledger-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+  min-height: 64px;
+  gap: 4px;
+  border-radius: 16px;
+  font-size: 16px;
+  line-height: 1.22;
+  color: var(--ink);
+  font-weight: 850;
+  background: var(--card);
+  border: 2px solid var(--line);
+  overflow-wrap: anywhere;
+  hyphens: manual;
+  transition: background-color .18s, border-color .18s;
+}
+.ledger-pair button:not(.ledger-swap) {
+  min-height: 86px;
+  justify-content: start;
+  border: 2px dashed var(--edge);
+}
+.ledger-pair button:not(.ledger-swap)[aria-pressed=true],
+.ledger-options button[aria-pressed=true] {
+  background: var(--pale);
+  border: 2px solid var(--teal);
+  color: var(--success);
+}
+.ledger-pair small, .ledger-options small {
+  color: var(--copy);
+  font-size: 13px;
+  font-weight: 770;
+}
+.ledger-options [aria-pressed=true] small {
+  color: var(--success);
+}
+.ledger-pair small {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ledger-pair .ledger-swap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--violet-edge);
+  color: var(--violet);
+  background: var(--violet-wash);
+  box-shadow: 0 2px var(--violet-edge);
+}
+.ledger-pair .ledger-swap:disabled {
+  color: var(--copy);
+  border-color: var(--edge);
+  background: var(--soft);
+  box-shadow: none;
+}
+.ledger-options button {
+  box-shadow: 0 3px var(--edge);
+}
+.ledger-options button[aria-pressed=true] {
+  box-shadow: 0 3px var(--pale-edge);
+}
+.ledger-options button:active, .ledger-swap:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.ledger-status {
+  min-height: 21px;
+  font-size: 14px;
+  color: var(--copy);
+  text-align: center;
+  font-weight: 780;
+  margin: 14px 0 10px;
+}
+.ledger-rules {
+  margin-top: 12px;
+  background: var(--soft);
+  border-radius: 15px;
+  color: var(--copy);
+  font-size: 15px;
+  padding: 0 14px;
+}
+.ledger-rules summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  cursor: pointer;
+  font-weight: 840;
+  list-style: none;
+}
+.ledger-rules summary::-webkit-details-marker {
+  display: none;
+}
+.ledger-rules summary svg:last-child {
+  margin-left: auto;
+}
+.ledger-rules[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ledger-rules table {
+  width: 100%;
+  color: var(--ink);
+  text-align: left;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+.ledger-rules th, .ledger-rules td {
+  padding-block: 4px;
+  border-bottom: 1px solid var(--edge);
+}
+.ledger-rules p {
+  padding-bottom: 12px;
+}
+.ledger-tip {
+  margin-top: 14px;
+  font-size: 15px;
+  padding: 13px;
+  border-radius: 14px;
+  background: var(--violet-wash);
+  color: var(--ink);
+}
+.ledger-tip strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--violet);
+  margin-bottom: 4px;
+}
+.ledger-tip svg {
+  flex: none;
+}
+.ledger .judgement b {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 850;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-stamp {
+    animation: ledger-stamp .34s cubic-bezier(.27,.84,.42,1.26) both;
+  }
+  .ledger-pair button[aria-pressed] span {
+    animation: ledger-place .23s ease-out;
+  }
+  .ledger-slip {
+    animation: ledger-slip .26s ease-out;
+  }
+}
+@keyframes ledger-stamp {
+  from { opacity: 0; transform: scale(1.48) rotate(-23deg) }
+  75% { opacity: 1; transform: scale(.96) rotate(-6deg) }
+}
+@keyframes ledger-place {
+  from { opacity: 0; transform: translateY(6px) scale(.93) }
+}
+@keyframes ledger-slip {
+  from { opacity: 0; transform: translateY(-9px) }
+}
+@media (max-width: 510px) {
+  .session.office.ledger {
+    padding-top: 14px;
+  }
+  .ledger .sessionbar {
+    margin-bottom: 9px;
+  }
+  .ledger-slip {
+    padding: 12px;
+    margin-top: 12px;
+    gap: 7px;
+  }
+  .ledger-slip > strong {
+    font-size: 17px;
+  }
+  .ledger-slip p {
+    font-size: 15px;
+    padding-top: 7px;
+  }
+  .ledger-pair button:not(.ledger-swap), .ledger-options button {
+    font-size: 15px;
+    padding: 9px 7px;
+  }
+  .ledger-rules table {
+    font-size: 14px;
+  }
+  .ledger-pair button:not(.ledger-swap) {
+    padding-inline: 8px;
+    min-height: 79px;
+  }
+  .ledger-options {
+    gap: 10px;
+  }
+  .ledger-options button {
+    min-height: 69px;
+  }
+}
+@media (max-width: 380px) {
+  .ledger-pair button:not(.ledger-swap), .ledger-options button {
+    font-size: 14px;
+  }
+  .ledger-pair {
+    gap: 25px;
+  }
+  .ledger-rules table {
+    font-size: 12px;
+  }
+  .ledger-slip > div {
+    font-size: 14px;
+  }
+  .ledger-card .ledger-art {
+    width: 27%;
+    right: 3%;
+  }
+  .game-card.ledger-card {
+    padding-right: 30%;
+  }
+}

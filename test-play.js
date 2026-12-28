@@ -1,5 +1,6 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { season, equipment } from './src/season.js'
 import { receipt, flows } from './src/games.js'
 
@@ -75,7 +76,9 @@ try {
   await hit('.close-tip')
   await text('Lernfelder')
   await text('Neu')
-  assert.equal(await p.locator('.fresh .line').count(), 42)
+  const recent = JSON.parse(readFileSync('src/mehr.json')).flatMap((f) => f.lessons.map((l) => l.title))
+  assert(recent.length >= 44)
+  assert.deepEqual((await p.locator('.fresh .line strong').allTextContents()).sort(), recent.sort())
   await text('Kartenmissbrauch & Phishing')
   await p.locator('dialog').waitFor()
   await hit('dialog .x')

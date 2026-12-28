@@ -14,6 +14,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
 - Am Schalter mit vier verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Immobilienfinanzierung und Anleihen
+- Buchungswerkstatt mit 20 Bankbelegen für Lernfeld 7. Wähle die Konten für Soll und Haben. Pro Beleg gibt es 3 XP im ersten Versuch oder 1 XP nach einem Tipp. Gespeichert wird nach fünf Belegen. Das Spiel ist auch in den passenden Lektionen verlinkt.
 - 24 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
@@ -64,7 +65,7 @@ Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Erg
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 42 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
+Unter „Lernfelder“ zeigt „Neu“ die 44 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
 
 Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 

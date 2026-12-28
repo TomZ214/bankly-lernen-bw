@@ -36,6 +36,7 @@ const rotation = [
   ['counter', 'Am Schalter', '3 Antworten'],
   ['check', 'Beleg-Detektiv', '3 Runden'],
   ['vault', 'Tresor-Challenge', '3 Runden'],
+  ['ledger', 'Buchungswerkstatt', 'LF 7 · 5 Belege'],
 ]
 
 export function GapSwitch({ gap, change }) {
