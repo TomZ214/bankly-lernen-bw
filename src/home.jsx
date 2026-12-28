@@ -289,7 +289,7 @@ function Resume({ kept, resume }) {
           cy="36"
           r="29"
           pathLength="100"
-          strokeDasharray={Math.max(4, (answers.length / kept.qs.length) * 100) + ' 100'}
+          strokeDasharray={Math.max(4, (answers.filter(Boolean).length / kept.qs.length) * 100) + ' 100'}
           stroke="var(--accent)"
           strokeWidth="8"
           strokeLinecap="round"

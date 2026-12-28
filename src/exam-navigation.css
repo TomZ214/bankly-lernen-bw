@@ -1,0 +1,233 @@
+.timed .sessionbar {
+  margin-bottom: 12px;
+}
+.timed .sessionbar progress {
+  min-width: 20px;
+}
+.exam-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 23px;
+}
+.exam-tools button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  color: var(--copy);
+  background: var(--soft);
+  font-weight: 850;
+  font-size: 15px;
+  gap: 6px;
+}
+.exam-tools button[aria-pressed=true],
+.exam-tools span {
+  background: var(--gold-wash);
+  color: var(--gold);
+}
+.exam-tools span {
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 1px 6px;
+}
+.timed .dock {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.timed .dock .next {
+  flex: 1;
+  width: auto;
+  margin-top: 24px;
+}
+.timed .dock .prev-question {
+  width: 54px;
+  padding: 6px;
+  margin-top: 24px;
+}
+.timed .dock .prev-question:disabled {
+  opacity: .55;
+}
+.timed .dock .next.secondary {
+  color: var(--copy);
+}
+.exam-overview .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.exam-overview h2:focus {
+  outline: none;
+}
+.exam-counts {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+  color: var(--copy);
+  font-size: 14px;
+  font-weight: 850;
+}
+.exam-counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.exam-counts span:first-child,
+.exam-grid button.filled {
+  color: var(--teal);
+  background: var(--pale);
+  border-color: var(--pale-edge);
+}
+.exam-counts span:last-child {
+  color: var(--gold);
+  background: var(--gold-wash);
+}
+.exam-counts i {
+  display: none;
+  font-style: normal;
+}
+.exam-counts b {
+  font-weight: inherit;
+}
+.exam-grid {
+  display: grid;
+  gap: 9px 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 19px;
+}
+.exam-grid button {
+  background: var(--soft);
+  font-weight: 900;
+  font-size: 17px;
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  position: relative;
+  color: var(--copy);
+  min-height: 46px;
+  box-shadow: 0 2px var(--edge);
+}
+.exam-grid button.filled {
+  box-shadow: 0 2px var(--pale-edge);
+}
+.exam-grid button.filled::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 10px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.exam-grid button[aria-current=step] {
+  border-color: var(--teal);
+  box-shadow: 0 2px var(--teal);
+}
+.exam-grid button svg {
+  color: var(--gold);
+  background: var(--gold-wash);
+  position: absolute;
+  right: 0;
+  top: -5px;
+  padding: 2px;
+  border-radius: 6px;
+  box-sizing: content-box;
+  stroke-width: 2.4;
+}
+.exam-overview .overview-back {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  font-weight: 850;
+  color: var(--teal);
+}
+@media (hover: hover) {
+  .exam-tools button:hover, .exam-grid button:hover {
+    color: var(--teal);
+    outline: 2px solid var(--strong);
+  }
+}
+@media (max-width: 660px) {
+  .timed .dock .prev-question,
+  .timed .dock .next {
+    margin-top: 0;
+  }
+}
+@media (max-width: 470px), (max-height: 710px) {
+  dialog:has(.exam-overview) {
+    max-width: 96vw;
+    max-height: 96dvh;
+  }
+  .dialogbody:has(.exam-overview) {
+    padding: 20px 17px;
+  }
+  .dialogbody:has(.exam-overview) > .x {
+    position: relative;
+    top: 0;
+  }
+  .exam-overview h2 {
+    font-size: 21px;
+  }
+  .exam-counts {
+    gap: 4px;
+    margin: 10px 0 14px;
+    font-size: 12px;
+  }
+  .exam-counts span {
+    padding: 5px;
+  }
+  .exam-grid {
+    gap: 8px 7px;
+    margin-bottom: 14px;
+  }
+  .exam-grid button {
+    min-height: 44px;
+  }
+  .exam-overview .wide {
+    min-height: 46px;
+    margin-top: 0;
+    font-size: 15px;
+    padding: 10px;
+  }
+  .exam-overview p + .wide {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 385px) {
+  .exam-tools {
+    margin-bottom: 16px;
+  }
+  .exam-tools button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .timed .sessionbar {
+    gap: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .exam-counts b {
+    display: none;
+  }
+  .exam-counts i {
+    display: inline;
+  }
+  .exam-grid {
+    row-gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exam-tools button[aria-pressed=true] svg {
+    animation: mark-question 280ms ease-out;
+  }
+}
+@keyframes mark-question {
+  0% { transform: translateY(-2px) scale(.8); }
+  60% { transform: translateY(2px) scale(1.14); }
+}

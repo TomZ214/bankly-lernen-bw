@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, X, Clock3, ArrowRight, Lightbulb, RotateCcw, BookOpenCheck, ChevronDown } from 'lucide-react'
+import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, ChevronDown } from 'lucide-react'
 import { sample, day, label, findField, glue, paths } from './model'
 import { Solutions } from './solutions'
 import { remember } from './memory'
-import { bookRound, dropRound, keepRound } from './round'
+import { bookRound, dropRound, keepRound, keptRound } from './round'
+import { ExamTools, Overview } from './exam-navigation'
 import { Fino } from './fino'
 import { Earned, SeasonCheer } from './pass'
 import { DayGoal, Tally } from './reward'
@@ -107,6 +108,11 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     [time, tick] = useState(() => (resume?.end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : minutes * 60))
   const [result, display] = useState(null)
   const [filter, setFilter] = useState(null)
+  const [flags, markForLater] = useState(resume?.flags || [])
+  const [overview, list] = useState(false)
+  const answered = answers.filter(Boolean).length
+  const unanswered = qs.length - answered
+  const started = answered > 0 || flags.length > 0
   const resultTitle = useRef(null)
   const sent = useRef(false)
   const feedback = useRef(null)
@@ -125,15 +131,26 @@ export function Session({ account, data, update, session, exit, go, show, begin,
   }, [checked])
   const [id] = useState(() => resume?.id || String(Math.random()).slice(2))
   useEffect(() => {
-    if (answers.length && !result)
-      keepRound(account.user, session, { id, order: shuffled, idx, answers, checked, end: minutes ? end : undefined })
-  }, [idx, answers, checked])
+    if (result) return
+    if (started) {
+      keepRound(account.user, session, {
+        id, order: shuffled, idx, answers, checked,
+        end: minutes ? end : undefined,
+        flags: minutes ? flags : undefined,
+      })
+    } else if (minutes) {
+      // The only mark was removed before the first answer.
+      dropRound(account.user, id)
+    }
+  }, [idx, answers, checked, flags])
   const q = qs[idx],
     answer = answers[idx],
     right = answer === q.answer,
-    last = idx === qs.length - 1
+    last = idx === qs.length - 1,
+    review = minutes && (last ? unanswered > 0 || flags.length > 0 : unanswered === 0)
   const finish = () => {
     if (sent.current) return
+    if (minutes && time > 0 && Date.now() >= end) return tick(0)
     sent.current = true
     const wrong = new Set(data.mistakes)
     let correct = 0
@@ -184,36 +201,52 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     if (minutes && time === 0 && !result) finish()
   }, [time])
   // The buttons follow each other in the same place. A double tap must neither skip the explanation nor the result.
-  const tap = useRef({ touch: false, at: 0 })
+  const tap = useRef({ touch: false, at: -Infinity })
   const hasty = () => tap.current.touch && performance.now() - tap.current.at < 400
+  function move(index) {
+    if (minutes && Date.now() >= end) return tick(0)
+    list(false)
+    check(false)
+    at(index)
+    window.scrollTo(0, 0)
+  }
+  function flag() {
+    if (Date.now() >= end) return tick(0)
+    markForLater((current) => current.includes(idx) ? current.filter((i) => i !== idx) : [...current, idx])
+  }
   function advance() {
     if (minutes && Date.now() >= end) return tick(0)
-    if (!answer || result) return
-    if (checked && hasty()) return
+    if ((!answer && !minutes) || result) return
+    if ((checked || (minutes && !answer)) && hasty()) return
     if (!minutes && !checked) {
       tap.current.at = performance.now()
       check(true)
       return
     }
+    if (review) return list(true)
     if (last) return finish()
-    check(false)
-    at(idx + 1)
-    window.scrollTo(0, 0)
+    if (minutes) tap.current.at = performance.now()
+    move(idx + 1)
   }
   const select = (opt) => {
     if (minutes && Date.now() >= end) return tick(0)
-    if (!checked) save([...answers.slice(0, idx), opt])
+    if (checked) return
+    // Editing an earlier question must preserve every later choice.
+    const changed = answers.slice()
+    while (changed.length < idx) changed.push(null)
+    changed[idx] = opt
+    save(changed)
   }
   useBack(true, () => (result ? exit() : ask(true)))
   useEffect(() => {
     const keydown = (e) => {
-      if (quit || result) return
+      if (quit || result || overview || e.altKey || e.ctrlKey || e.metaKey) return
       if (['1', '2', '3'].includes(e.key)) select(shuffled[idx][Number(e.key) - 1])
       if (e.key === 'Escape') {
         e.preventDefault()
         ask(true)
       }
-      if (e.key === 'Enter' && [document.body, heading.current].includes(e.target)) advance()
+      if (answer && e.key === 'Enter' && [document.body, heading.current].includes(e.target)) advance()
     }
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
@@ -223,7 +256,6 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     const next = first && lesson && pass && following(lesson, data)
     const toPath = () => show(findField(lesson.lf), result.advanced ? lesson.id : undefined)
     const missed = qs.length - correct
-    const unanswered = qs.length - answers.length
     return (
       <main className="session results">
         <div className="center">
@@ -351,13 +383,19 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       </main>
     )
   }
+  const kept = quit && started && keptRound(account.user)?.resume
+  const canResume = kept && kept.id === id && kept.idx === idx &&
+    kept.checked === checked &&
+    JSON.stringify(kept.answers) === JSON.stringify(answers) &&
+    JSON.stringify(kept.flags) === JSON.stringify(flags)
   return (
-    <main className="session">
+    <main className={minutes ? 'session timed' : 'session'}>
       <div className="sessionbar">
         <button aria-label="Runde verlassen" className="iconbtn" onClick={() => ask(true)}>
           <X />
         </button>
-        <progress max={qs.length} value={idx + (checked ? 1 : 0)} />
+        <progress max={qs.length} value={minutes ? answered : idx + (checked ? 1 : 0)}
+          aria-label={minutes ? 'Beantwortete Fragen' : 'Bearbeitete Fragen'} />
         <b>
           {idx + 1} / {qs.length}
         </b>
@@ -367,6 +405,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           </strong>
         )}
       </div>
+      {minutes && <ExamTools flags={flags} index={idx} mark={flag} open={() => list(true)} />}
       <small className="eyebrow">{minutes ? title : label(q.lf) + ' · ' + q.title}</small>
       <h2 ref={heading} tabIndex={-1}>
         {q.prompt}
@@ -412,31 +451,50 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         </div>
       )}
       <div className="dock">
+        {minutes && (
+          <button className="secondary prev-question" disabled={!idx} aria-label="Vorige Frage"
+            onClick={() => move(idx - 1)}>
+            <ArrowLeft size={20} />
+          </button>
+        )}
         <button
-          className="primary wide next"
+          className={minutes && !answer ? 'secondary wide next' : 'primary wide next'}
           onPointerDown={(e) => (tap.current.touch = e.pointerType === 'touch')}
           onClick={advance}
-          disabled={!answer}
+          disabled={!answer && !minutes}
         >
-          {checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
+          {review ? 'Zur Übersicht' : minutes && !answer ? 'Überspringen'
+            : checked || minutes ? (last ? 'Auswerten' : 'Weiter') : 'Prüfen'}
           <ArrowRight size={20} />
         </button>
       </div>
+      {overview && (
+        <Dialog close={() => list(false)}>
+          <Overview {...{ answers, flags, unanswered, move, finish }}
+            total={qs.length} index={idx} remaining={clock(time)} />
+        </Dialog>
+      )}
       {quit && (
         <Dialog close={() => ask(false)}>
           <h2 id="dialogtitle">Runde verlassen?</h2>
           <p>
-            {answers.length ? 'Die Antworten dieser Runde gehen dabei verloren.' : 'Du hast noch keine Frage beantwortet.'}
-            {minutes ? ' Die Zeit läuft weiter.' : ''}
+            {canResume
+              ? 'Auf der Startseite kannst du diese Runde fortsetzen. Eine neue Runde ersetzt den Zwischenstand, sobald du dort eine Frage beantwortest oder markierst.'
+              : started ? 'Beim Abbruch geht dein Zwischenstand verloren.' : 'Du hast noch keine Frage beantwortet.'}
+            {minutes && canResume ? ' Die Zeit läuft weiter.' : ''}
           </p>
           <button className="primary wide" onClick={() => ask(false)}>
             Weiterlernen
           </button>
+          {canResume && (
+            <button className="secondary wide" onClick={() => exit('resume-later')}>Später fortsetzen</button>
+          )}
           <button
             className="secondary wide"
             onClick={() => {
-              // Without an answer, the place still belongs to an earlier round.
-              if (answers.length) dropRound(account.user, id)
+              // If nothing was answered or marked, an earlier round may still be there.
+              if (minutes && Date.now() >= end) return tick(0)
+              if (started) dropRound(account.user, id)
               exit()
             }}
           >

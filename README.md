@@ -72,6 +72,10 @@ Die Missionen belohnen 50 XP an einem Tag, drei Lerntage und fünf Tage mit je m
 
 ## Auffrischen und Fortsetzen
 
+Im Kurztest, der Probeprüfung und der Probearbeit kannst du Fragen überspringen, markieren und über die Fragenübersicht erneut öffnen. Die Übersicht zeigt nur den Bearbeitungsstand. Bei offenen Fragen erfordert die vorzeitige Abgabe eine Bestätigung. Nach Ablauf der Frist zählen alle bis dahin gewählten Antworten, auch bei Lücken in der Mitte. Offene Fragen werden als falsch gewertet.
+
+Mit „Später fortsetzen“ kommst du zum gespeicherten Zwischenstand auf der Startseite. Es gibt je Profil und Browser einen Platz dafür. Sobald du in einer anderen Runde eine Antwort auswählst oder eine Frage markierst, ersetzt diese Runde den alten Zwischenstand. Die Prüfungszeit läuft auch auf der Startseite weiter.
+
 Jede beantwortete Quizfrage bekommt einen Termin (`memo` im Lernstand, `src/memory.js`). Wer sie an ihrem Tag noch weiß, sieht sie nach 1, 3, 7, 14, 30, 60 und 120 Tagen wieder. Eine falsche Antwort setzt sie auf den nächsten Tag zurück. Mehrfaches Üben am selben Tag verschiebt nichts. Offene Fehler und fällige Fragen stehen zusammen auf der Startseite und oben unter „Üben“, höchstens zehn je Runde. Die Statistik zeigt, wie viele Fragen frisch, gefestigt oder sicher sind.
 
 Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufende Runde unter `bankly.runde:<Konto>` fest, getrennt vom Lernstand. Beim nächsten Öffnen steht sie bis zu 36 Stunden lang auf der Startseite. Bei Kurztests und Probeprüfungen läuft die Zeit weiter. Ist sie abgelaufen, öffnet die Karte die Auswertung. Ein bewusster Abbruch verwirft die Runde.

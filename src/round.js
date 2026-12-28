@@ -57,26 +57,33 @@ export function bookRound(user, id) {
   return true
 }
 const questionById = new Map(questions.map((q) => [q.id, q]))
-const same = (a, b) => a.length === b.length && a.every((text) => b.includes(text))
+const same = (a, b) => Array.isArray(a) && a.length === b.length && b.every((text) => a.includes(text))
 // Returns the session with the state to resume, or null. New content must not meet old answers.
 export function keptRound(user) {
   try {
-    const { ids, lesson, title, minutes, school, at, id, order, idx, answers, checked, end } = read(user)
+    const { ids, lesson, title, minutes, school, at, id, order, idx, answers, checked, end, flags = [] } = read(user)
     const qs = ids.map((id) => questionById.get(id))
     const now = Date.now()
     if (
       typeof title !== 'string' ||
       typeof id !== 'string' ||
       isOver(user, id) ||
+      !Number.isFinite(at) ||
       !qs.length ||
+      new Set(ids).size !== ids.length ||
       now - at > LIFE ||
       now < at - LIFE ||
       // A test whose time has run out in the meantime is evaluated as it is.
-      (minutes && !(end <= now + minutes * 60000)) ||
-      !(idx >= 0 && idx < qs.length) ||
-      !(answers.length === idx || answers.length === idx + 1) ||
+      (minutes && (!Number.isFinite(minutes) || minutes < 0 || !Number.isFinite(end) || end > now + minutes * 60000)) ||
+      !Number.isInteger(idx) || idx < 0 || idx >= qs.length ||
+      !Array.isArray(order) || order.length !== qs.length ||
+      !Array.isArray(answers) || answers.length > qs.length ||
+      // Only timed tests allow jumping over questions. Old, contiguous saves stay valid.
+      (!minutes && !(answers.length === idx || answers.length === idx + 1)) ||
+      !Array.isArray(flags) || (!minutes && flags.length > 0) || new Set(flags).size !== flags.length ||
+      !flags.every((i) => Number.isInteger(i) && i >= 0 && i < qs.length) ||
       !qs.every((q, i) => same(order[i], q.options)) ||
-      !answers.every((text, i) => order[i].includes(text))
+      !answers.every((text, i) => (minutes && text === null) || order[i].includes(text))
     )
       return null
     return {
@@ -85,7 +92,7 @@ export function keptRound(user) {
       lesson: lesson && lessons.find((l) => l.id === lesson),
       minutes: minutes || undefined,
       school: !!school,
-      resume: { id, order, idx, answers, checked: !!checked && answers.length > idx, end },
+      resume: { id, order, idx, answers, checked: !minutes && !!checked && answers.length > idx, end, flags },
     }
   } catch {
     return null

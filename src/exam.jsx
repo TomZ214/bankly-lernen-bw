@@ -166,8 +166,8 @@ export function Exam({ data, begin, setModal, go }) {
           GAP {gap} · {gap === 1 ? 20 : 80} % der Gesamtnote
         </h3>
         <p>
-          Die Angaben je Bereich beziehen sich auf die echte Prüfung. Der Kurztest hat 10 Auswahlfragen in 12
-          Minuten, die Probeprüfung 30 in 35 Minuten. Die Auswertung mit Note kommt am Ende.
+          Der Kurztest hat 10 Fragen in 12 Minuten, die Probeprüfung 30 in 35 Minuten. Du kannst Fragen
+          markieren und deine Antworten bis zur Abgabe ändern. Die Angaben pro Bereich gelten für die echte Prüfung.
         </p>
       </div>
       {menu

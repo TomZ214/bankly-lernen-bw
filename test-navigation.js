@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { chromium, webkit } from 'playwright-core'
+
+const wk = process.argv.includes('--webkit')
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
+const key = 'bankly.de.v1'
+const pending = 'bankly.runde:gast'
+const topics = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr']
+  .flatMap((f) => JSON.parse(readFileSync('src/' + f + '.json')))
+  .flatMap((f) => f.lessons)
+const correct = new Map(topics.flatMap((l) => l.q.map(([q, a]) => [q, a])))
+const browser = wk
+  ? await webkit.launch({ executablePath: webkit.executablePath() })
+  : await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] })
+const errors = []
+async function start(width, extra = {}) {
+  const page = await browser.newPage({
+    viewport: { width, height: width === 320 ? 568 : 812 },
+    locale: 'de-DE', timezoneId: 'Europe/Berlin', isMobile: true, hasTouch: true,
+    colorScheme: width === 320 ? 'light' : 'dark', reducedMotion: 'reduce', serviceWorkers: 'block',
+  })
+  page.on('pageerror', (err) => errors.push(err))
+  page.setDefaultTimeout(9500)
+  await page.clock.install({ time: new Date('2026-10-12T10:00:00+02:00') })
+  await page.addInitScript(
+    ([key, data]) => localStorage.getItem(key) || localStorage.setItem(key, JSON.stringify(data)),
+    [key, { started: true, introduced: true, startAnimation: false, hints: false, ...extra }],
+  )
+  await page.goto(url)
+  const loc = (s) => page.locator(s)
+  const text = (s) => page.getByText(s, { exact: true }).filter({ visible: true }).first().click()
+  const profile = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key)
+  const round = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), pending)
+  const overview = () => loc('.exam-tools button').first().click()
+  const mark = () => loc('.exam-tools button').last().click()
+  const grid = loc('.exam-grid button')
+  const go = (n) => grid.nth(n - 1).click()
+  const next = () => loc('.next').click()
+  const pick = async (right = true) => {
+    const ans = correct.get(await loc('.session h2').innerText())
+    assert(ans)
+    const choices = await loc('.choice').allTextContents()
+    const n = choices.findIndex((s) => (s.slice(1) === ans) === right)
+    assert(n >= 0)
+    await loc('.choice').nth(n).click()
+  }
+  return { page, loc, text, profile, round, overview, mark, grid, go, next, pick }
+}
+
+try {
+  // A test with gaps. Changing the first answer must not erase the last.
+  {
+    const { page, loc, text, profile, round, overview, mark, grid, go, next, pick } = await start(320)
+    await text('Prüfung')
+    await text('Probeprüfung')
+    await mark()
+    assert.deepEqual((await round()).flags, [0])
+    await mark()
+    assert.equal(await round(), null)
+    await pick(false)
+    await mark()
+    await next()
+    await next()
+    await pick()
+    await overview()
+    assert.equal(await grid.count(), 30)
+    assert(await grid.evaluateAll((items) => items.every((b) => {
+      const r = b.getBoundingClientRect()
+      return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth
+    })))
+    assert.equal(await loc('.exam-grid .filled').count(), 2)
+    assert.equal(await loc('.exam-grid svg').count(), 1)
+    assert.equal(await loc('.exam-grid [aria-current=step]').textContent(), '3')
+    assert.equal(await loc('.feedback, .choice.right, .choice.wrong').count(), 0)
+    await go(30)
+    await pick()
+    const last = await loc('.choice.picked').textContent()
+    await next()
+    await go(1)
+    await pick()
+    await mark()
+    await overview()
+    await go(30)
+    assert.equal(await loc('.choice.picked').textContent(), last)
+    await loc('.prev-question').click()
+    await mark()
+    await loc('.sessionbar button').click()
+    await text('Später fortsetzen')
+    await loc('.activity-pick.resume').waitFor()
+    const saved = await round()
+    assert.equal(saved.answers.filter(Boolean).length, 3)
+    assert.equal(saved.answers[1], null)
+    assert.deepEqual(saved.flags, [28])
+    await page.clock.fastForward(120000)
+    await page.reload()
+    await loc('.activity-pick.resume').click()
+    assert.equal(await loc('.sessionbar b').innerText(), '29 / 30')
+    assert.match(await loc('.sessionbar strong').innerText(), /3[23]:/)
+    assert.equal(await loc('.sessionbar progress').getAttribute('value'), '3')
+    assert.equal((await round()).end, saved.end)
+    await overview()
+    assert.equal(await loc('.exam-grid svg').count(), 1)
+    await page.keyboard.press('1')
+    assert.equal((await round()).answers[28], null)
+    await text('Vorzeitig abgeben')
+    await text('Weiter bearbeiten')
+    assert.equal(await loc('.sessionbar b').innerText(), '2 / 30')
+    await overview()
+    await text('Vorzeitig abgeben')
+    await text('Trotzdem abgeben')
+    await loc('.results').waitFor()
+    assert.match(await loc('.review-jump').innerText(), /27 unbeantwortet/)
+    assert.equal((await profile()).correct, 3)
+    assert.equal((await profile()).mistakes.length, 27)
+    assert.equal((await profile()).total, 30)
+    assert.equal(await round(), null)
+    await page.close()
+  }
+  // With every answer selected, marked items can be reviewed and corrected before submission.
+  {
+    const { page, text, loc, mark, next, pick, profile, round } = await start(375, { subjects: ['2-12'], study: true })
+    await text('Schule')
+    await text('Probearbeit starten')
+    await mark()
+    for (let i = 0; i < 5; i++) {
+      await pick(i > 0)
+      await next()
+    }
+    await text('Zur Markierung 1')
+    await pick()
+    await mark()
+    await next()
+    await text('Jetzt auswerten')
+    await loc('.results').waitFor()
+    assert.equal((await profile()).correct, 5)
+    assert.equal((await profile()).total, 5)
+    assert.equal(await round(), null)
+    await page.close()
+  }
+  // A legacy save without flags still resumes. A deadline reached in the overview must score exactly once.
+  {
+    const { page, text, loc, mark, overview, go, pick, profile, round } = await start(390)
+    await text('Prüfung')
+    await text('Kurztest starten')
+    await pick()
+    const old = await round()
+    delete old.flags
+    await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [pending, old])
+    await page.reload()
+    await loc('.activity-pick.resume').click()
+    await overview()
+    await go(10)
+    await pick()
+    await mark()
+    await overview()
+    await text('Vorzeitig abgeben')
+    await page.clock.fastForward(730000)
+    await loc('.results').waitFor()
+    assert.equal(await loc('dialog').count(), 0)
+    assert.match(await loc('.results h1').innerText(), /Zeit abgelaufen/)
+    assert.match(await loc('.review-jump').innerText(), /8 unbeantwortet/)
+    assert.equal((await profile()).correct, 2)
+    assert.equal((await profile()).results.length, 1)
+    assert.equal(await round(), null)
+    await page.close()
+  }
+  assert.deepEqual(errors, [])
+  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · 30/10/5 Fragen, Sprünge, Markierungen, Korrektur, Abgabe, alte Spielstände und Frist')
+} finally {
+  await browser.close()
+}

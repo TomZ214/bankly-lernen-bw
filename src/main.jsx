@@ -656,6 +656,7 @@ function App({ account }) {
           {...ctx}
           session={session}
           exit={(next) => {
+            if (next === 'resume-later') return go(HOME)
             // School sessions (and their error rounds) can be resumed from Home.
             if (next === 'school' && page !== 7) return go(7)
             if (session.pathLesson) pathReturn.current = { clip: session.film }
