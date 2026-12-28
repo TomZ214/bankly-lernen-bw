@@ -83,6 +83,7 @@ async function learners(browser, count) {
           if (!document.querySelector('.home .activity-pick.learn')) return
           watch.disconnect()
           requestAnimationFrame(() => { window.homeAt = performance.now() })
+          document.fonts.ready.then(() => { window.fontsAt = performance.now() })
         })
         watch.observe(document, { childList: true, subtree: true })
       }, { ...initial, days: { [day]: index + 10 } })
@@ -97,17 +98,24 @@ async function learners(browser, count) {
       await p.locator('.feedback').waitFor()
       const row = await p.evaluate((day) => ({
         homeAt: window.homeAt,
+        fontsAt: window.fontsAt,
+        fonts: performance.getEntriesByType('resource').filter((e) => e.name.endsWith('.woff2'))
+          .map((e) => ({ url: e.name, from: e.initiatorType })),
         feedbackAt: performance.now(),
         xp: JSON.parse(localStorage.getItem('bankly.de.v1')).days[day],
         jsBytes: performance.getEntriesByType('resource').filter((e) => e.name.endsWith('.js')).reduce((n, e) => n + e.decodedBodySize, 0)
       }), day)
       assert.equal(row.xp, index + 10)
+      assert.equal(new Set(row.fonts.map((f) => f.url)).size, 2)
+      assert.deepEqual(row.fonts.map((f) => f.from), ['link', 'link'])
+      assert(Number.isFinite(row.fontsAt) && row.fontsAt > 0)
       assert(Number.isFinite(row.homeAt) && row.homeAt > 0)
       return row
     }))
     assert.deepEqual(errors, [])
     return {
       learners: count, homeMs: summary(results.map((r) => r.homeAt)),
+      fontsMs: summary(results.map((r) => r.fontsAt)),
       firstFeedbackMs: summary(results.map((r) => r.feedbackAt)), jsBytes: results[0].jsBytes,
     }
   } finally {
