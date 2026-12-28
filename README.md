@@ -21,6 +21,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
 - Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
 
+Nach einer Runde führt „Fehler ansehen“ direkt zu den Erklärungen für falsche und unbeantwortete Fragen. Bei Probeprüfungen und Klassenarbeiten lässt sich auch ein einzelnes Lernfeld oder Thema über die Ergebnisübersicht öffnen. Die Nummern entsprechen der ursprünglichen Runde. Erst wenn eine neue Übung abgeschlossen wird, ändert sich der Lernstand.
+
 ## Start und Begrüßung
 
 Neue Gäste sehen beim ersten Öffnen eine Begrüßungsseite aus `src/landing.jsx` mit einer kleinen Kassenaufgabe, dem Prüfungsplaner und einer Übersicht aller 13 Lernfelder. Angemeldete und alle mit gespeichertem Fortschritt überspringen sie, ebenso die installierte App und die Adresse `/?lernen`. Unter „Hilfe & Quellen“ lässt sie sich erneut ansehen.
@@ -60,6 +62,8 @@ Die Missionen belohnen 50 XP an einem Tag, drei Lerntage und fünf Tage mit je m
 Jede beantwortete Quizfrage bekommt einen Termin (`memo` im Lernstand, `src/memory.js`). Wer sie an ihrem Tag noch weiß, sieht sie nach 1, 3, 7, 14, 30, 60 und 120 Tagen wieder. Eine falsche Antwort setzt sie auf den nächsten Tag zurück. Mehrfaches Üben am selben Tag verschiebt nichts. Offene Fehler und fällige Fragen stehen zusammen auf der Startseite und oben unter „Üben“, höchstens zehn je Runde. Die Statistik zeigt, wie viele Fragen frisch, gefestigt oder sicher sind.
 
 Handys beenden Web-Apps im Hintergrund. `src/round.js` hält deshalb die laufende Runde unter `bankly.runde:<Konto>` fest, getrennt vom Lernstand. Beim nächsten Öffnen steht sie bis zu 36 Stunden lang auf der Startseite. Bei Kurztests und Probeprüfungen läuft die Zeit weiter. Ist sie abgelaufen, öffnet die Karte die Auswertung. Ein bewusster Abbruch verwirft die Runde.
+
+Ein Abbruch in einem älteren Tab löscht nur dessen eigene Runde. Gegen doppelte Wertungen behält der Browser pro Profil die zuletzt gewertete Runden-ID und für das Zeitfenster zum Fortsetzen auch die vorigen IDs mit Zeitstempel. Beim nächsten Abschluss entfernt er abgelaufene Einträge. Dieser lokale Verlauf enthält keine Antworten.
 
 ## Fino Run
 

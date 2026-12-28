@@ -178,6 +178,11 @@ try {
   assert.deepEqual(rows.map(([right]) => right), rows.map(([right]) => right).sort((x, y) => x - y))
   now = await state()
   assert.equal(now.results[0].total, 30)
+  await page.locator('.review-jump').click()
+  assert.equal(await page.locator('.review').count(), 6)
+  assert.match(await page.locator('.review strong').first().textContent(), /^25\. /)
+  assert.match(await page.locator('.review strong').last().textContent(), /^30\. /)
+  assert.deepEqual(await state(), now)
   await page.goto(url)
 
   // Statistics, backup and damaged notes
@@ -225,7 +230,7 @@ try {
   await page.goto(url)
   assert.equal(await page.locator('.activity-pick.resume').count(), 0)
 
-  // The same round in two tabs counts once.
+  // The same round in two tabs counts once even after an intervening retry.
   await page.locator('.home-links button', { hasText: 'Schnellübung' }).click()
   await answer(true)
   const firstTab = page
@@ -233,13 +238,37 @@ try {
   watch(page)
   await page.goto(url)
   await page.locator('.activity-pick.resume').click()
-  for (let i = 1; i < 5; i++) await answer(true)
+  for (let i = 1; i < 5; i++) await answer(i !== 4)
+  await page.locator('.results').waitFor()
+  await page.locator('.review-jump').click()
+  await page.getByRole('button', { name: '1 Frage wiederholen' }).click()
+  await answer(true)
   await page.locator('.results').waitFor()
   const once = (await state()).total
   page = firstTab
   for (let i = 1; i < 5; i++) await answer(true)
   await page.locator('.results').waitFor()
+  await page.getByText('Runde schon gewertet').waitFor()
   assert.equal((await state()).total, once)
+  assert.equal(await round(), null)
+
+  // Abandoning a different round in an older tab must keep the new save intact.
+  await page.goto(url)
+  await page.locator('.home-links button', { hasText: 'Schnellübung' }).click()
+  await choose(true)
+  const earlier = page
+  await earlier.locator('.sessionbar button').click()
+  page = await context.newPage()
+  watch(page)
+  await page.goto(url)
+  await page.locator('.home-links button', { hasText: 'Schnellübung' }).click()
+  await choose(true)
+  const savedLater = await round()
+  assert(savedLater)
+  await earlier.getByRole('button', { name: 'Runde abbrechen' }).click()
+  assert.equal(await round(), savedLater)
+  await page.locator('.sessionbar button').click()
+  await page.getByRole('button', { name: 'Runde abbrechen' }).click()
   assert.equal(await round(), null)
 
   // A date from a clock that ran years ahead does not lock a question away.
@@ -252,6 +281,26 @@ try {
   )
   await page.goto(url)
   assert.match(await page.locator('.activity-pick.review').textContent(), /1 Frage/)
+
+  // Home -> resume school -> repeat one error -> back to the same school plan.
+  await page.evaluate((k) => {
+    const saved = JSON.parse(localStorage.getItem(k))
+    localStorage.setItem(k, JSON.stringify({ ...saved, subjects: ['2-0'], study: true }))
+  }, key)
+  await page.goto(url)
+  await page.locator('.mobileNav button', { hasText: 'Schule' }).click()
+  await page.locator('.study-actions .primary').click()
+  await answer(false)
+  await reopen()
+  await page.locator('.activity-pick.resume').click()
+  for (let i = 1; i < 5; i++) await answer(true)
+  await page.locator('.review-jump').click()
+  await page.getByRole('button', { name: '1 Frage wiederholen' }).click()
+  await answer(true)
+  await page.getByRole('button', { name: 'Zu meinen Themen' }).click()
+  await page.locator('.school-plan').waitFor()
+  assert.deepEqual((await state()).subjects, ['2-0'])
+  assert.equal((await state()).results[0].total, 1)
   assert.deepEqual(errors, [])
   console.log('Auffrischen nach 1 und 3 Tagen, Fortsetzen nach dem Schließen, Kurztestfrist, Probeprüfung und nächste Lektion OK')
 } finally {

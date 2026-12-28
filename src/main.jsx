@@ -654,6 +654,8 @@ function App({ account }) {
           {...ctx}
           session={session}
           exit={(next) => {
+            // School sessions (and their error rounds) can be resumed from Home.
+            if (next === 'school' && page !== 7) return go(7)
             if (session.pathLesson) pathReturn.current = { clip: session.film }
             go(page)
             // Videos find their own way back.

@@ -33,6 +33,11 @@ try {
   assert.equal(saved.split(' · ').slice(1).join(' · '), before, 'Late change affected an expired test')
   assert.equal((await state()).results.length, 1)
   await page.clock.resume()
+  await page.locator('.review-jump').click()
+  const unanswered = page.locator('.review .bad').filter({ hasText: 'Keine Antwort' })
+  assert.equal(await unanswered.count(), 9)
+  assert.match(await page.locator('.review strong').last().textContent(), /^10\. /)
+  assert.equal(await page.locator('.review').count(), (await state()).mistakes.length)
   await page.evaluate(() =>
     localStorage.setItem('bankly.de.v1', JSON.stringify({ gap: 1, days: { '2026-03-07': 15 } })),
   )

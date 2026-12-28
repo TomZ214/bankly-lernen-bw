@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, X, Clock3, ArrowRight, Lightbulb, RotateCcw } from 'lucide-react'
+import { Check, X, Clock3, ArrowRight, Lightbulb, RotateCcw, BookOpenCheck, ChevronDown } from 'lucide-react'
 import { sample, day, label, findField, glue, paths } from './model'
+import { Solutions } from './solutions'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound } from './round'
 import { Fino } from './fino'
@@ -73,22 +74,6 @@ export function Dialog({ children, close, unsaved }) {
     </dialog>
   )
 }
-function Review({ qs, answers }) {
-  return (
-    <div className="stack">
-      {qs.map((q, i) => (
-        <div className="box review" key={q.id}>
-          <strong>
-            {i + 1}. {q.prompt}
-          </strong>
-          {q.answer !== answers[i] && <p className="bad">Deine Antwort · {answers[i] || 'Keine Antwort'}</p>}
-          <p className="good">Richtig · {q.answer}</p>
-          <p>{glue(q.explanation)}</p>
-        </div>
-      ))}
-    </div>
-  )
-}
 // The key used by the chambers of commerce, with whole points out of 100
 const marks = [
   [92, 'sehr gut'],
@@ -121,6 +106,8 @@ export function Session({ account, data, update, session, exit, go, show, begin,
   const [end] = useState(() => resume?.end || Date.now() + minutes * 60000),
     [time, tick] = useState(() => (resume?.end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : minutes * 60))
   const [result, display] = useState(null)
+  const [filter, setFilter] = useState(null)
+  const resultTitle = useRef(null)
   const sent = useRef(false)
   const feedback = useRef(null)
   const heading = useRef(null)
@@ -181,7 +168,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     const advanced =
       first && pass && lesson &&
       findField(lesson.lf).lessons.find((l) => !data.done[l.id])?.id === lesson.id
-    display({ correct, xp, pass, advanced })
+    display({ correct, xp, pass, advanced, first })
     window.scrollTo(0, 0)
   }
   useEffect(() => {
@@ -232,40 +219,57 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     return () => window.removeEventListener('keydown', keydown)
   })
   if (result) {
-    const { correct, xp, pass } = result
-    const next = lesson && pass && following(lesson, data)
+    const { correct, xp, pass, first } = result
+    const next = first && lesson && pass && following(lesson, data)
     const toPath = () => show(findField(lesson.lf), result.advanced ? lesson.id : undefined)
-    const breakdown = {}
-    if (session.school || minutes)
-      qs.forEach((question, i) => {
-        const unit = (breakdown[session.school ? question.title : label(question.lf) + ' · ' + findField(question.lf).title] ??= { right: 0, total: 0 })
-        unit.total++
-        if (answers[i] === question.answer) unit.right++
-      })
+    const missed = qs.length - correct
+    const unanswered = qs.length - answers.length
     return (
       <main className="session results">
         <div className="center">
-          <SeasonCheer win={pass} data={data} />
+          {first && <SeasonCheer win={pass} data={data} />}
           <small>{title}</small>
-          <h1>
-            {time === 0
-              ? 'Zeit abgelaufen'
-              : lesson && pass
-                ? 'Lektion geschafft!'
-                : correct === qs.length
-                  ? 'Alles richtig!'
-                  : lesson
-                    ? 'Bleib dran!'
-                    : 'Runde beendet'}
+          <h1 ref={resultTitle} tabIndex={-1}>
+            {!first
+              ? 'Runde schon gewertet'
+              : time === 0
+                ? 'Zeit abgelaufen'
+                : lesson && pass
+                  ? 'Lektion geschafft!'
+                  : correct === qs.length
+                    ? 'Alles richtig!'
+                    : lesson
+                      ? 'Bleib dran!'
+                      : 'Runde beendet'}
           </h1>
+          {!first && (
+            <p role="status">
+              Du hast diese Runde bereits in einem anderen Tab abgeschlossen. Hier kannst du die Lösungen
+              nachlesen. Dein Lernstand bleibt unverändert.
+            </p>
+          )}
           {minutes && !session.school && (
             <p className="mark">
               Note <b>{mark(Math.round((correct / qs.length) * 100))}</b> nach dem IHK-Schlüssel
             </p>
           )}
           <Tally {...{ data, xp, correct }} total={qs.length} />
-          <DayGoal {...{ data, xp }} />
-          <Earned {...{ data, xp, go }} />
+          {first && <DayGoal {...{ data, xp }} />}
+          {missed > 0 && (
+            <button
+              className="review-jump"
+              onClick={() => !hasty() && setFilter({ errors: true, jump: true })}
+              aria-controls="solutions"
+            >
+              <BookOpenCheck size={21} />
+              <span>
+                {missed} Fehler ansehen
+                {unanswered > 0 && <small>Davon {unanswered} unbeantwortet</small>}
+              </span>
+              <ChevronDown size={20} />
+            </button>
+          )}
+          {first && <Earned {...{ data, xp, go }} />}
           <Fino data={data}>
             {correct === qs.length
               ? lesson
@@ -286,7 +290,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                 : 'Ab 4 richtigen Antworten schließt du die Lektion ab.'}
             </p>
           )}
-          {correct < qs.length && (
+          {first && correct < qs.length && (
             <p>
               Deine offenen Fragen findest du unter{' '}
               {session.school
@@ -314,7 +318,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                 <RotateCcw size={18} />
               </button>
             ) : (
-              <button className="primary" onClick={() => (lesson ? toPath() : session.school && resume ? go(7) : exit())}>
+              <button className="primary" onClick={() => (lesson ? toPath() : exit(session.school ? 'school' : undefined))}>
                 {lesson ? 'Zum Lernpfad' : session.school ? 'Zu meinen Themen' : 'Fertig'}
                 <ArrowRight size={19} />
               </button>
@@ -340,24 +344,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
             )}
           </div>
         </div>
-        {(session.school || minutes) && (
-          <article className="box">
-            <h3>Ergebnis nach {session.school ? 'Thema' : 'Lernfeld'}</h3>
-            {/* The weakest first: that is where learning pays off most. */}
-            {Object.entries(breakdown)
-              .sort(([, a], [, b]) => a.right / a.total - b.right / b.total)
-              .map(([name, value]) => (
-              <div className="log between" key={name}>
-                <span>{name}</span>
-                <b>
-                  {value.right} / {value.total}
-                </b>
-              </div>
-            ))}
-          </article>
-        )}
-        <h2>Deine Auswertung</h2>
-        <Review qs={qs} answers={answers} />
+        <Solutions {...{ session, answers, filter, setFilter, begin, resultTitle }} />
         <button className="secondary wide" onClick={exit}>
           Schließen
         </button>
@@ -449,7 +436,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
             className="secondary wide"
             onClick={() => {
               // Without an answer, the place still belongs to an earlier round.
-              if (answers.length) dropRound(account.user)
+              if (answers.length) dropRound(account.user, id)
               exit()
             }}
           >
