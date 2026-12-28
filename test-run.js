@@ -867,6 +867,8 @@ async function steady(browser) {
     const list = []
     for (let n = 5; n < 10; n++) {
       const z = 16 + n * 5.4
+      // Check three coins crossing the detail boundary at the same instant.
+      if (n === 9) course.money = [-1, 0, 1].map(lane => ({ lane, y: 2, z: z + 32 }))
       for (let i = 0; i < 6; i++) set(z - 0.5 + i * 0.09, false)
       const [a, b] = [look(z - 1e-4), look(z + 1e-4)]
       // Largest change of a block of 8 x 8 points
@@ -881,6 +883,44 @@ async function steady(browser) {
     return list
   })
   assert(jumps.every((v) => v < 9), 'Springt beim Laufen: ' + jumps)
+  const budget = await p.evaluate(() => {
+    const { stage, course } = document.querySelector('.lauf canvas')
+    const { track, effects: { bits } } = stage
+    // Both sides of the detail boundary, the last visible coin and the first invisible one.
+    course.money = [1, 32, 32.01, 95, 96].map(d => ({ lane: 0, y: 0.75, z: course.z + d }))
+    const coins = (loose, level) => {
+      track.level = level
+      track.ctx.loose = loose
+      track.frame(0, 0, false, false)
+      return [track.coins.count, track.farCoins.count]
+    }
+    const batches = [coins(false, 0), coins(false, 1), coins(false, 2), coins(true, 1)]
+    bits.clear()
+    const size = bits.parts[0].count
+    const add = (life, delay = 0) => bits.add(0, 0, 1, 0, 0, 0, 0, { r: 1, g: 1, b: 1 }, 0.1, life, { delay })
+    const frame = dt => {
+      bits.frame(dt)
+      return bits.mesh.geometry.instanceCount
+    }
+    add(0.1)
+    const counts = [frame(0.01)]
+    for (let i = 1; i < size - 1; i++) add(0.1)
+    add(0.4, 0.5)
+    counts.push(frame(0.2))
+    add(2)
+    add(2)
+    counts.push(frame(0.1), frame(0.8), frame(2))
+    add(2)
+    counts.push(frame(0.01))
+    bits.clear()
+    counts.push(frame(0))
+    for (let i = 0; i < size + 8; i++) add(0.5)
+    counts.push(frame(0.01))
+    return { batches, counts, size, range: bits.parts[0].updateRanges }
+  })
+  assert.deepEqual(budget.batches, [[2, 2], [2, 2], [4, 0], [4, 0]])
+  assert.deepEqual(budget.counts, [1, budget.size, budget.size, 2, 0, 1, 0, budget.size])
+  assert.deepEqual(budget.range, [{ start: 0, count: budget.size * 4 }])
   return p
 }
 // No connection: the game says so and offers another try.

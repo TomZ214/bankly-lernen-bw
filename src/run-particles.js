@@ -31,10 +31,7 @@ const put = (list, i, a, b, c, d) => {
 export class Particles {
   constructor({ scene, look }) {
     this.share = 1
-    this.next = 0
     this.clock = 0
-    this.from = this.to = -1
-    this.until = 0
     const g = plate()
     this.parts = ['aFrom', 'aSpeed', 'aTint', 'aKind'].map((name) => {
       const a = new InstancedBufferAttribute(new Float32Array(SIZE * 4), 4)
@@ -202,12 +199,15 @@ export class Particles {
     )
     this.mesh.frustumCulled = false
     this.mesh.renderOrder = 6
+    this.clear()
     scene.add(this.mesh)
   }
   clear() {
-    this.parts[1].array.fill(0)
-    this.parts[1].clearUpdateRanges()
-    this.parts[1].needsUpdate = true
+    this.next = this.pending = 0
+    this.until = this.tailUntil = 0
+    this.mesh.visible = false
+    this.mesh.geometry.instanceCount = 0
+    for (const part of this.parts) part.clearUpdateRanges()
   }
   // One particle. "delay" lets it start later.
   add(kind, x, y, z, vx, vy, vz, color, size, life, { fall = 0, drag = 1, delay = 0 } = {}) {
@@ -218,9 +218,10 @@ export class Particles {
     put(tint.array, i, color.r, color.g, color.b, size)
     put(extra.array, i, kind, fall, drag, Math.random())
     this.until = Math.max(this.until, this.clock + delay + life)
-    if (this.from < 0) this.from = this.next
-    this.to = this.next
+    this.pending++
     this.next = (this.next + 1) % SIZE
+    // On wrap, the previous lap (including delayed effects) can still be on screen.
+    if (!this.next) this.tailUntil = this.until
   }
   many(n) {
     return Math.max(1, Math.round(n * this.share))
@@ -229,18 +230,24 @@ export class Particles {
   frame(dt) {
     this.clock += dt
     this.now.value = this.clock
-    this.mesh.visible = this.clock < this.until
-    if (this.from < 0) return
-    const { from, to } = this
+    if (this.clock >= this.until) {
+      if (this.mesh.visible || this.pending) this.clear()
+      return
+    }
+    this.mesh.visible = true
+    this.mesh.geometry.instanceCount = this.clock < this.tailUntil ? SIZE : this.next
+    if (!this.pending) return
+    const from = this.next - this.pending
     for (const a of this.parts) {
-      if (to >= from) a.addUpdateRange(from * 4, (to - from + 1) * 4)
+      if (this.pending >= SIZE) a.addUpdateRange(0, SIZE * 4)
+      else if (from >= 0) a.addUpdateRange(from * 4, this.pending * 4)
       else {
-        a.addUpdateRange(from * 4, (SIZE - from) * 4)
-        a.addUpdateRange(0, (to + 1) * 4)
+        a.addUpdateRange((SIZE + from) * 4, -from * 4)
+        if (this.next) a.addUpdateRange(0, this.next * 4)
       }
       a.needsUpdate = true
     }
-    this.from = this.to = -1
+    this.pending = 0
   }
   dispose() {
     this.mesh.geometry.dispose()

@@ -2,7 +2,7 @@ import { BoxGeometry, BufferAttribute, CanvasTexture, Color, Group, InstancedMes
 import { Break } from './run-break'
 import { LANE, shapes, stages } from './run-course'
 import { flat, plainly, shiny } from './run-surface'
-import { minted } from './run-coin'
+import { distantCoin, minted } from './run-coin'
 import { Gates } from './run-gates'
 import { ALWAYS, BEAM, Glow, HALO, NIGHT, POOL, ROAD } from './run-glow'
 import { jewelled, pieces } from './run-jewel'
@@ -79,6 +79,7 @@ export class Track {
     const gem = this.keep(jewelled(look))
     this.steel = this.keep(shiny(look, { color: '#56708a', roughness: 0.4, metalness: 0.6 }))
     this.coins = plainly(this.pool(shape.muenze, 170, gold))
+    this.farCoins = plainly(this.pool(this.keep(distantCoin()), 170, gold))
     this.bonus = {}
     for (const [power, piece] of Object.entries(pieces())) this.bonus[power] = plainly(this.pool(this.keep(piece), 6, gem))
     this.break = this.keep(new Break(this.ctx, gold))
@@ -86,7 +87,7 @@ export class Track {
     this.bar = this.keep(new BoxGeometry(1, 1, 1))
     this.bar.setAttribute('color', new BufferAttribute(new Float32Array(this.bar.attributes.position.count * 3).fill(1), 3))
     this.dressed = Object.values(this.things)
-    this.moving = [this.coins, ...this.dressed, ...Object.values(this.bonus)]
+    this.moving = [this.coins, this.farCoins, ...this.dressed, ...Object.values(this.bonus)]
     this.gates = new Gates(this.ctx)
     this.glow = this.keep(new Glow(this.ctx, 80))
     this.towns = new Map()
@@ -217,6 +218,7 @@ export class Track {
       _wall.needsUpdate = _accent.needsUpdate = _seed.needsUpdate = true
     }
     this.rich.value += ((c.active.double > c.time ? 1 : 0) - this.rich.value) * Math.min(1, dt * 6)
+    const splitCoins = this.level < 2 && !this.ctx.loose && !aside
     for (const m of c.money) {
       if (m.z > z + 95) break
       if (m.z < z - 9) continue
@@ -241,9 +243,10 @@ export class Track {
       // They swing instead of turning around, so that nobody sees only the thin edge.
       const spin = Math.sin(clock * 3.4 + m.z * 0.35)
       if (m.power) place(this.bonus[m.power], x, y + 0.15 + Math.sin(clock * 3) * 0.12, at, Math.sin(clock * 1.3) * 0.08, Math.sin(clock * 1.1 + m.z) * 0.75, 0, size * 0.98)
-      else place(this.coins, x, y, at, 0, spin, 0, size)
+      else place(splitCoins && at > z + 32 ? this.farCoins : this.coins, x, y, at, 0, spin, 0, size)
     }
     this.close(this.coins)
+    this.close(this.farCoins)
     for (const key in this.bonus) this.close(this.bonus[key])
     this.break.frame(dt)
     this.gates.frame(dt, resting)
@@ -327,7 +330,7 @@ export class Track {
     this.metal.detail(level)
     // As far as the shadow picture reaches, see run-light-sun.js. The economical level saves the shadows of small things.
     this.shade = 76
-    for (const mesh of [this.coins, ...Object.values(this.bonus)]) mesh.castShadow = level > 0
+    for (const mesh of [this.coins, this.farCoins, ...Object.values(this.bonus)]) mesh.castShadow = level > 0
     if (level > 1) this.fetch()
   }
   dispose() {

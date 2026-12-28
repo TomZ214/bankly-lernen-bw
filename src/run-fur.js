@@ -38,12 +38,18 @@ void joints(out vec4 a, out vec4 b, out vec4 c) {
   float w = 1.0 / max(dot(_weight, vec4(1.0)), 0.001);
   a *= w; b *= w; c *= w;
 }
+vec3 posePoint(vec3 p, vec4 a, vec4 b, vec4 c) {
+  vec4 q = vec4(p, 1.0);
+  return vec3(dot(a, q), dot(b, q), dot(c, q));
+}
+vec3 poseDirection(vec3 n, vec4 a, vec4 b, vec4 c) {
+  return normalize(vec3(dot(a.xyz, n), dot(b.xyz, n), dot(c.xyz, n)));
+}
 void posed(inout vec3 p, inout vec3 n) {
   vec4 a, b, c;
   joints(a, b, c);
-  vec4 q = vec4(p, 1.0);
-  p = vec3(dot(a, q), dot(b, q), dot(c, q));
-  n = normalize(vec3(dot(a.xyz, n), dot(b.xyz, n), dot(c.xyz, n)));
+  p = posePoint(p, a, b, c);
+  n = poseDirection(n, a, b, c);
 }
 `
 // Tie, hem and sleeves of the shirt move before the bones do their work.
@@ -296,9 +302,11 @@ export class Body {
             vec3 hair = n * up * (1.0 - 0.35 * mag * up) + lay * up * (0.35 + 0.6 * up) + wind * up * up;
             p += hair * len;
             vec3 along = lay + wind * 0.5 + n * 0.35;
-            vec3 n2 = n;
-            posed(p, n2);
-            vec3 a = vec3(0.0); vec3 t = along; posed(a, t);
+            vec4 rowX, rowY, rowZ;
+            joints(rowX, rowY, rowZ);
+            p = posePoint(p, rowX, rowY, rowZ);
+            vec3 n2 = poseDirection(n, rowX, rowY, rowZ);
+            vec3 t = poseDirection(along, rowX, rowY, rowZ);
             mat3 m = mat3(modelMatrix);
             vec3 world = (modelMatrix * vec4(p, 1.0)).xyz;
             light(world, normalize(m * n2));
@@ -317,11 +325,11 @@ export class Body {
           void main() {
             float h = vMap.z;
             vec2 at = vMap.xy * 2.3;
-            // Hairs of one tuft lean towards each other, wet ones stick together in points.
-            vec4 tuft = texture2D(uStrands, at, -0.5);
-            vec4 s = texture2D(uStrands, at + (tuft.ba - 0.5) * mix(0.075, 0.125, uSoak) * h * h, -0.6);
             float a = 1.0;
             #ifdef SHELLS
+              // Hairs of one tuft lean towards each other, wet ones stick together in points.
+              vec4 tuft = texture2D(uStrands, at, -0.5);
+              vec4 s = texture2D(uStrands, at + (tuft.ba - 0.5) * mix(0.075, 0.125, uSoak) * h * h, -0.6);
               if (h > 0.001) {
                 if (vLong.x < 0.0012) discard;
                 float over = s.r - h - uSoak * 0.22 * h * length(tuft.ba - 0.5);
@@ -329,6 +337,7 @@ export class Body {
                 if (a < 0.1) discard;
               }
             #else
+              vec4 s = texture2D(uStrands, at, -0.6);
               h = s.r;
             #endif
             // Short hair is no brush: its ground is hardly darker than the hair itself.

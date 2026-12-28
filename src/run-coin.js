@@ -1,5 +1,49 @@
-import { Vector4 } from 'three'
+import { BufferGeometry, Color, Float32BufferAttribute, Vector4 } from 'three'
 import { solid } from './run-surface'
+
+// Past 32 metres the three nested cylinders of the mint are smaller than a pixel apart.
+// Retain the silhouette, euro on both faces and the same travelling glint.
+export function distantCoin() {
+  const positions = [], colors = [], indices = []
+  const gold = new Color('#ffbe2e'), field = new Color('#ffe08a'), mark = new Color('#fff6d2')
+  const vertex = (x, y, z, color) => {
+    colors.push(color.r, color.g, color.b)
+    return positions.push(x, y, z) / 3 - 1
+  }
+  const quad = (a, b, c, d) => indices.push(a, b, c, a, c, d)
+  const sides = 16
+  for (let i = 0; i < sides; i++) {
+    const a = i * 2 * Math.PI / sides
+    const x = 0.36 * Math.cos(a), y = 0.36 * Math.sin(a)
+    const j = vertex(x, y, -0.055, gold)
+    vertex(x, y, 0.055, gold)
+    const k = (j + 2) % (sides * 2)
+    quad(j, k, k + 1, j + 1)
+  }
+  for (const sign of [-1, 1]) {
+    const center = vertex(0, 0, sign * 0.055, field)
+    for (let i = 0; i < sides; i++) {
+      const a = i * 2 * Math.PI / sides
+      const j = vertex(sign * 0.36 * Math.cos(a), 0.36 * Math.sin(a), sign * 0.055, gold)
+      indices.push(center, j, center + 1 + (i + 1) % sides)
+    }
+    const point = (x, y) => vertex(sign * x, y, sign * 0.095, mark)
+    for (let i = 0; i <= 8; i++) {
+      const a = Math.PI * (0.25 + 1.5 * i / 8)
+      const j = point(0.02 + 0.105 * Math.cos(a), 0.105 * Math.sin(a))
+      point(0.02 + 0.155 * Math.cos(a), 0.155 * Math.sin(a))
+      if (i) quad(j - 2, j - 1, j + 1, j)
+    }
+    for (const y of [-0.032, 0.032])
+      quad(point(-0.14, y - 0.016), point(0.05, y - 0.016), point(0.05, y + 0.016), point(-0.14, y + 0.016))
+  }
+  const g = new BufferGeometry()
+  g.setAttribute('position', new Float32BufferAttribute(positions, 3))
+  g.setAttribute('color', new Float32BufferAttribute(colors, 3))
+  g.setIndex(indices)
+  g.computeVertexNormals()
+  return g
+}
 
 // Gold of the coins: pearls along the rim, fine rays in the field and a milled edge, all engraved by the shader, and a
 // bright band that runs over them. "rich" (0 to 1) lets them glow while every coin counts twice.
