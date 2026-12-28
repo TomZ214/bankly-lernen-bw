@@ -236,7 +236,7 @@ async function ticket(browser) {
   p.on('pageerror', (err) => p.errors.push(err.message))
   const assets = []
   p.on('request', (r) => {
-    if (/\/assets\/run-|\.glb$/.test(r.url())) assets.push(r.url())
+    if (/\/assets\/run-|\.glb$/.test(new URL(r.url()).pathname)) assets.push(r.url())
   })
   await p.addInitScript(() => {
     const key = 'bankly.de.v1'
@@ -813,7 +813,7 @@ async function early(browser) {
     const path = new URL(r.url()).pathname
     if (/^\/assets\/run-|\.glb$/.test(path)) gameFiles.push(path)
   })
-  await p.route('**/lauf/*.glb', async (route) => (await held, route.continue()))
+  await p.route('**/lauf/*.glb*', async (route) => (await held, route.continue()))
   await p.goto(url)
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
   await p.locator('.run-promo').waitFor()
@@ -1013,12 +1013,12 @@ async function offline(browser) {
   p.setDefaultTimeout(25000)
   p.errors = []
   await p.addInitScript((data) => localStorage.setItem('bankly.de.v1', JSON.stringify(data)), start)
-  await p.route('**/lauf/*.glb', (route) => route.abort())
+  await p.route('**/lauf/*.glb*', (route) => route.abort())
   await p.goto(url)
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
   await p.locator('.run-promo').click()
   await p.getByText('Das Spiel lädt nicht').waitFor()
-  await p.unroute('**/lauf/*.glb')
+  await p.unroute('**/lauf/*.glb*')
   await p.getByRole('button', { name: 'Nochmal versuchen' }).click()
   await p.locator('.lauf.menu').waitFor()
   await p.route('**/assets/run-*.js', (route) => route.abort())

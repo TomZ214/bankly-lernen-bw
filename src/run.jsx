@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { deck, learned, pool, recall, runFields } from './blitz'
 import { recentQuestions } from './run-deck'
+import { runAsset } from './run-assets'
 import { Course, hint, LANE, LEGS, powers } from './run-course'
 import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
@@ -951,7 +952,7 @@ function Shop({ settings, setting, sound, tryOn, close }) {
               className={owned.includes(id) ? 'owned' : ''}
               onClick={() => pick(look === id && owned.includes(id) ? '' : id)}
             >
-              <img src={'/lauf/' + id + '.webp'} alt="" />
+              <img src={runAsset(id + '.webp')} alt="" />
               <strong>{title}</strong>
               <span>
                 {owned.includes(id) ? (

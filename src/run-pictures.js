@@ -1,4 +1,5 @@
 import { ImageBitmapLoader, LinearFilter, NoColorSpace, RepeatWrapping, SRGBColorSpace, Texture, TextureLoader } from 'three'
+import { runAsset } from './run-assets'
 
 // Unpacking a picture while drawing would stop everything for a moment, so the browser does it beforehand in the
 // background. Older versions of Safari and Firefox cannot do that well (three.js draws the same line for its models).
@@ -11,7 +12,7 @@ export function pictures() {
   const all = []
   const loading = []
   const load = (name, { colour = false, repeat = true, mips = true } = {}) => {
-    const url = '/lauf/' + name
+    const url = runAsset(name)
     let texture
     const job = new Promise((resolve, reject) => {
       if (!bitmaps) return (texture = new TextureLoader().load(url, resolve, undefined, reject))

@@ -142,6 +142,8 @@ Im Modus „Auto“ wählt `run-tune.js` eine der vier Grafikstufen anhand des G
 
 Auf hochauflösenden Handys zeichnet „Einfach“ mit bis zu 2 und „Mittel“ mit bis zu 2,25 Bildpunkten pro CSS-Pixel und Achse. Die Obergrenzen liegen bei 1,4 bzw. 1,9 Millionen Bildpunkten. Die beiden fest gewählten Stufen reduzieren die Auflösung erst bei anhaltend weniger als 25 Bildern pro Sekunde. Nach mehreren stabilen Messungen nahe 60 Bildern pro Sekunde kehrt die Schärfe zwischen den Fragen stufenweise zurück. Die gewählten Effekte und die gespeicherte Stufe bleiben erhalten.
 
+Beim Build erhält jede Datei aus `public/lauf` eine eigene Versionskennung aus ihrem Inhalt. Nach dem ersten Laden kann die installierte Web-App unveränderte 3D-Modelle und Texturen direkt aus dem lokalen Speicher verwenden. Ein neues Modell löst nur für diese Datei einen erneuten Abruf aus.
+
 ## Konto und Lernstand
 
 Unter „Einstellungen“ stehen nach Aktivierung von Netlify Identity E-Mail und die freigeschalteten Anbieter zur Verfügung. Beim ersten Anmelden startet ein separates lokales Kontoprofil. Mit „Gastfortschritt übernehmen“ lässt sich der bisherige Stand in dieses Profil kopieren. Der Gaststand bleibt erhalten. Das lokale Kontoprofil bleibt auch nach dem Abmelden im Browser gespeichert. Für gemeinsam genutzte Geräte ist vor dem Abmelden ein lokaler Reset des Kontoprofils sinnvoll.
@@ -177,6 +179,8 @@ npm run preview -- --port 3000 --strictPort
 ```
 
 In einem zweiten Terminal im Projektordner `npm test` ausführen. Die Tests verwenden Playwright mit installiertem Chromium. Über `CHROMIUM` kann der Pfad zur ausführbaren Datei übergeben werden. `APP_URL` überschreibt die Standardadresse `http://127.0.0.1:3000`. Der Test verwendet ein isoliertes Browserprofil.
+
+Für einen begrenzten lokalen Lasttest mit dem gebauten Stand läuft die Vorschau auf Port 3000. Im zweiten Terminal startet `npm run test:load` den Test. Bis zu acht getrennte mobile Chromium-Sitzungen öffnen die Startseite und prüfen eine Antwort. Parallelzugriffe auf den Kontoabgleich durch bis zu 50 Testkonten werden separat mit der echten Funktion und einem Speicher im Arbeitsspeicher simuliert. Die Zeiten hängen vom Testrechner ab. Sie messen keine Kapazitätsgrenze von Netlify. `LOCAL_APP_URL` akzeptiert ausschließlich lokales HTTP auf localhost oder 127.0.0.1.
 
 ## Bereitstellung
 

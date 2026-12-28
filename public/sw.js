@@ -127,18 +127,28 @@ async function picture(e) {
   e.waitUntil(online.catch(() => {}))
   return saved
 }
-// The world of the game has to fit its program.
-async function newest(request) {
+// Models and textures have a per-file revision. Unversioned requests
+// from older tabs retain their network-first behaviour.
+async function gameAsset(event) {
+  const { request } = event
   const store = await caches.open(STORE)
-  try {
-    const answer = await fetch(request)
-    if (good(answer)) store.put(request, answer.clone()).catch(() => {})
-    return answer
-  } catch (error) {
-    const saved = await store.match(request)
+  const versioned = /^\?v=[a-f0-9]{16}$/.test(new URL(request.url).search)
+  const saved = await store.match(request)
+  if (saved && versioned) return saved
+  const answer = await load(request).catch((error) => {
     if (saved) return saved
     throw error
+  })
+  if (!good(answer)) return saved || answer
+  if (answer !== saved) {
+    const copy = answer.clone()
+    event.waitUntil((async () => {
+      const old = versioned ? await store.keys(request, { ignoreSearch: true }) : []
+      await store.put(request, copy)
+      for (const previous of old) if (previous.url !== request.url) await store.delete(previous)
+    })().catch(() => {}))
   }
+  return answer
 }
 self.addEventListener('fetch', (e) => {
   const { request } = e
@@ -148,6 +158,6 @@ self.addEventListener('fetch', (e) => {
   if (request.mode === 'navigate') {
     if (pathname === PAGE || pathname === '/index.html') e.respondWith(open(e))
   } else if (pathname.startsWith('/assets/')) e.respondWith(fixed(request))
-  else if (pathname.startsWith('/lauf/')) e.respondWith(newest(request))
+  else if (pathname.startsWith('/lauf/')) e.respondWith(gameAsset(e))
   else if (/\.(webp|png|svg|ico|webmanifest)$/.test(pathname)) e.respondWith(picture(e))
 })

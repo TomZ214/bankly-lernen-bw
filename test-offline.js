@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import http from 'node:http'
 import path from 'node:path'
 import { chromium } from 'playwright-core'
@@ -12,8 +13,10 @@ let mode = 'on',
   delay = 0
 const main = fs.readdirSync('dist/assets').find((name) => /^index-.*\.js$/.test(name))
 const second = 'index-NeueVer2.js'
+const assets = []
 const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://x')
+  if (pathname.startsWith('/lauf/')) assets.push(req.url)
   if (delay && pathname === '/') await new Promise((done) => setTimeout(done, delay))
   if (mode === 'off') return req.socket.destroy()
   if (mode === 'stuck') return
@@ -81,10 +84,36 @@ try {
   assert(game.some((name) => name.startsWith('/assets/run-engine-')))
   assert(!(await stored()).some((name) => game.includes(name)), 'Game was downloaded before first use')
 
+  // Requests must use the exact revision in the build. Returning to the
+  // same game should not even contact the server for unchanged models.
+  const source = fs.readFileSync('dist/assets/' + main, 'utf8')
+  const files = ['fino.glb', 'himmel-berge.webp'].map((file) => {
+    const bytes = fs.readFileSync('dist/lauf/' + file)
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16)
+    assert(source.includes(hash))
+    return { path: '/lauf/' + file + '?v=' + hash, size: bytes.length }
+  })
+  const fetchFile = ({ path }) => page.evaluate(async (url) => (await (await fetch(url)).arrayBuffer()).byteLength, path)
+  const cached = (name) => page.evaluate(async (key) => !!(await caches.match(key)), name)
+  assert.deepEqual(assets, [])
+  for (const file of files) {
+    assert.equal(await fetchFile(file), file.size)
+    await until(() => cached(file.path), 'Game file missing in cache')
+    assert.equal(await fetchFile(file), file.size)
+  }
+  assert.deepEqual(assets, files.map((item) => item.path))
+  // A changed model gets its own request and replaces only the older revision.
+  const revised = { ...files[0], path: '/lauf/fino.glb?v=0123456789abcdef' }
+  assert.equal(await fetchFile(revised), revised.size)
+  await until(async () => await cached(revised.path) && !(await cached(files[0].path)), 'Replaced model still in cache')
+  assert.equal(assets.length, 3)
+
   // No connection: the page, the font and the pictures are there, and a whole lesson works.
   mode = 'off'
   await page.reload()
   await complete()
+  for (const file of [revised, files[1]]) assert.equal(await fetchFile(file), file.size)
+  assert.equal(assets.length, 3)
   await page.locator('.activity-pick.learn').click()
   await page.locator('dialog .primary').click()
   for (let i = 0; i < 5; i++) {
