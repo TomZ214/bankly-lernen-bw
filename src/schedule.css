@@ -38,7 +38,6 @@
 }
 .recall-plan h2 {
   font-size: clamp(21px, 5.9vw, 28px);
-  margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
 .plan-week, .plan-day {
@@ -119,6 +118,7 @@
   from { transform: scaleY(0); }
 }
 .plan-day {
+  flex-wrap: wrap;
   margin-top: 13px;
 }
 .plan-day h3 {
@@ -160,7 +160,7 @@
   flex: none;
 }
 .recall-plan .wide {
-  margin: 12px 0 18px;
+  margin: 12px 0 17px;
 }
 .plan-action {
   min-height: 48px;
@@ -184,10 +184,6 @@
   padding-top: 13px;
   margin: 0;
   font-size: 14px;
-}
-.dialogbody:has(.recall-plan) > .x {
-  position: relative;
-  top: 0;
 }
 @media (max-width: 470px) {
   .dialogbody:has(.recall-plan) {
@@ -217,9 +213,6 @@
   }
   .recall-plan .plan-day {
     margin-top: 6px;
-  }
-  .recall-plan h2 {
-    margin-bottom: 10px;
   }
   .plan-chart button {
     gap: 5px;

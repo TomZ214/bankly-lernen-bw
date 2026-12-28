@@ -936,33 +936,113 @@ textarea {
 .drawer p {
   margin: 0;
 }
+.help-center h2 {
+  font-size: clamp(19px, 3.8vw, 22px);
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+.help-center p {
+  font-size: 15.5px;
+  color: var(--copy);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+.help-center p strong {
+  color: var(--ink);
+}
+.help-topics details, .help-start {
+  border-top: 1px solid var(--line);
+}
+.help-topics summary, .help-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  min-height: 48px;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 0;
+  line-height: 1.38;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 690;
+  list-style: none;
+  text-wrap: pretty;
+  scroll-margin-block: 100px;
+}
+.help-topics summary::-webkit-details-marker {
+  display: none;
+}
+.help-topics summary svg {
+  color: var(--muted);
+}
+.help-topics [open] summary, .help-start {
+  color: var(--teal);
+}
+.help-start { margin-bottom: -10px; }
+.help-topics [open] summary svg {
+  transform: rotate(180deg);
+  color: currentColor;
+}
+.help-topics details > div {
+  padding: 0 0 17px;
+}
+.help-topics summary + div > :first-child { margin-top: 0; }
+.help-topics .secondary { margin-top: 14px; }
+.help-sum {
+  display: block;
+  margin-block: 4px 13px;
+  font-variant-numeric: tabular-nums;
+}
+.help-center p + a.line { margin-top: 18px; }
+@media (hover: hover) {
+  .help-topics summary:hover { color: var(--teal); }
+  .help-start:hover { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .help-topics summary svg { transition: transform .18s ease; }
+}
 .figures {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 18px;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--line);
 }
 .figures > div {
-  position: relative;
-  padding: 15px 16px 14px;
-  border: 2px solid var(--tone-line);
-  border-radius: 18px;
+  padding: clamp(11px, 2vw, 18px) clamp(10px, 2vw, 17px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 620;
   color: var(--copy);
+  background: var(--card);
+  overflow-wrap: anywhere;
 }
 .figures b {
   display: block;
-  color: var(--tone-text);
-  font-size: 29px;
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(25px, 3.8vw, 31px);
   font-weight: 950;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-bottom: 6px;
 }
 .figures i {
-  position: absolute;
-  top: 19px;
-  right: 14px;
+  grid-column: 1;
+  grid-row: 2;
   color: var(--tone-text);
+}
+.figures i svg {
+  width: 17px;
+  height: 17px;
 }
 .score {
   padding: 5px 11px;
@@ -1633,7 +1713,7 @@ body:has(dialog[open]) {
     padding: 17px;
   }
   .figures {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mobileNav button {
     font-size: 11px;

@@ -54,6 +54,8 @@ import { cards } from './cards'
 import { challenges } from './challenge'
 import { Advanced, parseInput } from './advanced'
 import { Coach } from './coach'
+import { makeCase } from './coach-cases'
+import { runTarget } from './season'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { ExamCalculator } from './exam-calculator'
@@ -621,121 +623,184 @@ const sources = [
     'https://www.u-form-shop.de/$WS/u-form/websale8_shop-u-form/produkte/medien/pdf/842.pdf',
   ],
 ]
-export function Help({ showLanding }) {
+function HelpTopic({ title, children }) {
   return (
-    <div className="stack">
-      <article className="tip">
-        <h3>So lernst du mit Bankly</h3>
-        <p>
-          Auf „Start“ findest du die nächste offene Lektion und ein Lernvideo für deinen Prüfungsteil. Hast du
-          noch Fehler oder ist Gelerntes zum Auffrischen dran, kannst du es dort direkt üben. Sonst wartet ein
-          täglich wechselndes Spiel.
-        </p>
-        <p>
-          Mit „Später fortsetzen“ speicherst du deine angefangene Runde für „Start“. Bei Tests läuft die Uhr weiter.
-          „Runde abbrechen“ löscht den Zwischenstand. Auch die erste Antwort oder Markierung in einer neuen Runde
-          ersetzt den bisherigen Zwischenstand.
-        </p>
-        <p>
-          Der Lernpfad beginnt mit dem Privatkonto in Lernfeld 2. Mit vier von fünf richtigen Antworten
-          schaffst du eine Lektion. Über „Lernfelder“ kannst du jedes Thema direkt üben.
-        </p>
-        <p>
-          Eine abgeschlossene Runde zählt für deine Serie. Jede richtige Quizantwort gibt 5 XP. Die Serie
-          wächst, wenn du an aufeinanderfolgenden Tagen übst.
-        </p>
-        <button
-          className="secondary"
-          onClick={() => {
-            showLanding(true)
-            window.scrollTo(0, 0)
-          }}
-        >
-          Startseite ansehen
+    <details>
+      <summary>{title}<ChevronDown size={18} aria-hidden="true" /></summary>
+      <div>{children}</div>
+    </details>
+  )
+}
+
+export function Help({ showLanding, setModal }) {
+  return (
+    <div className="stack help-center">
+      <section className="box help-topics">
+        <h2>Im Lernalltag</h2>
+        <HelpTopic title="Wie starte ich eine Lektion?">
+          <p>
+            Wähle auf „Start“ die nächste Lektion. Du beginnst mit dem Privatkonto in Lernfeld 2.
+            Mit vier von fünf richtigen Antworten schließt du die Lektion ab. Über „Lernfelder“
+            kannst du jederzeit zu einem anderen Thema springen.
+          </p>
+          <p>
+            Auf „Start“ findest du außerdem ein passendes Lernvideo und je nach Lernstand eine
+            Wiederholung oder ein Spiel. Die erste Seite mit dem Kassenbeispiel kannst du erneut öffnen.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wie übe ich für eine Klassenarbeit?">
+          <p>
+            Öffne „Klassenarbeit“ (auf dem Handy „Schule“). Suche zum Beispiel nach „Mietkaution“
+            oder „LF 2“. Kombiniere einzelne Themen und ganze Lernfelder aus beiden Prüfungsteilen.
+          </p>
+          <p>
+            Lies die Merksätze, übe einzelne Fragen und starte danach eine Probearbeit. Die Auswahl
+            lässt deinen Lernpfad unverändert. Unter „Praxisfälle aus dem Bankalltag“ findest du
+            Aufgaben, die mehrere Themen verbinden.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wie setze ich eine Runde fort?">
+          <p>
+            Wähle beim Schließen „Später fortsetzen“. Unter „Start“ geht es an derselben Stelle weiter.
+            Bei einem Test läuft die Uhr auch in der Pause weiter.
+          </p>
+          <p>
+            Bankly merkt sich eine Runde. Die erste Antwort oder Markierung in einer neuen Runde
+            ersetzt den Zwischenstand. „Runde abbrechen“ löscht ihn.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wann kommt eine Frage wieder?">
+          <p>
+            Falsch beantwortete Fragen findest du unter „Üben“ im Fehlerheft. Wenn du sie richtig
+            beantwortest und die Runde beendest, verschwinden sie aus dem Heft.
+          </p>
+          <p>
+            Im Wiederholungsplan siehst du die nächsten Termine. Nach der ersten richtigen Antwort
+            kommt eine neue Frage am nächsten Tag wieder. Weißt du die Antwort dann noch, folgen
+            drei Tage Pause, danach sieben. Eine richtige Antwort vor dem Termin lässt ihn bestehen.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Warum addiere ich bei „Karte gestohlen“?">
+          <p>
+            <strong>Zwei Abhebungen.</strong> Der Dieb hebt zuerst 300 € ab. Nachdem Mia die Karte
+            als gestohlen gemeldet hat, hebt er weitere 170 € ab. Die Bank erstattet Mia zunächst
+            beide Beträge.
+            <strong className="help-sum">300 € + 170 € = 470 €</strong>
+          </p>
+          <p>
+            <strong>Zwei Kontostände.</strong> Stehen vor einer einzigen Abhebung 300 € auf dem
+            Konto und danach noch 170 €, rechnest du die Differenz aus.
+            <strong className="help-sum">300 € − 170 € = 130 €</strong>
+          </p>
+          <button className="secondary" aria-haspopup="dialog" onClick={() => setModal({ coach: makeCase('karte', 17) })}>
+            <Calculator size={18} /> Mias Fall nachrechnen
+          </button>
+        </HelpTopic>
+        <HelpTopic title="Wie nehme ich meinen Lernstand mit?">
+          <p>
+            Öffne „Einstellungen“ und wähle unter „Lokaler Speicher“ die Option „Lernstand sichern“.
+            Übertrage die Datei auf dein anderes Gerät und öffne dort „Sicherung laden“.
+          </p>
+          <p>
+            Wenn du angemeldet bist, kannst du auch „Im Konto sichern“ und auf dem zweiten Gerät
+            „Vom Konto laden“ wählen. Beim Laden wird der dortige Lernstand ersetzt. Sichere ihn
+            vorher, falls du ihn behalten möchtest.
+          </p>
+        </HelpTopic>
+        <button className="help-start" onClick={() => {
+          showLanding(true)
+          window.scrollTo(0, 0)
+        }}>
+          Startseite ansehen <ChevronRight size={17} />
         </button>
-      </article>
+      </section>
+      <section className="box help-topics">
+        <h2>XP, Spiele und Videos</h2>
+        <HelpTopic title="Wann schalte ich Fino Run frei?">
+          <p>
+            Erreiche im Saisonpass Stufe 2 mit {runTarget} Saisonpunkten. Fino Run bleibt danach
+            auch in den nächsten Monaten frei. Verpasste Tore kannst du unter „Üben“ noch einmal
+            in Ruhe lösen.
+          </p>
+          <p>
+            Der Monatsfall öffnet sich ebenfalls auf Stufe 2. Die erste vollständige Lösung
+            jedes Falls bringt 15 XP.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Was zählt für die Serie und den Saisonpass?">
+          <p>
+            Eine abgeschlossene Runde zählt für deine Serie. Jede richtige Quizantwort gibt
+            5 XP. Für jeden weiteren Lerntag in Folge kommen 5 Saisonpunkte zu den XP des
+            laufenden Monats hinzu. Der Bonus zählt nur im Saisonpass.
+          </p>
+          <p>
+            Tippe oben auf die XP. Jeden Monat warten sechs Stufen und drei Missionen. Unter
+            „Sammlung“ kannst du deine Extras anlegen. Finos Tipps und seine Einführung findest du
+            in den Einstellungen.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wie werden die Lernspiele gewertet?">
+          <p>
+            <strong>Ablauf-Puzzle und Beleg-Detektiv.</strong> Jeder richtige Fall bringt 5 XP.
+            Für die richtige Zeile mit falschem Betrag gibt es 2 XP. Nach drei Fällen bekommst
+            du die Punkte.
+          </p>
+          <p>
+            <strong>Finos Postfach.</strong> Ordne fünf Briefe zu. Jeder Treffer bringt 3 XP.
+            <br /><strong>Am Schalter.</strong> Lenke das Gespräch mit drei Antworten.
+            Jede passende Antwort bringt 5 XP.
+          </p>
+          <p>
+            <strong>Tresor-Challenge.</strong> Finde zwölf Paare. Du erhältst 12 XP fürs Öffnen
+            und bis zu 12 weitere XP. Jeder Fehlversuch kostet einen Bonuspunkt.
+            Ein Profi-Fall bringt beim ersten Lösen 15 XP. Beides zählt für dein Tagesziel.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wie buche ich in der Buchungswerkstatt?">
+          <p>
+            Bearbeite fünf Belege aus Sicht der Bank. Wähle zuerst ein Sollkonto und dann ein
+            Habenkonto. Mit dem Doppelpfeil kannst du sie tauschen. Ein richtiger Buchungssatz
+            im ersten Versuch bringt 3 XP, eine Korrektur nach einem Hinweis 1 XP.
+            Die Kontenhilfe kannst du immer nutzen.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wann bekomme ich XP für ein Video?">
+          <p>
+            Du erhältst 10 XP, wenn du die Aufgabe zum ersten Mal selbstständig löst.
+            „Lösung anzeigen“ zeigt dir den Rechenweg ohne XP. Du kannst danach weiterüben.
+          </p>
+          <p>
+            Bankly verwendet eigene Animationen und eine lokal erzeugte KI-Stimme mit dem
+            deutschen Sprachmodell{' '}
+            <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium"
+              target="_blank" rel="noopener noreferrer">Thorsten (Piper)</a>.
+          </p>
+        </HelpTopic>
+      </section>
+      <section className="box help-topics">
+        <h2>Prüfung in Baden-Württemberg</h2>
+        <HelpTopic title="Welche Themen kommen dran?">
+          <p>
+            Laut Bildungsplan BW werden die Lernfelder 1 bis 5 vor Teil 1 unterrichtet.
+            Die Lernfelder 6 bis 13 findest du bei GAP 2. Die Zuordnung hilft beim Lernen.
+            Prüfungsinhalte können sich überschneiden.
+          </p>
+          <p>
+            Die ergänzenden WiSo-Kompetenzbereiche I bis III findest du bei GAP 2. Deutsch und
+            Gemeinschaftskunde der schulischen Abschlussprüfung gehören nicht zu den fünf
+            Prüfungsbereichen der BankkflAusbV.
+          </p>
+        </HelpTopic>
+        <HelpTopic title="Wann ist die Abschlussprüfung bestanden?">
+          <p>
+            Du brauchst mindestens „ausreichend“ im Gesamtergebnis, im Ergebnis von Teil 2 und in
+            mindestens drei der vier Bereiche von Teil 2. Kein Bereich von Teil 2 darf „ungenügend“ sein.
+            Für die mündliche Ergänzungsprüfung gilt § 16 BankkflAusbV.
+          </p>
+        </HelpTopic>
+      </section>
       <article className="box">
-        <h3>Fino und dein Saisonpass</h3>
-        <p>
-          Tippe oben auf die XP, um deine Sammlung zu öffnen. Jeder Monat bringt sechs Stufen und drei
-          Missionen. Deine XP zählen als Saisonpunkte, und jeder weitere Lerntag in Folge bringt fünf
-          Zusatzpunkte. Der Bonus erhöht nur deinen Saisonstand. Deine gewählte Szene und die Sternenspur
-          siehst du auf der Startseite und im Lernpfad. Ab Stufe 2 öffnet sich Finos Monatsfall. Für die erste
-          vollständige Lösung pro Fall bekommst du 15 XP. In den Einstellungen kannst du Finos Tipps
-          ausblenden oder die Einführung wiederholen.
-        </p>
-      </article>
-      <article className="box">
-        <h3>Spiele und Lernvideos</h3>
-        <p>
-          Unter „Üben“ findest du für beide Prüfungsteile das Ablauf-Puzzle und den Beleg-Detektiv. Pro
-          richtig gelöstem Fall bekommst du 5 XP. Für die richtige Zeile mit falschem Betrag gibt es 2 XP.
-          Nach drei Fällen werden die Punkte gutgeschrieben. In Finos Postfach ordnest du fünf Briefe zu und
-          erhältst je Treffer 3 XP. In „Am Schalter“ lenkst du mit drei Antworten das Gespräch und erhältst je
-          passender Antwort 5 XP.
-        </p>
-        <p>
-          In der Buchungswerkstatt für Lernfeld 7 bearbeitest du fünf Belege aus Sicht der Bank.
-          Wähle zuerst ein Sollkonto und dann ein Habenkonto. Mit dem Doppelpfeil kannst du sie tauschen.
-          Die erste richtige Buchung bringt 3 XP, eine Korrektur nach einem Hinweis 1 XP.
-          Die Kontenhilfe darfst du immer nutzen.
-        </p>
-        <p>
-          Die Aufgabe zu jedem Video bringt beim ersten selbstständigen Lösen 10 XP. Mit „Lösung anzeigen“
-          kannst du den Rechenweg ohne XP ansehen und anschließend weiterüben.
-        </p>
-        <p>
-          Die Filme nutzen eigene Animationen und eine lokal erzeugte KI-Stimme mit dem deutschen Sprachmodell{' '}
-          <a
-            href="https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Thorsten (Piper)
-          </a>
-          .
-        </p>
-      </article>
-      <article className="box">
-        <h3>Tresor-Challenge &amp; Profi-Fälle</h3>
-        <p>
-          Unter „Üben“ öffnest du den Tresor mit zwölf passenden Paaren. Es gibt 12 XP fürs Öffnen und bis zu
-          12 weitere XP, je einen weniger pro Fehlversuch. Die Profi-Fälle bringen je 15 XP beim ersten Lösen.
-          Beide zählen für dein Tagesziel und haben eigene Statistiken.
-        </p>
-      </article>
-      <article className="box">
-        <h3>Für eine Klassenarbeit lernen</h3>
-        <p>
-          Wähle unter „Klassenarbeit“ (mobil „Schule“) einzelne Themen oder ganze Lernfelder. Deine Auswahl
-          ist unabhängig von GAP 1 und GAP 2. Wiederhole die Merksätze, übe einzelne Fragen und teste dich mit
-          einer Probearbeit. Der Lernpfad bleibt dabei unverändert.
-        </p>
-        <p>
-          Für ganz Baden-Württemberg gilt derselbe Bildungsplan. Suche zum Beispiel nach „Mietkaution“
-          oder „LF 2“. Unter „Praxisfälle aus dem Bankalltag“ findest du Aufgaben, die mehrere Themen verbinden.
-        </p>
-      </article>
-      <article className="box">
-        <h3>Welche Themen kommen dran?</h3>
-        <p>
-          Laut Bildungsplan BW werden die Lernfelder 1 bis 5 vor Teil 1 unterrichtet. Die App ordnet die
-          Lernfelder 6 bis 13 dem weiteren Lernweg zu. Das ist eine Lernhilfe. Prüfungsinhalte können sich
-          überschneiden.
-        </p>
-        <p>
-          Die ergänzenden WiSo-Kompetenzbereiche I bis III findest du bei GAP 2. Deutsch und
-          Gemeinschaftskunde der schulischen Abschlussprüfung gehören nicht zu den fünf Prüfungsbereichen der
-          BankkflAusbV.
-        </p>
-        <p>
-          Zum Bestehen brauchst du mindestens „ausreichend“ insgesamt, in Teil 2 und in mindestens drei der
-          vier Bereiche von Teil 2. Kein Bereich von Teil 2 darf „ungenügend“ sein. Für Ergänzungsprüfungen
-          siehe § 16.
-        </p>
-      </article>
-      <article className="box">
-        <h3>Alte Prüfungen & Quellen</h3>
+        <h2>Alte Prüfungen & Quellen</h2>
         <p>
           Bankly ist ein unabhängiges Lernangebot mit selbst erstellten Aufgaben. Die Kurztests sind keine
           offiziellen Prüfungen und bilden deren Dauer und Aufgabenmix nur ausschnittsweise ab.
@@ -757,7 +822,11 @@ export function Help({ showLanding }) {
         ))}
       </article>
       <article className="box">
-        <h3>Lizenzen</h3>
+        <h2>Lizenzen</h2>
+        <a className="line" href="/DM-Sans-LICENSE.txt" target="_blank" rel="noopener noreferrer">
+          Schriftart DM Sans
+          <ExternalLink />
+        </a>
         <a className="line" href="/Nunito-LICENSE.txt" target="_blank" rel="noopener noreferrer">
           Schriftart Nunito
           <ExternalLink />

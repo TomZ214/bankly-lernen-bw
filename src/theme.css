@@ -133,9 +133,6 @@ textarea::placeholder {
     background-color: var(--hover);
   }
 }
-.figures > div {
-  background: var(--tone-wash);
-}
 nav button[aria-current],
 .today span,
 .tip,

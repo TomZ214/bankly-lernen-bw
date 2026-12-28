@@ -12,6 +12,9 @@ const short = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short' 
 const format = (date, style) => style.format(new Date(date + 'T12:00:00'))
 const count = (n) => plural(n, 'Frage', 'Fragen')
 
+export const reviewLimit = 10
+export const reviewCount = (n) => (n > reviewLimit ? reviewLimit + ' von ' : '') + count(n)
+
 export function ReviewScope({ data, scope, title, select }) {
   return (
     <div className="book-scope" role="group" aria-label={title}>
@@ -87,7 +90,7 @@ export function Schedule({ data, modal, begin, close, setModal }) {
   const today = day()
   const selected = view.date && view.date >= today ? view.date : today
   const now = selected === today
-  const { byDay, errors } = schedule(data, questionsFor(data, scope))
+  const { byDay, errors, overdue } = schedule(data, questionsFor(data, scope))
   const dates = [...byDay.keys()].sort()
   const next = dates.find((d) => d > selected)
   const pool = byDay.get(selected) || []
@@ -114,14 +117,16 @@ export function Schedule({ data, modal, begin, close, setModal }) {
   const returnPanel = { schedule: { ...view, date: selected } }
   const run = (qs) => begin({
     title: now ? 'Wissen auffrischen' : 'Vorab üben',
-    qs: drawPractice(qs, 10),
+    qs: drawPractice(qs, reviewLimit),
     returnPanel,
   })
   return (
     <Dialog close={close}>
       <div className="recall-plan" ref={panel}>
-        <small className="eyebrow">Dein Gedächtnis</small>
-        <h2 id="dialogtitle">Wiederholungsplan</h2>
+        <div className="review-heading">
+          <small className="eyebrow">Wiederholen</small>
+          <h2 id="dialogtitle">Wiederholungsplan</h2>
+        </div>
         <ReviewScope data={data} scope={scope} title="Wiederholungen filtern" select={(scope) => update({ scope })} />
         <WeekChart {...{ byDay, selected, dates, select }} />
         <div className="plan-day" role="status">
@@ -130,15 +135,16 @@ export function Schedule({ data, modal, begin, close, setModal }) {
         </div>
         {pool.length > 0 ? (
           <>
-            <p>
-              {now ? 'Hier zählen auch überfällige Fragen mit.' : 'Vorab richtig gelöst? Der Termin bleibt bestehen.'}
-              {groups.length === 1 && <strong className="plan-only">{label(groups[0].lesson.lf)} · {groups[0].lesson.title}</strong>}
-            </p>
+            {!now && <p>Antwortest du vorab richtig, bleibt der Termin bestehen.</p>}
+            {now && overdue > 0 && (
+              <p>Davon {overdue === 1 ? 'ist eine Frage' : 'sind ' + overdue} überfällig.</p>
+            )}
+            {groups.length === 1 && <strong className="plan-only">{label(groups[0].lesson.lf)} · {groups[0].lesson.title}</strong>}
             <button className="primary wide schedule-start" onClick={() => run(pool)}>
-              {count(Math.min(10, pool.length))} {now ? 'auffrischen' : 'vorab üben'} <ArrowRight size={17} />
+              {reviewCount(pool.length)} {now ? 'auffrischen' : 'vorab üben'} <ArrowRight size={17} />
             </button>
             {groups.length > 1 && <div className="book-list plan-topics">
-              <h4>Ein Thema üben</h4>
+              <h3>Einzelnes Thema üben</h3>
               {groups.slice(0, limit).map(({ lesson, qs }) => (
                 <button key={lesson.id} onClick={() => run(qs)}>
                   <span>
@@ -178,7 +184,7 @@ export function Schedule({ data, modal, begin, close, setModal }) {
             <BookOpenCheck size={17} /> {count(errors)} im Fehlerheft <ChevronRight size={17} />
           </button>
         )}
-        <p className="plan-info">Jede Frage hat nur einen nächsten Termin. Offene Fehler trainierst du im Fehlerheft.</p>
+        <p className="plan-info">Wenn du fällige Fragen richtig beantwortest, wiederholst du sie in größeren Abständen. Der längste Abstand beträgt 120 Tage.</p>
         <button className="wide book-footer" onClick={close}>Plan schließen</button>
       </div>
     </Dialog>

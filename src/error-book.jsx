@@ -7,7 +7,8 @@ import { Dialog } from './session'
 import { LessonFilms } from './films'
 import { coachFor } from './coach-cases'
 import { CoachLink } from './coach'
-import { ReviewScope } from './schedule'
+import { ReviewScope, reviewLimit, reviewCount } from './schedule'
+import { AmountText, QuestionText } from './question'
 import './error-book.css'
 
 export function ErrorBookLink({ data, setModal, school = false }) {
@@ -56,9 +57,8 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
   const groups = groupsFor(data, scope, query)
   const group = groups.find((g) => g.lesson.id === topic)
   const pool = groups.flatMap((g) => g.qs)
-  const n = Math.min(10, pool.length)
   const returnPanel = { book: view, returnTo: modal.returnTo }
-  const run = (qs) => begin({ title: 'Fehlerheft', qs: drawPractice(qs, 10), returnPanel })
+  const run = (qs) => begin({ title: 'Fehlerheft', qs: drawPractice(qs, reviewLimit), returnPanel })
   const select = (lesson) => update({ scope, query, topic: lesson.id, limit })
   const reset = () => update({ scope: 'all' })
   const previous = useRef(null)
@@ -84,16 +84,16 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
               <button className="primary wide" onClick={() => run(group.qs)}>
                 {plural(group.qs.length, 'Frage', 'Fragen')} üben <ArrowRight size={17} />
               </button>
-              <p>Überlege zuerst selbst. Beim Aufklappen siehst du die Lösung und den Grund.</p>
+              <p>Wie würdest du jetzt antworten? Unter „Lösung“ findest du die Begründung.</p>
               {group.qs.map((q) => (
                 <article className="book-question" key={q.id}>
-                  <h3>{q.prompt}</h3>
+                  <h3><QuestionText prompt={q.prompt} /></h3>
                   <details open={view.question === q.id} onToggle={(e) => {
                     if (e.currentTarget.open) update((old) => old.question === q.id ? old : { ...old, question: q.id })
                     else update((old) => old.question === q.id ? { ...old, question: null } : old)
                   }}>
                     <summary>Lösung <ChevronDown size={18} /></summary>
-                    <div className="book-answer"><Check size={17} /> {q.answer}</div>
+                    <div className="book-answer"><Check size={17} /><span><AmountText text={q.answer} /></span></div>
                     <p>{glue(q.explanation)}</p>
                     {coachFor[q.id] && (
                       <CoachLink kind={coachFor[q.id]} setModal={(cfg) => setModal({ ...cfg, returnTo: returnPanel })} />
@@ -126,8 +126,10 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
   return (
     <Dialog key="list" close={close}>
       <div className="error-book">
-        <small className="eyebrow">Wiederholen</small>
-        <h2 id="dialogtitle">Mein Fehlerheft</h2>
+        <div className="review-heading">
+          <small className="eyebrow">Wiederholen</small>
+          <h2 id="dialogtitle">Mein Fehlerheft</h2>
+        </div>
         {!data.mistakes.length ? (
           <div className="book-clear">
             <BookOpenCheck size={32} />
@@ -143,16 +145,17 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
               <input type="search" aria-label="Fehlerheft durchsuchen" placeholder="Thema, Frage oder LF 3"
                 {...searchKeys} value={query} onChange={(e) => update({ scope, query: e.target.value })} />
             </label>
-            {n ? (
+            {pool.length ? (
               <>
                 <div className="book-subtotal" role="status">
                   {plural(pool.length, 'offene Frage', 'offene Fragen')} · {plural(groups.length, 'Thema', 'Themen')}
                 </div>
                 <button className="primary wide book-run" onClick={() => run(pool)}>
-                  {plural(n, 'Frage', 'Fragen')} wiederholen <ArrowRight size={17} />
+                  {reviewCount(pool.length)} wiederholen <ArrowRight size={17} />
                 </button>
-                <p>Tippe auf ein Thema für die Lösungswege. Löse eine Frage richtig und beende die Runde, um sie abzuhaken.</p>
+                <p>Richtig beantwortete Fragen verschwinden nach der Runde aus dem Heft.</p>
                 <div className="book-list">
+                  <h3>Lösungen nach Thema</h3>
                   {groups.slice(0, limit).map(({ lesson, qs }) => (
                     <button key={lesson.id} onClick={() => select(lesson)}
                       ref={lesson.id === view.from ? previous : null}>

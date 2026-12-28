@@ -35,6 +35,7 @@ export function schedule(data, pool) {
   const open = new Set(data.mistakes)
   const byDay = new Map()
   let errors = 0
+  let overdue = 0
   for (const q of pool) {
     if (open.has(q.id)) {
       errors++
@@ -42,11 +43,12 @@ export function schedule(data, pool) {
     }
     const note = noteOf(data.memo, q.id)
     if (!note) continue
+    if (note[1] < today) overdue++
     const date = isDue(note) ? today : note[1]
     if (!byDay.has(date)) byDay.set(date, [])
     byDay.get(date).push(q)
   }
-  return { byDay, errors }
+  return { byDay, errors, overdue }
 }
 
 // Statistics only need a count. No second pass or sorted list of questions.

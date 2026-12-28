@@ -46,7 +46,7 @@ try {
     assert.equal(await loc('.book-list button').count(), 6)
     await text('Weitere Themen')
     assert.equal(await loc('.book-list button').count(), 10)
-    assert.equal(await loc('.book-run').innerText(), '10 Fragen wiederholen')
+    assert.equal(await loc('.book-run').innerText(), '10 von 12 Fragen wiederholen')
     await loc('.book-scope button').nth(2).click()
     assert((await loc('.book-list small').allTextContents()).every((t) => t.startsWith('GAP 2')))
     await loc('.book-scope button').last().click()
