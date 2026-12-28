@@ -81,6 +81,12 @@
   }
 }
 
+/* A taller header scales the scenery beyond its left edge. Keep the coins clear of the controls. */
+@container (max-aspect-ratio: 2/1) {
+  .hero:has(.step-jump) .coin-side { display: none; }
+}
+.hero:has(.step-jump) .coin-top { display: none; }
+
 .fino-live {
   aspect-ratio: 1;
 }

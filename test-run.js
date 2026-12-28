@@ -234,6 +234,8 @@ async function ticket(browser) {
   assert.doesNotMatch(await p.locator('.activity-pick.game').innerText(), /Fino Run/)
   await p.locator('.mobileNav').getByText('Üben').click()
   await p.locator('.run-promo').getByText(/Noch 5 Saisonpunkte/).click()
+  const progress = () => p.locator('.season-score progress').evaluate((bar) => [bar.value, bar.max])
+  assert.deepEqual(await progress(), [55, 60])
   await p.locator('.run-ticket').getByText('Noch 5 Punkte').click()
   const answers = new Map(lessons.flatMap((l) => l.q.map(([prompt, answer]) => [prompt, answer])))
   for (let i = 0; i < 5; i++) {
@@ -248,6 +250,7 @@ async function ticket(browser) {
   assert.match(await prize.innerText(), /Fino Run/)
   await prize.click()
   await p.locator('.run-ticket').getByText('Fino Run starten').waitFor()
+  assert.deepEqual(await progress(), [60, 120])
   assert.deepEqual(assets, [], 'The locked game must not load before an explicit launch')
   await p.reload()
   await p.locator('.metrics').click()

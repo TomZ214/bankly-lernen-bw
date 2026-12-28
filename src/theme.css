@@ -235,7 +235,6 @@ nav button[aria-current],
   .trail .walked {
     stroke: #0d7f6b;
   }
-  .later .disc,
   .final:not(.won) .disc {
     background: linear-gradient(#34495f, #293d55);
     color: #a6bad2;

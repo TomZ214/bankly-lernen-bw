@@ -15,7 +15,7 @@
   content: '';
   position: absolute;
   height: 3px;
-  inset: calc(50% - 1.5px) 50% auto -50%;
+  inset: 18px 50% auto -50%;
   z-index: -1;
   background: var(--line);
 }
@@ -30,9 +30,18 @@
   border-radius: 12px;
   color: #e4efff;
   width: 100%;
-  height: 46px;
-  padding: 0;
+  height: auto;
+  grid-template-rows: 38px 18px;
+  padding: 1px 0 0;
+  gap: 1px;
 }
+.tier-rail button small {
+  color: #d3def6;
+  font: 650 12px/1 'DM Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.tier-rail .rail-earned small { color: #ffe28c; }
+.tier-rail .rail-next small { color: #fff; font-weight: 850; }
 .tier-rail button:focus-visible {
   outline: 2px solid white;
   outline-offset: -2px;

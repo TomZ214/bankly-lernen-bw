@@ -164,6 +164,27 @@ try {
       .last()
       .evaluate((n) => n === document.activeElement && n.getBoundingClientRect().top < innerHeight),
   )
+  // A learner returning to a later station can skip the completed stops.
+  await p.evaluate(() => {
+    const k = 'bankly.de.v1'
+    const data = JSON.parse(localStorage.getItem(k))
+    data.done = Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['2-' + i, 4]))
+    data.gap = 1
+    data.view[1] = 2
+    localStorage.setItem(k, JSON.stringify(data))
+  })
+  await p.setViewportSize({ width: 320, height: 568 })
+  await p.reload()
+  await text('Lernpfad')
+  await loc('.step-jump').press('Enter')
+  const target = loc('.path .step[aria-current=step]')
+  assert.match(await target.getAttribute('aria-label'), /Rechnungsabschluss mit Wertstellung/)
+  assert(await target.evaluate((button) => {
+    const { top, bottom } = button.getBoundingClientRect()
+    return button === document.activeElement && top >= 60 && bottom < innerHeight - 60
+      && button.querySelector('.caption').offsetHeight < 128
+  }))
+  assert.equal(await loc('dialog').count(), 0)
   assert.deepEqual(errors, [])
   console.log(
     'Alle ' +

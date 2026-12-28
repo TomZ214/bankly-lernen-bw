@@ -382,6 +382,32 @@ progress::-moz-progress-bar {
   background: var(--strong);
   border-radius: 12px;
 }
+.step-jump {
+  margin: 11px 0 -7px;
+  min-height: 44px;
+  padding: 8px 13px;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 780;
+  color: #134f45;
+  border-radius: 12px;
+  background: #ffffffcf;
+  box-shadow: 0 2px 3px #10504417;
+}
+[data-theme='dark'] .step-jump, .hero.prize-scene.night .step-jump {
+  background: #10283cf0;
+  color: #c3fff2;
+  box-shadow: inset 0 0 0 1px #98e3cf52;
+}
+@media (hover: hover) {
+  .step-jump:hover { text-decoration: underline; }
+}
+@container (max-width: 360px) {
+  .step-jump {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+}
 .amount progress {
   height: 11px;
   background: #fff;
@@ -651,6 +677,17 @@ progress::-moz-progress-bar {
   margin-bottom: 4px;
   font-size: 13px;
   color: var(--muted);
+}
+.step .caption strong { text-wrap: pretty; }
+.step .caption > span:first-child { min-width: 0; }
+.step.later .disc {
+  color: var(--blue);
+  background: linear-gradient(160deg, var(--card) 12%, var(--blue-wash));
+  box-shadow: inset 0 0 0 2px var(--blue-edge), 0 6px var(--blue-edge);
+}
+.step.later .caption { color: var(--ink); }
+@media (hover: hover) {
+  .step.later:hover .caption strong { color: var(--blue); }
 }
 .done .caption {
   color: var(--teal);
@@ -1358,13 +1395,13 @@ body:has(dialog[open]) {
 }
 @container (max-width:660px) {
   .step .caption {
-    max-width: 166px;
+    max-width: 178px;
     font-size: 15px;
     overflow-wrap: anywhere;
     hyphens: auto;
   }
   .step.now .caption {
-    max-width: min(222px, 43cqw);
+    max-width: min(226px, 43cqw);
     font-size: 16px;
     padding: 12px;
     gap: 9px;
@@ -1463,6 +1500,23 @@ body:has(dialog[open]) {
   }
   .step:nth-of-type(6n + 2) .caption {
     max-width: calc(82cqw - 55px);
+  }
+}
+/* Leave room for German compound words beside the current lesson. */
+.step.now:focus-visible { outline: none; }
+.step.now:focus-visible .caption {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@container (max-width: 395px) {
+  .trail { width: 52%; left: -.5%; }
+  .step { left: calc(var(--pos) * .52 - .5%); }
+  .step .caption, .step.left .caption {
+    max-width: calc(66cqw - 49px);
+  }
+  .step.now .caption, .step.now.left .caption {
+    max-width: calc(66cqw - 55px);
+    padding: 10px 9px;
   }
 }
 @media (max-width: 1260px) {

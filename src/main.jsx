@@ -12,6 +12,7 @@ import {
   ChartNoAxesColumn,
   Settings,
   CircleHelp,
+  ArrowDown,
   ChevronDown,
   GraduationCap,
   ChevronRight,
@@ -57,7 +58,8 @@ import { Home, DailyGoal, Week, GapSwitch } from './home'
 import { BranchArt } from './home-art'
 import './depth.css'
 import './reward.css'
-import { arrive, celebrateStep, followTrail, interactive, panorama, useGlide } from './motion'
+import { arrive, celebrateStep, followTrail, interactive, panorama, reducedMotion, useGlide } from './motion'
+import { pathTitle } from './path-text'
 import './motion.css'
 import './wardrobe.css'
 
@@ -277,6 +279,12 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
     .find((field) => field !== f && score(field, data) < field.lessons.length)
   const current = f.lessons.findIndex((l) => !data.done[l.id])
   const currentStop = stops.findIndex((s) => s.i === current)
+  const jump = () => {
+    const target = path.current?.querySelector('.step.now, .step.final.won')
+    if (!target) return
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+  }
   const coords = Array.from({ length: length + 1 }, (_, i) => [42, 26, 34, 52, 65, 58][i % 6])
   const spaced = 128
   const walked = currentStop < 0 ? length : currentStop
@@ -325,11 +333,21 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
         </div>
         <h2>{f.lf === 2 ? 'Konten & Zahlungsverkehr' : f.title}</h2>
         <div className="amount">
-          <progress value={count} max={total} />
+          <progress value={count} max={total} aria-label="Abgeschlossene Lektionen" />
           <span>
             {count} von {total} Lektionen
           </span>
         </div>
+        {count > 0 && (
+          <button type="button" className="step-jump" onClick={jump}>
+            <ArrowDown size={16} aria-hidden="true" />
+            {current < 0
+              ? 'Zum Lernfeldziel'
+              : f.lessons[current].advanced
+                ? 'Zu Vertiefung ' + f.lessons[current].advanced
+                : 'Zu Lektion ' + (current + 1)}
+          </button>
+        )}
       </div>
       <Welcome {...{ data, update, go, justOpened, field: f }} key={f.lf} />
       <div
@@ -401,7 +419,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
                   <small>
                     Video · {film.duration} · {solved ? 'Gelöst' : '10 XP'}
                   </small>
-                  <strong>{film.title}</strong>
+                  <strong>{pathTitle(film.title)}</strong>
                 </span>
               </button>
             )
@@ -415,6 +433,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
               style={position}
               className={'step ' + (now ? 'now' : done ? 'done' : 'later') + side}
               onClick={() => lesson(l)}
+              aria-current={now ? 'step' : undefined}
               aria-label={
                 'Lektion ' +
                 (i + 1) +
@@ -435,7 +454,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
               <span className="caption">
                 <span>
                   <small>{l.advanced ? 'Vertiefung ' + l.advanced : 'Lektion ' + (i + 1)}</small>
-                  <strong>{l.title}</strong>
+                  <strong>{pathTitle(l.title)}</strong>
                 </span>
                 {now && (
                   <span className="play">

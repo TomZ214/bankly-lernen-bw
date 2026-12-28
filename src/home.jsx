@@ -18,9 +18,9 @@ import {
 import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
 import { ScheduleLink } from './schedule'
-import { canRun, equipment, season, targets, runTarget, unclaimedCoins } from './season'
+import { canRun, equipment, season, runTarget, unclaimedCoins } from './season'
 import { Bolt, Flame, Weights } from './art'
-import { Crest } from './pass'
+import { Crest, SeasonProgress } from './pass'
 import { HomeGreeting } from './fino'
 import { LiveFino } from './fino-live'
 import { arrive, interactive, panorama } from './motion'
@@ -210,7 +210,7 @@ export function SeasonCard({ data, go }) {
       <span>
         <small>Saisonpass · {name}</small>
         <b>Stufe {level}</b>
-        <progress value={points} max={next?.target ?? targets.at(-1)} aria-label="Saisonfortschritt" />
+        <SeasonProgress points={points} next={next} />
         <small>{next ? points + ' / ' + next.target + ' Saisonpunkte' : 'Alle Stufen geschafft'}</small>
         {due > 0 ? (
           <small className="next-prize">{due.toLocaleString('de-DE')} Münzen abholen</small>

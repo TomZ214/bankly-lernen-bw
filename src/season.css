@@ -40,7 +40,6 @@
 .run-ticket small svg {
   flex: none;
 }
-.run-ticket progress,
 .run-promo progress {
   width: 100%;
   height: 8px;
@@ -107,6 +106,9 @@
   gap: 4px;
   flex-wrap: wrap;
 }
+.season-score .points {
+  margin-bottom: 5px;
+}
 .season-score .points,
 .season-score span {
   color: #d5e0fc;
@@ -139,6 +141,22 @@
   position: absolute;
   right: 9px;
   pointer-events: none;
+}
+.next-preview {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--teal);
+  margin: 3px 0 7px;
+  font-weight: 730;
+}
+.next-preview svg:last-child { margin-left: auto; }
+@media (hover: hover) {
+  .next-preview:hover span { text-decoration: underline; }
 }
 .reward-box h3 + p {
   margin-top: 5px;

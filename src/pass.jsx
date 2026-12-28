@@ -131,6 +131,19 @@ export function Profile({ data }) {
     </>
   )
 }
+// Keep the scale identical on Start, the sidebar and the pass, even just after a level-up.
+export function SeasonProgress({ points, next }) {
+  const max = next?.target ?? targets.at(-1)
+  return (
+    <progress
+      aria-label="Saisonfortschritt"
+      aria-valuetext={next ? points + ' von ' + max + ' Saisonpunkten' : 'Alle sechs Stufen geschafft'}
+      value={Math.min(points, max)}
+      max={max}
+    />
+  )
+}
+
 export function PassLink({ go, data }) {
   const s = season(data.days, day().slice(0, 7))
   return (
@@ -138,7 +151,7 @@ export function PassLink({ go, data }) {
       <Crest color={s.color} />
       <span>
         <b>Saisonpass · Stufe {s.level}</b>
-        <progress value={s.points} max={s.next?.target ?? targets.at(-1)} />
+        <SeasonProgress points={s.points} next={s.next} />
         <small>
           {s.next ? s.points + ' / ' + s.next.target + ' Saisonpunkte' : 'Alle sechs Stufen geschafft'}
         </small>
@@ -382,11 +395,12 @@ function TierRail({ levels, active }) {
         <li className={i < active ? 'rail-earned' : i === active ? 'rail-next' : ''} key={level.id}>
           <button
             type="button"
-            aria-label={`Stufe ${i + 1}, ${level.title}${i < active ? ', erreicht' : ''}`}
+            aria-label={`Stufe ${i + 1}, ${level.target} Punkte, ${level.title}${i < active ? ', erreicht' : ''}`}
             aria-current={i === active ? 'step' : undefined}
             onClick={() => jump(i)}
           >
             <span>{i < active ? <Check strokeWidth={3} size={17} /> : i + 1}</span>
+            <small>{level.target}</small>
           </button>
         </li>
       ))}
@@ -457,12 +471,7 @@ function RunTicket({ points, unlocked, begin, quick }) {
         <strong>
           {unlocked ? 'Fino Run starten' : 'Noch ' + plural(runTarget - points, 'Punkt', 'Punkte')}
         </strong>
-        {!unlocked && (
-          <>
-            <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />
-            <span>5 Fragen üben · bis 25 XP</span>
-          </>
-        )}
+        {!unlocked && <span>5 Fragen üben · bis 25 XP</span>}
       </span>
       <ChevronRight size={20} />
     </button>
@@ -615,7 +624,6 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
     toggleReward(data, r, update)
     peek(null)
   }
-  const prev = targets[s.level - 1] || 0
   const next = s.next
   const remaining =
     new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate() - new Date().getDate()
@@ -655,7 +663,7 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
           ) : (
             <>
               <div className="between">
-                <strong>{s.points} Saisonpunkte</strong>
+                <strong>{s.points}{next && ' / ' + next.target} Saisonpunkte</strong>
                 <span>
                   {!now
                     ? 'Beendet'
@@ -664,14 +672,12 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
                       : 'Noch ' + remaining + (remaining === 1 ? ' Tag' : ' Tage')}
                 </span>
               </div>
-              <progress
-                aria-label="Fortschritt zur nächsten Stufe"
-                max={next ? next.target - prev : 1}
-                value={next ? s.points - prev : 1}
-              />
-              <div className="points">
-                {s.xp} XP + {s.bonus} Serienbonus
-              </div>
+              <SeasonProgress points={s.points} next={next} />
+              {s.bonus > 0 && (
+                <div className="points">
+                  {s.xp} XP + {s.bonus} Serienbonus
+                </div>
+              )}
               {panel === 0 && <TierRail active={s.level} levels={s.prizes} />}
             </>
           )}
@@ -712,17 +718,20 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
                     (s.level + 1)
                   : 'Alle sechs Stufen geschafft!'}
             </h3>
-            <p>
-              {!now
+            {now && next ? (
+              <button className="next-preview" aria-haspopup="dialog" onClick={() => peek(next)}>
+                <Eye size={16} aria-hidden="true" />
+                <span>Vorschau · {next.title}</span>
+                <ChevronRight size={17} aria-hidden="true" />
+              </button>
+            ) : (
+              <p>{!now
                 ? 'Deine verdienten Extras bleiben in der Sammlung.'
-                : next
-                  ? next.target === runTarget && !unlocked
-                    ? 'Du schaltest Fino Run dauerhaft frei, auch für kommende Monate.'
-                    : 'Als Nächstes erhältst du „' + next.title + '“.'
-                  : missionCount < 3
-                    ? 'Sieh bei den Missionen nach, welche Extras dich noch erwarten.'
-                    : 'Auch alle drei Missionen sind geschafft. Am Monatsersten startet der nächste Pass.'}
-            </p>
+                : missionCount < 3
+                  ? 'Sieh bei den Missionen nach, welche Extras dich noch erwarten.'
+                  : 'Auch alle drei Missionen sind geschafft. Am Monatsersten startet der nächste Pass.'}
+              </p>
+            )}
           </>
         )}
         {panel === 1 && (
