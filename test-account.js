@@ -116,6 +116,10 @@ try {
     errors.push('Unexpected route ' + path)
     return route.abort()
   })
+  // This suite exercises manual copies. Automatic uploads use a separate store (see test-sync.js).
+  await page.route('**/.netlify/functions/abgleich', (route) =>
+    route.fulfill({ json: { revision: route.request().method() === 'GET' ? null : 'auto-1' } }),
+  )
   await page.route('**/.netlify/functions/lernstand', async (route) => {
     const req = route.request()
     const res = await api(req.method(), req.headers(), user, req.postData() || undefined)
@@ -294,7 +298,11 @@ try {
     await forgetful()
     tokens = 'offline'
     await page.reload()
-    await signedIn()
+    await open()
+    await page.getByText(user.email).waitFor()
+    // No requests to the backup store with an expired identity, even when a test store is reachable.
+    await page.getByText(/Die Sicherung ist gerade nicht verfügbar/).waitFor()
+    assert.equal(await page.locator('.cloud-section .primary').count(), 0)
     assert.equal(await read('gotrue.user'), null)
     const release = Promise.withResolvers()
     const tokenUrl = '**/.netlify/identity/token'

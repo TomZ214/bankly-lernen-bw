@@ -281,7 +281,7 @@ const faq = [
     CloudUpload,
     'teal',
     'Wofür brauche ich ein Konto?',
-    'Nur, wenn du deinen Lernstand online sichern und auf einem anderen Gerät laden willst.',
+    'Mit Google lernst du auf mehreren Geräten mit demselben Fortschritt. Mit E-Mail und Passwort kannst du Sicherungen von Hand übertragen. Als Gast bleibst du auf diesem Gerät.',
   ],
   [
     ClipboardCheck,

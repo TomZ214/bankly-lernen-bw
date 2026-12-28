@@ -626,9 +626,9 @@ export function SettingsPage({ account, data, update, replaceProfile, hasDamage,
         <p>
           {hasDamage
             ? '„Lernstand sichern“ speichert deine aktuelle Sitzung als Datei. Durch das Übernehmen einer Sicherung oder das Zurücksetzen ersetzt du die beschädigten Daten.'
-            : 'Bankly speichert deinen Lernstand automatisch in diesem Browser. Andere Geräte, andere Webadressen und private Fenster haben einen eigenen Lernstand. Mit einer Sicherungsdatei kannst du deinen Stand übertragen.'}
+            : 'Bankly speichert deinen Lernstand in diesem Browser. Du kannst zusätzlich eine Datei herunterladen und später wieder einlesen.'}
         </p>
-        <Backup data={data} update={replaceProfile} />
+        <Backup data={data} update={replaceProfile} synced={account.sync?.mode === 'on'} />
         <button className="secondary" onClick={() => setModal('reset')}>
           Lernstand zurücksetzen
         </button>
@@ -753,9 +753,13 @@ export function Help({ showLanding, setModal }) {
             Übertrage die Datei auf dein anderes Gerät und öffne dort „Sicherung laden“.
           </p>
           <p>
-            Wenn du angemeldet bist, kannst du auch „Im Konto sichern“ und auf dem zweiten Gerät
-            „Vom Konto laden“ wählen. Beim Laden wird der dortige Lernstand ersetzt. Sichere ihn
-            vorher, falls du ihn behalten möchtest.
+            Mit demselben Google-Konto gleicht Bankly deinen Fortschritt automatisch ab. Bei einer
+            älteren Anmeldung aktiviere den Abgleich einmal unter „Einstellungen“. Als Gast kannst
+            du dort nach der Anmeldung „Gastfortschritt übernehmen“ wählen.
+          </p>
+          <p>
+            Eine manuelle Kopie legst du mit „Im Konto sichern“ an. „Vom Konto laden“ ersetzt
+            den lokalen Stand und pausiert auf diesem Gerät den automatischen Abgleich.
           </p>
         </HelpTopic>
         <button className="help-start" onClick={() => {
@@ -1076,6 +1080,7 @@ export function Modal(ctx) {
           Du löschst die Ergebnisse, XP, Serie und Einstellungen des aktuellen Profils in diesem Browser.
           Andere Profile und eine vorhandene Online-Sicherung bleiben erhalten. Das Löschen lässt sich nicht
           rückgängig machen.
+          {ctx.account.sync?.mode === 'on' && ' Der automatische Abgleich pausiert danach auf diesem Gerät.'}
         </p>
         <button className="secondary wide" onClick={close}>
           Abbrechen

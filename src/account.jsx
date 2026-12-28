@@ -12,7 +12,7 @@ import {
 } from '@netlify/identity'
 import {
   Cloud,
-  CloudDownload,
+  CloudCheck, CloudOff, Pause, Play, CloudDownload,
   CloudUpload,
   UserRound,
   LogOut,
@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { plural, restore, sum } from './model'
 import { decode } from './backup'
+import { accountRequest } from './account-request'
 import { Dialog } from './session'
 import { endLogin, isKept, keepLogin, lastLogin, renewLogin } from './keep-login'
 
@@ -155,8 +156,8 @@ function Login({ account }) {
       </h3>
       {!special && (
         <p>
-          Du lernst als Gast auf diesem Gerät. Mit einem Konto kannst du deinen Lernstand sichern und auf ein
-          anderes Gerät mitnehmen.
+          Dein Gastprofil bleibt auf diesem Gerät. Nach der Google-Anmeldung gleicht Bankly deinen
+          Kontofortschritt automatisch über Netlify ab. Das kannst du in den Einstellungen pausieren.
         </p>
       )}
       {notice && (
@@ -239,31 +240,98 @@ function Login({ account }) {
       )}
       <small>
         Netlify Identity verwaltet die Anmeldung und speichert dafür Sitzungsdaten im Browser. Dein Gastprofil
-        bleibt getrennt. Nur wenn du „Im Konto sichern“ wählst, wird dein Lernstand hochgeladen.
+        bleibt getrennt. Mit E-Mail und Passwort sicherst du deinen Lernstand von Hand.
       </small>
     </>
+  )
+}
+
+const syncText = {
+  current: 'Alles synchronisiert',
+  working: 'Lernstand wird abgeglichen …',
+  offline: 'Offline gespeichert. Der Abgleich folgt, sobald du wieder online bist.',
+  waiting: 'Lokal gespeichert. Bankly versucht den Abgleich gleich erneut.',
+  deferred: 'Der Abgleich folgt nach deiner Runde.',
+  expired: 'Melde dich für den Abgleich erneut mit Google an.',
+  invalid: 'Der Lernstand konnte nicht geprüft werden. Deine Daten bleiben auf diesem Gerät erhalten.',
+  storage: 'Der Speicher ist nicht verfügbar. Sichere deinen Stand als Datei.',
+  removing: 'Synchronisierter Stand wird entfernt …',
+  deleted: 'Online-Stand entfernt. Der Abgleich ist aus.',
+  changed: 'Es gibt einen neueren Stand. Gleiche die Geräte vor dem Löschen erneut ab.',
+  removeFailed: 'Der Online-Stand konnte nicht gelöscht werden. Bitte versuche es erneut.',
+  paused: 'Auf diesem Gerät pausiert',
+}
+
+export function SyncOffer({ sync }) {
+  return (
+    <section className="sync-offer">
+      <h3 className="withicon"><Cloud /> Auf allen Geräten weiterlernen</h3>
+      <p>Du bist mit Google angemeldet. Bankly kann deine Lernstände über Netlify zusammenführen und künftig automatisch abgleichen.</p>
+      <div>
+        <button className="primary" onClick={sync.start}>Abgleich aktivieren</button>
+        <button className="account-link" onClick={() => sync.stop()}>Nur dieses Gerät</button>
+      </div>
+    </section>
+  )
+}
+
+function SyncPanel({ sync, confirm, close }) {
+  if (!sync.mode) return null
+  if (sync.mode === 'ask') return <SyncOffer sync={sync} />
+  const on = sync.mode === 'on'
+  const working = sync.status === 'working' || sync.status === 'removing'
+  const Icon = working ? RefreshCw : sync.status === 'current' ? CloudCheck : CloudOff
+  const erase = () => confirm(
+    () => {
+      close()
+      sync.erase()
+    },
+    'Synchronisierten Lernstand löschen?',
+    'Bankly entfernt den automatischen Online-Stand und stoppt den Abgleich auch auf den anderen Geräten, sobald sie wieder online sind. Lokale Lernstände und manuelle Sicherungen bleiben erhalten.',
+  )
+  return (
+    <section className="sync-panel" data-sync={sync.status}>
+      <div className="sync-summary">
+        <span className="sync-icon"><Icon size={23} /></span>
+        <div>
+          <strong>Automatischer Abgleich</strong>
+          <p role="status">{syncText[sync.status]}</p>
+        </div>
+      </div>
+      {sync.status === 'current' && sync.time && (
+        <small>Zuletzt gespeichert am {new Date(sync.time).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} Uhr</small>
+      )}
+      <div className="sync-actions">
+        {on ? (
+          <>
+            <button type="button" className="account-link" disabled={working} onClick={sync.now}>
+              <RefreshCw size={16} /> Jetzt abgleichen
+            </button>
+            <button type="button" className="account-link" disabled={sync.status === 'removing'} onClick={() => sync.stop()}>
+              <Pause size={16} /> Pausieren
+            </button>
+          </>
+        ) : sync.status !== 'storage' && (
+          <button type="button" className="account-link" onClick={sync.start}><Play size={16} /> Abgleich aktivieren</button>
+        )}
+      </div>
+      <details>
+        <summary>Welche Daten werden abgeglichen?</summary>
+        <p>Mit demselben Google-Konto teilst du Lektionen, XP, Fehlerheft, Prüfungsergebnisse, Prüfungsdatum, Lernziele, Fino Run und Belohnungen. Bankly speichert sie bei Netlify. Laufende Runden, Darstellung, Ton und Grafikstufe bleiben auf deinem Gerät.</p>
+        {on && sync.removable && (
+          <button type="button" className="account-link" disabled={working} onClick={erase}>
+            <Trash2 size={16} /> Synchronisierten Lernstand löschen
+          </button>
+        )}
+      </details>
+    </section>
   )
 }
 
 function describe(data) {
   return sum(data.days) + ' XP · ' + plural(Object.keys(data.done).length, 'Lektion', 'Lektionen')
 }
-async function request(user, method, revision, data) {
-  await renewLogin().catch(() => undefined)
-  const headers = { 'X-Bankly-Account': user.id }
-  if (revision) headers['X-Bankly-Revision'] = revision
-  if (data) headers['Content-Type'] = 'application/json'
-  const res = await fetch('/.netlify/functions/lernstand', {
-    method,
-    headers,
-    cache: 'no-store',
-    credentials: 'same-origin',
-    body: data ? JSON.stringify({ version: 2, profile: data }) : undefined,
-  })
-  if (!res.ok) throw res.status
-  return res.json()
-}
-function Storage({ account: { user, callback }, data, update }) {
+function Storage({ account: { user, callback, sync }, data, update }) {
   const [guest] = useState(() => restore())
   const [snapshot, setSnapshot] = useState()
   const [busy, wait] = useState(false)
@@ -276,11 +344,17 @@ function Storage({ account: { user, callback }, data, update }) {
     wait(true)
     ask(null)
     try {
-      if (method === 'logout') return await endLogin()
-      const file = await request(user, method, snapshot?.revision, method === 'PUT' ? data : undefined)
+      if (method === 'logout') {
+        // An offline renewal must never trap somebody in a signed-in account on a shared device.
+        const upload = sync?.flush?.()
+        if (upload) await Promise.race([upload, new Promise((resolve) => setTimeout(resolve, 1200))])
+        return await endLogin()
+      }
+      const file = await accountRequest(user, method, snapshot?.revision,
+        method === 'PUT' ? { version: 2, profile: data } : undefined)
       const profile = method === 'PUT' ? data : file.backup ? decode(JSON.stringify(file.backup)) : null
       setSnapshot({ ...file, profile })
-      if (method === 'PUT') notify('Im Konto gesichert. Änderungen sicherst du erneut per Knopfdruck.')
+      if (method === 'PUT') notify('Im Konto gesichert. Diese Kopie bleibt bis zur nächsten manuellen Sicherung erhalten.')
       if (method === 'DELETE') notify('Sicherung im Konto gelöscht. Der lokale Stand bleibt erhalten.')
     } catch (error) {
       if (method === 'logout') {
@@ -306,13 +380,16 @@ function Storage({ account: { user, callback }, data, update }) {
   const take = (source, title) =>
     confirm(
       () => {
-        update(source)
+        update(source, source === guest ? 'guest' : 'backup')
         ask(null)
         notify('Lernstand auf diesem Gerät übernommen.')
       },
       title,
       'Der gesicherte Lernstand (' + describe(source) + ') ersetzt den Lernstand auf diesem Gerät (' +
-        describe(data) + '). Du übernimmst auch die gesicherten Einstellungen. Dein Gastprofil und die Online-Sicherung bleiben unverändert.',
+        describe(data) + '). Dein Gastprofil und die manuelle Sicherung bleiben unverändert.' +
+        (sync?.mode !== 'on' ? '' : source === guest
+          ? ' Bankly führt den übernommenen Stand mit deinem synchronisierten Lernstand zusammen.'
+          : ' Der automatische Abgleich pausiert danach auf diesem Gerät.'),
     )
   return (
     <>
@@ -328,6 +405,7 @@ function Storage({ account: { user, callback }, data, update }) {
       </div>
       <strong>{user.email}</strong>
       <p>Auf diesem Gerät · {describe(data)}</p>
+      {sync && <SyncPanel sync={sync} confirm={confirm} close={() => ask(null)} />}
       {(Object.keys(guest.days).length > 0 || guest.subjects.length > 0) && (
         <button
           className="secondary wide"
@@ -340,11 +418,12 @@ function Storage({ account: { user, callback }, data, update }) {
       <section className="cloud-section">
         <h3 className="withicon">
           <Cloud />
-          Online-Sicherung
+          {sync ? 'Manuelle Sicherung' : 'Online-Sicherung'}
         </h3>
         <p>
-          Deine Lernaktivität, Prüfungsergebnisse und Einstellungen werden nur auf Knopfdruck bei Netlify
-          gesichert. Nach der Anmeldung auf einem anderen Gerät kannst du sie hier laden.
+          {sync
+            ? 'Diese separate Kopie enthält auch deine Einstellungen. Der automatische Abgleich verändert sie nicht.'
+            : 'Sichere deinen Lernstand und die Einstellungen bei Netlify. Auf einem anderen Gerät kannst du die Kopie nach der Anmeldung laden.'}
         </p>
         {snapshot && (
           <strong>

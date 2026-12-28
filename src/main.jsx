@@ -46,7 +46,8 @@ import { BrandLaunch, shouldLaunch, syncThemeColor } from './launch'
 import './play.css'
 import { Vault } from './vault'
 
-import { useAccount } from './account'
+import { SyncOffer, useAccount } from './account'
+import { useProgressSync } from './use-progress-sync'
 import { useBack } from './back'
 import { prepareOffline } from './offline'
 import { dropRound, keptRound } from './round'
@@ -611,10 +612,20 @@ function App({ account }) {
       window.removeEventListener('keydown', close)
     }
   }, [])
-  const update = (values) =>
+  const sync = useProgressSync({
+    account, data, profileKey: storageKey,
+    busy: !!modal || (!!session && !session.finished), damaged: damaged !== null || warning, setProfile,
+  })
+  const update = (values) => {
+    // The result screen is already safe to reconcile, even if the learner closes the phone here.
+    if (session && values.results) start((current) => current === session ? { ...current, finished: true } : current)
     setProfile((p) => ({ ...p, data: { ...p.data, ...values }, prior: values.days ? p.data.days : p.prior }))
+  }
   // Only a confirmed restore or reset may replace an unreadable local profile.
-  const replaceProfile = (data) => {
+  const replaceProfile = (data, origin) => {
+    // A restore or reset is local. Never replace another device's work with an old file.
+    if (sync?.mode === 'on' && origin === 'guest') sync.importGuest()
+    else if (sync?.mode === 'on' || sync?.mode === 'off') sync.stop?.(true)
     dropRound(account.user)
     setKept(null)
     setProfile({ data, prior: {}, damaged: null })
@@ -666,7 +677,7 @@ function App({ account }) {
       qs: sample(questionsByGap[data.gap], 5),
     })
   const ctx = {
-    account,
+    account: sync ? { ...account, sync } : account,
     justOpened,
     videoView,
     view,
@@ -736,6 +747,7 @@ function App({ account }) {
         <div className="layout">
           <main key={page} className="page-enter">
             {damaged !== null && <DamagedProgress raw={damaged} settings={page === 5 ? null : () => go(5)} />}
+            {onHome && sync?.mode === 'ask' && <SyncOffer sync={sync} />}
             {!onHome && (
               <div className="heading between">
                 {page === 1 ? <CatalogHeading data={data} /> : <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>}

@@ -17,9 +17,10 @@ const record = (obj, validate) =>
 const ids = (list, pool) =>
   Array.isArray(list) &&
   new Set(list).size === list.length &&
-  list.every((id) => pool.some((item) => item.id === id))
+  list.every((id) => pool.has(id))
 
 const known = new Set(questions.map((q) => q.id))
+const lessonIds = new Set(lessons.map((l) => l.id))
 const owns = (id) => Object.hasOwn(hats, id)
 const validRunner = (k, v) => {
   if (k === 'bonuses') return Array.isArray(v) && new Set(v).size === v.length
@@ -86,9 +87,9 @@ export function decode(raw) {
     !count(p.correct) ||
     p.correct > p.total ||
     typeof p.study !== 'boolean' ||
-    !ids(p.subjects, lessons) ||
-    !ids(p.mistakes, questions) ||
-    !record(p.done, (id, n) => lessons.some((l) => l.id === id) && [4, 5].includes(n)) ||
+    !ids(p.subjects, lessonIds) ||
+    !ids(p.mistakes, known) ||
+    !record(p.done, (id, n) => lessonIds.has(id) && [4, 5].includes(n)) ||
     !record(p.days, (d, n) => isDay(d) && count(n)) ||
     p.runner.bonuses?.some((id) => !canClaimBonus(p.days, id)) ||
     !record(p.solved, (lf, v) => /^([1-9]|1[0-3])$/.test(lf) && v === true) ||
@@ -109,7 +110,7 @@ export function decode(raw) {
   return Object.fromEntries(Object.keys(defaults).map((k) => [k, p[k]]))
 }
 
-export function Backup({ data, update }) {
+export function Backup({ data, update, synced }) {
   const input = useRef(null)
   const [imported, preview] = useState(null)
   const [notice, notify] = useState('')
@@ -160,6 +161,7 @@ export function Backup({ data, update }) {
               : Object.keys(imported.done).length + ' abgeschlossene Lektionen'}
             . Sie ersetzt die bisherigen {sum(data.days)} XP, deinen Fortschritt und deine Einstellungen in
             diesem Browser.
+            {synced && ' Der automatische Abgleich pausiert danach auf diesem Gerät.'}
           </p>
           <button
             className="primary wide"

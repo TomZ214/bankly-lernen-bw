@@ -83,3 +83,75 @@
   background: #007e69;
   box-shadow: 0 2px 4px #0b2f2b2e;
 }
+
+.sync-offer,
+.sync-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: clamp(12px, 3vw, 18px);
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  border-radius: 18px;
+}
+main > .sync-offer {
+  margin-bottom: 16px;
+  background: var(--card);
+}
+.sync-actions,
+.sync-offer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 18px;
+}
+.sync-panel .account-link,
+.sync-offer .account-link {
+  min-height: 44px;
+}
+.sync-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.sync-summary p,
+.sync-panel summary,
+.sync-panel details p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sync-panel summary {
+  cursor: pointer;
+  color: var(--copy);
+  font-weight: 700;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.sync-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--copy);
+}
+:is([data-sync='current'], [data-sync='working']) .sync-icon {
+  background: var(--pale);
+  color: var(--teal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-sync='working'], [data-sync='removing']) .sync-icon svg {
+    animation: bankly-sync 1.3s linear infinite;
+  }
+  [data-sync='current'] .sync-icon svg {
+    animation: bankly-saved .38s ease-out;
+  }
+}
+@keyframes bankly-sync {
+  to { transform: rotate(360deg); }
+}
+@keyframes bankly-saved {
+  from { transform: scale(.85); }
+  55% { transform: scale(1.13); }
+}

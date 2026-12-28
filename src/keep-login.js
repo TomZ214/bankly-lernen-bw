@@ -119,7 +119,7 @@ export async function lastLogin() {
   const saved = read(COPY)
   if (!saved) return getUser()
   if (fresh(saved)) return revive(saved)
-  return { id: saved.id, email: saved.email }
+  return { id: saved.id, email: saved.email, provider: saved.app_metadata?.provider }
 }
 export async function endLogin() {
   const copy = localStorage.getItem(COPY)

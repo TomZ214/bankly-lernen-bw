@@ -7,8 +7,8 @@ function reply(status, body = {}) {
   })
 }
 
-// One explicit snapshot per authenticated account. The caller never chooses a storage key.
-export async function handle(request, getUser, connect) {
+// The function selects the store, Identity selects the key. Neither comes from the request body.
+export async function handle(request, getUser, connect, automatic = false) {
   const { method, headers } = request
   if (!['GET', 'PUT', 'DELETE'].includes(method)) return reply(405)
   if (method !== 'GET' || headers.has('origin')) {
@@ -24,11 +24,15 @@ export async function handle(request, getUser, connect) {
     // Refuse stale tabs after account changes, including reads.
     if (headers.get('X-Bankly-Account') !== user.id) return reply(403)
     const files = connect()
+    const revision = headers.get('X-Bankly-Revision')
     if (method === 'GET') {
-      const file = await files.getWithMetadata(user.id, { type: 'json' })
+      const options = { type: 'json' }
+      if (automatic && revision) options.etag = revision
+      const file = await files.getWithMetadata(user.id, options)
+      if (options.etag && file && (file.data === null || file.etag === revision))
+        return reply(200, { unchanged: true, revision })
       return reply(200, file ? { ...file.data, revision: file.etag } : { revision: null })
     }
-    const revision = headers.get('X-Bankly-Revision')
     if (method === 'DELETE') {
       if (!revision) return reply(428)
       // A conditional empty snapshot clears the contents without racing a newer upload.
@@ -50,7 +54,8 @@ export async function handle(request, getUser, connect) {
       backup?.version !== 2 ||
       !backup.profile?.days ||
       !backup.profile?.done ||
-      !Array.isArray(backup.profile?.results)
+      !Array.isArray(backup.profile?.results) ||
+      (automatic && !validReceipts(backup.receipts))
     )
       return reply(400)
     const savedAt = new Date().toISOString()
@@ -63,4 +68,11 @@ export async function handle(request, getUser, connect) {
   } catch {
     return reply(503)
   }
+}
+
+// A receipt is a random per-installation ID paired with the last acknowledged upload ID.
+function validReceipts(receipts) {
+  const valid = (s) => typeof s === 'string' && /^[a-f0-9-]{36}$/.test(s)
+  return receipts && typeof receipts === 'object' && !Array.isArray(receipts) &&
+    Object.entries(receipts).every(([device, upload]) => valid(device) && valid(upload))
 }
