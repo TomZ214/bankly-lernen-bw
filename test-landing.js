@@ -21,8 +21,12 @@ const path = (page) => page.getByRole('heading', { name: 'Heute für dich' })
 
 async function slip() {
   const page = await open()
+  assert.deepEqual(await page.locator('.cash button').evaluateAll((buttons) =>
+    buttons.map(b => b.querySelectorAll('svg > g').length)), [3, 7, 8, 6])
   await page.locator('.cash button').first().click()
-  await page.getByText('Der Stapel passt.').waitFor()
+  await page.getByText('3 × 50 € sind 150 €. Prüfe die anderen Beträge.').waitFor()
+  await page.locator('.cash button').last().click()
+  await page.getByText('6 × 2 € sind 12 €. Prüfe die anderen Beträge.').waitFor()
   assert.deepEqual((await state(page)).days, {})
   await page.locator('.cash button', { hasText: '8 × 5' }).click({ force: true })
   await page.getByText('+5 XP').waitFor()
@@ -47,6 +51,7 @@ async function planner() {
     d.setDate(d.getDate() + 70)
     return d.toLocaleDateString('sv')
   })
+  assert.equal(await page.locator('.landing-plan .week, .planner .target').count(), 0)
   await page.locator('.landing-plan .switch button', { hasText: 'GAP 2' }).click()
   await page.getByLabel('Prüfungstermin').fill(date)
   const left = Number((await page.locator('.planner small').innerText()).match(/für (\d+)/)[1])

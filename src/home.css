@@ -117,7 +117,7 @@
   gap: 8px;
   font-size: 15px;
   color: #146e62;
-  font-weight: 850;
+  font-weight: 650;
 }
 .hello h1 {
   display: flex;
@@ -127,25 +127,21 @@
   font-size: clamp(35px, 4.35cqw, 48px);
   line-height: 1.15;
   letter-spacing: -0.04em;
-  font-weight: 1000;
-}
-.hello h1 span {
-  font-size: 0.84em;
-  transform-origin: 75% 85%;
+  font-weight: 910;
 }
 .hello p {
   font-size: clamp(16px, 1.8cqw, 19px);
-  color: #345764;
-  font-weight: 700;
+  color: #284c55;
+  font-weight: 540;
 }
 .hello .primary {
   margin-top: 21px;
   padding: 12px 23px;
   gap: 14px;
   font-size: 16px;
-  background: #00836f;
-  box-shadow: 0 4px #006658;
-  border-radius: 15px;
+  background: var(--action);
+  box-shadow: var(--press-shadow);
+  border-radius: 13px;
 }
 @media (hover: hover) {
   .hello .primary:hover:not(:disabled) {
@@ -219,27 +215,53 @@
 .home-today {
   grid-area: today;
 }
+.home-today .picks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.home-today .learn {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(12px, 2cqw, 20px);
+}
+.home-today .learn .pick-art {
+  width: 23%;
+}
+.home-today .learn .pick-content strong {
+  font-size: clamp(19px, 2.45cqw, 26px);
+  margin: 5px 0;
+}
+.home-today .learn .pick-content > span {
+  padding: 0;
+  min-height: 0;
+  font-size: 14px;
+}
+.home-today .learn .pick-next {
+  position: static;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+}
 .picks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 1.6cqw, 19px);
 }
 .activity-pick {
-  --wash: #e0f7ef;
-  --edge: #b9ecdc;
-  --accent: #00725e;
+  --accent: var(--teal);
   min-width: 0;
   color: var(--ink);
-  border-radius: 21px;
-  padding: 17px clamp(13px, 1.76cqw, 20px) 18px;
-  background-color: var(--wash);
-  box-shadow: 0 4px var(--edge);
+  border-radius: 18px;
+  padding: 18px clamp(13px, 1.76cqw, 20px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
   text-align: left;
   position: relative;
   display: flex;
   align-items: stretch;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 .pick-art .weights {
   position: static;
@@ -249,7 +271,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(90px, 10.2cqw, 113px);
+  height: clamp(78px, 9.2cqw, 104px);
 }
 .pick-art :is(svg, img) {
   width: 100%;
@@ -259,50 +281,29 @@
   transition: transform 0.28s;
 }
 .activity-pick.watch {
-  --wash: #f0ebff;
-  --edge: #dbd1fb;
-  --accent: #6740b6;
+  --accent: var(--violet);
 }
 .activity-pick.resume {
-  --wash: #e5f1ff;
-  --edge: #c3dcf9;
-  --accent: #1f62b4;
+  --accent: var(--blue);
+  border-color: var(--blue-edge);
+  background: var(--blue-wash);
 }
 .activity-pick.game,
 .activity-pick.review {
-  --wash: #fff2db;
-  --edge: #ffdfaa;
-  --accent: #a4510e;
+  --accent: var(--gold);
 }
-[data-theme='dark'] {
-  .activity-pick {
-    --wash: #0f4540;
-    --edge: #1a6a5e;
-    --accent: #78ecca;
-  }
-  .activity-pick.watch {
-    --wash: #382d6c;
-    --edge: #5745a6;
-    --accent: #cdbbff;
-  }
-  .activity-pick.resume {
-    --wash: #17375f;
-    --edge: #2a5a94;
-    --accent: #9accff;
-  }
-  .activity-pick.game,
-  .activity-pick.review {
-    --wash: #5a3517;
-    --edge: #8a5320;
-    --accent: #ffc27a;
-  }
-  .pick-next {
-    background: #ffffff16;
-  }
+.home-today .learn {
+  border-color: var(--pale-edge);
+  background: color-mix(in srgb, var(--pale) 58%, var(--card));
+}
+.home-today .learn .pick-next {
+  background: var(--action);
+  color: var(--on-action);
 }
 .pick-content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   flex: 1;
 }
 .pick-content small {
@@ -311,7 +312,7 @@
   gap: 6px;
   color: var(--accent);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 670;
 }
 .pick-content strong {
   letter-spacing: -0.025em;
@@ -319,12 +320,13 @@
   line-height: 1.19;
   margin: 7px 0 13px;
   flex: 1;
-  font-weight: 950;
+  font-weight: 820;
+  font-family: var(--display);
   hyphens: auto;
 }
 .pick-content > span {
   font-size: clamp(12px, 1.35cqw, 14px);
-  font-weight: 800;
+  font-weight: 510;
   color: var(--copy);
   padding-right: 29px;
   display: flex;
@@ -336,7 +338,7 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  background: #ffffffc9;
+  background: transparent;
   color: var(--accent);
   border-radius: 50%;
   position: absolute;
@@ -352,7 +354,7 @@
   gap: 3px;
 }
 .home-progress .progress-box {
-  border-width: 2px;
+  border-width: 1px;
   padding: 19px 21px;
 }
 .goal-today {
@@ -475,7 +477,7 @@
 .home-links button {
   padding: 13px;
   text-align: left;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 18px;
   gap: 13px;
   justify-content: start;
@@ -484,13 +486,13 @@
   display: block;
 }
 .home-links button b {
-  font-weight: 900;
+  font-weight: 680;
   letter-spacing: -0.02em;
 }
 .home-links button small {
   color: var(--copy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 510;
   margin-top: 2px;
 }
 .home-links button > svg {
@@ -499,7 +501,9 @@
   display: none;
 }
 @media (hover: hover) {
-  .activity-pick:hover,
+  .activity-pick:hover {
+    border-color: var(--accent);
+  }
   .home-pass:hover {
     filter: saturate(1.12) brightness(1.04);
   }
@@ -509,21 +513,6 @@
   .home-links button:hover,
   .goal-today:hover {
     background-color: var(--hover);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hello h1 span {
-    animation: wave-hand 1.35s 0.25s ease-in-out;
-  }
-  @keyframes wave-hand {
-    25%,
-    65% {
-      transform: rotate(12deg);
-    }
-    45%,
-    85% {
-      transform: rotate(-9deg);
-    }
   }
 }
 @container (max-width:970px) {
@@ -585,18 +574,18 @@
   }
   .home-progress .week {
     margin: 0;
-    border: 2px solid var(--line);
+    border: 1px solid var(--line);
     border-radius: 20px;
-    background-image: var(--sheen);
+    background: var(--card);
     padding: 17px 20px;
   }
   .goal-today {
     grid-area: goal;
     padding: 10px 15px;
-    border: 2px solid var(--line);
+    border: 1px solid var(--line);
     border-radius: 18px;
-    background: var(--sheen) var(--card);
-    box-shadow: 0 4px var(--edge);
+    background: var(--card);
+    box-shadow: var(--card-shadow);
     gap: 13px;
   }
   .goal-today.reached {
@@ -797,9 +786,20 @@
     gap: 9px;
     font-size: 14px;
   }
-  .picks {
+  .picks,
+  .home-today .picks {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 10px;
+  }
+  .home-today .learn .pick-next {
+    width: 30px;
+    height: 30px;
+  }
+  .home-today .learn .pick-content > span {
+    font-size: 12px;
+  }
+  .home-today .learn .pick-content strong {
+    font-size: 18px;
   }
   .activity-pick {
     flex-direction: row;
@@ -809,8 +809,8 @@
     border-radius: 18px;
   }
   .pick-art {
-    width: 25%;
-    height: 65px;
+    width: 23%;
+    height: 57px;
   }
   .pick-next {
     position: static;
@@ -831,7 +831,7 @@
   .pick-content > span {
     min-height: 0;
     padding: 0;
-    font-size: 12px;
+    font-size: 12.5px;
   }
   .home-title .switch button {
     width: 56px;

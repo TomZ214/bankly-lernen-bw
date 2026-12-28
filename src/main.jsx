@@ -54,6 +54,7 @@ import { Landing, shouldWelcome } from './landing'
 import './account.css'
 import './season.css'
 import { Home, DailyGoal, Week, GapSwitch } from './home'
+import { BranchArt } from './home-art'
 import './depth.css'
 import './reward.css'
 import { arrive, celebrateStep, followTrail, interactive, panorama, useGlide } from './motion'
@@ -365,7 +366,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
             ))}
           </div>
         )}
-        <img src="/bank.webp" className="bank" alt="" />
+        <BranchArt className="bank" />
         {total >= 4 && <Coins />}
         {stops.map(({ l, i, id, film }, row) => {
           const position = { top: row * spaced + 79, '--pos': coords[row] + '%' }

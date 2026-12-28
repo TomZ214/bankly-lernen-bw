@@ -209,6 +209,43 @@ export function Riverside({ scene }) {
   )
 }
 
+// The same little branch belongs on the riverbank, the lesson card and the path.
+export function BranchArt({ className }) {
+  return (
+    <svg viewBox="0 0 160 110" className={className} aria-hidden="true">
+      <ellipse cx="80" cy="99" rx="70" ry="6" fill="#00785c" opacity=".14" />
+      <path d="M37 95Q25 89 30 68Q22 45 14 67Q0 90 23 95ZM121 94Q110 75 126 67T144 87Q151 92 141 95Z" fill="#43bd8d" />
+      <path d="M20 94V75M138 93L135 75" stroke="#146b5d" strokeWidth="3" strokeLinecap="round" />
+      <path d="M31 34H129V91H31Z" fill="#2b7980" />
+      <path d="M39 43H121V91H39Z" fill="#50b9bc" />
+      <path d="M39 43H121L50 90H39Z" fill="#9be0d9" />
+      <path d="M67 89V66a13 13 0 0 1 26 0v23" stroke="#f8d7a2" strokeWidth="4" fill="#126169" />
+      <path d="M80 61V86" stroke="#69c8c0" strokeWidth="2" />
+      <g fill="#f3ce91">
+        {[34, 57, 91, 114].map((x) => (
+          <g key={x} transform={'translate(' + x + ' 0)'}>
+            <path d="M1 43H12V84H1Z" />
+            <path d="M1 48H8V84H1Z" fill="#fff1d2" />
+            <rect x="-2" y="81" width="17" height="6" rx="2" fill="#ffeac1" />
+            <path d="M-2 42H15V48H-2Z" />
+          </g>
+        ))}
+      </g>
+      <rect x="26" y="35" width="108" height="9" rx="3" fill="#ffefc9" />
+      <path d="M25 35L76 9Q80 7 84 9L135 35Z" fill="#087e6b" stroke="#075257" strokeWidth="6" strokeLinejoin="round" />
+      <path d="M25 32L76 7Q80 5 84 7L135 32Z" fill="#0ab593" stroke="#0ab593" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M24 32L78 6" stroke="#7ee8be" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="80" cy="24" r="8" fill="#087d67" />
+      <circle cx="80" cy="23" r="7" fill="#ffbd39" />
+      <circle cx="80" cy="23" r="4" fill="#ffec94" />
+      <rect x="27" y="86" width="106" height="9" rx="3" fill="#e1ae6d" />
+      <rect x="22" y="92" width="116" height="8" rx="4" fill="#157368" />
+      <rect x="22" y="90" width="116" height="6" rx="3" fill="#38b89d" />
+      <path d="M21 21Q22 31 31 32Q22 33 21 43Q19 33 11 32Q19 31 21 21M132 7Q133 14 139 15Q133 16 132 23Q131 16 125 15Q131 14 132 7" fill="#f3b63d" />
+    </svg>
+  )
+}
+
 export function ScreenArt() {
   return (
     <svg viewBox="0 0 160 110" aria-hidden="true">

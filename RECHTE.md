@@ -7,7 +7,7 @@ Technische Checkliste für das Entwicklungsteam. Die Prüfung umfasst die Projek
 - [x] Die Lizenztexte für React, React DOM, Scheduler (MIT) und Lucide einschließlich der Feather-Anteile (ISC und MIT) stimmen mit den installierten Paketen überein. Sie liegen in [THIRD-PARTY-NOTICES.txt](public/THIRD-PARTY-NOTICES.txt).
 - [x] Die App lädt [Nunito](public/Nunito-LICENSE.txt) und [DM Sans](public/DM-Sans-LICENSE.txt) lokal. Beide Lizenztexte (SIL Open Font License 1.1) und die Softwarehinweise liegen auch im Web-Build.
 - [x] „Hilfe & Quellen“ nennt Bildungsplan, Prüfungsverordnung und Referenzen. Die App kennzeichnet die Aufgaben als eigene Übungen. Der Build enthält keine Prüfungshefte oder Verlags-PDFs. Ein vollständiger Textvergleich mit Altprüfungen war nicht möglich.
-- [x] Laut Projektdokumentation wurden Fuchs und Bankgebäude für diese App mit KI erstellt. Weitere Illustrationen liegen im Quellcode, unter anderem in `src/art.jsx`.
+- [x] Laut Projektdokumentation wurden Fuchs und das frühere Bankgebäude für diese App mit KI erstellt. Die aktuelle Filiale, die Motive des Kassenbeispiels und die Landschaft sind eigene Vektorgrafiken im Quellcode (`src/home-art.jsx`, `src/landing-art.jsx`, `src/art.jsx`).
 
 ## Vor der Veröffentlichung im Store
 

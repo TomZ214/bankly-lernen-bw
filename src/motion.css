@@ -175,7 +175,7 @@
   .cash svg {
     overflow: visible;
   }
-  :root:not(.launching) .cash svg > :is(g, text) {
+  :root:not(.launching) .cash svg > g {
     animation: count-notes 0.46s calc(var(--pile, 0s) + var(--note, 0s)) ease-in-out;
   }
   .cash .cash-20 {
@@ -186,13 +186,6 @@
   }
   .cash .cash-2 {
     --pile: 0.27s;
-  }
-  .cash g:nth-child(2) {
-    --note: 0.05s;
-  }
-  .cash g:nth-child(3),
-  .cash-2 svg text {
-    --note: 0.1s;
   }
   @keyframes count-notes {
     45% {

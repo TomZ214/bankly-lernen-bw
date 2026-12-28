@@ -24,7 +24,7 @@ import { Crest } from './pass'
 import { HomeGreeting } from './fino'
 import { LiveFino } from './fino-live'
 import { arrive, interactive, panorama } from './motion'
-import { PadArt, Riverside, ScreenArt } from './home-art'
+import { BranchArt, PadArt, Riverside, ScreenArt } from './home-art'
 import films from './films.json'
 import './home.css'
 
@@ -83,26 +83,26 @@ export function Week({ data, go, setModal }) {
       </div>
       <div className="chain">
         <Flame size={21} />
-        {chain ? chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Starte heute deine Serie!'}
+        {chain ? chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Heute noch nicht geübt'}
       </div>
       {setModal && <ScheduleLink {...{ data, setModal }} />}
     </article>
   )
 }
 
-function Banner({ data, go, justOpened }) {
+function Banner({ data, go, justOpened, f }) {
   const { scene, trail, avatar, title } = equipment(data)
   const hour = new Date().getHours()
   const greeting = hour < 5 || hour >= 18 ? 'Guten Abend!' : hour < 12 ? 'Guten Morgen!' : 'Guten Tag!'
   const xp = data.days[day()] || 0
   const copy =
     xp >= data.goal
-      ? 'Du hast dein Tagesziel erreicht!'
+      ? 'Dein Tagesziel ist erreicht.'
       : xp
         ? 'Noch ' + (data.goal - xp) + ' XP bis zum Tagesziel.'
         : !data.total && !Object.keys(data.days).length
-          ? 'Bereit für deine erste Lektion?'
-          : 'Bereit für die nächste Runde?'
+          ? 'Deine erste Lektion hat fünf Fragen.'
+          : 'Weiter in ' + label(f.lf) + ' · GAP ' + data.gap
   return (
     <section
       ref={panorama}
@@ -149,10 +149,7 @@ function Banner({ data, go, justOpened }) {
           <span>{dateLabel.format(new Date())}</span>
           <span>{shortDate.format(new Date())}</span>
         </div>
-        <h1>
-          {greeting}
-          <span aria-hidden="true">👋</span>
-        </h1>
+        <h1>{greeting}</h1>
         <p>{copy}</p>
         <button className="primary" onClick={() => go(0)}>
           Zum Lernpfad <ArrowRight size={19} strokeWidth={2.6} />
@@ -331,6 +328,8 @@ export function Review({ data, begin, wide }) {
 
 function Today({ data, f, update, begin, lesson, kept, resume }) {
   const { next, clip, film } = suggested(data, f)
+  const field = findField(next.lf)
+  const position = field.lessons.indexOf(next) + 1
   const games = canRun(data, day().slice(0, 7)) ? rotation : rotation.slice(1)
   const [game, title, meta] = games[Math.floor(Date.parse(day()) / 86400000) % games.length]
   const again = Review({ data, begin })
@@ -345,19 +344,20 @@ function Today({ data, f, update, begin, lesson, kept, resume }) {
         <Pick
           kind="learn"
           Icon={BookOpen}
-          type={data.done[next.id] ? 'Wiederholung' : 'Lektion'}
+          type={data.done[next.id] ? 'Wiederholung' : label(next.lf)}
           title={next.title}
-          info={label(next.lf) + ' · ' + next.qs.length + ' Fragen'}
+          info={'Lektion ' + position + ' von ' + field.lessons.length + ' · ' + next.qs.length + ' Fragen'}
           onClick={() => lesson(next)}
         >
-          <img src="/bank.webp" alt="" />
+          <BranchArt />
         </Pick>
         <Pick
           kind="watch"
           Icon={CirclePlay}
           type="Lernvideo"
           title={film.title}
-          info={film.duration + ' Min. · ' + (data.clips[clip] ? 'Gelöst' : '10 XP')}
+          info={(film.duration.startsWith('0:') ? Number(film.duration.slice(2)) + ' Sek.' : film.duration + ' Min.') +
+            ' · ' + (data.clips[clip] ? 'Gelöst' : '10 XP')}
           onClick={() => begin({ film: clip })}
         >
           <ScreenArt />

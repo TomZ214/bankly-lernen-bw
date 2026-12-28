@@ -12,10 +12,11 @@ import {
   MapPin,
   PiggyBank,
   Trophy,
-  X,
+  Search,
 } from 'lucide-react'
 import { Bolt, Target } from './art'
-import { PadArt, Riverside, ScreenArt } from './home-art'
+import { BranchArt, PadArt, ScreenArt } from './home-art'
+import { BankingHall, Money } from './landing-art'
 import { LiveFino } from './fino-live'
 import { arrive, interactive, panorama, reducedMotion } from './motion'
 import { GapSwitch, Pick, SeasonCard, Week } from './home'
@@ -35,45 +36,6 @@ export function shouldWelcome(data, account) {
     !Object.keys(data.days).length &&
     !new URLSearchParams(location.search).has('lernen') &&
     !matchMedia('(display-mode: standalone)').matches
-  )
-}
-
-const notes = {
-  50: ['#f7a04b', '#d9762a', '#fff1df'],
-  20: ['#68a6f3', '#3d78cf', '#e8f3ff'],
-  5: ['#93b3a8', '#668a7e', '#effaf5'],
-}
-function Money({ value }) {
-  if (value === 2)
-    return (
-      <svg viewBox="0 0 104 66" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <g key={i} transform={'translate(' + (30 + i * 22) + ' 34)'}>
-            <ellipse cy="4" rx="24" ry="25" fill="#c57d0b" />
-            <circle r="24" fill="#ffd447" />
-            <circle r="16" fill="#e9eef3" stroke="#f1ab1d" strokeWidth="3" />
-          </g>
-        ))}
-        <text x="74" y="42" textAnchor="middle" fontSize="22" fontWeight="1000" fill="#5d6f85">
-          2
-        </text>
-      </svg>
-    )
-  const [face, edge, light] = notes[value]
-  return (
-    <svg viewBox="0 0 104 66" aria-hidden="true">
-      {[2, 1, 0].map((i) => (
-        <g key={i} transform={'translate(' + (6 + i * 3) + ' ' + (4 + i * 7) + ')'}>
-          <rect y="4" width="86" height="42" rx="8" fill={edge} />
-          <rect width="86" height="42" rx="8" fill={face} />
-          <rect x="5" y="5" width="76" height="32" rx="5" fill="none" stroke={light} strokeWidth="2" opacity=".6" />
-          <circle cx="43" cy="21" r="13" fill={light} />
-          <text x="43" y="28.5" textAnchor="middle" fontSize="19" fontWeight="1000" fill={edge}>
-            {value}
-          </text>
-        </g>
-      ))}
-    </svg>
   )
 }
 
@@ -115,19 +77,19 @@ function CashCheck({ data, update, won, next }) {
           </span>
         )}
       </div>
-      <p>Fino hat die Kasse gezählt und sich bei einem Stapel verrechnet. Welcher ist es?</p>
+      <p>Fino hat die Kasse gezählt. Welchen Betrag hat er falsch eingetragen?</p>
       <div className={'cash' + (found ? ' solved' : '')}>
         {stacks.map(([n, value, amount], i) => {
           const wrong = n * value !== amount
           return (
             <button
               key={value}
-              className={'cash-' + value + (picked === i ? (wrong ? ' right' : ' wrong') : '')}
+              className={'cash-' + value + (picked === i ? (wrong ? ' right' : ' counted') : '')}
               aria-pressed={picked === i}
               disabled={found}
               onClick={() => choose(i)}
             >
-              <Money value={value} />
+              <Money value={value} count={n} />
               <strong>
                 {n} × {value} €
               </strong>
@@ -146,11 +108,11 @@ function CashCheck({ data, update, won, next }) {
       </div>
       <div role="status" ref={note}>
         {picked !== null && (
-          <div key={picked} className={'cash-note ' + (found ? 'good' : 'bad')}>
-            <i>{found ? <Check size={24} strokeWidth={4} /> : <X size={24} strokeWidth={4} />}</i>
+          <div key={picked} className={'cash-note ' + (found ? 'good' : 'hint')}>
+            <i>{found ? <Check size={24} strokeWidth={4} /> : <Search size={23} strokeWidth={2.5} />}</i>
             <div>
               <strong>
-                {found ? 'Richtig!' : 'Nicht ganz'}
+                {found ? 'Richtig!' : 'Hier stimmt der Betrag.'}
                 {earned && (
                   <span className="landing-chip">
                     <Bolt size={17} /> +5 XP
@@ -159,8 +121,8 @@ function CashCheck({ data, update, won, next }) {
               </strong>
               <p>
                 {found
-                  ? n + ' × ' + value + ' € sind ' + n * value + ' €, nicht ' + amount + ' €.'
-                  : n + ' × ' + value + ' € sind ' + amount + ' €. Der Stapel passt.'}
+                  ? n + ' × ' + value + '\u00a0€ ergeben ' + n * value + '\u00a0€. Fino hat ' + (amount - n * value) + '\u00a0€ zu viel eingetragen.'
+                  : n + ' × ' + value + '\u00a0€ sind ' + amount + '\u00a0€. Prüfe die anderen Beträge.'}
               </p>
             </div>
             {found && (
@@ -185,27 +147,10 @@ function Plan({ data, start, enter }) {
         <h2>Dein Plan</h2>
         <GapSwitch gap={gap} change={setGap} />
       </div>
-      <article className="box" ref={arrive}>
+      <article className={'box' + (Object.keys(data.days).length ? ' with-week' : '')} ref={arrive}>
         <div className="planner">
-          <div className="target">
-            <Target />
-            <div>
-              <b>
-                {plan ? plan.perWeek : '?'}{' '}
-                <span>{plan?.perWeek === 1 ? 'Lektion pro Woche' : 'Lektionen pro Woche'}</span>
-              </b>
-              <small role="status">
-                {!plan
-                  ? 'Wann ist deine Prüfung?'
-                  : 'Noch ' +
-                    plural(plan.days, 'Tag', 'Tage') +
-                    ' für ' +
-                    plural(plan.open, 'Lektion', 'Lektionen') +
-                    (plan.tight ? '. Das wird knapp, starte mit den Kurztests.' : '')}
-              </small>
-            </div>
-          </div>
           <label className="input">
+            <b>Wann schreibst du die GAP {gap}?</b>
             <input
               type="date"
               aria-label="Prüfungstermin"
@@ -217,11 +162,30 @@ function Plan({ data, start, enter }) {
               }}
             />
           </label>
+          <div role="status">
+            {plan ? (
+              <div className="target">
+                <Target />
+                <div>
+                  <b>
+                    {plan.perWeek}{' '}
+                    <span>{plan.perWeek === 1 ? 'Lektion pro Woche' : 'Lektionen pro Woche'}</span>
+                  </b>
+                  <small>
+                    Noch {plural(plan.days, 'Tag', 'Tage')} für {plural(plan.open, 'Lektion', 'Lektionen')}.
+                    {plan.tight && ' Wenig Zeit? Beginne mit einem Kurztest.'}
+                  </small>
+                </div>
+              </div>
+            ) : (
+              <p>{date ? 'Wähle ein Datum ab morgen.' : 'Mit deinem Prüfungstermin berechnet Bankly, wie viele Lektionen du pro Woche brauchst.'}</p>
+            )}
+          </div>
           <button className="primary wide" disabled={!plan} onClick={() => start({ gap, date })}>
             Mit diesem Plan starten
           </button>
         </div>
-        <Week data={data} go={enter} />
+        {Object.keys(data.days).length > 0 && <Week data={data} go={enter} />}
       </article>
       <SeasonCard data={data} go={enter} />
     </section>
@@ -311,7 +275,7 @@ const faq = [
     PiggyBank,
     'amber',
     'Was kostet Bankly?',
-    'Nichts. Es gibt keine Werbung und keine Käufe. Ohne Konto bleibt dein Lernstand in diesem Browser gespeichert.',
+    'Die App ist kostenlos und werbefrei. Ohne Konto bleibt dein Lernstand in diesem Browser.',
   ],
   [
     CloudUpload,
@@ -323,7 +287,7 @@ const faq = [
     ClipboardCheck,
     'violet',
     'Sind das echte Prüfungsaufgaben?',
-    'Nein, die Aufgaben sind für Bankly geschrieben und folgen den Lernfeldern im Bildungsplan Baden-Württemberg. Bankly gehört nicht zur IHK, und eine Prüfungskommission hat die Inhalte nicht abgenommen.',
+    'Bankly nutzt eigene Übungsaufgaben zum Bildungsplan Baden-Württemberg. Die App ist unabhängig von der IHK. Zum Aufgabenformat findest du Hinweise unter „Hilfe & Quellen“.',
   ],
   [
     MapPin,
@@ -367,16 +331,17 @@ export function Landing({ data, update, go, close, show, setModal }) {
       </header>
       <main className="landing-wrap home">
         <section className="welcome-land" ref={panorama} {...interactive}>
-          <Riverside />
+          <BankingHall />
           <LiveFino className={'welcome-fox' + (happy ? ' happy' : '')} />
+          <div className="teller-counter" aria-hidden="true"><span>Fino</span></div>
           <div className="hello">
             <div className="home-date">
               <GraduationCap size={18} strokeWidth={2.5} />
               <span>Für GAP 1 und GAP 2</span>
               <span>GAP 1 und GAP 2</span>
             </div>
-            <h1>Deine Bankprüfung, Frage für Frage.</h1>
-            <p>Lerne mit Fino in kleinen Runden. Kostenlos und ohne Konto.</p>
+            <h1>Bankwissen für Schule und Prüfung.</h1>
+            <p>Für Bankkaufleute in Baden-Württemberg. Kostenlos und ohne Anmeldung.</p>
             <button className="primary" onClick={() => enter()}>
               {known ? 'Weiterlernen' : 'Jetzt loslernen'} <ArrowRight size={19} strokeWidth={2.6} />
             </button>
@@ -389,25 +354,25 @@ export function Landing({ data, update, go, close, show, setModal }) {
           <CashCheck data={data} update={update} won={() => cheer(true)} next={lesson} />
           <section className="landing-learn">
             <div className="home-title">
-              <h2>So lernst du</h2>
+              <h2>Womit möchtest du starten?</h2>
             </div>
             <div className="picks">
               <Pick
                 kind="learn"
                 Icon={BookOpen}
                 type="Lektionen"
-                title="Fünf Fragen, alle erklärt"
-                info={lessons.length + ' Lektionen'}
+                title={first.title}
+                info={'5 Fragen · ' + lessons.length + ' Lektionen insgesamt'}
                 onClick={lesson}
               >
-                <img src="/bank.webp" alt="" />
+                <BranchArt />
               </Pick>
               <Pick
                 kind="watch"
                 Icon={CirclePlay}
                 type="Lernvideos"
-                title="Rechnen in einer Minute"
-                info={Object.keys(films).length + ' Videos'}
+                title="Rechnen am Beispiel"
+                info={Object.keys(films).length + ' Videos mit Aufgaben'}
                 onClick={() => enter(2, 'films')}
               >
                 <ScreenArt />
@@ -416,8 +381,8 @@ export function Landing({ data, update, go, close, show, setModal }) {
                 kind="game"
                 Icon={Gamepad2}
                 type="Lernspiele"
-                title="Mit Fino zum Tresor rennen"
-                info="6 Spiele, eins davon in 3D"
+                title="Am Bankschalter"
+                info="Buche, berate und prüfe Belege"
                 onClick={() => enter(2, 'games')}
               >
                 <PadArt />
