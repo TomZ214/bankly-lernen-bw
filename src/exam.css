@@ -1,0 +1,119 @@
+.exam {
+  display: grid;
+  gap: 20px;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.exam-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exam-toolbar p {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.exam-toolbar b { color: var(--ink); }
+.exam .score-link {
+  flex: none;
+  padding: 10px 14px;
+  min-height: 44px;
+  background: var(--pale);
+  color: var(--teal);
+  border-radius: 12px;
+  font-size: 15px;
+}
+.exam-section {
+  padding: 22px;
+  background: var(--card);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.exam-section h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 850;
+}
+.exam-section h2 svg { color: var(--teal); }
+.exam-section p {
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.exam-area {
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+.exam-area:last-child { padding-bottom: 0; }
+.exam-section > p + :is(.exam-area, .line) { margin-top: 16px; }
+.exam-area h3 {
+  text-wrap: balance;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.exam-area p { margin-top: 4px; font-size: 14px; }
+.exam .exam-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.exam .exam-actions button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 6px;
+  border-radius: 13px;
+  padding: 13px 15px;
+  text-align: left;
+  background: var(--soft);
+  color: var(--ink);
+  line-height: 1.35;
+  white-space: normal;
+  hyphens: none;
+}
+.exam-actions button small {
+  font-weight: 600;
+  color: var(--copy);
+}
+.exam-actions button svg {
+  grid-area: 1 / 2 / span 2;
+  color: var(--teal);
+}
+.exam-section .line {
+  padding: 14px 0;
+  font-weight: 650;
+}
+.exam-section .line:last-child { padding-bottom: 2px; }
+.exam-section .line svg:last-child { color: var(--copy); }
+@media (hover: hover) {
+  .exam .score-link:hover { background: var(--pale-edge); }
+  .exam .exam-actions button:hover {
+    background: var(--pale);
+    color: var(--teal);
+  }
+}
+@container (max-width: 430px) {
+  .exam-section { padding: 17px; }
+  .exam-section h2 { font-size: 20px; }
+  .exam .exam-actions button {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 12px 4px;
+    font-size: 15px;
+  }
+  .exam-actions button svg { display: none; }
+}
+@container (max-width: 345px) {
+  .exam-toolbar p { font-size: 14px; }
+  .exam .score-link { padding-inline: 9px; }
+  .exam .exam-actions { gap: 7px; }
+  .exam .exam-actions button { font-size: 14px; }
+  .exam-actions button small { font-size: 12px; }
+}

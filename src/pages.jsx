@@ -19,6 +19,7 @@ import {
   Lightbulb,
   MapPin,
   Scale,
+  X,
 } from 'lucide-react'
 import {
   fields,
@@ -59,6 +60,7 @@ import { ExamCalculator } from './exam-calculator'
 import { GateReview } from './gate-review'
 import { grades } from './run-grades'
 import { measured } from './run-tune'
+import './catalog.css'
 export { Exam } from './exam'
 const month = new Intl.DateTimeFormat('de-DE', { month: 'short' })
 const compactDate = (d) => d.split('-').reverse().join('.')
@@ -75,12 +77,37 @@ function Goals({ data, update }) {
   )
 }
 const tones = ['teal', 'violet', 'blue', 'amber', 'coral']
-export function FieldTile({ lf }) {
+export function CatalogSearch({ query, search, input, label, placeholder }) {
+  function clear() {
+    search('')
+    input.current.focus()
+  }
+  return (
+    <div className="search">
+      <Search size={20} />
+      <input
+        ref={input}
+        aria-label={label}
+        type="search"
+        {...searchKeys}
+        placeholder={placeholder}
+        value={query}
+        onChange={(e) => search(e.target.value)}
+      />
+      {query && (
+        <button aria-label="Suche löschen" onClick={clear}>
+          <X size={19} />
+        </button>
+      )}
+    </div>
+  )
+}
+export function FieldTile({ lf, register }) {
   const Icon = lf === 'W' ? Scale : MapPin
   const at = typeof lf === 'number' ? lf - 1 : lf === 'A' ? 3 : lf === 'B' ? 4 : 2
   return (
-    <i className={'icon-tile tone-' + tones[at % 5]} aria-hidden="true">
-      {typeof lf === 'number' ? lf : <Icon size={22} strokeWidth={2.5} />}
+    <i className={register ? 'catalog-index' : 'icon-tile tone-' + tones[at % 5]} aria-hidden="true">
+      {typeof lf === 'number' ? register ? String(lf).padStart(2, '0') : lf : <Icon size={21} />}
     </i>
   )
 }
@@ -89,80 +116,101 @@ function Field({ f, data, show, details = false, lesson, setModal, view, found, 
   // What has been closed in one search is open again in the next.
   const [open, toggle] = useKept(view, 'field-' + f.lf + (found ? ':' + term : ''), null)
   const expanded = details && (open ?? !!found)
+  const completed = score(f, data)
+  const size = f.lessons.length
+  const drawer = React.useId()
   return (
-    <article className={details ? 'box field' : 'field'} ref={details ? arrive : undefined}>
+    <article className="field" ref={details ? arrive : undefined}>
       <button
         className="fieldrow"
         onClick={() => (details ? toggle(!expanded) : show(f))}
         aria-expanded={details ? expanded : undefined}
+        aria-controls={expanded ? drawer : undefined}
       >
-        <FieldTile lf={f.lf} />
+        <FieldTile lf={f.lf} register={details} />
         <span>
-          <small className="eyebrow">
-            {label(f.lf)} · GAP {f.gap}
-          </small>
+          {details ? (
+            <small>
+              <span className="catalog-access">{label(f.lf)} · </span>
+              GAP {f.gap}
+              {found && ' · ' + found.length + ' Treffer'}
+            </small>
+          ) : (
+            <small className="eyebrow">
+              {label(f.lf)} · GAP {f.gap}
+            </small>
+          )}
           <strong>{f.title}</strong>
-          <progress max={f.lessons.length} value={score(f, data)} aria-hidden="true" />
+          {!details && <progress max={size} value={completed} aria-hidden="true" />}
         </span>
-        <b>
-          {score(f, data)}/{f.lessons.length}
+        <b className={completed === size ? 'is-complete' : ''}>
+          <span aria-hidden="true">
+            {completed}/{size}
+          </span>
+          <span className="catalog-access">
+            {completed} von {size} Lektionen abgeschlossen
+          </span>
+          {details && <progress max={size} value={completed} aria-hidden="true" />}
         </b>
         {details ? <ChevronDown className={expanded ? 'rotate' : ''} /> : <ChevronRight />}
       </button>
-      {expanded && found && (
-        <div className="drawer">
-          {found.map((l) => (
-            <button key={l.id} className="line" onClick={() => lesson(l)}>
-              {data.done[l.id] ? <Check color="#00a383" /> : <span>{f.lessons.indexOf(l) + 1}</span>}
-              {l.title}
-              <ChevronRight />
-            </button>
-          ))}
-        </div>
-      )}
-      {expanded && !found && (
-        <div className="drawer">
-          <p>{f.full}</p>
-          {guides[f.lf] && (
+      {expanded && (
+        <div id={drawer} className="drawer">
+          {!found && <p>{f.full}</p>}
+          {!found && guides[f.lf] && (
             <button className="line" onClick={() => setModal({ guide: f.lf })}>
               <BookOpen />
               Lernzettel · {guides[f.lf].title}
               <ChevronRight />
             </button>
           )}
-          {f.lessons.map((l, i) => (
+          {(found || f.lessons).map((l) => (
             <button key={l.id} className="line" onClick={() => lesson(l)}>
-              {data.done[l.id] ? <Check color="#00a383" /> : <span>{i + 1}</span>}
+              {data.done[l.id] ? (
+                <Check aria-label="Abgeschlossen" />
+              ) : (
+                <span>{f.lessons.indexOf(l) + 1}</span>
+              )}
               {l.title}
               <ChevronRight />
             </button>
           ))}
-          {challenges[f.lf] && (
+          {!found && challenges[f.lf] && (
             <button className="line" onClick={() => setModal({ challenge: f.lf })}>
               <Calculator />
               {data.solved[f.lf] ? 'Profi-Fall wiederholen' : 'Profi-Fall lösen'}
               <ChevronRight />
             </button>
           )}
-          {cards[f.lf] && (
+          {!found && cards[f.lf] && (
             <button className="line" onClick={() => setModal({ cards: cards[f.lf], title: label(f.lf) })}>
               <Layers />
               {cards[f.lf].length} Karteikarten
               <ChevronRight />
             </button>
           )}
-          <button className="secondary wide" onClick={() => show(f)}>
-            Im Lernpfad öffnen
-            <ArrowRight size={17} />
-          </button>
+          {!found && (
+            <button className="secondary wide" onClick={() => show(f)}>
+              Im Lernpfad öffnen
+              <ArrowRight size={17} />
+            </button>
+          )}
         </div>
       )}
     </article>
   )
 }
 export function Pages(ctx) {
+  const register = React.useRef(null)
+  const input = React.useRef(null)
   const [query, search] = useKept(ctx.view, 'query', ''),
     [filter, change] = useKept(ctx.view, 'filter', 0)
+  // The search stays at the top even deep in the register. Show the first hit after a change.
+  function refine(value, next = filter) {
+    if (register.current.getBoundingClientRect().top < 0) register.current.scrollIntoView()
+    search(value)
+    change(next)
+  }
   const term = normal(query.trim()),
     asked = askedField(query)
   const named = (f) =>
@@ -184,25 +232,30 @@ export function Pages(ctx) {
         )
     : []
   return (
-    <div className="stack">
-      <label className="search">
-        <Search size={20} />
-        <input
-          aria-label="Lernfelder und Lektionen suchen"
-          type="search"
-          {...searchKeys}
-          placeholder="Thema suchen …"
-          value={query}
-          onChange={(e) => search(e.target.value)}
+    <div className="stack catalog" ref={register}>
+      <div className="catalog-tools">
+        <CatalogSearch
+          {...{ query, input }}
+          search={refine}
+          label="Lernfelder und Lektionen suchen"
+          placeholder="Lernfeld oder Thema suchen"
         />
-      </label>
-      <div className="filters">
-        {['Alle', 'GAP 1', 'GAP 2', 'Neu'].map((t, i) => (
-          <button key={t} aria-pressed={filter === i} onClick={() => change(i)}>
-            {t}
-          </button>
-        ))}
+        <div className="filters" role="group" aria-label="Lernfelder filtern">
+          {['Alle', 'GAP 1', 'GAP 2', 'Neu'].map((t, i) => (
+            <button key={t} aria-pressed={filter === i} onClick={() => refine(query, i)}>
+              {t}
+            </button>
+          ))}
+        </div>
       </div>
+      {(hits.length || fresh.length || foundCards.length) > 0 && (
+        <div className="catalog-access" role="status">
+          {filter === 3
+            ? plural(fresh.length, 'neues Thema', 'neue Themen')
+            : plural(hits.length, 'Bereich', 'Bereiche')}
+          {foundCards.length > 0 && ' und ' + plural(foundCards.length, 'Karteikarte', 'Karteikarten')}
+        </div>
+      )}
       {fresh.length > 0 && (
         <article className="box fresh">
           <h3>{fresh.length === 1 ? 'Ein neues Thema' : fresh.length + ' neue Themen'}</h3>
@@ -220,7 +273,12 @@ export function Pages(ctx) {
         </article>
       )}
       {!fresh.length && !foundCards.length && hits.length === 0 && (
-        <p>Kein Treffer. Versuche ein anderes Thema.</p>
+        <div className="catalog-empty">
+          <p role="status">
+            {filter ? 'Kein Treffer mit diesem Filter.' : 'Kein Treffer. Versuche ein anderes Thema.'}
+          </p>
+          {filter > 0 && <button onClick={() => refine(query, 0)}>Alle Lernfelder durchsuchen</button>}
+        </div>
       )}
       {hits.map(([f, found]) => (
         <Field key={f.lf + (found ? ':' + term : '')} {...ctx} {...{ f, found, term }} details />

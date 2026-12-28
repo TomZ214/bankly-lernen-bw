@@ -77,6 +77,7 @@ try {
     // The global close icon intentionally extends its hit area by 6px.
     for (const el of document.querySelectorAll('.ledger-desk button,.ledger-slip,.ledger-rules table')) {
       if (el.scrollWidth > el.clientWidth + 1) throw Error([el.className, el.scrollWidth, el.clientWidth, el.textContent].join(' · '))
+      if (el.matches('button') && el.getBoundingClientRect().height < 44) throw Error('Small target ' + el.className)
     }
   })
   const post = () => loc('.ledger-post').click()
@@ -111,7 +112,8 @@ try {
     for (let i = 0; i < 5; i++) {
       const [debit, credit, value] = sheets[r][i]
       const amount = await loc('.ledger-slip strong').innerText()
-      assert.equal(Number(amount.replaceAll('.', '').split(',')[0]), value)
+      assert.equal(amount, value.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' }))
+      assert.equal(await loc('.ledger-imprint small').textContent(), 'Beleg 0' + (i + 1))
       assert(await loc('.ledger-post').isDisabled())
       await loc('.ledger-rules summary').click()
       await fit()
@@ -122,10 +124,13 @@ try {
         await post()
         await loc('.ledger-tip').waitFor()
         assert.match(await loc('.ledger-tip').innerText(), /Tausche/)
+        assert.equal(await loc('.ledger-pair .matched').count(), 0)
+        assert.equal(await loc('.ledger-options [aria-pressed=true]').count(), 2)
         assert(await loc('.ledger-post').isDisabled())
         await loc('.ledger-swap').tap()
         await post()
         assert.match(await loc('.judgement strong').innerText(), /1 XP/)
+        assert.equal(await loc('.ledger-pair .matched').count(), 2)
       } else if (r === 0 && i === 1) {
         await pick('central')
         await pick(credit)
@@ -134,6 +139,7 @@ try {
         await pick('cash')
         await post()
         await loc('.judgement .bad').waitFor()
+        assert.equal(await loc('.ledger-pair .different').count(), 1)
         assert.equal(await loc('.ledger-stamp').count(), 0)
       } else {
         await loc('.ledger-pair button').nth(1).click()
@@ -145,6 +151,7 @@ try {
         }
         await pick(debit)
         await fit()
+        assert(await loc('.ledger-post').evaluate((b) => b.getBoundingClientRect().bottom <= innerHeight))
         await post()
         await loc('.ledger-stamp').waitFor()
         assert.match(await loc('.judgement strong').innerText(), /3 XP/)

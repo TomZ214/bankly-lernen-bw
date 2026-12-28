@@ -143,8 +143,16 @@
     color: var(--teal);
   }
 }
+.pass-small {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+  border-radius: 18px;
+  color: var(--ink);
+  font-size: 15px;
+}
 .pass-small .crest {
-  width: clamp(54px, 21%, 72px);
+  width: clamp(42px, 18%, 56px);
 }
 .pass-small > span {
   display: flex;
@@ -152,11 +160,12 @@
   flex: 1;
 }
 .pass-small small {
-  font-size: 12px;
+  font-size: 13px;
+  color: var(--copy);
 }
 .pass-small progress {
-  background: #a4742224;
-  height: 8px;
+  background: var(--soft);
+  height: 6px;
   margin: 6px 0;
   width: 100%;
 }

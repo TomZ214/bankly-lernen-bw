@@ -1,4 +1,5 @@
 dialog.bankly-launch {
+  font-family: var(--display);
   position: fixed;
   inset: 0;
   width: 100%;

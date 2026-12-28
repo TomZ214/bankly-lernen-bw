@@ -25,15 +25,15 @@ export function Arithmetic({ gap, view, setModal, children }) {
       </div>
       {guided ? (
         <section className="coach-menu" aria-label="Rechencoach">
-          <h3>In drei Schritten rechnen</h3>
-          <p>Trag jeden Zwischenschritt ein. Danach probierst du es mit neuen Zahlen ohne Hilfe.</p>
+          <h3>In drei Schritten zur Lösung</h3>
+          <p>Rechne erst mit Tipps und dann mit neuen Zahlen allein.</p>
           <div className="coach-choices">
             {Object.entries(cases).map(([kind, { fields, title }]) => {
               const lf = fields.find((num) => findField(num).gap === gap)
               if (!lf) return null
               const Icon = symbols[kind]
               return (
-                <button key={kind} className={'coach-option case-' + kind}
+                <button key={kind} className={'coach-option case-' + kind} aria-haspopup="dialog"
                   onClick={() => setModal({ coach: drawCase(kind) })}>
                   <span className="coach-symbol"><Icon size={24} /></span>
                   <span><small>{label(lf)}</small>{title}</span>
@@ -52,19 +52,71 @@ export function Arithmetic({ gap, view, setModal, children }) {
 export function CoachLink({ kind, setModal }) {
   if (!Object.hasOwn(cases, kind)) return null
   return (
-    <button className="coach-link" type="button" onClick={() => setModal({ coach: drawCase(kind) })}>
+    <button className="coach-link" type="button" aria-haspopup="dialog" onClick={() => setModal({ coach: drawCase(kind) })}>
       <Calculator size={19} /> Mit neuen Zahlen üben <ChevronRight size={17} />
     </button>
   )
 }
 
-function Solution({ task }) {
+function Solution({ task, final }) {
   return (
     <div className="coach-line">
       <span>{task.title}</span>
       <strong>{amount(task.answer, task.unit)}</strong>
       <small>{glue(task.calculation)}</small>
-      {task.explanation && <small>{glue(task.explanation)}</small>}
+      {task.explanation && (
+        <p>{glue(task.explanation)}{!final && task.followup && ' ' + task.followup}</p>
+      )}
+    </div>
+  )
+}
+
+function Story({ item, index, solo, complete }) {
+  if (!complete && (solo || !index)) return (
+    <>
+      <p className="coach-story">{item.story}</p>
+      {solo && item.conditions && <p className="coach-story">{item.conditions}</p>}
+    </>
+  )
+  const liability = !complete && index === 1 && item.conditions
+  return (
+    <>
+      <details className="coach-recap">
+        <summary>Fall noch einmal lesen</summary>
+        <p>{item.story}</p>
+        {!liability && item.conditions && <p>{item.conditions}</p>}
+      </details>
+      {liability && <p className="coach-story">{item.conditions}</p>}
+    </>
+  )
+}
+
+function Receipt({ item, index, solo, shown }) {
+  const Icon = symbols[item.kind]
+  return (
+    <div className="coach-receipt">
+      <div><Icon size={17} aria-hidden="true" /> {item.kind === 'karte' ? 'Abhebungen' : 'Angaben'}</div>
+      <dl>
+        {item.facts.map(([name, text]) => {
+          const [label, timing] = name.split(/ (?=(?:vor|nach) der Sperranzeige$)/)
+          return (
+            <div key={name}>
+              <dt>{label}{timing && <span> {timing}</span>}</dt>
+              <dd>{text}</dd>
+            </div>
+          )
+        })}
+        {!solo && item.steps.slice(0, index).map((s, i) => (
+          <div key={s.title} className={'coach-done' + (shown.includes(i) ? ' shown' : '')}>
+            <dt>
+              {shown.includes(i) ? <Lightbulb size={15} role="img" aria-label="Lösung gezeigt" />
+                : <Check size={15} role="img" aria-label="Selbst berechnet" />}
+              {s.title}
+            </dt>
+            <dd>{amount(s.answer, s.unit)}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
@@ -73,15 +125,15 @@ export function Coach({ exercise, close }) {
   const [round, setRound] = useState({ item: exercise, solo: false })
   const { item, solo } = round
   const [index, advance] = useState(0)
-  const [assisted, help] = useState(false)
+  const [shown, help] = useState([])
+  const assisted = shown.length > 0
   const [value, edit] = useState('')
   const [state, mark] = useState(null)
   const [tip, showTip] = useState(false)
   const field = useRef(null)
-  const next = useRef(null)
+  const feedback = useRef(null)
   const heading = useRef(null)
   const first = useRef(true)
-  const Icon = symbols[item.kind]
   const last = item.steps.length - 1
   const task = item.steps[index]
   const complete = state?.key === 'correct' || state?.key === 'revealed'
@@ -100,12 +152,18 @@ export function Coach({ exercise, close }) {
   }, [round, index])
   useEffect(() => {
     if (!state) return
-    const target = complete ? next.current : field.current
-    target?.focus({ preventScroll: true })
-    if (!complete) target?.select()
-    const area = complete ? target?.parentElement : target?.form
-    area?.scrollIntoView({ block: 'nearest' })
-  }, [state, complete])
+    if (complete) {
+      const area = feedback.current
+      const target = finished ? area : area.querySelector('button')
+      target.focus({ preventScroll: true })
+      if (finished) area.closest('dialog').scrollTop = 0
+      else area.scrollIntoView({ block: 'nearest' })
+    } else {
+      field.current.focus({ preventScroll: true })
+      field.current.select()
+      field.current.form.scrollIntoView({ block: 'nearest' })
+    }
+  }, [state, complete, finished])
 
   function submit(e) {
     e.preventDefault()
@@ -129,47 +187,35 @@ export function Coach({ exercise, close }) {
   }
   function another(solve) {
     setRound({ item: drawCase(item.kind), solo: solve })
-    help(false)
+    help([])
     goTo(solve ? last : 0)
   }
 
   return (
     <Dialog close={close} unsaved={!complete && value.trim() ? 'Deine Eingabe verwerfen?' : undefined}>
       <div className={'coach case-' + item.kind}>
-        <small className="eyebrow">
-          <span>Rechencoach · </span>{solo ? 'Selbst lösen' : 'Schritt ' + active + ' von ' + progress}
-        </small>
-        <h2 id="dialogtitle" ref={heading} tabIndex={-1}>{item.title}</h2>
-        <div className="coach-track" aria-hidden="true">
-          {Array.from({ length: progress }, (_, i) =>
-            <i key={i} className={i < active - 1 || (i === active - 1 && complete) ? 'covered' : i === active - 1 ? 'current' : ''} />
-          )}
+        <div className="coach-heading">
+          <small className="eyebrow">
+            <span>Rechencoach · </span>{solo ? 'Selbst lösen' : 'Schritt ' + active + ' von ' + progress}
+          </small>
+          <h2 id="dialogtitle" ref={heading} tabIndex={-1}>{item.title}</h2>
+          <div className="coach-track" aria-hidden="true">
+            {Array.from({ length: progress }, (_, i) =>
+              <i key={i} className={shown.includes(i) ? 'shown' : i < active - 1 || (i === active - 1 && complete)
+                ? 'covered' : i === active - 1 ? 'current' : ''} />
+            )}
+          </div>
         </div>
         {!finished && (
           <>
-            {solo || !index ? <p className="coach-story">{item.story}</p> : (
-              <details className="coach-recap">
-                <summary>Fall noch mal lesen</summary>
-                <p>{item.story}</p>
-              </details>
-            )}
-            {item.conditions && (solo || index === 1) && <p className="coach-story">{item.conditions}</p>}
-            <div className="coach-receipt">
-              <div><Icon size={18} /> Angaben</div>
-              <dl>
-                {item.facts.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
-                {!solo && item.steps.slice(0, index).map((s) => (
-                  <div key={s.title} className="coach-done">
-                    <dt><Check size={15} /> {s.title}</dt><dd>{amount(s.answer, s.unit)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <Story {...{ item, index, solo, complete }} />
+            <Receipt {...{ item, index, solo, shown }} />
           </>
         )}
         {complete ? (
-          <section className={'coach-checked' + (finished ? ' final' : '')} key={index}>
-            <div className={state.key === 'revealed' || (finished && assisted) ? 'shown' : 'solved'} role="status">
+          <section className={'coach-checked' + (finished ? ' final' : '')} key={index}
+            ref={feedback} tabIndex={-1} aria-labelledby="coach-result">
+            <div id="coach-result" className={state.key === 'revealed' || (finished && assisted) ? 'shown' : 'solved'} role="status">
               {finished ? (
                 assisted ? <><Lightbulb /> Rechenweg vollständig</>
                 : <><Trophy /> {solo ? 'Selbst gelöst!' : 'Alle drei Schritte richtig!'}</>
@@ -177,11 +223,10 @@ export function Coach({ exercise, close }) {
             </div>
             {finished ? (
               <>
-                <p>{item.story}</p>
-                {item.conditions && <p>{item.conditions}</p>}
-                {item.steps.map((s) => <Solution key={s.title} task={s} />)}
+                <Story item={item} complete />
+                {item.steps.map((s) => <Solution key={s.title} task={s} final />)}
                 <div className="coach-end">
-                  <button className="primary" ref={next} onClick={() => another(true)}>
+                  <button className="primary" onClick={() => another(true)}>
                     <RefreshCw size={17} /> {solo ? 'Neue Aufgabe' : 'Jetzt ohne Hilfe'}
                   </button>
                   <button className="secondary" onClick={close}>Fertig</button>
@@ -190,9 +235,8 @@ export function Coach({ exercise, close }) {
             ) : (
               <>
                 <Solution task={task} />
-                {task.followup && <p>{task.followup}</p>}
                 <div className="coach-end">
-                  <button className="primary" ref={next} onClick={() => goTo(index + 1)}>
+                  <button className="primary" onClick={() => goTo(index + 1)}>
                     Weiter <ArrowRight size={18} />
                   </button>
                 </div>
@@ -233,7 +277,7 @@ export function Coach({ exercise, close }) {
                 </button>
               ) : tip || state?.key === 'wrong' ? (
                 <button type="button" className="secondary" onClick={() => {
-                  help(true)
+                  help([...shown, index])
                   mark({ key: 'revealed' })
                 }}>Schritt zeigen</button>
               ) : (

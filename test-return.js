@@ -156,6 +156,24 @@ async function fingers() {
   const close = await page.locator('dialog .x').boundingBox()
   assert(close.y > 40 && close.y < 200 && close.x > 300, 'Close button at ' + close.x + ', ' + close.y)
 }
+async function drawer() {
+  const page = await open({ hints: false })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const hamburger = page.locator('.hamburger')
+  await hamburger.tap()
+  await page.waitForSelector('aside nav button[aria-current]:focus')
+  assert.equal(await page.locator('.mobileNav[inert], .shell[inert]').count(), 2)
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('.hamburger:focus')
+  await hamburger.tap()
+  await page.locator('.menu-close').tap()
+  await page.waitForSelector('.hamburger:focus')
+  await hamburger.tap()
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.waitForSelector('.shell:not([inert])')
+  await page.locator('.metrics').click()
+  await page.locator('.season-banner').waitFor()
+}
 async function backButton() {
   const page = await open()
   await menu(page, 'Hilfe')
@@ -206,7 +224,7 @@ async function numbers() {
   await pages[1].locator('.home-date', { hasText: '11. September' }).waitFor({ timeout: 2000 })
 }
 try {
-  const parts = { companion, search, place, doubleTap, fingers, backButton, tabs, numbers }
+  const parts = { companion, search, place, doubleTap, fingers, backButton, tabs, numbers, drawer }
   const names = Object.keys(parts)
   // Three at a time, so that slow computers keep up.
   while (names.length)

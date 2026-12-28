@@ -1,6 +1,4 @@
-/* One treatment for surfaces, icon tiles and pressing. Loaded last, so it applies to every page
-   except the running game (.lauf), which has its own controls.
-   Panels lie flat. Everything that can be tapped has a lower edge and sinks onto it. */
+/* Keep repeated surfaces quiet. Game pieces and path markers keep a tactile edge. */
 button,
 a,
 label,
@@ -36,36 +34,17 @@ p:where(:not(.lauf *)) {
   text-wrap: pretty;
 }
 
-/* Surfaces catch a little light from above. */
-.box:not(.vault-teaser, .quick, .landing-plan .week, .home-progress .week),
+.box:not(.vault-teaser, .week, .field),
 .home-links button,
-.school-action,
-.secondary,
-.choice,
-.tile,
-.activity-pick,
-.pass-small,
-.unlocked-prize,
-.game-card,
-.vault-teaser,
-.quick,
-.tip,
-.figures > div,
-.case-reward,
-.game-title,
-.vault-header {
-  background-image: var(--sheen);
+.school-action {
+  box-shadow: var(--card-shadow);
 }
-.box:not(.vault-teaser, .quick, .progress-box, .landing-plan .week),
-.school-action,
+.box:not(.vault-teaser, .progress-box, .landing-plan .week),
 .home-links button {
   background-color: var(--card);
 }
 
 /* Depth */
-.box.field,
-.home-links button,
-.pass-small,
 .unlocked-prize,
 .game-card,
 .case-reward,
@@ -75,7 +54,6 @@ p:where(:not(.lauf *)) {
   --tap-edge: var(--edge);
   box-shadow: 0 4px var(--tap-edge);
 }
-.pass-small,
 .unlocked-prize,
 .game-card {
   --tap-edge: var(--gold-edge);
@@ -100,9 +78,6 @@ p:where(:not(.lauf *)) {
 .post-bins .miss,
 .piece.missed {
   --tap-edge: var(--danger);
-}
-.home-links button {
-  border-width: 2px;
 }
 .activity-pick,
 .run-promo {
@@ -133,7 +108,7 @@ button:active:not(:disabled):where(:not(.lauf *)) {
 .piece:active:not(:disabled),
 .tile:active:not(:disabled),
 .post-bins button:active:not(:disabled) {
-  transform: translateY(3px);
+  transform: translateY(2px);
   box-shadow: 0 1px var(--tap-edge, var(--press-edge, var(--edge)));
 }
 .primary {
@@ -240,7 +215,6 @@ button:active:not(:disabled):where(:not(.lauf *)) {
   inset: -8px 0;
   z-index: -1;
 }
-.quick button,
 .vault-teaser button,
 .line {
   min-height: 44px;
@@ -318,13 +292,14 @@ button:active:not(:disabled):where(:not(.lauf *)) {
   flex: none;
   width: 42px;
   height: 42px;
-  border-radius: 13px;
+  border-radius: 12px;
   font-style: normal;
+  color: var(--tone-text);
+  background: var(--tone-wash);
+}
+.fieldrow .icon-tile,
+.day-goal .icon-tile {
   color: #fff;
-  background: linear-gradient(165deg, var(--tone-top), var(--tone));
-  box-shadow:
-    0 3px var(--tone-edge),
-    inset 0 1.5px #ffffff57;
 }
 .link-symbol {
   width: 40px;
@@ -363,20 +338,21 @@ button:active:not(:disabled):where(:not(.lauf *)) {
 
 /* Days learned */
 .calendar span.activeDay {
-  background-image: linear-gradient(#ffffff2e, #fff0);
-  box-shadow: 0 2px #00604f;
+  background: var(--teal);
+  color: var(--on-action);
 }
 /* Bottom navigation */
 @media (max-width: 1130px) {
   .mobileNav {
     padding: 0 4px env(safe-area-inset-bottom);
-    border-top-width: 2px;
+    border-top-width: 1px;
+    box-shadow: 0 -3px 14px #0e233005;
   }
   .mobileNav button {
     min-height: 62px;
     gap: 3px;
     padding: 5px 0;
-    font-weight: 800;
+    font-weight: 590;
   }
   .mobileNav button svg {
     box-sizing: content-box;
@@ -384,7 +360,7 @@ button:active:not(:disabled):where(:not(.lauf *)) {
     border-radius: 13px;
   }
   .mobileNav [aria-current] {
-    font-weight: 900;
+    font-weight: 745;
   }
   .mobileNav [aria-current] svg {
     background: var(--pale);
@@ -401,8 +377,8 @@ select:where(:not(.lauf *)),
 .input input,
 textarea,
 .wear {
-  border: 2px solid var(--line);
-  border-radius: 15px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
 }
 .season-choice select {
   border-radius: 13px;

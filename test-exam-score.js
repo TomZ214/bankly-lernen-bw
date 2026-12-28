@@ -72,7 +72,7 @@ const browser = wk ? await webkit.launch({ executablePath: webkit.executablePath
   await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] })
 const errors = []
 try {
-  for (const width of [320, 375, 820, 1280]) {
+  for (const width of [320, 375, 390, 820, 1280]) {
     const gap = width === 375 || width === 1280 ? 2 : 1
     const p = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 840 },
       isMobile: width < 820, hasTouch: width < 820, locale: 'de-DE',
@@ -85,6 +85,13 @@ try {
     await p.goto(url)
     const click = label => p.getByText(label, { exact: true }).filter({ visible: true }).first().click()
     await click('Prüfung')
+    const groups = p.locator('.exam-actions')
+    assert.equal(await groups.count(), gap === 1 ? 1 : 3)
+    for (const group of await groups.all()) {
+      assert.deepEqual(await group.locator('button small').allTextContents(), ['10 Fragen · 12 Min.', '30 Fragen · 35 Min.'])
+    }
+    assert.equal(await p.getByRole('heading', { name: 'Mündliche Prüfung' }).count(), gap === 2 ? 1 : 0)
+    assert(await p.locator('.exam').evaluate(el => el.scrollWidth <= el.clientWidth))
     const entry = p.locator('.score-link')
     const d = p.locator('dialog')
     const fields = d.locator('input')
@@ -114,13 +121,39 @@ try {
     assert.match(await text('[role=status]'), /Kunden beraten/)
     await fields.nth(3).fill('49')
     assert.equal(await text('.score-ring b'), '53,1')
+    assert.match(await text('[role=status]'), /2 von 4 Bereichen in GAP 2 erreichen 50 Punkte/)
     assert.equal(await d.locator('.score-rules .unmet').count(), 1)
     assert.match(await text('.score-supplement'), /68 Punkte/)
+    if (width === 320) {
+      // The verdict and its reason must stay visible while editing the last field.
+      await fields.last().evaluate(el => el.scrollIntoView({ block: 'center' }))
+      await fields.last().focus()
+      assert(await d.evaluate(dialog => {
+        const result = dialog.querySelector('.score-preview').getBoundingClientRect()
+        const field = dialog.querySelector('input:focus').getBoundingClientRect()
+        const box = dialog.getBoundingClientRect()
+        return result.top >= box.top && result.bottom <= field.top && field.bottom <= box.bottom
+      }))
+    }
     assert(await d.evaluate(el => el.scrollWidth <= el.clientWidth))
     await fields.nth(3).fill('50')
     assert.equal(await d.locator('.score-supplement').count(), 0)
     assert.equal(await d.locator('.score-rules .met').count(), 4)
     assert.match(await text('[role=status]'), /Bestanden im Modell/)
+    if (width === 1280) {
+      await d.locator('select').selectOption('81')
+      assert.match(await text('[role=status]'), /Bestanden im Modell[\s\S]*81 Punkten/)
+      await d.locator('select').selectOption('50')
+      for (const [points, detail] of [
+        [[49, 50, 50, 50, 51], /insgesamt mindestens 50 Punkte/],
+        [[100, 49, 50, 50, 50], /GAP 2 liegt mit 49,75 Punkten/],
+        [[100, 100, 100, 29, 100], /Kunden beraten.*unter 30 Punkten/],
+        [[100, 100, 100, 29, ''], /Ziel außer Reichweite[\s\S]*Kunden beraten.*unter 30 Punkten/],
+      ]) {
+        for (const [i, value] of points.entries()) await fields.nth(i).fill(String(value))
+        assert.match(await text('[role=status]'), detail)
+      }
+    }
     await click('Wie wird gerechnet?')
     assert.equal(await d.locator('details[open] a').count(), 2)
     assert(await d.evaluate(el => el.scrollWidth <= el.clientWidth))
@@ -134,7 +167,7 @@ try {
     await p.close()
   }
   assert.deepEqual(errors, [])
-  console.log(wk ? 'WebKit' : 'Chromium', 'GAP-Rechner OK · 1.000 Punktesätze mit Lücken und Ergänzung, Grenzwerte, 4 Breiten, beide GAP, keine Speicherung')
+  console.log(wk ? 'WebKit' : 'Chromium', 'GAP-Rechner OK · 1.000 Punktesätze mit Lücken und Ergänzung, Grenzwerte, 5 Breiten, beide GAP, keine Speicherung')
 } finally {
   await browser.close()
 }

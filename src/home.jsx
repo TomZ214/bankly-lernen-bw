@@ -163,7 +163,7 @@ function Banner({ data, go, justOpened }) {
   )
 }
 
-function DailyGoal({ data, setModal }) {
+export function DailyGoal({ data, setModal }) {
   const xp = data.days[day()] || 0,
     pct = Math.min(100, (xp / data.goal) * 100)
   return (

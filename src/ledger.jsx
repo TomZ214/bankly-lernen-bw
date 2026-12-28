@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowLeftRight, ArrowRight, BookOpen, Check, ChevronDown, Lightbulb, ReceiptText, Stamp } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, BookOpen, Check, ChevronDown, Lightbulb, Pencil, Stamp, X } from 'lucide-react'
 import { OfficeRound } from './office'
 import { accounts, ledgerRound } from './ledger.js'
 import { arrive } from './motion'
@@ -45,7 +45,7 @@ export function LedgerCard({ begin, data }) {
       </svg>
       <small>Berufsschule · LF 7</small>
       <strong>Buchungswerkstatt</strong>
-      <span>Buche fünf Belege aus Sicht der Bank.</span>
+      <span>Ordne für fünf Belege die Konten im Soll und Haben zu.</span>
       <b>Spielen <ArrowRight size={17} /></b>
       <small>{best === undefined ? '20 Fälle · bis 15 XP' : 'Rekord ' + best + ' / 15 XP'}</small>
     </button>
@@ -56,7 +56,7 @@ function Rules() {
   return (
     <details className="ledger-rules">
       <summary><BookOpen size={16} /> Kontenhilfe <ChevronDown size={16} /></summary>
-      <p>Links steht Soll, rechts Haben. Der Buchungssatz lautet immer „Sollkonto an Habenkonto“.</p>
+      <p>Lies die Buchung von links nach rechts als „Sollkonto an Habenkonto“. Die Tabelle zeigt, auf welcher Seite ein Konto zu- oder abnimmt.</p>
       <table>
         <thead><tr><th>Konto</th><th>Soll</th><th>Haben</th></tr></thead>
         <tbody>
@@ -66,19 +66,40 @@ function Rules() {
           <tr><th scope="row">Ertrag</th><td>Minderung</td><td>Zugang</td></tr>
         </tbody>
       </table>
-      <p>Kundenguthaben sind Schulden der Bank. Kredite und überzogene Konten sind Forderungen der Bank.</p>
+      <p>Denke aus Sicht der Bank. Sie schuldet ihren Kunden das Guthaben. Bei einem Kredit oder einer Kontoüberziehung hat sie selbst eine Forderung.</p>
     </details>
   )
 }
 
-function Posting({ item, result, mark }) {
+function Slip({ item, number, booked }) {
+  return (
+    <div className="ledger-slip">
+      <div className="ledger-imprint">
+        <img src="/mark.svg" alt="" width="18" height="18" /> Bankly
+        <small>Beleg {String(number).padStart(2, '0')}</small>
+      </div>
+      <div className="ledger-total">
+        <span>{item.title}</span>
+        <strong>{amount.format(item.amount)}</strong>
+      </div>
+      <p>{item.text}</p>
+      {booked && <span className="ledger-stamp" aria-hidden="true"><Check size={17} /> Gebucht</span>}
+    </div>
+  )
+}
+
+function Posting({ item, number, result, mark }) {
   const [values, setValues] = useState([null, null])
   const [side, target] = useState(0)
   const [retry, setRetry] = useState(null)
   const hint = useRef(null)
+  const postButton = useRef(null)
   const [debit, credit] = values
-  const complete = debit && credit
+  const complete = !!(debit && credit)
   const changed = !retry || retry.debit !== debit || retry.credit !== credit
+  useEffect(() => {
+    if (complete && changed) postButton.current?.scrollIntoView({ block: 'nearest' })
+  }, [complete, changed])
   useEffect(() => {
     if (!retry) return
     hint.current.focus({ preventScroll: true })
@@ -112,39 +133,39 @@ function Posting({ item, result, mark }) {
       setRetry({ debit, credit, clue })
       return
     }
-    const solution = entry(item) + ' · ' + amount.format(item.amount)
+    const solution = entry(item)
+    const total = amount.format(item.amount)
     mark({
       points: correct ? (retry ? 1 : 3) : 0,
-      correction: 'So wird gebucht',
+      correction: 'So bucht die Bank',
       title: item.title,
-      why: <><b>{solution}</b>{item.why}</>,
-      note: solution + '. ' + item.why,
+      why: <><b>{solution} <span>{total}</span></b>{item.why}</>,
+      note: solution + ' · ' + total + '. ' + item.why,
     })
   }
   return (
     <div className="ledger-desk">
-      <div className="ledger-slip">
-        <div><ReceiptText size={18} /> {item.title}</div>
-        <strong>{amount.format(item.amount)}</strong>
-        <p>{item.text}</p>
-        {!!result?.points && <span className="ledger-stamp" aria-hidden="true"><Check size={18} /> Gebucht</span>}
-      </div>
+      <Slip item={item} number={number} booked={!!result?.points} />
       {result?.points === 0 && <p className="ledger-status">Deine Buchung</p>}
       <div className="ledger-pair" role="group" aria-label="Buchungssatz aus Sicht der Bank">
-        {sides.map((label, index) => (
-          <button key={label} aria-pressed={side === index && !result} disabled={!!result}
-            onClick={() => target(index)}>
-            <small>{label}</small>
-            <span key={values[index]}>{values[index] ? wrap(values[index]) : 'Konto wählen'}</span>
-          </button>
-        ))}
-        <button className="ledger-swap" aria-label="Soll und Haben tauschen"
-          disabled={!!result || (!debit && !credit)} onClick={() => {
-            setValues([credit, debit])
-            target(1 - side)
-          }}>
-          <ArrowLeftRight size={19} />
-        </button>
+        {sides.map((label, index) => {
+          const value = values[index]
+          const right = value === (index === 0 ? item.debit : item.credit)
+          const active = side === index && !result
+          return (
+            <button key={label} aria-pressed={active} disabled={!!result}
+              className={result ? right ? 'matched' : 'different' : ''}
+              onClick={() => target(index)}>
+              <small>
+                {label}
+                {active && <Pencil size={13} aria-hidden="true" />}
+                {result && (right ? <Check size={16} role="img" aria-label="richtig" />
+                  : <X size={16} role="img" aria-label="falsch" />)}
+              </small>
+              <span key={value}>{value ? wrap(value) : 'Konto wählen'}</span>
+            </button>
+          )
+        })}
       </div>
       {!result && (
         <>
@@ -152,19 +173,29 @@ function Posting({ item, result, mark }) {
             <strong><Lightbulb size={17} /> {changed ? 'Zweiter Versuch' : retry.clue}</strong>
             <p>{item.hint}</p>
           </div>}
-          <p className="ledger-status" role="status">
-            {complete ? 'Zum Ändern eine Seite und dann das Konto wählen.' : 'Wähle das Konto im ' + sides[side] + '.'}
-          </p>
+          <div className="ledger-tools">
+            <p className="ledger-status" role="status">
+              {complete ? 'Wähle zum Ändern Soll oder Haben.' : 'Wähle das ' + sides[side] + 'konto.'}
+            </p>
+            <button className="ledger-swap" aria-label="Soll und Haben tauschen"
+              disabled={!debit && !credit} onClick={() => {
+                setValues([credit, debit])
+                target(1 - side)
+              }}>
+              <ArrowLeftRight size={17} aria-hidden="true" /> Tauschen
+            </button>
+          </div>
           <div className="ledger-options" role="group" aria-label="Konten">
             {item.options.map((id) => (
-              <button key={id} onClick={() => place(id)} aria-pressed={values.includes(id)}>
+              <button key={id} onClick={() => place(id)} aria-pressed={values.includes(id)}
+                aria-label={name(id) + ', ' + (sides[values.indexOf(id)] || accounts[id][1])}>
                 <span>{wrap(id)}</span>
                 <small>{sides[values.indexOf(id)] || accounts[id][1]}</small>
               </button>
             ))}
           </div>
-          <button className="primary wide ledger-post" disabled={!complete || !changed} onClick={post}>
-            <Stamp size={19} /> {retry ? 'Verbessern · 1 XP' : 'Buchen · 3 XP'}
+          <button className="primary wide ledger-post" ref={postButton} disabled={!complete || !changed} onClick={post}>
+            <Stamp size={19} aria-hidden="true" /> {retry ? 'Erneut buchen · 1 XP' : 'Buchen · 3 XP'}
           </button>
           <Rules />
         </>
@@ -177,7 +208,7 @@ export function Ledger(props) {
   return (
     <OfficeRound {...props} name="Buchungswerkstatt" field={7} build={ledgerRound}>
       {({ round, idx, result, mark }) => (
-        <Posting key={idx} item={round.items[idx]} result={result} mark={mark} />
+        <Posting key={idx} item={round.items[idx]} number={idx + 1} result={result} mark={mark} />
       )}
     </OfficeRound>
   )

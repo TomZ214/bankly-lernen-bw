@@ -1,9 +1,12 @@
 :root {
   color-scheme: light;
-  --canvas: #fff;
+  --canvas: #f6f9fa;
   --card: #fff;
-  --soft: #f0f3f6;
-  --copy: #52677e;
+  --soft: #eaf0f3;
+  --copy: #40566b;
+  --blue: #2556a5;
+  --card-shadow: 0 1px 3px #14294108, 0 3px 8px #14294103;
+  --press-shadow: 0 2px var(--action-edge), 0 4px 8px #0057440c;
   --hover: #f1f7f8;
   --violet: #6841c6;
   --violet-wash: #f0ecff;
@@ -12,24 +15,25 @@
   --mist: #fff0eb;
   --gold: #925610;
   --gold-wash: #fff4cf;
-  /* The lower edge gives everything that can be tapped its height. */
-  --edge: #dbe3eb;
+  --edge: #cddae3;
   --pale-edge: #b3e8d9;
   --gold-edge: #f6dc94;
   --violet-edge: #d8ccfb;
   --mist-edge: #f9cfc6;
   --blue-wash: #e5f1ff;
   --blue-edge: #c3dcf9;
-  --sheen: linear-gradient(#ffffff80, #fff0 90px);
-  --action: linear-gradient(#00866f, #007b68);
+  --sheen: linear-gradient(#fff4, #fff0 90px);
+  --action: #007b67;
   --action-edge: #005c4e;
   --on-action: #fff;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --canvas: #0f1929;
-  --card: #1a2a40;
-  --soft: #283a53;
+  --card: #19293d;
+  --blue: #9fc5ff;
+  --card-shadow: 0 1px 4px #05112026;
+  --soft: #283a50;
   --hover: #22364f;
   --ink: #f2f7ff;
   --copy: #c4d2e4;
@@ -45,15 +49,15 @@
   --violet-wash: #362b69;
   --gold: #ffe191;
   --gold-wash: #533b12;
-  --edge: #2f4460;
+  --edge: #415670;
   --pale-edge: #1a6a61;
   --gold-edge: #7d5a1c;
   --violet-edge: #5342a0;
   --mist-edge: #803646;
   --blue-wash: #17375f;
   --blue-edge: #2a5a94;
-  --sheen: linear-gradient(#ffffff12, #fff0 90px);
-  --action: linear-gradient(#4fe8c1, #2ccda4);
+  --sheen: linear-gradient(#ffffff08, #fff0 90px);
+  --action: #43deba;
   --action-edge: #128468;
   --on-action: #06302a;
 }
@@ -260,13 +264,6 @@ nav button[aria-current],
       0 8px #006f5b,
       inset 0 3px #ffffff42;
   }
-  .rail .quick {
-    background-color: var(--violet-wash);
-    color: #e5dcff;
-  }
-  .quick p {
-    color: #d2c9fa;
-  }
   .weights ellipse,
   .bullseye ellipse:first-child {
     opacity: 0.25;
@@ -274,7 +271,7 @@ nav button[aria-current],
   .primary:disabled {
     background: #26384f;
     color: #9eb0c8;
-    box-shadow: 0 4px #1b2a3e;
+    box-shadow: none;
   }
   /* Also wins over the buttons in the banner and on the welcome page. */
   .primary:not(:disabled):not(.danger) {
@@ -299,17 +296,11 @@ nav button[aria-current],
     background: #b04242;
   }
   .calendar span.activeDay {
-    background: #007c68;
+    background: var(--teal);
+    color: var(--on-action);
   }
   .calendar .today span {
     border-color: #36dbb0;
-  }
-  .quick button {
-    background: #7349d4;
-    box-shadow: 0 3px #543392;
-  }
-  .quick button:hover {
-    background: #6943c3;
   }
   .session .feedback {
     box-shadow: none;

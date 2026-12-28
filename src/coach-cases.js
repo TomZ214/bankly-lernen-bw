@@ -72,8 +72,9 @@ export function makeCase(kind, number) {
   return { kind, number, title: item.title, ...exercise }
 }
 
+const money = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const decimal = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 })
-export const amount = (n, unit = '€') => decimal.format(n) + '\u00a0' + unit
+export const amount = (n, unit = '€') => (unit === '%' ? decimal : money).format(n) + '\u00a0' + unit
 const usd = (n) => amount(n, 'USD')
 const percent = (bps) => amount(bps / 100, '%')
 const quote = (points) => (points / 10000).toFixed(4).replace('.', ',')
@@ -198,7 +199,7 @@ function dollarLoan(i, j) {
   const total = ratio(due * 10000, rate)
   return {
     story: 'Ein Betrieb zahlt nach einem Jahr das ganze Darlehen samt Zinsen zurück. Entgelte entfallen.',
-    facts: [['Darlehen', usd(principal)], ['Jahreszins', percent(bps)], ['Bei Fälligkeit', '1 € = ' + usd(rate / 10000)]],
+    facts: [['Darlehen', usd(principal)], ['Jahreszins', percent(bps)], ['Kurs bei Fälligkeit', '1 € = ' + quote(rate) + ' USD']],
     steps: [
       step('Zinsen in Dollar', 'Wie viel Zinsen muss der Betrieb in US-Dollar zahlen?', charge,
         `${usd(principal)} × ${percent(bps)}`, 'Rechne in Dollar. Der Kurs spielt erst beim Umtausch eine Rolle.',
@@ -207,7 +208,7 @@ function dollarLoan(i, j) {
         `${usd(principal)} + ${usd(charge)}`, 'Am Ende sind der volle Kreditbetrag und die Zinsen fällig.',
         [[principal, 'Das ist die Tilgung. Die Zinsen kommen noch dazu.']], 'USD'),
       step('Eurobedarf', 'Wie viele Euro braucht der Betrieb für die Rückzahlung inklusive Zinsen? Runde auf Cent.', total,
-        `${usd(due)} ÷ ${decimal.format(rate / 10000)} USD je Euro`, 'Teile die gesamte fällige Dollarsumme durch die Zahl der Dollar je Euro.',
+        `${usd(due)} ÷ ${quote(rate)} USD je Euro`, 'Teile die gesamte fällige Dollarsumme durch die Zahl der Dollar je Euro.',
         [[ratio(principal * 10000, rate), 'Das reicht für die Tilgung. Es fehlen noch die Zinsen für ein Jahr.'],
          [due, 'Der fällige Dollarbetrag stimmt. Rechne ihn in Euro um.'],
          [ratio(due * rate, 10000), 'Ein Euro kauft mehr als einen Dollar. Du brauchst daher weniger Euro als Dollar.']]),

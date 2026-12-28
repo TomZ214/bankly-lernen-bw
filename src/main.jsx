@@ -14,8 +14,9 @@ import {
   CircleHelp,
   ChevronDown,
   GraduationCap,
-  ArrowRight,
-  Pencil,
+  ChevronRight,
+  Zap,
+  Vault as VaultIcon,
   Check,
   Star,
   Trophy,
@@ -24,7 +25,7 @@ import {
   X,
   Play,
 } from 'lucide-react'
-import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
+import { Flame, Bolt, Scenery, Coins } from './art'
 import { Covered, LiveFino } from './fino-live'
 import { questionsByGap, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Practice } from './practice'
@@ -42,7 +43,7 @@ import films from './films.json'
 import { Welcome } from './fino'
 import { BrandLaunch, shouldLaunch, syncThemeColor } from './launch'
 import './play.css'
-import { Vault, VaultTeaser } from './vault'
+import { Vault } from './vault'
 
 import { useAccount } from './account'
 import { useBack } from './back'
@@ -52,7 +53,7 @@ import { Rescue, DamagedProgress } from './rescue'
 import { Landing, shouldWelcome } from './landing'
 import './account.css'
 import './season.css'
-import { Home, Week, GapSwitch } from './home'
+import { Home, DailyGoal, Week, GapSwitch } from './home'
 import './depth.css'
 import './reward.css'
 import { arrive, celebrateStep, followTrail, interactive, panorama, useGlide } from './motion'
@@ -75,32 +76,53 @@ const HOME = 9
 const currentHour = () => day() + '-' + new Date().getHours()
 function Sidebar({ page, go, menu, setMenu }) {
   const aside = React.useRef(null)
+  const previous = React.useRef(false)
   const desktopNav = useGlide(page)
   const mobileNav = useGlide(page)
   useEffect(() => {
-    if (menu) aside.current.querySelector('nav button').focus()
-  }, [menu])
+    const narrow = matchMedia('(max-width: 1130px)')
+    if (!menu) {
+      if (previous.current && narrow.matches) document.querySelector('.hamburger')?.focus({ preventScroll: true })
+      previous.current = false
+      return
+    }
+    previous.current = true
+    aside.current.querySelector('nav [aria-current]')?.focus()
+    // The full navigation replaces the drawer at desktop width. Release the inert page as well.
+    const resize = () => { if (!narrow.matches) setMenu(false) }
+    resize()
+    narrow.addEventListener('change', resize)
+    return () => narrow.removeEventListener('change', resize)
+  }, [menu, setMenu])
   return (
     <>
-      {menu && <button className="backdrop" aria-label="Menü schließen" onClick={() => setMenu(false)} />}
-      <aside ref={aside} className={menu ? 'open' : ''}>
+      {menu && <button className="backdrop" aria-hidden="true" tabIndex={-1} onClick={() => setMenu(false)} />}
+      <aside id="main-menu" ref={aside} className={menu ? 'open' : ''}>
         <button className="brand" onClick={() => go(HOME)}>
           <img src="/mark.svg" alt="" />
           Bankly
         </button>
-        <nav ref={desktopNav}>
+        {menu && (
+          <button className="menu-close" aria-label="Menü schließen" onClick={() => setMenu(false)}>
+            <X size={20} />
+          </button>
+        )}
+        <nav ref={desktopNav} aria-label="Hauptmenü">
           {[HOME, 0, 1, 7, 2, 3, 8, 4, 5, 6].map((i) => {
             const [title, Icon] = tabs[i]
             return (
-              <button key={i} onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
-                <Icon />
-                {title}
-              </button>
+              <React.Fragment key={i}>
+                {i === 8 && <span className="nav-divider" aria-hidden="true" />}
+                <button onClick={() => go(i)} aria-current={page === i ? 'page' : undefined}>
+                  <Icon aria-hidden="true" />
+                  {title}
+                </button>
+              </React.Fragment>
             )
           })}
         </nav>
       </aside>
-      <div className="mobileNav" ref={mobileNav}>
+      <div className="mobileNav" ref={mobileNav} role="navigation" aria-label="Schnellnavigation" inert={menu}>
         {[HOME, 0, 1, 7, 2, 3].map((i) => {
           const [title, Icon] = tabs[i]
           return (
@@ -118,14 +140,14 @@ function Top({ data, go, menu, setMenu }) {
   return (
     <header>
       <div className="top">
-        <button className="hamburger" aria-label="Menü" aria-expanded={menu} onClick={() => setMenu(true)}>
+        <button className="hamburger" aria-label="Menü" aria-controls="main-menu" aria-expanded={menu} onClick={() => setMenu(true)}>
           <Menu />
         </button>
         <button className="brand compact" onClick={() => go(HOME)}>
           <img src="/mark.svg" alt="" />
           Bankly
         </button>
-        <button className="course" onClick={() => go(6)}>
+        <button className="course" title="Hilfe und Quellen zur Ausbildung" onClick={() => go(6)}>
           <GraduationCap size={24} />
           Bankkaufleute
           <span />
@@ -151,39 +173,29 @@ function Top({ data, go, menu, setMenu }) {
   )
 }
 function Right({ data, setModal, quick, go, begin, page }) {
-  const xp = data.days[day()] || 0
   return (
-    <section className="rail">
-      <article className="box">
-        <div className="between">
-          <h3>Tagesziel</h3>
-          <button className="iconbtn" aria-label="Tagesziel anpassen" onClick={() => setModal('goal')}>
-            <Pencil size={18} />
-          </button>
-        </div>
-        <div className="target">
-          <Target />
-          <div>
-            <b>
-              {xp} <span>/ {data.goal} XP</span>
-            </b>
-            <progress value={xp} max={data.goal} />
-          </div>
-        </div>
-      </article>
+    <section className="rail" aria-label="Dein Fortschritt">
+      <div className="box rail-progress">
+        <DailyGoal data={data} setModal={setModal} />
+        <Week data={data} go={go} />
+      </div>
       {page !== 8 && page !== 4 && <PassLink data={data} go={go} />}
-      <Week data={data} go={go} />
       {page !== 7 && (
-        <article className="quick box">
-          <Weights />
-          <h3>Schnellübung</h3>
-          <p>5 Fragen aus GAP {data.gap}</p>
+        <div className="rail-actions">
           <button onClick={quick}>
-            Jetzt üben <ArrowRight size={18} />
+            <Zap size={19} />
+            <span>Schnellübung<small>5 Fragen aus GAP {data.gap}</small></span>
+            <ChevronRight size={17} />
           </button>
-        </article>
+          {page !== 2 && (
+            <button onClick={() => begin({ vault: true })}>
+              <VaultIcon size={19} />
+              <span>Tresor-Challenge<small>3 Runden · GAP {data.gap}</small></span>
+              <ChevronRight size={17} />
+            </button>
+          )}
+        </div>
       )}
-      {page !== 2 && page !== 7 && <VaultTeaser data={data} begin={begin} compact />}
     </section>
   )
 }

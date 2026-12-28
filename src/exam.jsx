@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react'
-import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen, Calculator } from 'lucide-react'
+import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen, Calculator, ChevronRight } from 'lucide-react'
 import { sample, questions } from './model'
 import { Dialog, clock } from './session'
 import { areas } from './exam-score'
+import './exam.css'
 
 const menu = [
   [areas[0], 90, [2, 3, 4, 5, 'A']],
   [areas[1], 90, [8, 12, 'B']],
   [areas[2], 90, [9, 13, 'B']],
   [areas[4], 60, [1, 6, 10, 'W']],
+]
+const formats = [
+  ['Kurztest starten', 10, 12],
+  ['Probeprüfung', 30, 35],
 ]
 const consult = [
   [
@@ -108,8 +113,8 @@ export function CaseDialog({ modal, close }) {
       {oral && (
         <>
           <p>
-            Spiele das Gespräch laut oder zu zweit durch. Die Prüfungszeit für Auswahl und Vorbereitung
-            beträgt zusammen 15 Minuten, das Gespräch dauert 30 Minuten.
+            Übe allein oder zu zweit. Für die Auswahl und Vorbereitung hast du insgesamt
+            15 Minuten, für das Gespräch 30 Minuten.
           </p>
           {phase > 0 && (
             <b className="timer">
@@ -163,68 +168,60 @@ export function Exam({ data, begin, setModal, go }) {
     begin({ title, qs: sample(qs), minutes })
   }
   return (
-    <div className="stack">
-      <div className="tip">
-        <h3>
-          GAP {gap} · {gap === 1 ? 20 : 80} % der Gesamtnote
-        </h3>
-        <p>
-          Der Kurztest hat 10 Fragen in 12 Minuten, die Probeprüfung 30 in 35 Minuten. Du kannst Fragen
-          markieren und deine Antworten bis zur Abgabe ändern. Die Angaben pro Bereich gelten für die echte Prüfung.
-        </p>
+    <div className="exam">
+      <div className="exam-toolbar">
+        <p><b>GAP {gap}</b> · {gap === 1 ? 20 : 80} % der Gesamtnote</p>
         <button className="score-link" onClick={() => setModal({ calculator: true })} aria-haspopup="dialog">
-          <Calculator size={23} />
-          <span>GAP-Rechner<small>Wie viele Punkte brauche ich noch?</small></span>
-          <ArrowRight size={19} />
+          <Calculator size={19} /> GAP-Rechner
         </button>
       </div>
-      {menu
-        .filter((m, i) => (gap === 1 ? i === 0 : i > 0))
-        .map((m) => (
-          <article key={m[0].title} className="box">
-            <small className="eyebrow">
-              Schriftlich · {m[1]} Min. · {m[0].weight} %
-            </small>
-            <h3>{m[0].title}</h3>
-            <div className="exam-actions">
-              <button className="primary" onClick={() => test(m, 10, 12)}>
-                <ClipboardCheck size={18} />
-                Kurztest starten
-              </button>
-              <button className="secondary" onClick={() => test(m, 30, 35)}>
-                <Clock3 size={18} />
-                Probeprüfung
-              </button>
-            </div>
-          </article>
-        ))}
+      <section className="exam-section">
+        <h2><ClipboardCheck size={22} /> Schriftliche Prüfung</h2>
+        <p>Bis zur Abgabe kannst du Fragen markieren und Antworten ändern.</p>
+        {menu
+          .filter((m, i) => (gap === 1 ? i === 0 : i > 0))
+          .map((m) => (
+            <article key={m[0].title} className="exam-area">
+              <h3>{m[0].title}</h3>
+              <p>IHK · {m[1]} Min. · {m[0].weight} % der Gesamtnote</p>
+              <div className="exam-actions" role="group" aria-label={m[0].title}>
+                {formats.map(([name, count, minutes]) => (
+                  <button key={name} onClick={() => test(m, count, minutes)}>
+                    <span>{name}</span>
+                    <small>{count} Fragen · {minutes} Min.</small>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </article>
+          ))}
+      </section>
       {gap === 2 && (
-        <article className="box">
-          <small className="eyebrow">Mündlich · 15 + 30 Min. · {areas[3].weight} %</small>
-          <h3>{areas[3].title}</h3>
-          <p>Wähle zum Üben eine von fünf Situationen. In der Prüfung stehen zwei zur Wahl.</p>
+        <section className="exam-section">
+          <h2><MessagesSquare size={22} /> Mündliche Prüfung</h2>
+          <p>Wähle eine Situation zum Üben. In der Prüfung hast du zwei zur Wahl.</p>
+          <div className="exam-area">
+            <h3>{areas[3].title}</h3>
+            <p>15 Min. Vorbereitung · 30 Min. Gespräch · {areas[3].weight} % der Gesamtnote</p>
+          </div>
           {consult.map((item) => (
-            <button key={item[0]} className="line" onClick={() => setModal({ item, oral: true })}>
-              <MessagesSquare />
-              {item[0]}
-              <ArrowRight />
+            <button key={item[0]} className="line" aria-haspopup="dialog" onClick={() => setModal({ item, oral: true })}>
+              {item[0]} <ChevronRight />
             </button>
           ))}
-        </article>
+        </section>
       )}
-      <article className="box">
-        <h3>Offene Fälle aus BW</h3>
-        <p>Schreibe deine Lösung auf und vergleiche sie anschließend mit dem Lösungsweg.</p>
+      <section className="exam-section">
+        <h2><BookOpen size={22} /> Offene Fälle aus BW</h2>
+        <p>Notiere deine Lösung und vergleiche sie mit dem Vorschlag.</p>
         {openCases
           .filter((c) => c[0] === gap)
           .map(([, ...item]) => (
-            <button className="line" key={item[0]} onClick={() => setModal({ item })}>
-              <BookOpen />
-              {item[0]}
-              <ArrowRight />
+            <button className="line" key={item[0]} aria-haspopup="dialog" onClick={() => setModal({ item })}>
+              {item[0]} <ChevronRight />
             </button>
           ))}
-      </article>
+      </section>
       <button className="secondary" onClick={() => go(6)}>
         Prüfungsordnung & Quellen
       </button>

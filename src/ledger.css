@@ -20,8 +20,9 @@
   z-index: -1;
 }
 .game-card.ledger-card b {
-  background: #255dbc;
-  box-shadow: 0 3px #1c4288;
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: 0 3px var(--action-edge);
 }
 .ledger-card small:first-of-type {
   color: var(--copy);
@@ -32,193 +33,281 @@
 .ledger-card strong {
   overflow-wrap: anywhere;
 }
+.game-card.ledger-card span {
+  font-weight: 600;
+}
 .session.office.ledger {
-  padding: 22px 0 44px;
+  --ledger-blue: var(--blue, color-mix(in srgb, var(--blue-edge) 35%, var(--ink)));
+  padding: 22px 0 42px;
+  font-variant-numeric: tabular-nums;
 }
 .ledger .sessionbar {
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
-.ledger-slip {
-  position: relative;
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  background: var(--gold-wash);
-  color: var(--gold);
-  border-radius: 14px;
-  border: 1.5px solid var(--gold-edge);
-  box-shadow: 0 3px var(--gold-edge);
-  padding: 16px 18px;
+.ledger .office-heading {
+  font-weight: 800;
+  color: var(--copy);
 }
-.ledger-slip > div {
-  display: flex;
-  gap: 7px;
-  align-items: center;
+.ledger h1 {
   font-weight: 880;
+}
+/* The visible bottom edge is the perforation of a numbered slip. */
+.ledger-slip {
+  --paper: color-mix(in srgb, var(--gold-wash) 33%, var(--soft));
+  position: relative;
+  margin: 18px 0 28px;
+  padding: 14px 21px 17px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 12px 12px 0 0;
+}
+.ledger-slip::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 7px;
+  background: radial-gradient(circle at 50% 100%, transparent 3.5px, var(--paper) 4px) repeat-x;
+  background-size: 13px 100%;
+  background-position: center;
+}
+.ledger-imprint, .ledger-total {
+  display: flex;
+  align-items: center;
+}
+.ledger-imprint {
+  gap: 6px;
   font-size: 15px;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  color: var(--copy);
 }
-.ledger-slip svg {
-  flex-shrink: 0;
+.ledger-imprint::after {
+  content: '';
+  order: 1;
+  height: 1px;
+  border-top: 1px dashed color-mix(in srgb, var(--copy) 32%, transparent);
+  margin: 0 6px;
+  flex: 1;
 }
-.ledger-slip > strong {
-  font-size: 19px;
-  font-weight: 950;
+.ledger-imprint small {
+  order: 2;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ledger-total {
+  gap: 10px;
+  justify-content: space-between;
+  margin: 9px 0 5px;
+  font-weight: 820;
+  font-size: 18px;
+  line-height: 1.18;
+}
+.ledger-total strong {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  white-space: nowrap;
 }
 .ledger-slip p {
-  grid-column: 1/-1;
-  border-top: 1.5px dashed var(--gold-edge);
-  padding-top: 9px;
   color: var(--ink);
   font-size: 16px;
-  font-weight: 700;
-  line-height: 1.44;
+  font-weight: 580;
+  line-height: 1.42;
 }
 .ledger-slip:has(.ledger-stamp) {
-  padding-bottom: 23px;
-}
-.ledger-status + .ledger-pair {
-  margin-top: 0;
+  margin-bottom: 30px;
 }
 .ledger-stamp {
   position: absolute;
-  bottom: -16px;
+  z-index: 1;
+  bottom: -19px;
   right: 18px;
-  border-radius: 7px;
+  border-radius: 6px;
   border: 2px solid currentColor;
   background: var(--pale);
   color: var(--success);
   display: flex;
   align-items: center;
-  font-weight: 950;
-  font-size: 13px;
+  font-weight: 890;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .07em;
   gap: 6px;
   padding: 3px 8px;
   transform-origin: 75% 50%;
   transform: rotate(-6deg);
 }
+/* Keep the two account headings on one rule, even when a name wraps. */
 .ledger-pair, .ledger-options {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
 .ledger-pair {
-  margin-top: 22px;
-  gap: 32px;
+  position: relative;
 }
-.ledger-pair button:not(.ledger-swap),
-.ledger-options button {
+.ledger-pair::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--copy);
+  top: 32px;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: 0 0 1px 1px;
+}
+.ledger-pair button, .ledger-options button {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 11px;
-  min-height: 64px;
-  gap: 4px;
-  border-radius: 16px;
+  align-items: stretch;
+  gap: 0;
+  border-radius: 12px;
   font-size: 16px;
-  line-height: 1.22;
+  line-height: 1.25;
   color: var(--ink);
-  font-weight: 850;
-  background: var(--card);
-  border: 2px solid var(--line);
+  font-weight: 810;
   overflow-wrap: anywhere;
   hyphens: manual;
-  transition: background-color .18s, border-color .18s;
 }
-.ledger-pair button:not(.ledger-swap) {
-  min-height: 86px;
-  justify-content: start;
-  border: 2px dashed var(--edge);
+.ledger-pair button {
+  justify-content: flex-start;
+  border-radius: 10px;
 }
-.ledger-pair button:not(.ledger-swap)[aria-pressed=true],
-.ledger-options button[aria-pressed=true] {
-  background: var(--pale);
-  border: 2px solid var(--teal);
-  color: var(--success);
+.ledger-pair button:first-child {
+  border-radius: 10px 0 0 10px;
 }
-.ledger-pair small, .ledger-options small {
-  color: var(--copy);
-  font-size: 13px;
-  font-weight: 770;
+.ledger-pair button:last-child {
+  border-radius: 0 10px 10px 0;
 }
-.ledger-options [aria-pressed=true] small {
-  color: var(--success);
+.ledger-pair button:active {
+  transform: none;
+}
+.ledger-pair small, .ledger-pair span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .ledger-pair small {
-  color: inherit;
-  font-size: 12px;
-  font-weight: 950;
-  letter-spacing: .08em;
+  border-bottom: 2px solid var(--copy);
+  height: 34px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: .07em;
   text-transform: uppercase;
 }
-.ledger-pair .ledger-swap {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: -22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--violet-edge);
-  color: var(--violet);
-  background: var(--violet-wash);
-  box-shadow: 0 2px var(--violet-edge);
+.ledger-pair span {
+  flex: 1;
+  padding: 9px 7px;
+  min-height: 54px;
 }
-.ledger-pair .ledger-swap:disabled {
+.ledger-pair button[aria-pressed=true],
+.ledger-options button[aria-pressed=true] {
+  background: var(--blue-wash);
+  color: var(--ledger-blue);
+}
+.ledger-pair .matched {
+  color: var(--success);
+  background: var(--pale);
+}
+.ledger-pair .different {
+  color: var(--danger);
+  background: var(--mist);
+}
+.ledger-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-block: 4px;
+}
+.ledger-status {
+  font-size: 14px;
   color: var(--copy);
-  border-color: var(--edge);
-  background: var(--soft);
-  box-shadow: none;
+  font-weight: 630;
+  line-height: 1.35;
+}
+.ledger-desk > .ledger-status {
+  margin-bottom: 6px;
+}
+.ledger-swap {
+  flex: none;
+  min-height: 44px;
+  border-radius: 12px;
+  gap: 6px;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 840;
+  padding-inline: 8px;
+}
+.ledger-swap:disabled {
+  color: var(--muted);
+}
+.ledger-options {
+  gap: 12px;
 }
 .ledger-options button {
-  box-shadow: 0 3px var(--edge);
+  gap: 3px;
+  padding: 10px 7px;
+  min-height: 68px;
+  background: color-mix(in srgb, var(--soft) 70%, var(--card));
+  box-shadow: 0 2px var(--edge);
 }
 .ledger-options button[aria-pressed=true] {
-  box-shadow: 0 3px var(--pale-edge);
+  box-shadow: 0 2px var(--blue-edge), inset 0 0 0 1.5px var(--blue-edge);
 }
-.ledger-options button:active, .ledger-swap:active {
+.ledger-options small {
+  color: var(--copy);
+  font-size: 13px;
+  font-weight: 590;
+}
+.ledger-options [aria-pressed=true] small {
+  color: inherit;
+  font-weight: 820;
+}
+.ledger-options button:active {
   transform: translateY(2px);
   box-shadow: none;
 }
-.ledger-status {
-  min-height: 21px;
-  font-size: 14px;
-  color: var(--copy);
-  text-align: center;
-  font-weight: 780;
-  margin: 14px 0 10px;
+@media (hover: hover) {
+  .ledger-options button[aria-pressed=false]:hover,
+  .ledger-pair button[aria-pressed=false]:enabled:hover {
+    background: var(--hover);
+    color: var(--ledger-blue);
+  }
+  .ledger-swap:enabled:hover {
+    background: var(--pale);
+  }
+}
+.ledger-post.wide {
+  margin-top: 19px;
+  scroll-margin-bottom: 18px;
 }
 .ledger-rules {
   margin-top: 12px;
-  background: var(--soft);
-  border-radius: 15px;
+  border-radius: 14px;
   color: var(--copy);
   font-size: 15px;
+  font-weight: 580;
   padding: 0 14px;
+}
+.ledger-rules[open] {
+  background: var(--soft);
 }
 .ledger-rules summary {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 7px;
   min-height: 46px;
   cursor: pointer;
-  font-weight: 840;
+  font-weight: 810;
   list-style: none;
 }
 .ledger-rules summary::-webkit-details-marker {
   display: none;
-}
-.ledger-rules summary svg:last-child {
-  margin-left: auto;
 }
 .ledger-rules[open] summary svg:last-child {
   transform: rotate(180deg);
@@ -231,7 +320,7 @@
   margin-bottom: 12px;
 }
 .ledger-rules th, .ledger-rules td {
-  padding-block: 4px;
+  padding-block: 5px;
   border-bottom: 1px solid var(--edge);
 }
 .ledger-rules p {
@@ -240,31 +329,45 @@
 .ledger-tip {
   margin-top: 14px;
   font-size: 15px;
-  padding: 13px;
-  border-radius: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
   background: var(--violet-wash);
   color: var(--ink);
 }
 .ledger-tip strong {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--violet);
   margin-bottom: 4px;
 }
-.ledger-tip svg {
-  flex: none;
+.ledger-tip p, .ledger .judgement p {
+  font-weight: 580;
+  line-height: 1.45;
+}
+.ledger .judgement {
+  border: none;
+  border-radius: 15px;
 }
 .ledger .judgement b {
-  display: block;
-  margin-bottom: 7px;
-  font-weight: 850;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin: 8px 0 5px;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 860;
+}
+.ledger .judgement b span {
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: no-preference) {
   .ledger-stamp {
     animation: ledger-stamp .34s cubic-bezier(.27,.84,.42,1.26) both;
   }
-  .ledger-pair button[aria-pressed] span {
+  .ledger-pair button span {
     animation: ledger-place .23s ease-out;
   }
   .ledger-slip {
@@ -289,47 +392,43 @@
     margin-bottom: 9px;
   }
   .ledger-slip {
-    padding: 12px;
-    margin-top: 12px;
-    gap: 7px;
+    padding: 12px 14px 14px;
+    margin: 14px 0 24px;
   }
-  .ledger-slip > strong {
-    font-size: 17px;
+  .ledger-total {
+    font-size: 16px;
+  }
+  .ledger-total strong {
+    font-size: 20px;
   }
   .ledger-slip p {
     font-size: 15px;
-    padding-top: 7px;
   }
-  .ledger-pair button:not(.ledger-swap), .ledger-options button {
+  .ledger-pair button, .ledger-options button {
     font-size: 15px;
-    padding: 9px 7px;
-  }
-  .ledger-rules table {
-    font-size: 14px;
-  }
-  .ledger-pair button:not(.ledger-swap) {
-    padding-inline: 8px;
-    min-height: 79px;
   }
   .ledger-options {
     gap: 10px;
   }
   .ledger-options button {
-    min-height: 69px;
+    padding: 9px 6px;
+  }
+  .ledger-rules table {
+    font-size: 14px;
   }
 }
 @media (max-width: 380px) {
-  .ledger-pair button:not(.ledger-swap), .ledger-options button {
+  .ledger-pair button, .ledger-options button {
     font-size: 14px;
   }
-  .ledger-pair {
-    gap: 25px;
+  .ledger-rules table, .ledger-status, .ledger-swap {
+    font-size: 13px;
   }
-  .ledger-rules table {
-    font-size: 12px;
+  .ledger-swap {
+    padding-inline: 3px;
   }
-  .ledger-slip > div {
-    font-size: 14px;
+  .ledger-total strong {
+    font-size: 18px;
   }
   .ledger-card .ledger-art {
     width: 27%;
@@ -337,5 +436,43 @@
   }
   .game-card.ledger-card {
     padding-right: 30%;
+  }
+}
+@media (max-height: 650px) {
+  .session.office.ledger {
+    padding-top: 9px;
+  }
+  .ledger .sessionbar {
+    margin-bottom: 5px;
+  }
+  .ledger-slip {
+    padding: 9px 12px 11px;
+    margin: 11px 0 19px;
+  }
+  .ledger-total {
+    margin-block: 5px 4px;
+  }
+  .ledger-slip p {
+    font-size: 14px;
+  }
+  .ledger-pair span {
+    min-height: 47px;
+    padding-block: 5px;
+  }
+  .ledger-tools {
+    margin-block: 0;
+  }
+  .ledger-options button {
+    padding-block: 6px;
+    min-height: 63px;
+  }
+  .ledger-post.wide {
+    margin-top: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .ledger-pair [aria-pressed=true], .ledger-options [aria-pressed=true] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }

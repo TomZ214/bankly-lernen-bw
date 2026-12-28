@@ -46,18 +46,32 @@ function expected({ kind, story, facts }) {
 }
 
 const pools = {}
+const mia = makeCase('karte', 17)
+assert.match(mia.story, /zweimal Geld ab/)
+assert.match(mia.steps[0].question, /beide Abhebungen zusammen/)
+assert.deepEqual(mia.facts, [
+  ['1. Abhebung vor der Sperranzeige', '300,00\u00a0€'],
+  ['2. Abhebung nach der Sperranzeige', '170,00\u00a0€'],
+])
+assert.deepEqual(mia.steps.map((s) => s.answer), [470, 50, 420])
+assert.match(guidance(mia.steps[0], 130), /Kontoständen.*zwei Abhebungen\. Addiere die Beträge/)
+assert.equal(amount(238.5), '238,50\u00a0€')
+assert.equal(amount(550, 'USD'), '550,00\u00a0USD')
+assert.equal(amount(2.5, '%'), '2,5\u00a0%')
 for (const [kind, definition] of Object.entries(cases)) {
   const pool = Array.from({ length: variations }, (_, number) => makeCase(kind, number))
   assert.equal(new Set(pool.map((o) => JSON.stringify(o.facts))).size, variations)
   for (const exercise of pool) {
     const { steps } = exercise
     if (kind === 'karte') {
-      const [[first, a], [second, b]] = exercise.facts
+      const [a, b] = exercise.facts.map(([, v]) => number(v))
       assert.match(exercise.story, /zweimal/)
-      assert.match(first, /1\. Abhebung vor der Sperranzeige/)
-      assert.match(second, /2\. Abhebung nach der Sperranzeige/)
+      assert.match(exercise.facts[0][0], /1\. Abhebung vor der Sperranzeige/)
+      assert.match(exercise.facts[1][0], /2\. Abhebung nach der Sperranzeige/)
       assert.match(steps[0].question, /beide Abhebungen zusammen/)
-      assert.match(guidance(steps[0], Math.abs(number(a) - number(b))), /Kontoständen/)
+      assert.match(guidance(steps[0], Math.abs(a - b)), /Kontoständen.*Addiere die Beträge/)
+      assert.equal(new Set(steps[0].errors.map(([v]) => v)).size, steps[0].errors.length)
+      assert(steps[2].explanation.includes(amount(Math.min(50, a))))
     }
     assert.deepEqual(steps.map((s) => cents(s.answer)), expected(exercise).map(cents), kind + ' ' + exercise.number)
     for (const task of steps) {
@@ -76,11 +90,6 @@ for (const [kind, definition] of Object.entries(cases)) {
   pools[kind] = pool
 }
 console.log(Object.keys(cases).length * variations + ' Rechenfälle aus den angezeigten Daten nachgerechnet')
-
-const theft = makeCase('karte', 17)
-assert.deepEqual(theft.facts.map(([, value]) => number(value)), [300, 170])
-assert.deepEqual(theft.steps.map((s) => s.answer), [470, 50, 420])
-assert.match(guidance(theft.steps[0], 130), /Addiere/)
 
 const wk = process.argv.includes('--webkit')
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
@@ -131,10 +140,23 @@ try {
     await page.setViewportSize({ width, height })
     await page.emulateMedia({ colorScheme: i % 2 ? 'dark' : 'light' })
     assert.equal(await loc('.coach-option').count(), 4)
-    await loc('.coach-option.case-' + kind).click()
+    if (kind === 'karte') {
+      // Draw the 300 + 170 example first from a fresh Fisher–Yates bag.
+      await loc('.coach-option.case-karte').evaluate((button) => {
+        const random = Math.random
+        Math.random = () => 17.5 / 48
+        try { button.click() } finally { Math.random = random }
+      })
+    } else await loc('.coach-option.case-' + kind).click()
     const first = await match(kind)
     await fit()
     if (kind === 'karte') {
+      assert.equal(first.number, mia.number)
+      assert.deepEqual(await loc('.coach-receipt dt').allTextContents(), mia.facts.map(([name]) => name))
+      await input.fill('130')
+      await input.press('Enter')
+      await loc('.coach-tip').waitFor()
+      assert.match(await loc('.coach-tip').innerText(), /zwei Abhebungen\. Addiere die Beträge/)
       await input.fill('80,40,4')
       await input.press('Enter')
       await loc('.coach-tip').waitFor()
@@ -160,16 +182,48 @@ try {
         await loc('.coach-tip').waitFor()
         assert.match(await loc('.coach-tip').innerText(), /Runde auf Cent/)
       }
-      await input.fill(idx === 1 ? exact : String(step.answer))
-      await next.click()
+      if (idx === 0 && kind === 'karte') {
+        await input.fill('130')
+        await input.press('Enter')
+        await text('Schritt zeigen')
+      } else {
+        await input.fill(idx === 1 ? exact : String(step.answer))
+        await next.click()
+      }
       await loc('.coach-checked').waitFor()
       assert.equal(await loc('.coach-line strong').last().textContent(), exact)
+      if (kind === 'karte') {
+        const result = await loc('.coach-checked').innerText()
+        if (idx === 0) {
+          assert.match(result, /vollständig \(§ 675u BGB\)/)
+          assert.match(result, /getrennt im nächsten Schritt/)
+        } else {
+          assert.match(result, /§ 675v BGB/)
+          assert.doesNotMatch(result, /nächsten Schritt/)
+        }
+        if (idx === 2) {
+          assert.match(result, /420,00\s*€/)
+          assert.match(result, /Verlust beträgt 50,00\s*€/)
+          assert.equal(await loc('.coach-checked .shown').count(), 1)
+          await loc('.coach-recap summary').click()
+          assert(await dialog.evaluate((d) => {
+            d.scrollTop = d.scrollHeight
+            const close = d.querySelector('.x')
+            const r = close.getBoundingClientRect()
+            return close.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+          }), 'Close control must remain reachable at the end of the explanation')
+        }
+      }
       await fit()
       if (idx < 2) await next.click()
     }
     await text('Jetzt ohne Hilfe')
     const second = await match(kind)
     assert.notEqual(first.number, second.number)
+    if (kind === 'karte') {
+      assert.match(await dialog.innerText(), /starke Kundenauthentifizierung/)
+      assert.deepEqual(await loc('.coach-receipt dt').allTextContents(), mia.facts.map(([name]) => name))
+    }
     if (kind === 'zins') {
       await text('Schritt für Schritt')
       assert.equal((await match(kind)).number, second.number)
@@ -181,12 +235,28 @@ try {
       await input.fill(second.steps.at(-1).answer.toFixed(2).replace('.', ','))
       await next.click()
       await loc('.coach-checked.final .solved').waitFor()
+      if (kind === 'karte') {
+        const result = await loc('.coach-checked').innerText()
+        assert.match(result, /§ 675u BGB/)
+        assert.match(result, /§ 675v BGB/)
+        assert.doesNotMatch(result, /nächsten Schritt/)
+      }
       assert.equal(await loc('.coach-line').count(), 3)
       await text('Fertig')
     }
     await done()
   }
   assert.deepEqual((await state()).days, baseline.days)
+  await loc('.switch').getByText('GAP 1').tap()
+  await loc('.coach-option.case-karte').click()
+  const card = await match('karte')
+  await input.fill(String(card.steps[0].answer))
+  await next.click()
+  await loc('.coach-checked .solved').waitFor()
+  assert.match(await loc('.coach-line').innerText(), /§ 675u BGB.*getrennt im nächsten Schritt/)
+  await dialog.getByLabel('Schließen').click()
+  await done()
+  await loc('.switch').getByText('GAP 2').tap()
   await page.setViewportSize({ width: 375, height: 812 })
   await text('Videos')
   await loc('.film-filters input').fill('Was tilgt die Rate')

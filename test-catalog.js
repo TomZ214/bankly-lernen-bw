@@ -1,0 +1,115 @@
+import { chromium, webkit } from 'playwright-core'
+import assert from 'node:assert/strict'
+
+const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
+const wk = process.argv.includes('--webkit')
+const browser = wk
+  ? await webkit.launch({ executablePath: webkit.executablePath() })
+  : await chromium.launch({
+      executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+      args: ['--no-sandbox'],
+    })
+const errors = []
+try {
+  for (const width of [320, 390, 1366]) {
+    const mobile = width < 1131
+    const page = await browser.newPage({
+      viewport: { width, height: width === 320 ? 568 : 844 },
+      hasTouch: mobile,
+      isMobile: mobile,
+      colorScheme: width === 320 ? 'dark' : 'light',
+      locale: 'de-DE',
+      serviceWorkers: 'block',
+      reducedMotion: 'reduce',
+    })
+    page.setDefaultTimeout(7500)
+    page.on('pageerror', (err) => errors.push(err))
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'bankly.de.v1',
+        JSON.stringify({
+          started: true,
+          introduced: true,
+          hints: false,
+          startAnimation: false,
+          done: { '2-0': 5 },
+        }),
+      ),
+    )
+    await page.goto(url)
+    const loc = (selector) => page.locator(selector)
+    const nav = (name) =>
+      loc(mobile ? '.mobileNav' : 'aside nav')
+        .getByText(name, { exact: true })
+        .click()
+    const button = (name) => page.getByRole('button', { name, exact: true })
+    const search = page.getByRole('searchbox')
+    const visible = async (target) =>
+      assert(
+        await target.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          return (
+            r.top >= 0 &&
+            r.bottom <= innerHeight &&
+            el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))
+          )
+        }),
+        await target.textContent(),
+      )
+    const fit = async () =>
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+
+    await nav('Lernfelder')
+    await search.fill('LF 2')
+    assert.equal(await loc('main .fieldrow').count(), 1)
+    assert.equal(await loc('main .fieldrow progress').getAttribute('value'), '1')
+    await loc('.filters').getByText('GAP 2').click()
+    await button('Alle Lernfelder durchsuchen').click()
+    await button('Suche löschen').click()
+    assert(await search.evaluate((el) => el === document.activeElement))
+    await loc('.fieldrow').last().scrollIntoViewIfNeeded()
+    await visible(search)
+    await search.fill('Leitzins')
+    await visible(loc('.drawer .line').first())
+    await fit()
+
+    await nav(mobile ? 'Schule' : 'Klassenarbeit')
+    const top = await search.evaluate((el) => el.getBoundingClientRect().top)
+    await loc('.fieldrow').first().click()
+    await button('Ganzes Lernfeld wählen').click()
+    const summary = loc('.school-summary')
+    assert.equal(await loc('.topic-option input:checked').count(), 12)
+    assert.equal(await summary.getAttribute('aria-expanded'), 'false')
+    assert(Math.abs((await search.evaluate((el) => el.getBoundingClientRect().top)) - top) < 2)
+    await visible(search)
+    await summary.press('Enter')
+    assert.equal(await loc('.chips button').count(), 12)
+    await visible(search)
+    await loc('.chips button').last().press('Escape')
+    assert(await summary.evaluate((el) => el === document.activeElement))
+    await search.fill('Hausgeld')
+    await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
+    await button('Lernen').click()
+    await button('Gewählte Themen anzeigen').click()
+    assert.equal(await loc('.study-summary li').count(), 13)
+    await button('Themen ändern').click()
+    assert.equal(await search.inputValue(), 'Hausgeld')
+    await button('Suche löschen').click()
+    assert.equal(await loc('.fieldrow').first().getAttribute('aria-expanded'), 'true')
+    await summary.click()
+    await button('Rechte & Verträge entfernen').click()
+    assert.equal(await loc('.chips button').count(), 12)
+    await button('Auswahl leeren').click()
+    assert(await button('Lernen').isDisabled())
+    assert(await search.evaluate((el) => el === document.activeElement))
+    await fit()
+    await page.close()
+  }
+  assert.deepEqual(errors, [])
+  console.log(
+    wk ? 'WebKit' : 'Chromium',
+    'Register, Fortschritt, Mehrfachauswahl, Suche, Rückkehr und Tastatur bei 320/390/1366 px OK',
+  )
+} finally {
+  await browser.close()
+}

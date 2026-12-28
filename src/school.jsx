@@ -7,18 +7,16 @@ import {
   BookOpen,
   ChevronDown,
   ClipboardCheck,
-  GraduationCap,
-  Layers,
+  ListChecks,
   RotateCcw,
-  Search,
   X,
 } from 'lucide-react'
-import { fields, findField, label, lessons, sample } from './model'
-import { askedField, normal, searchKeys, teaches } from './search'
+import { fields, findField, label, lessons, plural, sample } from './model'
+import { askedField, normal, teaches } from './search'
 import { FilmList } from './films'
 import { useKept } from './view'
 import { guides } from './guides'
-import { FieldTile } from './pages'
+import { CatalogSearch } from './pages'
 import { arrive } from './motion'
 
 // Mix one question per selected topic before drawing the next one from the same topic.
@@ -44,31 +42,50 @@ const schoolFields = [
   },
 ]
 
-function Group({ field, visible, query, ids, change }) {
-  const [expanded, toggle] = useState(false)
+function Group({ field, visible, query, ids, change, view }) {
+  const [open, toggle] = useKept(view, 'school-' + field.lf + ':' + query, !!query)
+  const drawer = React.useId()
   const count = field.lessons.filter((l) => ids.has(l.id)).length
   const all = visible.every((l) => ids.has(l.id))
   const select = field.lf === 'BW' ? 'Alle Fälle wählen' : 'Ganzes Lernfeld wählen'
-  const open = expanded || !!query
   return (
-    <article className="box field" ref={arrive}>
-      <button className="fieldrow" aria-expanded={open} onClick={() => toggle(!expanded)} disabled={!!query}>
-        <FieldTile lf={field.lf} />
+    <article className={'field' + (count ? ' selected' : '')} ref={arrive}>
+      <button
+        className="fieldrow"
+        aria-expanded={open}
+        aria-controls={open ? drawer : undefined}
+        onClick={() => toggle(!open)}
+      >
         <span>
-          <small className="eyebrow">{label(field.lf)}</small>
+          <small>
+            {label(field.lf)} ·{' '}
+            {query ? (
+              visible.length + ' Treffer'
+            ) : count ? (
+              <b>
+                {count} von {field.lessons.length} gewählt
+              </b>
+            ) : (
+              plural(visible.length, 'Thema', 'Themen')
+            )}
+            {query && count > 0 && <b> · {count} gewählt</b>}
+          </small>
           <strong>{field.title}</strong>
         </span>
-        {count > 0 && <b className="marked">{count} gewählt</b>}
         <ChevronDown className={open ? 'rotate' : ''} />
       </button>
       {open && (
-        <div className="drawer">
+        <div className="drawer" id={drawer}>
           <button className="selectall" onClick={() => change(visible, !all)}>
             {all ? 'Auswahl hier aufheben' : query ? 'Alle Treffer hier wählen' : select}
           </button>
           {visible.map((l) => (
             <label key={l.id} className="topic-option">
-              <input type="checkbox" checked={ids.has(l.id)} onChange={(e) => change([l], e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={ids.has(l.id)}
+                onChange={(e) => change([l], e.target.checked)}
+              />
               {l.title}
             </label>
           ))}
@@ -83,6 +100,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
   const errors = pool.filter((q) => missed.has(q.id))
   const choices = [...new Set([5, 10, 20, pool.length])].filter((n) => n <= pool.length)
   const [wanted, choose] = useKept(view, 'count', 10)
+  const [expanded, toggle] = useKept(view, 'study-topics', false)
   const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)
   const minutes = Math.ceil(count * 1.5)
   const byField = [...new Set(selection.map((l) => l.lf))]
@@ -100,41 +118,29 @@ function Study({ data, selection, setModal, begin, edit, view }) {
         <ArrowLeft size={17} />
         Themen ändern
       </button>
-      <div className="tip">
+      <div className="study-summary">
         <h3>
           {selection.length === 1 ? 'Ein Thema' : selection.length + ' Themen'} · {pool.length} Fragen
         </h3>
-        <p>{selection.map((l) => l.title).join(' · ')}</p>
-      </div>
-      <article className="box">
-        <h3 className="withicon">
-          <Layers />
-          Stoff wiederholen
-        </h3>
-        <p>
-          Frage dich zuerst selbst, was du über jedes Thema weißt. Vergleiche dann deine Erklärung mit dem
-          Merksatz.
-        </p>
-        <button
-          className="secondary"
-          onClick={() =>
-            setModal({ cards: selection.map((l) => [l.title, l.note]), title: 'Meine Schulthemen' })
-          }
-        >
-          Merksätze lernen <ArrowRight size={17} />
-        </button>
-        {byField
-          .filter((lf) => guides[lf])
-          .map((lf) => (
-            <button key={lf} className="line study-sheet" onClick={() => setModal({ guide: lf })}>
-              <BookOpen />
-              {label(lf)} · {guides[lf].title}
-              <ArrowRight />
+        {selection.length <= 2 ? (
+          <p>{selection.map((l) => l.title).join(' · ')}</p>
+        ) : (
+          <>
+            <button aria-expanded={expanded} onClick={() => toggle(!expanded)}>
+              {expanded ? 'Themen ausblenden' : 'Gewählte Themen anzeigen'}
+              <ChevronDown size={17} className={expanded ? 'rotate' : ''} />
             </button>
-          ))}
-      </article>
-      <FilmList {...{ data, begin }} topics={selection.map((l) => l.id)} />
-      <article className="box">
+            {expanded && (
+              <ul>
+                {selection.map((l) => (
+                  <li key={l.id}>{l.title}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </div>
+      <article className="study-round">
         <h3>Wissen testen</h3>
         <div className="goals school-count" role="group" aria-label="Anzahl der Fragen">
           {choices.map((n) => (
@@ -144,11 +150,9 @@ function Study({ data, selection, setModal, begin, edit, view }) {
           ))}
         </div>
         <p>
-          {count < selection.length
-            ? 'Zufällige Auswahl aus deinen Themen.'
-            : 'Die Fragen verteilen sich auf alle gewählten Themen.'}{' '}
-          Im Übungsmodus bekommst du die Lösung sofort. In der Probearbeit hast du {minutes} Minuten und
-          siehst die Auswertung am Ende.
+          {count < selection.length && 'Du übst ' + count + ' zufällig gewählte Themen. '}
+          Beim Üben siehst du jede Lösung sofort. Die Probearbeit dauert {minutes} Minuten und wird am Ende
+          ausgewertet.
         </p>
         <div className="study-actions">
           <button className="primary" onClick={() => run()}>
@@ -172,19 +176,56 @@ function Study({ data, selection, setModal, begin, edit, view }) {
           </button>
         )}
       </article>
+      <article className="study-material">
+        <h3>Stoff wiederholen</h3>
+        <p>Erkläre das Thema in eigenen Worten und vergleiche deine Antwort mit dem Merksatz.</p>
+        <button
+          className="secondary"
+          onClick={() =>
+            setModal({ cards: selection.map((l) => [l.title, l.note]), title: 'Meine Schulthemen' })
+          }
+        >
+          Merksätze lernen <ArrowRight size={17} />
+        </button>
+        {byField
+          .filter((lf) => guides[lf])
+          .map((lf) => (
+            <button key={lf} className="line study-sheet" onClick={() => setModal({ guide: lf })}>
+              <BookOpen />
+              {label(lf)} · {guides[lf].title}
+              <ArrowRight />
+            </button>
+          ))}
+      </article>
+      <FilmList {...{ data, begin }} topics={selection.map((l) => l.id)} />
     </div>
   )
 }
 export function School({ data, update, begin, setModal, view }) {
   const [query, search] = useKept(view, 'query', '')
+  const [expanded, toggle] = useState(false)
+  const input = React.useRef(null)
+  const register = React.useRef(null)
+  const summary = React.useRef(null)
+  const chosen = React.useId()
   const ids = new Set(data.subjects)
   const selection = lessons.filter((l) => ids.has(l.id))
   const change = (group, add) => {
     const next = new Set(ids)
     group.forEach((l) => (add ? next.add(l.id) : next.delete(l.id)))
+    if (!next.size && expanded) {
+      toggle(false)
+      input.current.focus()
+    }
     update({ subjects: [...next] })
   }
+  const refine = (value) => {
+    if (register.current.getBoundingClientRect().top < 0) register.current.scrollIntoView()
+    toggle(false)
+    search(value)
+  }
   const plan = (study) => {
+    toggle(false)
     update({ study })
     window.scrollTo(0, 0)
   }
@@ -195,7 +236,9 @@ export function School({ data, update, begin, setModal, view }) {
   const found = schoolFields.flatMap((field) => {
     if (asked && field.lf !== asked) return []
     const whole =
-      !term || field.lf === asked || normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
+      !term ||
+      field.lf === asked ||
+      normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
     const visible = whole
       ? field.lessons
       : field.lessons.filter(
@@ -205,50 +248,100 @@ export function School({ data, update, begin, setModal, view }) {
   })
   return (
     <div className="stack school-choose">
-      <div className="tip">
-        <h3 className="withicon">
-          <GraduationCap />
-          Was kommt in der Arbeit dran?
-        </h3>
-        <p>
-          Kombiniere Themen aus allen 13 Lernfeldern, WiSo und den Praxisfällen für Baden-Württemberg.
-          Deine Auswahl bleibt gespeichert.
-        </p>
+      <div className="school-intro">
+        <p>Wähle Themen oder ganze Lernfelder. Deine Auswahl bleibt gespeichert.</p>
+        <svg
+          viewBox="0 0 84 68"
+          width="72"
+          aria-hidden="true"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <g transform="rotate(-8 40 34)">
+            <rect x="14" y="9" width="47" height="55" rx="6" fill="var(--pale-edge)" />
+            <rect x="13" y="6" width="47" height="55" rx="6" fill="var(--pale)" />
+            <path d="M25 5v8m10-8v8m10-8v8" stroke="var(--teal)" strokeWidth="3.5" />
+            <path d="m22 24 3 3 6-7m-9 16 3 3 6-7" stroke="var(--teal)" strokeWidth="2.6" />
+            <path d="M36 24h15M36 36h12M23 49h17" stroke="var(--teal)" strokeWidth="3.5" opacity=".42" />
+          </g>
+          <g transform="rotate(39 62 35)">
+            <path d="M56 19h12v31l-6 10-6-10Z" fill="#ffc65a" />
+            <path d="M63 19h5v31h-5z" fill="#f3a342" />
+            <path d="M56 19v-5q0-4 4-4h4q4 0 4 4v5" fill="#f4795d" />
+            <path d="M56 19h12" stroke="var(--ink)" strokeWidth="3" />
+            <path d="M56 50h12l-6 10Z" fill="#f6dbac" />
+            <path d="M59 55h6l-3 5Z" fill="#192b42" />
+          </g>
+        </svg>
       </div>
-      <div className="school-action">
-        <div>
-          <strong>{selection.length === 1 ? '1 Thema' : selection.length + ' Themen'}</strong>
-          {selection.length > 0 && <button onClick={() => update({ subjects: [] })}>Auswahl leeren</button>}
-        </div>
-        <button disabled={!selection.length} className="primary" onClick={() => plan(true)}>
-          Lernen <ArrowRight size={18} />
-        </button>
-      </div>
-      {selection.length > 0 && (
-        <div className="chips">
-          {selection.map((l) => (
-            <button key={l.id} aria-label={l.title + ' entfernen'} onClick={() => change([l], false)}>
-              {l.title}
-              <X size={15} />
+      <div ref={register} className="school-register">
+        <div
+          className="catalog-tools"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && expanded) {
+              toggle(false)
+              summary.current.focus()
+            }
+          }}
+        >
+          <CatalogSearch
+            {...{ query, input }}
+            search={refine}
+            label="Schulthema suchen"
+            placeholder="Thema oder Lernfeld suchen"
+          />
+          <div className="school-action">
+            <button
+              ref={summary}
+              className="school-summary"
+              disabled={!selection.length}
+              aria-expanded={expanded}
+              aria-controls={expanded ? chosen : undefined}
+              onClick={() => toggle(!expanded)}
+            >
+              <ListChecks size={20} />
+              <strong role="status">{plural(selection.length, 'Thema', 'Themen')}</strong>
+              {!!selection.length && <ChevronDown className={expanded ? 'rotate' : ''} size={17} />}
             </button>
-          ))}
+            <button disabled={!selection.length} className="primary" onClick={() => plan(true)}>
+              Lernen <ArrowRight size={18} />
+            </button>
+          </div>
+          {expanded && selection.length > 0 && (
+            <div className="school-selection" id={chosen}>
+              <button className="school-clear" onClick={() => change(selection, false)}>
+                Auswahl leeren
+              </button>
+              <div className="chips">
+                {selection.map((l) => (
+                  <button key={l.id} aria-label={l.title + ' entfernen'} onClick={() => change([l], false)}>
+                    {l.title}
+                    <X size={15} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      )}
-      <label className="search">
-        <Search size={20} />
-        <input
-          aria-label="Schulthema suchen"
-          type="search"
-          {...searchKeys}
-          placeholder="z. B. Zinsen oder Vollmacht"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-      </label>
-      {!found.length && <p role="status">Kein Treffer. Probiere einen anderen Fachbegriff.</p>}
-      {found.map(({ field, visible }) => (
-        <Group key={field.lf} {...{ field, visible, ids, change }} query={term} />
-      ))}
+        {!found.length ? (
+          <p role="status">Kein Treffer. Probiere einen anderen Fachbegriff.</p>
+        ) : (
+          term && (
+            <span className="catalog-access" role="status">
+              {plural(
+                found.reduce((sum, group) => sum + group.visible.length, 0),
+                'Thema',
+                'Themen',
+              )}{' '}
+              gefunden
+            </span>
+          )
+        )}
+        {found.map(({ field, visible }) => (
+          <Group key={field.lf + ':' + term} {...{ field, visible, ids, change, view }} query={term} />
+        ))}
+      </div>
     </div>
   )
 }

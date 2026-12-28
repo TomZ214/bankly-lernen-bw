@@ -1,105 +1,112 @@
+.arithmetic, .coach {
+  --coach-blue: var(--blue, color-mix(in srgb, var(--blue-edge) 35%, var(--ink)));
+}
 .arithmetic {
   display: grid;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
 }
 .math-method {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--soft);
   padding: 4px;
-  border-radius: 16px;
+  border-radius: 15px;
 }
 .math-method button {
-  min-height: 43px;
-  border-radius: 12px;
+  min-height: 44px;
+  border-radius: 11px;
   gap: 6px;
   color: var(--copy);
   font-size: clamp(13px, 3.65cqw, 15px);
-  font-weight: 850;
+  font-weight: 800;
 }
 .math-method button[aria-pressed=true] {
   background: var(--card);
-  color: var(--teal);
+  color: var(--coach-blue);
   box-shadow: 0 2px 6px #09193217;
 }
 .coach-menu h3 {
-  font-size: 20px;
+  font-size: 21px;
+  font-weight: 880;
 }
 .coach-menu p {
   color: var(--copy);
   font-size: 15px;
+  font-weight: 580;
   margin: 4px 0 16px;
 }
 .coach-choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 .coach-option {
-  padding: 12px;
-  gap: 12px;
-  min-height: 78px;
-  border: 1.5px solid var(--line);
-  border-radius: 19px;
+  padding: 13px 15px;
+  gap: 14px;
+  min-height: 76px;
+  border-radius: 16px;
   text-align: left;
-  background: var(--sheen) var(--card);
-  box-shadow: 0 3px var(--edge);
+  background: color-mix(in srgb, var(--soft) 64%, var(--card));
   font-size: 16px;
-  line-height: 1.22;
-  font-weight: 850;
-}
-button.coach-option:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px var(--edge);
+  line-height: 1.24;
+  font-weight: 830;
 }
 .coach-option > span:nth-child(2) {
   flex: 1;
 }
 .coach-option small {
   display: block;
-  color: var(--muted);
+  color: var(--copy);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 650;
   margin-bottom: 4px;
-}
-.coach-option > svg,
-button.coach-link > svg {
-  flex: none;
 }
 .coach-option > svg {
   color: var(--muted);
 }
 .case-karte, .case-kupon {
-  --tile: #2568e0;
-  --glow: #6bc7ff;
+  --tile: var(--coach-blue);
+  --paper: var(--blue-wash);
 }
 .case-zins, .case-kredit {
-  --tile: #7332d5;
-  --glow: #c58afd;
+  --tile: var(--violet);
+  --paper: var(--violet-wash);
 }
 .case-rate {
-  --tile: #007667;
-  --glow: #12eec3;
+  --tile: var(--teal);
+  --paper: var(--pale);
 }
 .case-import, .case-skonto {
-  --tile: #d15800;
-  --glow: #ffc248;
+  --tile: var(--gold);
+  --paper: var(--gold-wash);
 }
+/* Folded corner, shared with the worksheet in the dialog. */
 .coach-symbol {
-  width: 43px;
-  height: 43px;
+  width: 40px;
+  height: 46px;
   flex: none;
-  border-radius: 14px;
+  border-radius: 7px;
   display: grid;
   place-items: center;
-  background: linear-gradient(155deg, var(--glow), var(--tile) 87%);
-  color: white;
-  box-shadow: inset 0 2px 1px #ffffff57, 0 3px var(--tile), 0 6px 12px #0e2e4a20;
+  background: linear-gradient(225deg, transparent 7px, var(--paper) 7.5px);
+  color: var(--tile);
+  transform: rotate(-5deg);
+  position: relative;
+  filter: drop-shadow(0 2px 0 color-mix(in srgb, currentColor 32%, transparent));
+}
+.coach-symbol::before, .coach-receipt::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  border-bottom-left-radius: 4px;
+  background: linear-gradient(45deg, color-mix(in srgb, var(--tile) 38%, var(--paper)) 49%, transparent 51%);
 }
 .coach-symbol svg {
-  stroke-width: 2.4;
-  filter: drop-shadow(0 1px 1px #10264038);
+  stroke-width: 2.2;
 }
 button.coach-link {
   display: flex;
@@ -111,25 +118,58 @@ button.coach-link {
   gap: 8px;
   font-size: 15px;
   color: var(--teal);
-  border: 1.5px solid var(--pale-edge);
   background: var(--pale);
-  font-weight: 850;
+  font-weight: 800;
 }
 @media (hover: hover) {
-  .coach-option:hover, button.coach-link:hover {
-    border-color: var(--strong);
+  .coach-option:hover {
+    background: var(--paper);
+  }
+  .coach-option:hover > svg {
+    color: var(--tile);
+  }
+  button.coach-link:hover {
+    background: color-mix(in srgb, var(--pale) 65%, var(--pale-edge));
   }
 }
 
-/* The exercise is a small working slip, with completed lines carried forward. */
+/* The workspace uses the same column for the figures, the input and the result. */
 .coach {
   font-variant-numeric: tabular-nums;
+  font-weight: 580;
 }
-.coach h2 {
+dialog:not(.bankly-launch):has(.coach) {
+  background: var(--card);
+  scroll-padding-top: 89px;
+}
+.coach-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  padding: 12px 0 7px;
+  margin: -12px 0 -7px;
+}
+.dialogbody:has(.coach) > .x {
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: -40px;
+}
+.dialogbody .coach .eyebrow {
+  display: block;
+  color: var(--copy);
+  padding-right: 40px;
+  letter-spacing: .06em;
+  font-size: 12px;
+  font-weight: 820;
+}
+.dialogbody .coach h2 {
   font-size: clamp(20px, 5.8vw, 25px);
-  line-height: 1.14;
+  font-weight: 880;
+  line-height: 1.18;
 }
-.coach h2:focus {
+.coach h2:focus, .coach-checked:focus {
   outline: none;
 }
 .coach-track {
@@ -138,101 +178,132 @@ button.coach-link {
   margin-top: 15px;
 }
 .coach-track i {
-  height: 6px;
+  height: 5px;
   flex: 1;
   background: var(--line);
   border-radius: 5px;
 }
 .coach-track .current {
-  background: linear-gradient(90deg, var(--strong) 35%, var(--pale-edge) 35%);
+  background: var(--coach-blue);
 }
 .coach-track .covered {
-  background: var(--strong);
+  background: var(--success);
+}
+.coach-track .shown {
+  background: var(--violet);
 }
 .coach p {
   color: var(--copy);
   font-size: 15px;
-  line-height: 1.38;
+  font-weight: 580;
+  line-height: 1.44;
 }
 .coach-recap summary {
   display: list-item;
   cursor: pointer;
   font-size: 15px;
   color: var(--teal);
-  font-weight: 850;
+  font-weight: 800;
   padding: 11px 0;
   min-height: 44px;
+}
+.coach-recap p, .coach-recap + p {
+  margin: 0 0 10px;
 }
 .coach-recap:not([open]) + .coach-receipt {
   margin-top: 0;
 }
 .coach-receipt {
+  --sheet: color-mix(in srgb, var(--paper) 46%, var(--soft));
   margin: 14px 0;
-  padding: 12px 16px;
-  background: radial-gradient(ellipse 75% 124% at 102% -55%, var(--glow), transparent),
-    linear-gradient(119deg, #193654, #112640 75%);
-  border-radius: 18px;
-  color: #ebf4ff;
+  padding: 13px 16px;
+  position: relative;
+  background: linear-gradient(225deg, transparent 11px, var(--sheet) 11.5px);
+  border-radius: 10px 0 10px 10px;
   font-size: 15px;
-  box-shadow: inset 0 1px 0 #ffffff35, 0 2px 0 #0c1932;
+}
+.coach-receipt::before {
+  width: 16px;
+  height: 16px;
 }
 .coach-receipt > div {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 12px;
-  color: #b6d6f1;
+  color: var(--tile);
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 900;
+  letter-spacing: .09em;
+  font-weight: 850;
 }
 .coach-receipt dl {
-  margin: 7px 0 0;
-  padding-top: 5px;
-  border-top: 1px dashed #829ab343;
+  margin: 8px 0 0;
+  padding-top: 6px;
+  border-top: 1px dashed color-mix(in srgb, var(--tile) 34%, transparent);
 }
-.coach-receipt dl div {
-  display: flex;
-  justify-content: space-between;
+.coach-receipt dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
-  gap: 4px 8px;
-  flex-wrap: wrap;
-  padding: 2px 0;
-  font-weight: 650;
+  column-gap: 8px;
+  padding: 3px 0;
+  line-height: 1.31;
 }
 .coach-receipt dd {
-  margin: 0 0 0 auto;
-  font-weight: 900;
+  margin: 0;
+  font-weight: 840;
+  white-space: nowrap;
 }
 .coach-receipt dt {
+  color: var(--copy);
+  font-weight: 600;
+  min-width: 0;
+}
+.case-karte .coach-receipt div:not(.coach-done) dt {
+  color: var(--ink);
+  font-weight: 810;
+}
+.coach-receipt dt span {
+  color: var(--copy);
+  font-weight: 580;
+}
+.coach-receipt .coach-done dt {
+  color: inherit;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 .coach-receipt .coach-done {
-  color: #84f3d9;
+  color: var(--success);
+}
+.coach-receipt .coach-done.shown {
+  color: var(--violet);
 }
 .coach-receipt div:not(.coach-done) + .coach-done {
-  border-top: 1px dashed #8cb4ce43;
+  border-top: 1px dashed color-mix(in srgb, var(--tile) 34%, transparent);
   margin-top: 6px;
-  padding-top: 7px;
+  padding-top: 8px;
 }
 .coach-ask label {
   display: block;
-  font-weight: 850;
+  font-weight: 820;
   font-size: 17px;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .coach-amount {
   margin: 10px 0 0;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--muted);
   background: var(--canvas);
   border-radius: 13px;
   display: flex;
   align-items: center;
 }
 .coach-amount:focus-within {
-  border-color: var(--teal);
+  border-color: var(--coach-blue);
+  box-shadow: 0 0 0 3px var(--blue-edge);
+}
+.coach-amount:has([aria-invalid=true]) {
+  border-color: var(--danger);
 }
 .coach-amount input {
   flex: 1;
@@ -240,16 +311,18 @@ button.coach-link {
   min-width: 0;
   background: transparent;
   border: 0;
+  text-align: right;
   font-size: 21px;
-  font-weight: 900;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
   height: 50px;
-  padding: 0 13px;
+  padding: 0 10px;
   outline: 0;
 }
 .coach-amount b {
-  color: var(--muted);
-  font-weight: 900;
-  padding-right: 14px;
+  color: var(--copy);
+  font-weight: 800;
+  padding-right: 15px;
 }
 .coach-amount b.coach-hide-unit {
   position: absolute;
@@ -272,7 +345,7 @@ button.coach-link {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-weight: 900;
+  font-weight: 850;
   margin-bottom: 3px;
 }
 .coach-end {
@@ -283,18 +356,27 @@ button.coach-link {
   padding-bottom: 3px;
 }
 .coach-end button {
-  min-height: 47px;
+  min-height: 48px;
   padding: 9px 14px;
   flex: 1 1 auto;
   font-size: 15px;
 }
+.coach-end .secondary {
+  box-shadow: none;
+  color: var(--copy);
+  background: var(--soft);
+  border: none;
+}
+.coach-checked {
+  scroll-margin-block: 18px;
+}
 .coach-checked > div[role=status] {
   margin: 16px 0 8px;
-  padding: 12px 14px;
+  padding: 11px 13px;
   color: var(--success);
   background: var(--pale);
-  border-radius: 14px;
-  font-size: 18px;
+  border-radius: 13px;
+  font-size: 17px;
 }
 .coach-checked > div.shown {
   color: var(--violet);
@@ -302,29 +384,40 @@ button.coach-link {
 }
 .coach-line {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3px 8px;
-  border-bottom: 1px dashed var(--line);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
   align-items: baseline;
-  padding: 11px 0;
+  padding: 12px 0;
+  line-height: 1.35;
+}
+.coach-line + .coach-line {
+  border-top: 1px solid var(--line);
 }
 .coach-line span {
-  font-size: 14px;
-  font-weight: 850;
+  font-size: 15px;
+  font-weight: 820;
 }
 .coach-line strong {
   text-align: right;
-  font-size: 17px;
-  font-weight: 950;
+  font-size: 18px;
+  font-weight: 880;
+  white-space: nowrap;
 }
-.coach-line small {
+.coach-line small,
+.coach-line p {
   color: var(--copy);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
   grid-column: 1 / -1;
+}
+.coach-line p {
+  margin-top: 4px;
+}
+.coach-checked.final .coach-line:nth-last-child(2) {
+  border-top: 3px double var(--copy);
 }
 .coach-checked.final .coach-line:nth-last-child(2) strong {
   font-size: 20px;
-  color: var(--teal);
 }
 @media (prefers-reduced-motion: no-preference) {
   .coach-checked > .solved svg {
@@ -349,11 +442,16 @@ button.coach-link {
   }
   .coach p,
   .coach-receipt,
-  .coach-tip {
+  .coach-tip,
+  .coach-line small {
     font-size: 14px;
   }
   .coach-receipt {
     padding: 11px 12px;
+  }
+  .coach-receipt dt span {
+    display: block;
+    font-size: 13px;
   }
   .coach-amount input {
     height: 45px;
@@ -372,26 +470,36 @@ button.coach-link {
   dialog:has(.coach) {
     max-height: 96dvh;
   }
-  .dialogbody:has(.coach) > .x {
-    position: relative;
-    top: 0;
-  }
   .coach .eyebrow span {
     display: none;
   }
   .coach-track,
-  .coach p,
   .coach-end {
     margin-top: 10px;
   }
   .coach-receipt {
     margin-block: 10px;
-    padding-block: 8px;
+    padding-block: 9px;
   }
-  .coach-receipt dl div {
-    padding-block: 1px;
+  .coach-receipt dl > div {
+    padding-block: 2px;
   }
   .coach-line {
-    padding: 8px 0;
+    padding: 9px 0;
+  }
+}
+/* Let the worksheet use the full viewport above a phone keyboard. */
+@media (max-height: 420px) {
+  .coach-heading, .dialogbody:has(.coach) > .x {
+    position: relative;
+    top: 0;
+  }
+  dialog:not(.bankly-launch):has(.coach) {
+    scroll-padding-top: 0;
+  }
+}
+@media (forced-colors: active) {
+  .coach-amount:focus-within, .math-method [aria-pressed=true] {
+    outline: 2px solid Highlight;
   }
 }
