@@ -115,6 +115,15 @@ try {
     assert.equal((await profile()).mistakes.length, 27)
     assert.equal((await profile()).total, 30)
     assert.equal(await round(), null)
+    await text('1 Markierung ansehen')
+    assert.equal(await loc('.review').count(), 1)
+    assert.match(await loc('.review strong').innerText(), /^29\./)
+    assert.match(await loc('.review .bad').innerText(), /Keine Antwort/)
+    await text('Fehler (27)')
+    assert.equal(await loc('.review').count(), 27)
+    await text('Alle 30')
+    assert.equal(await loc('.review-badge').count(), 1)
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.close()
   }
   // With every answer selected, marked items can be reviewed and corrected before submission.
@@ -123,7 +132,12 @@ try {
     await text('Schule')
     await text('Probearbeit starten')
     await mark()
+    let unsure
     for (let i = 0; i < 5; i++) {
+      if (i === 3) {
+        unsure = await loc('.session h2').innerText()
+        await mark()
+      }
       await pick(i > 0)
       await next()
     }
@@ -136,6 +150,25 @@ try {
     assert.equal((await profile()).correct, 5)
     assert.equal((await profile()).total, 5)
     assert.equal(await round(), null)
+    const scored = await profile()
+    await text('1 Markierung ansehen')
+    assert.equal(await loc('.review').count(), 1)
+    assert.equal(await loc('.review strong').innerText(), '4. ' + unsure)
+    assert.equal(await loc('.review .bad').count(), 0)
+    await loc('.review summary').click()
+    await loc('.review details[open]').waitFor()
+    assert.deepEqual(await profile(), scored)
+    await text('1 Frage wiederholen')
+    assert.equal(await loc('.session h2').innerText(), unsure)
+    await pick()
+    await next()
+    await loc('.feedback.right').waitFor()
+    await next()
+    await loc('.results').waitFor()
+    assert.equal(await loc('.review-marked').count(), 0)
+    assert.equal((await profile()).total, 6)
+    await text('Zu meinen Themen')
+    await loc('.school-plan').waitFor()
     await page.close()
   }
   // A legacy save without flags still resumes. A deadline reached in the overview must score exactly once.

@@ -42,6 +42,8 @@ Beim Öffnen der App fliegt das Bankly-Logo an seinen Platz in der Kopfzeile ode
 
 Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.
 
+Markierte Prüfungsfragen bleiben bis zum Verlassen der Auswertung sichtbar. Über „Markierungen ansehen“ gelangst du zu den zugehörigen Lösungen und kannst auch richtig geratene Antworten mit Merksatz oder Rechencoach nacharbeiten. Die Wiederholung startet eine eigene Übungsrunde und lässt die Prüfungsnote unverändert.
+
 ## Berufsschule in Baden-Württemberg
 
 Für WiSo BW gibt es acht Lektionen mit 40 Aufgaben. Der Fall zum Tarifabschluss übt die Gehaltsberechnung in zwei Stufen. Die weiteren Fälle behandeln unter anderem die Verteilung von Einkommen, den Unterschied zwischen realem BIP und Wohlstand sowie die Kosten und Risiken internationaler Arbeitsteilung. Grundlage sind die Kompetenzbereiche I bis III des Bildungsplans und für die betriebliche Mitbestimmung [§ 77 BetrVG](https://www.gesetze-im-internet.de/betrvg/__77.html) und [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html).

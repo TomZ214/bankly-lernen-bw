@@ -1,15 +1,18 @@
 import React, { useLayoutEffect, useRef } from 'react'
-import { ArrowUp, Check, ChevronRight, Lightbulb, RotateCcw, X } from 'lucide-react'
+import { ArrowUp, Bookmark, Check, ChevronRight, Lightbulb, RotateCcw, X } from 'lucide-react'
 import { findField, glue, label, plural, sample } from './model'
 import { CoachLink } from './coach'
 import { coachFor } from './coach-cases'
 import './solutions.css'
 
-function Answer({ q, number, answer, wrong, setModal }) {
-  const lesson = wrong && findField(q.lf).lessons.find((l) => q.id.startsWith(l.id + '-'))
+function Answer({ q, number, answer, wrong, marked, setModal }) {
+  const lesson = (wrong || marked) && findField(q.lf).lessons.find((l) => q.id.startsWith(l.id + '-'))
   return (
     <article className={'box review' + (wrong ? ' missed' : '')}>
-      <small>{label(q.lf)} · {q.title}</small>
+      <small>
+        {marked && <span className="review-badge"><Bookmark size={13} fill="currentColor" /> Markiert</span>}
+        {label(q.lf)} · {q.title}
+      </small>
       <strong>{number}. {q.prompt}</strong>
       {wrong && (
         <p className="bad">
@@ -22,7 +25,7 @@ function Answer({ q, number, answer, wrong, setModal }) {
         <span>Richtig · {q.answer}</span>
       </p>
       <p>{glue(q.explanation)}</p>
-      {wrong && coachFor[q.id] && <CoachLink kind={coachFor[q.id]} setModal={setModal} />}
+      {(wrong || marked) && coachFor[q.id] && <CoachLink kind={coachFor[q.id]} setModal={setModal} />}
       {lesson?.note && (
         <details>
           <summary><Lightbulb size={17} /> Merksatz zur Lektion <ChevronRight size={17} /></summary>
@@ -35,7 +38,7 @@ function Answer({ q, number, answer, wrong, setModal }) {
 
 // Keep answer numbers and topic totals tied to the original round, even when
 // the last questions were unanswered or the reader switches filters.
-export function Solutions({ session, answers, filter, setFilter, begin, resultTitle, setModal }) {
+export function Solutions({ session, answers, flags, filter, setFilter, begin, resultTitle, setModal }) {
   const { qs, minutes, school } = session
   const heading = useRef(null)
   const topics = new Map()
@@ -46,11 +49,13 @@ export function Solutions({ session, answers, filter, setFilter, begin, resultTi
     topic.total++
     if (!wrong) topic.right++
     topics.set(name, topic)
-    return { q, number: i + 1, answer: answers[i], wrong, name }
+    return { q, number: i + 1, answer: answers[i], wrong, name, marked: flags.includes(i) }
   })
   const scope = filter?.name ? rows.filter((row) => row.name === filter.name) : rows
   const mistakes = scope.filter((row) => row.wrong)
-  const visible = filter?.errors ? mistakes : scope
+  const marked = scope.filter((row) => row.marked)
+  const mode = filter?.mode
+  const visible = mode === 'errors' ? mistakes : mode === 'marked' ? marked : scope
   useLayoutEffect(() => {
     if (!filter?.jump) return
     heading.current.focus({ preventScroll: true })
@@ -89,30 +94,37 @@ export function Solutions({ session, answers, filter, setFilter, begin, resultTi
             {filter.name}<X size={17} />
           </button>
         )}
-        {mistakes.length > 0 && (
+        {(mistakes.length > 0 || marked.length > 0) && (
           <div className="review-filters" role="group" aria-label="Antworten filtern">
-            <button aria-pressed={!filter?.errors} onClick={() => setFilter({ name: filter?.name })}>
+            <button aria-pressed={!mode} onClick={() => setFilter({ name: filter?.name })}>
               Alle {scope.length}
             </button>
-            <button aria-pressed={!!filter?.errors} onClick={() => setFilter({ name: filter?.name, errors: true })}>
-              Fehler ({mistakes.length})
-            </button>
+            {mistakes.length > 0 && (
+              <button className="errors" aria-pressed={mode === 'errors'} onClick={() => setFilter({ name: filter?.name, mode: 'errors' })}>
+                Fehler ({mistakes.length})
+              </button>
+            )}
+            {marked.length > 0 && (
+              <button className="tagged" aria-pressed={mode === 'marked'} onClick={() => setFilter({ name: filter?.name, mode: 'marked' })}>
+                Markiert ({marked.length})
+              </button>
+            )}
           </div>
         )}
         <div className="stack">
           {visible.map((row) => <Answer key={row.q.id} {...row} setModal={setModal} />)}
         </div>
-        {filter?.errors && (
+        {mode && (
           <button
             className="primary wide"
             onClick={() => begin({
-              title: school ? 'Fehler aus der Berufsschule' : 'Fehler wiederholen',
+              title: mode === 'marked' ? 'Markierte Fragen' : school ? 'Fehler aus der Berufsschule' : 'Fehler wiederholen',
               school,
-              qs: sample(mistakes.map((row) => row.q)),
+              qs: sample(visible.map((row) => row.q)),
             })}
           >
             <RotateCcw size={18} />
-            {plural(mistakes.length, 'Frage', 'Fragen')} wiederholen
+            {plural(visible.length, 'Frage', 'Fragen')} wiederholen
           </button>
         )}
         <button

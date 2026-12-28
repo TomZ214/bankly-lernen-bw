@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, ChevronDown } from 'lucide-react'
-import { sample, day, label, findField, glue, paths } from './model'
+import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, Bookmark, ChevronDown } from 'lucide-react'
+import { sample, day, label, findField, glue, paths, plural } from './model'
 import { Solutions } from './solutions'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound, keptRound } from './round'
@@ -290,7 +290,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           {missed > 0 && (
             <button
               className="review-jump"
-              onClick={() => !hasty() && setFilter({ errors: true, jump: true })}
+              onClick={() => !hasty() && setFilter({ mode: 'errors', jump: true })}
               aria-controls="solutions"
             >
               <BookOpenCheck size={21} />
@@ -298,6 +298,17 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                 {missed} Fehler ansehen
                 {unanswered > 0 && <small>Davon {unanswered} unbeantwortet</small>}
               </span>
+              <ChevronDown size={20} />
+            </button>
+          )}
+          {flags.length > 0 && (
+            <button
+              className="review-marked"
+              onClick={() => !hasty() && setFilter({ mode: 'marked', jump: true })}
+              aria-controls="solutions"
+            >
+              <Bookmark size={20} fill="currentColor" />
+              <span>{plural(flags.length, 'Markierung', 'Markierungen')} ansehen</span>
               <ChevronDown size={20} />
             </button>
           )}
@@ -375,7 +386,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
             )}
           </div>
         </div>
-        <Solutions {...{ session, answers, filter, setFilter, begin, resultTitle, setModal }} />
+        <Solutions {...{ session, answers, flags, filter, setFilter, begin, resultTitle, setModal }} />
         <button className="secondary wide" onClick={exit}>
           Schließen
         </button>
