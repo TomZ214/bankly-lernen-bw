@@ -25,7 +25,7 @@ html.running body {
   --run-rest: #192b42cc;
 }
 [data-theme='dark'] .run-load {
-  background-image: linear-gradient(#0d1b3280, #0d1b32b3), url('/lauf/karte.webp');
+  background-image: linear-gradient(#0d1b3280, #0d1b32b3), url('/fino-run.svg');
 }
 [data-theme='dark'] .run-sheet {
   background: #060e20a3;
@@ -48,7 +48,7 @@ html.running body {
 .run-load {
   position: absolute;
   inset: -24px;
-  background: #8fc4ea url('/lauf/karte.webp') 50% 30% / cover;
+  background: #8fc4ea url('/fino-run.svg') 50% 30% / cover;
   filter: blur(9px);
 }
 .lauf.menu canvas {

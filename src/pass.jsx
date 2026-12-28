@@ -181,7 +181,7 @@ export function SeasonCheer({ data, win }) {
   const outfit = unlocked.find((r) => r.kind === 'avatar')
   const master = unlocked.find((r) => r.style === 'master')
   const art = firstRun ? (
-    <img className="run-unlocked" src="/lauf/karte.webp" alt="" />
+    <img className="run-unlocked" src="/fino-run.svg" alt="" />
   ) : (
     (outfit || master) && (
       <span className="prize-display" style={{ '--badge': (master || outfit).color }}>
@@ -449,7 +449,7 @@ function Wallet({ collection, data, update, begin }) {
 function RunTicket({ points, unlocked, begin, quick }) {
   return (
     <button className="run-ticket" onClick={unlocked ? () => begin({ game: 'run' }) : quick}>
-      <img src="/lauf/karte.webp" alt="" />
+      <img src="/fino-run.svg" alt="" />
       <span>
         <small>
           <Gamepad2 size={17} /> {unlocked ? 'Dauerhaft freigeschaltet' : 'Fino Run · Stufe 2'}
@@ -460,7 +460,7 @@ function RunTicket({ points, unlocked, begin, quick }) {
         {!unlocked && (
           <>
             <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />
-            <span>5 Fragen · bis 25 XP</span>
+            <span>5 Fragen üben · bis 25 XP</span>
           </>
         )}
       </span>
@@ -496,7 +496,7 @@ function benefit(r) {
 }
 
 function TierArt({ r }) {
-  if (r.style === 'name') return <img className="ticket-picture" src="/lauf/karte.webp" alt="" />
+  if (r.style === 'name') return <img className="ticket-picture" src="/fino-run.svg" alt="" />
   if (r.kind === 'avatar' || r.style === 'master')
     return (
       <>

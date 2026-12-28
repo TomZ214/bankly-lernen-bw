@@ -1,3 +1,90 @@
+/* One place to pick up a personal exercise. */
+.practice-desk:empty { display: none; }
+.practice-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+  box-shadow: 0 2px 4px #0d305106;
+}
+.practice-desk > button:is(.activity-pick, .book-link, .gate-launch) {
+  width: 100%;
+  flex: 1 1 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 69px;
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--teal);
+  text-align: left;
+  background: var(--card);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.practice-desk > button:focus-visible { outline-offset: -4px; }
+.practice-desk > button > :last-child { flex: none; color: var(--muted); }
+.practice-desk .pick-content small { display: none; }
+.practice-desk > button > span:nth-child(2) { flex: 1; min-width: 0; }
+.practice-desk .pick-content, .practice-desk .pick-next { gap: 0; padding: 0; }
+.practice-desk .activity-pick .pick-next {
+  width: 20px;
+  height: 20px;
+  background: none;
+  box-shadow: none;
+}
+.practice-desk button span strong {
+  display: block;
+  margin: 0;
+  font: 860 17px/1.26 var(--display);
+  letter-spacing: -.024em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.practice-desk :is(.book-link, .gate-launch) small,
+.practice-desk .activity-pick .pick-content > span {
+  display: block;
+  color: var(--copy);
+  font-size: 13.5px;
+  font-weight: 540;
+  line-height: 1.35;
+  min-height: 0;
+  padding: 0;
+  margin: 3px 0 0;
+}
+.practice-desk .activity-pick .pick-art, .practice-desk .gate-art {
+  width: 45px;
+  height: 44px;
+  flex: none;
+}
+.practice-desk .book-cover {
+  width: 36px;
+  height: 41px;
+  margin-inline: 5px 4px;
+  flex: none;
+}
+@container (min-width: 820px) {
+  .practice-desk { flex-direction: row; }
+  .practice-desk > button:is(.activity-pick, .book-link, .gate-launch) { min-height: 92px; }
+}
+@container (max-width: 342px) {
+  .practice-desk > button:is(.activity-pick, .book-link, .gate-launch) {
+    padding: 9px;
+    min-height: 64px;
+    gap: 8px;
+  }
+  .practice-desk button span strong { font-size: 16px; }
+  .practice-desk :is(.book-link, .gate-launch) small,
+  .practice-desk .activity-pick .pick-content > span { font-size: 12.5px; }
+}
+@media (hover:hover) {
+  .practice-desk > button:is(.activity-pick, .book-link, .gate-launch):hover { background: var(--soft); }
+}
 .practice {
   container-type: inline-size;
 }
@@ -14,31 +101,26 @@
   gap: 3px;
   min-height: 65px;
   padding: 5px 0 6px;
-  border: 1.5px solid var(--line);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: 0 3px var(--edge);
-  background: var(--sheen) var(--card);
+  box-shadow: 0 1px 2px #0b315108;
+  background: var(--card);
   color: var(--copy);
   font-size: clamp(12px, 3.65cqw, 14px);
   line-height: 1.1;
-  font-weight: 900;
+  font-weight: 695;
 }
-.practice-modes button[aria-pressed='true'],
 .round-lengths button[aria-pressed='true'] {
   border-color: var(--teal);
   box-shadow: 0 3px var(--teal);
   color: var(--teal);
   background: var(--sheen) var(--pale);
 }
-.practice-modes button[aria-pressed='true']::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 6px;
-  height: 6px;
-  background: var(--teal);
-  border-radius: 50%;
+.practice-modes button[aria-pressed='true'] {
+  color: var(--teal);
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 .5px var(--teal);
+  background: var(--pale);
 }
 @container (min-width: 616px) {
   .practice-modes {

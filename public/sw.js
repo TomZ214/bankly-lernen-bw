@@ -5,6 +5,7 @@ const PAGE = '/'
 const PICTURES = [
   '/mark.svg',
   '/fox.webp',
+  '/fino-run.svg',
   '/app.webmanifest',
   '/icons/fox-32.png',
   ...['aermel', 'arm', 'kopf', 'ohrL', 'ohrR', 'rumpf', 'schweif'].map((part) => '/fino/' + part + '.webp'),

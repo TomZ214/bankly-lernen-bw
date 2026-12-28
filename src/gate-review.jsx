@@ -1,11 +1,12 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, ChevronRight, Flag, X } from 'lucide-react'
-import { label, sample } from './model'
+import { ArrowRight, Check, ChevronRight, Flag, RotateCcw, X } from 'lucide-react'
+import { day, label, plural, sample } from './model'
+import { canRun } from './season'
 import { recentQuestions } from './run-deck'
 import { Dialog } from './session'
 import './gate-review.css'
 
-function Gates() {
+function Gates({ cleared = false }) {
   return (
     <svg className="gate-art" viewBox="0 0 64 54" fill="none" aria-hidden="true">
       <path d="M3 42 21 24h22l18 18-29 9Z" fill="#7042dd" opacity=".21" />
@@ -14,20 +15,23 @@ function Gates() {
           <path d="M0 33V8L5 1h14l5 7v25h-6V11H6v22Z" fill={i === 2 ? '#0c7d72' : '#6340bb'} />
           <path d="M3 29V8l3-4h12l3 4v21" stroke={i === 2 ? '#43e7b6' : '#b79aff'} strokeWidth="4" />
           <path d="M5 10 8 6h8l3 4v22H5Z" fill={i === 2 ? '#165052' : '#392775'} />
-          {i === 2 && <path d="m7 19 3 3 7-8" stroke="#90ffda" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+          {i === 2 && cleared && <path d="m7 19 3 3 7-8" stroke="#90ffda" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
         </g>
       ))}
     </svg>
   )
 }
 
-export function GateLink({ setModal }) {
+export function GateLink({ data, setModal }) {
+  if (!canRun(data, day().slice(0, 7))) return null
+  const open = Object.values(data.flash).filter((value) => value === 0).length
+  if (!open) return null
   return (
     <button className="gate-launch" aria-haspopup="dialog" onClick={() => setModal({ gateReview: 'all' })}>
       <Gates />
       <span>
         <strong>Verpasste Tore üben</strong>
-        <small>Bis zu 5 Fragen · Ohne Zeitdruck</small>
+        <small>Fino Run · {plural(open, 'offenes Tor', 'offene Tore')}</small>
       </span>
       <ChevronRight size={19} aria-hidden="true" />
     </button>
@@ -53,7 +57,7 @@ function makeRound(blitz, data, scope) {
 }
 
 function Round({ bank, data, update, close, modal }) {
-  const [cards] = useState(() => makeRound(bank.blitz, data, modal.gateReview))
+  const [cards, deal] = useState(() => makeRound(bank.blitz, data, modal.gateReview))
   const [at, move] = useState(0)
   const [results, record] = useState([])
   const answered = results.length > at
@@ -79,20 +83,59 @@ function Round({ bank, data, update, close, modal }) {
       runner: { ...data.runner, recent: recentQuestions(data.runner.recent, [q.id]) },
     })
   }
-  if (!q) return (
-    <div className="gate-finish">
-      <Gates />
-      <h2 id="dialogtitle" ref={heading} tabIndex={-1}>
-        {cards.length ? score + ' von ' + cards.length + ' korrigiert' : 'Keine offenen Tore gefunden'}
-      </h2>
-      <p>{cards.length === 0
-        ? 'Zu deinen gespeicherten Toren ist gerade keine passende Frage verfügbar.'
-        : score === cards.length
-        ? 'Alle Tore dieser Runde sitzen wieder. Zwei weitere richtige Antworten im Lauf machen eine Frage sicher.'
-        : 'Die übrigen Tore dieser Runde kannst du unter „Üben → Spiele“ noch einmal versuchen.'}</p>
-      <button className="primary wide" onClick={close}>Fertig <Check size={19} /></button>
-    </div>
-  )
+  if (!q) {
+    // A repeat is a deliberate choice. Do not mix in other runs or corrected gates.
+    const missed = cards.filter(({ q }, i) => results[i] !== q.options[0] && data.flash[q.id] === 0)
+    const cleared = cards.length > 0 && score === cards.length
+    function retry() {
+      deal(makeRound(bank.blitz, data, missed.map(({ q }) => q.id)))
+      record([])
+      move(0)
+    }
+    return (
+      <div className="gate-finish">
+        {cleared ? <Gates cleared /> : <div className="gate-crumb"><Flag size={16} aria-hidden="true" /> Fino Run</div>}
+        <h2 id="dialogtitle" ref={heading} tabIndex={-1}>
+          {cards.length ? score + ' von ' + cards.length + ' korrigiert' : 'Keine offenen Tore gefunden'}
+        </h2>
+        {missed.length > 0 ? (
+          <div className="gate-recap">
+            <h3>Noch offen</h3>
+            <p>Öffne eine Frage, um die Lösung zu sehen.</p>
+            <ul>
+              {missed.map(({ q }) => (
+                <li key={q.id}>
+                  <details>
+                    <summary>{q.prompt} <ChevronRight size={17} aria-hidden="true" /></summary>
+                    <strong>{q.options[0]}</strong>
+                    <p>{q.explanation}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p>
+            {!cards.length
+              ? 'Zu deinen gespeicherten Toren ist gerade keine passende Frage verfügbar.'
+              : !cleared
+              ? 'Für diese Runde sind keine weiteren Fragen offen.'
+              : cards.length === 1
+              ? 'Beantworte diese Frage im Lauf noch zweimal in Folge richtig. Dann gilt sie als sicher.'
+              : 'Jede dieser Fragen gilt als sicher, wenn du sie im Lauf noch zweimal in Folge richtig beantwortest.'}
+          </p>
+        )}
+        {missed.length > 0 && (
+          <button className="primary wide" onClick={retry}>
+            <RotateCcw size={18} /> {plural(missed.length, 'Tor', 'Tore')} erneut üben
+          </button>
+        )}
+        <button className={(missed.length ? 'secondary' : 'primary') + ' wide'} onClick={close}>
+          Fertig {cleared && <Check size={19} />}
+        </button>
+      </div>
+    )
+  }
   const ok = results[at] === q.options[0]
   return (
     <>
@@ -123,10 +166,10 @@ function Round({ bank, data, update, close, modal }) {
           )
         })}
       </div>
-      {!answered ? <p className="gate-note">Wähle die richtige Antwort. Hier übst du ohne Zeitlimit, XP oder Münzen.</p> : (
+      {!answered ? <p className="gate-note">Übungsrunde ohne Zeitdruck. XP und Münzen sammelst du im Lauf.</p> : (
         <div ref={feedback} tabIndex={-1} className="gate-bottom" role="group" aria-labelledby="gate-reason">
           <div id="gate-reason" className={'gate-feedback ' + (ok ? 'hit' : 'miss')}>
-            <strong>{ok ? 'Richtig! Erster Treffer von drei.' : 'Noch offen. Richtig ist „' + q.options[0] + '“.'}</strong>
+            <strong>{ok ? 'Richtig · 1 von 3 Treffern' : 'Richtig ist „' + q.options[0] + '“.'}</strong>
             <p>{q.explanation}</p>
           </div>
           <button className="primary wide" onClick={() => move(at + 1)}>

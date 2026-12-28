@@ -1,14 +1,3 @@
-.game-card.inbox {
-  background: var(--pale);
-  color: var(--teal);
-}
-.game-card.inbox b {
-  background: #007d6c;
-  box-shadow: 0 3px #045e51;
-}
-.game-card.inbox:last-child:nth-child(odd) {
-  grid-column: 1/-1;
-}
 .office .sessionbar {
   margin-bottom: 20px;
 }
@@ -178,14 +167,6 @@
   }
 }
 
-.game-card.counter {
-  background: var(--mist);
-  color: var(--danger);
-}
-.game-card.counter b {
-  background: #b33836;
-  box-shadow: 0 3px #8f2827;
-}
 .talk,
 .replies {
   display: grid;

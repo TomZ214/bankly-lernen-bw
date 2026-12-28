@@ -46,7 +46,6 @@ p:where(:not(.lauf *)) {
 
 /* Depth */
 .unlocked-prize,
-.game-card,
 .case-reward,
 .reply,
 .piece,
@@ -54,19 +53,11 @@ p:where(:not(.lauf *)) {
   --tap-edge: var(--edge);
   box-shadow: 0 4px var(--tap-edge);
 }
-.unlocked-prize,
-.game-card {
+.unlocked-prize {
   --tap-edge: var(--gold-edge);
 }
-.game-card.order,
 .case-reward {
   --tap-edge: var(--violet-edge);
-}
-.game-card.inbox {
-  --tap-edge: var(--pale-edge);
-}
-.game-card.counter {
-  --tap-edge: var(--mist-edge);
 }
 :is(.reply, .piece, .post-bins button):not(.hit, .miss, .hovered, .correct, .missed, [aria-pressed='true']) {
   background: var(--sheen) var(--card);

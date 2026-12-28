@@ -1,9 +1,6 @@
 .game-card.ledger-card {
-  --tap-edge: var(--blue-edge);
+  --game-tint: var(--blue);
   grid-column: 1 / -1;
-  background: radial-gradient(circle at 85% 50%, #508fed22, transparent 40%), var(--blue-wash);
-  background-repeat: no-repeat;
-  color: var(--ink);
   isolation: isolate;
   position: relative;
   padding-right: 36%;
@@ -11,18 +8,13 @@
 }
 .ledger-card .ledger-art {
   position: absolute;
-  width: 30%;
+  width: min(30%, 185px);
   max-height: 84%;
   right: 4%;
   top: 50%;
   transform: translateY(-50%) rotate(2deg);
   filter: drop-shadow(0 10px 12px #22477620);
   z-index: -1;
-}
-.game-card.ledger-card b {
-  background: var(--action);
-  color: var(--on-action);
-  box-shadow: 0 3px var(--action-edge);
 }
 .ledger-card small:first-of-type {
   color: var(--copy);
@@ -32,9 +24,6 @@
 }
 .ledger-card strong {
   overflow-wrap: anywhere;
-}
-.game-card.ledger-card span {
-  font-weight: 600;
 }
 .session.office.ledger {
   --ledger-blue: var(--blue, color-mix(in srgb, var(--blue-edge) 35%, var(--ink)));
@@ -435,7 +424,7 @@
     right: 3%;
   }
   .game-card.ledger-card {
-    padding-right: 30%;
+    padding-right: 34%;
   }
 }
 @media (max-height: 650px) {

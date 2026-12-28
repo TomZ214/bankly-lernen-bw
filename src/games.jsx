@@ -4,7 +4,6 @@ import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } fro
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { Ledger, LedgerCard } from './ledger.jsx'
-import { GateLink } from './gate-review'
 import { gameRounds } from './games'
 import { day, plural } from './model'
 import { Dialog } from './session'
@@ -93,35 +92,30 @@ function Art({ detect }) {
   )
 }
 
-export function Games({ begin, data, setModal }) {
+export function Games({ begin, data }) {
   const month = day().slice(0, 7)
   const unlocked = canRun(data, month)
   const points = unlocked ? 0 : season(data.days, month).points
   return (
     <div className="game-grid">
-      {unlocked && Object.values(data.flash).includes(0) && <GateLink setModal={setModal} />}
       <button className="run-promo" onClick={() => begin({ game: 'run' })}>
-        <span>
-          <small>{unlocked ? '3D-Laufspiel' : 'Saisonpass · Stufe 2'}</small>
+        <img src="/fino-run.svg" alt="" width="640" height="440" />
+        <span className="run-copy">
+          <small>{unlocked ? '12 Tore · bis 15 XP' : 'Saisonpass · Stufe 2'}</small>
           <strong>Fino Run</strong>
           <span>
             {unlocked
-              ? 'Lauf durch Baden-Württemberg und nimm das Tor mit der richtigen Antwort.'
-              : 'Noch ' + plural(runTarget - points, 'Saisonpunkt', 'Saisonpunkte') + ' und das Spiel gehört dir dauerhaft.'}
+              ? 'Wähle im Lauf das Tor mit der richtigen Antwort.'
+              : 'Noch ' + plural(runTarget - points, 'Saisonpunkt', 'Saisonpunkte') + ' bis zur Freischaltung.'}
           </span>
           {!unlocked && <progress aria-label="Fino Run freischalten" max={runTarget} value={points} />}
           <b>
             {unlocked ? 'Loslaufen' : 'Zum Saisonpass'} <ArrowRight size={17} />
           </b>
-          <em>
-            {!unlocked
-              ? points + ' / ' + runTarget + ' Saisonpunkte'
-              : data.arcade['run-' + data.gap]
-              ? 'Rekord ' + (data.runner.best || 0).toLocaleString('de-DE') + ' Münzen'
-              : '12 Tore · bis 15 XP'}
-          </em>
+          {unlocked && data.arcade['run-' + data.gap] && (
+            <em>Rekord {(data.runner.best || 0).toLocaleString('de-DE')} Münzen</em>
+          )}
         </span>
-        <img src="/lauf/karte.webp" alt="" />
       </button>
       <LedgerCard begin={begin} data={data} />
       {Object.entries(names).map(([id, name]) => {

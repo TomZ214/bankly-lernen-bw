@@ -8,6 +8,7 @@ import { Review } from './home'
 import { ErrorBookLink } from './error-book'
 import { AdvancedPicker } from './advanced'
 import { Games } from './games.jsx'
+import { GateLink } from './gate-review'
 import { VaultTeaser } from './vault'
 import { FilmList } from './films'
 import { cards, concepts } from './cards'
@@ -174,11 +175,14 @@ export function Practice({ data, begin, setModal, videoView, view }) {
         ))}
       </div>
       <div className="stack" id="practice-content" key={mode}>
-        {!focused && <Review {...{ data, begin }} wide />}
-        {!focused && <ErrorBookLink {...{ data, setModal }} />}
         {show('games') && (
           <>
-            <Games {...{ data, begin, setModal }} />
+            <div className="practice-desk">
+              {!focused && <Review {...{ data, begin }} wide />}
+              {!focused && <ErrorBookLink {...{ data, setModal }} />}
+              <GateLink data={data} setModal={setModal} />
+            </div>
+            <Games data={data} begin={begin} />
             <VaultTeaser data={data} begin={begin} />
           </>
         )}
@@ -194,8 +198,8 @@ export function Practice({ data, begin, setModal, videoView, view }) {
         {show('mix') && <Round {...round} kind="mix" />}
         {!focused && (
           <p>
-            Richtige Antworten entfernen Fragen aus deiner Fehlerliste. Was du gelernt hast, kommt nach 1, 3, 7 und
-            mehr Tagen noch einmal zum Auffrischen. Lektionen schließt du über den Lernpfad oder die Lernfelder ab.
+            Richtig gelöste Fragen verschwinden aus deinem Fehlerheft. Bankly schlägt sie dir später zum Wiederholen vor.
+            Lektionen schließt du im Lernpfad oder unter „Lernfelder“ ab.
           </p>
         )}
       </div>
