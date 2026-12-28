@@ -58,28 +58,32 @@
 .tally {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
   width: 100%;
   max-width: 470px;
+  padding: 15px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
 }
 .tally > span {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  min-height: 82px;
-  padding: 10px 4px;
-  border: 2px solid var(--tone-line);
-  border-radius: 18px;
-  background: var(--sheen) var(--tone-wash);
+  gap: 4px;
+  min-height: 56px;
+  padding-inline: 5px;
 }
+.tally > span + span { border-left: 1px solid var(--line); }
 .tally b {
   display: flex;
   align-items: center;
   gap: 4px;
   color: var(--tone-text);
-  font-size: 23px;
+  font-family: var(--display);
+  font-size: clamp(19px, 6vw, 25px);
+  font-variant-numeric: tabular-nums;
   font-weight: 950;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -98,9 +102,9 @@
   width: 100%;
   max-width: 470px;
   padding: 12px 14px;
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  background: var(--sheen) var(--card);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--card);
   text-align: left;
 }
 .day-goal .icon-tile {
@@ -176,37 +180,67 @@
 .sessionbar b {
   font-variant-numeric: tabular-nums;
 }
-.choice span {
+.choice .choice-key {
   flex: none;
   font-weight: 900;
 }
 .choice:disabled:not(.right, .wrong) {
-  opacity: 0.55;
+  color: var(--muted);
+  box-shadow: none;
+  border-color: var(--line);
 }
 .session .feedback {
   padding: 17px 19px 18px;
   scroll-margin: 12px 0 116px;
-  border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
-  background-image: var(--sheen);
+  border: 1px solid var(--line);
+}
+.feedback.right { border-color: var(--pale-edge); }
+.feedback h3 {
+  font-size: 18px;
+  font-weight: 880;
+  line-height: 1.25;
+}
+.feedback.wrong h3 {
+  align-items: flex-start;
+  font-size: 17px;
+}
+.feedback.wrong small {
+  display: block;
+  margin-bottom: 5px;
+  font: 670 13px/1.35 'DM Sans', system-ui, sans-serif;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.feedback.right h3 span {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 860;
+  color: var(--success);
 }
 .feedback h3 svg {
-  width: 32px;
-  height: 32px;
-  padding: 6px;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
   border-radius: 50%;
-  color: #fff;
-  background: var(--tone);
-  stroke-width: 3.2;
+  background: var(--teal);
+  color: var(--card);
+  stroke-width: 3;
 }
 .feedback.wrong h3 svg {
-  background: #d94a45;
+  color: var(--gold);
+  background: var(--gold-wash);
+  stroke-width: 2.25;
 }
 .feedback p {
   font-size: 15.5px;
+  line-height: 1.5;
 }
-[data-theme='dark'] .session .feedback p {
-  color: var(--ink);
+.results .lesson-goal {
+  font-weight: 535;
+  max-width: 42ch;
 }
+.results .center .fino-comment { max-width: 470px; }
+.results .fino-comment > div { font-weight: 510; }
 .session .actions {
   gap: 13px;
   width: 100%;
@@ -379,7 +413,7 @@
   .day-goal.gained .icon-tile {
     animation: bankly-spring 0.46s 0.86s;
   }
-  .session .choice.picked span {
+  .session .choice.picked .choice-key {
     animation: bankly-spring 0.33s ease-out;
   }
   .session .choice.right[aria-pressed='true'] svg path {

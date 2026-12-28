@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, Bookmark, ChevronDown } from 'lucide-react'
 import { sample, day, label, findField, glue, paths, plural } from './model'
 import { Solutions } from './solutions'
+import { AmountText, QuestionText } from './question'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound, keptRound } from './round'
 import { ExamTools, Overview } from './exam-navigation'
@@ -245,6 +246,8 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     const next = first && lesson && pass && following(lesson, data)
     const toPath = () => show(findField(lesson.lf), result.advanced ? lesson.id : undefined)
     const missed = qs.length - correct
+    const firstError = qs.findIndex((q, i) => answers[i] !== q.answer)
+    const issue = qs[firstError]
     return (
       <main className="session results">
         <div className="center">
@@ -260,7 +263,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                   : correct === qs.length
                     ? 'Alles richtig!'
                     : lesson
-                      ? 'Bleib dran!'
+                      ? data.done[lesson.id] ? 'Lektion wiederholt' : 'Lektion noch offen'
                       : 'Runde beendet'}
           </h1>
           {!first && (
@@ -302,30 +305,11 @@ export function Session({ account, data, update, session, exit, go, show, begin,
             </button>
           )}
           {first && <Earned {...{ data, xp, go }} />}
-          <Fino data={data}>
-            {correct === qs.length
-              ? lesson
-                ? 'Alle fünf richtig. Wie würdest du die wichtigste Regel in einem Satz zusammenfassen?'
-                : 'Alle Antworten richtig. Versuch jetzt, eine davon ohne die Auswahlmöglichkeiten zu erklären.'
-              : session.school
-                ? 'Schau dir unten das Ergebnis je Thema an. Du kannst gezielt die offenen Fragen wiederholen.'
-                : correct === 0
-                  ? 'Lies dir den ersten Lösungsweg durch und probiere es danach noch einmal.'
-                  : 'Schau dir „' +
-                    qs.find((q, i) => answers[i] !== q.answer).title +
-                    '“ noch mal an. Unten findest du die Erklärung.'}
-          </Fino>
           {lesson && !pass && (
-            <p>
+            <p className="lesson-goal">
               {data.done[lesson.id]
-                ? 'Die Lektion bleibt geschafft. Dein bestes Ergebnis zählt.'
-                : 'Ab 4 richtigen Antworten schließt du die Lektion ab.'}
-            </p>
-          )}
-          {first && correct < qs.length && (
-            <p>
-              Deine offenen Fragen findest du unter{' '}
-              {session.school ? '„Klassenarbeit“.' : '„Üben“ im Fehlerheft.'}
+                ? 'Dein bisheriges Ergebnis bleibt erhalten.'
+                : 'Für den Abschluss brauchst du 4 von 5 richtigen Antworten in einer Runde.'}
             </p>
           )}
           <div className="actions" onClickCapture={(e) => hasty() && e.stopPropagation()}>
@@ -374,6 +358,15 @@ export function Session({ account, data, update, session, exit, go, show, begin,
               </button>
             )}
           </div>
+          {first && (
+            <Fino data={data}>
+              {!issue
+                ? 'Wie würdest du die letzte Antwort mit eigenen Worten begründen?'
+                : session.school && missed > 1
+                ? 'In der Auswertung kannst du ein Thema auswählen und nur die offenen Fragen dazu üben.'
+                : 'Zu Frage ' + (firstError + 1) + ' · ' + glue(issue.explanation)}
+            </Fino>
+          )}
         </div>
         <Solutions {...{ session, answers, flags, filter, setFilter, begin, resultTitle, setModal }} />
         <button className="secondary wide" onClick={exit}>
@@ -388,7 +381,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     JSON.stringify(kept.answers) === JSON.stringify(answers) &&
     JSON.stringify(kept.flags) === JSON.stringify(flags)
   return (
-    <main className={minutes ? 'session timed' : 'session'}>
+    <main className={minutes ? 'session quiz timed' : 'session quiz'}>
       <div className="sessionbar">
         <button aria-label="Runde verlassen" className="iconbtn" onClick={() => ask(true)}>
           <X />
@@ -407,7 +400,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       {minutes && <ExamTools flags={flags} index={idx} mark={flag} open={() => list(true)} />}
       <small className="eyebrow">{minutes ? title : label(q.lf) + ' · ' + q.title}</small>
       <h2 ref={heading} tabIndex={-1}>
-        {q.prompt}
+        <QuestionText prompt={q.prompt} />
       </h2>
       <div className="stack">
         {shuffled[idx].map((opt, i) => (
@@ -427,10 +420,11 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                   : '')
             }
             aria-pressed={opt === answer}
+            aria-keyshortcuts={String(i + 1)}
             onClick={() => select(opt)}
           >
-            <span>{i + 1}</span>
-            {opt}
+            <span className="choice-key">{i + 1}</span>
+            <span className="choice-text"><AmountText text={opt} /></span>
             {checked &&
               (opt === q.answer ? (
                 <Check role="img" aria-label="Richtige Antwort" />
@@ -442,10 +436,17 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       </div>
       {checked && (
         <div ref={feedback} role="status" className={'feedback ' + (right ? 'right' : 'wrong')}>
-          <h3>
-            {right ? <Check /> : <Lightbulb />}
-            {right ? 'Richtig! +5 XP' : 'Fast! So geht’s'}
-          </h3>
+          {right ? (
+            <h3><Check /> Richtig! <span>+5 XP</span></h3>
+          ) : (
+            <h3>
+              <Lightbulb />
+              <span>
+                <small>Lösung · Antwort {shuffled[idx].indexOf(q.answer) + 1}</small>
+                {glue(q.answer)}
+              </span>
+            </h3>
+          )}
           <p>{glue(q.explanation)}</p>
         </div>
       )}
@@ -478,7 +479,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           <h2 id="dialogtitle">Runde verlassen?</h2>
           <p>
             {canResume
-              ? 'Auf der Startseite kannst du diese Runde fortsetzen. Eine neue Runde ersetzt den Zwischenstand, sobald du dort eine Frage beantwortest oder markierst.'
+              ? 'Mit „Später fortsetzen“ findest du die Runde unter „Start“ wieder. Mit „Runde abbrechen“ löschst du diesen Zwischenstand.'
               : started ? 'Beim Abbruch geht dein Zwischenstand verloren.' : 'Du hast noch keine Frage beantwortet.'}
             {minutes && canResume ? ' Die Zeit läuft weiter.' : ''}
           </p>

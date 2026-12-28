@@ -96,7 +96,7 @@ nav button,
 .switch,
 .calendar span,
 progress,
-.choice span {
+.choice .choice-key {
   background: var(--soft);
 }
 .switch button,
@@ -104,7 +104,7 @@ progress,
 .calendar,
 .caption,
 .caption small,
-.choice span {
+.choice .choice-key {
   color: var(--muted);
 }
 .search,
@@ -139,24 +139,23 @@ textarea::placeholder {
 nav button[aria-current],
 .today span,
 .tip,
-.choice.picked,
-.choice.picked:hover,
 .choice.right,
 .feedback.right {
   background: var(--pale);
 }
-.choice.wrong,
-.feedback.wrong {
+.choice.wrong {
   background: var(--mist);
 }
 .choice.picked,
-.choice.picked:hover,
+.choice.picked:hover {
+  background: var(--blue-wash);
+  color: var(--blue);
+}
 .choice.right,
 .feedback.right,
 .good {
   color: var(--success);
 }
-.feedback.wrong,
 .choice.wrong,
 .bad {
   color: var(--danger);
@@ -166,9 +165,8 @@ nav button[aria-current],
     color: var(--teal);
   }
 }
-.feedback p {
-  color: inherit;
-}
+.feedback.wrong { background: var(--card); color: var(--ink); }
+.feedback p { color: var(--ink); }
 .xp {
   background: var(--gold-wash);
   color: var(--gold);
@@ -278,22 +276,8 @@ nav button[aria-current],
     color: var(--on-action);
     background: var(--action);
   }
-  .choice {
+  .choice:not(.picked, .right, .wrong) {
     background: var(--card);
-  }
-  .choice.picked,
-  .choice.right {
-    background: var(--pale);
-  }
-  .choice.wrong {
-    background: var(--mist);
-  }
-  .choice.right span,
-  .choice.picked span {
-    background: #047f67;
-  }
-  .choice.wrong span {
-    background: #b04242;
   }
   .calendar span.activeDay {
     background: var(--teal);

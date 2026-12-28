@@ -311,10 +311,8 @@ function Storage({ account: { user, callback }, data, update }) {
         notify('Lernstand auf diesem Gerät übernommen.')
       },
       title,
-      describe(source) +
-        ' ersetzen deinen lokalen Kontostand (' +
-        describe(data) +
-        ') und die Einstellungen. Dein Gastprofil und die Online-Sicherung bleiben unverändert.',
+      'Der gesicherte Lernstand (' + describe(source) + ') ersetzt den Lernstand auf diesem Gerät (' +
+        describe(data) + '). Du übernimmst auch die gesicherten Einstellungen. Dein Gastprofil und die Online-Sicherung bleiben unverändert.',
     )
   return (
     <>

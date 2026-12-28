@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react'
 import { ArrowUp, Bookmark, Check, ChevronRight, Lightbulb, RotateCcw, X } from 'lucide-react'
 import { findField, glue, label, plural, sample } from './model'
 import { CoachLink } from './coach'
+import { AmountText, QuestionText } from './question'
 import { coachFor } from './coach-cases'
 import './solutions.css'
 
@@ -13,16 +14,16 @@ function Answer({ q, number, answer, wrong, marked, setModal }) {
         {marked && <span className="review-badge"><Bookmark size={13} fill="currentColor" /> Markiert</span>}
         {label(q.lf)} · {q.title}
       </small>
-      <strong>{number}. {q.prompt}</strong>
+      <strong><QuestionText number={number} prompt={q.prompt} /></strong>
       {wrong && (
         <p className="bad">
           <X size={18} />
-          <span>Deine Antwort · {answer || 'Keine Antwort'}</span>
+          <span>{answer ? <>Deine Antwort · <AmountText text={answer} /></> : 'Keine Antwort'}</span>
         </p>
       )}
       <p className="good">
         <Check size={18} />
-        <span>Richtig · {q.answer}</span>
+        <span>Richtig · <AmountText text={q.answer} /></span>
       </p>
       <p>{glue(q.explanation)}</p>
       {(wrong || marked) && coachFor[q.id] && <CoachLink kind={coachFor[q.id]} setModal={setModal} />}

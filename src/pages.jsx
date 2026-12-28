@@ -629,7 +629,12 @@ export function Help({ showLanding }) {
         <p>
           Auf „Start“ findest du die nächste offene Lektion und ein Lernvideo für deinen Prüfungsteil. Hast du
           noch Fehler oder ist Gelerntes zum Auffrischen dran, kannst du es dort direkt üben. Sonst wartet ein
-          täglich wechselndes Spiel. Eine abgebrochene Runde kannst du dort fortsetzen.
+          täglich wechselndes Spiel.
+        </p>
+        <p>
+          Mit „Später fortsetzen“ speicherst du deine angefangene Runde für „Start“. Bei Tests läuft die Uhr weiter.
+          „Runde abbrechen“ löscht den Zwischenstand. Auch die erste Antwort oder Markierung in einer neuen Runde
+          ersetzt den bisherigen Zwischenstand.
         </p>
         <p>
           Der Lernpfad beginnt mit dem Privatkonto in Lernfeld 2. Mit vier von fünf richtigen Antworten

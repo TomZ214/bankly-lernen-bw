@@ -50,7 +50,27 @@ try {
   await page.locator('.activity-pick.learn').click()
   await page.locator('dialog .primary').click()
   assert.equal(await round(), null)
-  for (let i = 0; i < 5; i++) await answer(i > 0)
+  let split = 0
+  for (let i = 0; i < 5; i++) {
+    const prompt = await page.locator('.session h2').innerText()
+    const facts = page.locator('.question-facts')
+    if (await facts.count()) {
+      assert(prompt.startsWith(await facts.textContent()))
+      assert.equal(await facts.evaluate(e => e.getBoundingClientRect().width <= e.parentElement.clientWidth + 1), true)
+      split++
+    }
+    await choose(i > 0)
+    assert.equal(await page.locator('.choice.picked').count(), 1)
+    assert.equal(await page.locator('.choice.right, .choice.wrong, .feedback').count(), 0)
+    await next()
+    if (i === 0) {
+      const expected = answers.get(prompt).replaceAll(' ', '\u00a0')
+      const solution = await page.locator('.feedback.wrong h3').textContent()
+      assert(solution.replaceAll(' ', '\u00a0').endsWith(expected), 'Feedback muss die richtige Antwort nennen')
+    }
+    await next()
+  }
+  assert(split > 0, 'Der Fall steht über der Frage')
   await page.locator('.results').waitFor()
   assert.equal(await round(), null)
   const first = await state()
