@@ -304,6 +304,24 @@ html.running body {
   color: var(--on-lane);
   background: var(--lane);
   border-color: var(--lane);
+  box-shadow: inset 0 -4px #0002;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-ask div button {
+    transition: transform 160ms cubic-bezier(.15, .85, .3, 1.4);
+  }
+  .run-ask .here {
+    transform: translateY(-3px);
+  }
+  .run-way .good,
+  .run-way .bad,
+  .run-way .counted {
+    animation: run-mark 310ms ease-out;
+  }
+}
+@keyframes run-mark {
+  0% { transform: scale(.88); }
+  46% { transform: translateY(-2px) scale(1.09); }
 }
 .run-ask .run-rush {
   display: flex;

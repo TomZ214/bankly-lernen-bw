@@ -127,9 +127,11 @@ async function notes() {
 }
 
 async function date() {
-  const c = await context({ date: '20277-05-01', days: { '2026-03-01': 25 } })
+  const recent = JSON.parse(fs.readFileSync('src/blitz.json', 'utf8')).slice(0, 39).map((q) => q.id)
+  const c = await context({ date: '20277-05-01', days: { '2026-03-01': 25 }, runner: { recent } })
   const page = await open(c)
   assert.equal((await state(page)).date, '')
+  assert.deepEqual((await state(page)).runner.recent, recent)
   assert.equal((await state(page)).days['2026-03-01'], 25)
   await page.locator('button.profile').click()
   await page.locator('input[type=date]').focus()

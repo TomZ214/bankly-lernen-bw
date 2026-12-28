@@ -106,6 +106,15 @@ assert.equal(b.state().mode, 'off')
 assert.equal(b.local().days[day], 135)
 assert.equal((await api('GET')).backup, null)
 
+// An offline replay moves an older ID to the back, even if the other
+// device was active at the same time. Neither history should disappear.
+const history = (recent) => profile(10, '1-0', { runner: { recent } })
+const shared = history(['b1-1', 'b2-1', 'b3-1', 'b4-1'])
+const replay = history(['b1-1', 'b3-1', 'b4-1', 'b2-1'])
+const more = history(['b1-1', 'b2-1', 'b3-1', 'b4-1', 'b4-2'])
+assert.deepEqual(mergeProgress(shared, replay, more, empty).runner.recent, ['b1-1', 'b3-1', 'b4-1', 'b4-2', 'b2-1'])
+assert.deepEqual(mergeProgress(shared, { ...replay, goal: 50 }, { ...shared, goal: 10 }, empty).runner, replay.runner)
+
 const existing = profile(20, '1-0', { runner: { coins: 400 } })
 const imported = mergeProgress(null, existing, profile(40, '2-0'), empty)
 assert.equal(imported.days[day], 40)

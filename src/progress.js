@@ -84,8 +84,14 @@ export function mergeProgress(base, local, remote, empty) {
   if ('best' in runner) runner.best = high(left.best, right.best)
   if ('hat' in runner) runner.hat = pick(earlier.hat, left.hat, right.hat) ?? ''
   if ('recent' in runner) {
-    const latest = (left.recent || []).filter((id) => !earlier.recent?.includes(id))
-    runner.recent = recentQuestions(right.recent || [], latest)
+    // A replay moves an existing ID to the end. Only the unchanged prefix
+    // is still in the order of the last shared hand, possibly with gaps.
+    const localIds = left.recent || []
+    let prefix = 0
+    for (const id of earlier.recent || []) {
+      if (id === localIds[prefix]) prefix++
+    }
+    runner.recent = recentQuestions(right.recent, localIds.slice(prefix))
   }
   if ('coins' in runner) runner.coins = base
     ? (left.coins || 0) + (right.coins || 0) - (earlier.coins || 0)

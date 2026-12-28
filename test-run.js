@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
-import { deal, maths, MATHS, recentQuestions, RUN } from './src/run-deck.js'
+import { deal, maths, MATHS, recentQuestions, RUN, HISTORY } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
 import { canRun, runTarget, claimBonus, unclaimedCoins } from './src/season.js'
 import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
@@ -68,6 +68,21 @@ function balance() {
     if (fields.size > 1) {
       assert.equal(new Set(replay.slice(0, RUN).map((q) => q.lf)).size, fields.size)
     }
+    // Even with a full error book, rest all three mixed hands. On a
+    // short run the spare can be the very first prompt the player sees.
+    let log = []
+    const allMissed = Object.fromEntries(pool.map((q) => [q.id, 0]))
+    for (const length of [13, 13, 13, 1, 3, 10, 12, 13]) {
+      const hand = deal(pool, allMissed, log).slice(0, RUN + 1)
+      const protectedIds = fields.size > 1 ? log : log.slice(-(RUN + 1))
+      const distinctBefore = distinct(protectedIds)
+      assert.equal(distinct([...protectedIds, ...hand.map((q) => q.id)]), distinctBefore + RUN + 1)
+      assert(!maths(hand[RUN]))
+      const seen = [...hand.slice(0, length - 1), hand[RUN]].map((q) => q.id)
+      log = recentQuestions(log, seen)
+      assert.deepEqual(log.slice(-length), seen)
+      if (fields.size > 1 && length === 1) assert.equal(log.length, 3 * (RUN + 1))
+    }
     const manyErrors = Object.fromEntries(pool.filter((q) => !maths(q)).slice(0, 7).map((q) => [q.id, 0]))
     assert.equal(deal(pool, manyErrors).slice(0, RUN).filter((q) => manyErrors[q.id] === 0).length, 4)
     for (let n = 0; n < 60; n++) {
@@ -84,13 +99,15 @@ function balance() {
       const reviewed = new Set(run.map((q) => facts.get(q.id)).filter((fact) => missed.has(fact)))
       assert(reviewed.size >= Math.min(2, missed.size))
       const recent = recentQuestions(previous, [cards[0].id, cards[1].id, cards[RUN].id])
-      assert.equal(recent.length, RUN + 1)
+      assert.deepEqual(recent.slice(-3), [cards[0].id, cards[1].id, cards[RUN].id])
+      assert(recent.length >= RUN + 1 && recent.length <= HISTORY)
       assert.equal(new Set(recent).size, recent.length)
       // Even an entire failed round must not force immediate repetitions.
       for (const id of recent) flash[id] = 0
       const next = deal(pool, flash, recent).slice(0, RUN + 1)
-      assert(next.every((q) => !recent.includes(q.id)))
-      assert.equal(distinct([...recent, ...next.map((q) => q.id)]), distinct(recent) + RUN + 1)
+      const protectedIds = fields.size > 1 ? recent : recent.slice(-(RUN + 1))
+      assert(next.every((q) => !protectedIds.includes(q.id)))
+      assert.equal(distinct([...protectedIds, ...next.map((q) => q.id)]), distinct(protectedIds) + RUN + 1)
       assert.equal(new Set(next).size, RUN + 1)
     }
   }
@@ -413,8 +430,11 @@ async function win(browser) {
   const lane = () => p.evaluate(() => document.querySelector('.lauf canvas').course.lane)
   await p.locator('.run-ask button').nth(0).click()
   assert.equal(await lane(), -1)
+  await p.locator('.run-ask .lane0[aria-pressed=true]').waitFor()
   await p.keyboard.press('ArrowRight')
   assert.equal(await lane(), 0)
+  await p.locator('.run-ask .lane1[aria-pressed=true]').waitFor()
+  assert.equal(await p.locator('.run-ask [aria-pressed=true]').count(), 1)
   await p.gates(9)
   await p.evaluate(() => {
     const { course: c } = document.querySelector('.lauf canvas')
@@ -687,7 +707,9 @@ async function restart(browser) {
       await p.waitForTimeout(650)
       await p.goBack()
     } else {
-      await p.keyboard.press('Escape')
+      await p.evaluate(() => window.dispatchEvent(new Event('blur')))
+      await p.locator('.lauf.pause').waitFor()
+      assert.deepEqual((await p.state()).runner.recent, seen)
       await p.getByRole('button', { name: 'Lauf beenden' }).click()
     }
     await p.locator('.lauf.menu').waitFor()

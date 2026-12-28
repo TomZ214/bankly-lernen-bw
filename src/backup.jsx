@@ -3,7 +3,7 @@ import { Download, Upload } from 'lucide-react'
 import { day, defaults, isDay, lessons, paths, questions, sum } from './model'
 import films from './films.json'
 import { hats } from './run-hats'
-import { RUN, isBlitzId } from './run-deck'
+import { HISTORY, isBlitzId } from './run-deck'
 import { isNote } from './memory'
 import { canClaimBonus } from './season'
 import { Dialog } from './session'
@@ -25,7 +25,7 @@ const owns = (id) => Object.hasOwn(hats, id)
 const validRunner = (k, v) => {
   if (k === 'bonuses') return Array.isArray(v) && new Set(v).size === v.length
   if (k === 'recent')
-    return Array.isArray(v) && v.length <= RUN + 1 && new Set(v).size === v.length && v.every(isBlitzId)
+    return Array.isArray(v) && v.length <= HISTORY && new Set(v).size === v.length && v.every(isBlitzId)
   return ['mute', 'calm'].includes(k)
     ? typeof v === 'boolean'
     : ['best', 'coins'].includes(k)

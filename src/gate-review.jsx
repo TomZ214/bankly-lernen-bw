@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, ChevronRight, Flag, RotateCcw, X } from 'lucide-react'
 import { day, label, plural, sample } from './model'
 import { canRun } from './season'
-import { recentQuestions } from './run-deck'
+import { factOf, recentQuestions } from './run-deck'
 import { Dialog } from './session'
 import './gate-review.css'
 
@@ -47,7 +47,7 @@ function makeRound(blitz, data, scope) {
   const facts = new Set()
   const cards = []
   for (const q of byAge) {
-    const key = q.lesson + ':' + q.options[0]
+    const key = factOf(q)
     if (facts.has(key)) continue
     facts.add(key)
     cards.push({ q, choices: sample(q.options) })

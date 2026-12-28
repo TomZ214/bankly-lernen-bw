@@ -439,6 +439,14 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     } else if (mode.current === 'run' && course.current.phase === 'run') change('pause')
   }
   live.current.pause = pause
+  live.current.remember = () => {
+    // When the phone backgrounds the app it may discard the tab. Remember
+    // displayed prompts only, without scoring an unfinished run.
+    const c = course.current
+    if (c && !c.saved && c.seen.length && c.seen.at(-1) !== settings.recent?.at(-1)) {
+      setting({ recent: recentQuestions(settings.recent, c.seen) })
+    }
+  }
   function toMenu() {
     const c = course.current
     // A gate prompt or the rescue question can be visible before the first
@@ -504,7 +512,10 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       e.preventDefault()
       if (!e.repeat) keys[e.code](course.current)
     }
-    const leave = () => live.current.pause()
+    const leave = () => {
+      live.current.pause()
+      live.current.remember()
+    }
     const hide = () => document.hidden && leave()
     addEventListener('keydown', press)
     addEventListener('blur', leave)
@@ -592,7 +603,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
               {Array.from({ length: LEGS }, (_, i) => (
                 <i key={i} className={hud.marks[i] ?? ''} />
               ))}
-              <b>
+              <b key={hud.passed} className={hud.passed ? 'counted' : ''}>
                 {hud.passed}/{LEGS}
               </b>
             </span>
@@ -623,6 +634,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
                   <button
                     key={text}
                     className={'lane' + i + (i === hud.lane ? ' here' : '')}
+                    aria-pressed={i === hud.lane}
                     onPointerDown={() => course.current.go(i - 1)}
                     onClick={() => course.current.go(i - 1)}
                   >
