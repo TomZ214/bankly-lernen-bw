@@ -68,9 +68,9 @@ async function doors() {
   assert.equal(await lesson.locator('.landing').count(), 0)
   await lesson.locator('dialog').getByRole('button', { name: 'Lektion starten' }).click()
   await lesson.locator('.choice').first().waitFor()
-  for (const [name, title] of [
-    ['Lernvideos', 'Üben'],
-    ['Lernspiele', 'Üben'],
+  for (const [name, title, mode] of [
+    ['Lernvideos', 'Üben', 'Videos'],
+    ['Lernspiele', 'Üben', 'Spiele'],
     ['Saisonpass', 'Saisonpass'],
     ['Anmelden', 'Einstellungen'],
     ['Hilfe & Quellen', 'Hilfe & Quellen'],
@@ -78,6 +78,7 @@ async function doors() {
     const page = await open()
     await page.getByRole('button', { name }).click()
     await page.getByRole('heading', { name: title, exact: true }).first().waitFor()
+    if (mode) await page.getByRole('button', { name: mode, exact: true, pressed: true }).waitFor()
     await page.context().close()
   }
   await path(await open('/?lernen')).waitFor()

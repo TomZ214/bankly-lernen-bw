@@ -133,9 +133,14 @@
 }
 @media (hover: hover) {
   .pass-small:hover,
-  .game-card:hover,
-  .film-grid button:hover {
-    transform: translateY(-2px);
+  .run-promo:hover,
+  .game-card:hover {
+    filter: saturate(1.12) brightness(1.04);
+  }
+  /* The poster zooms inside its frame. Moving the hit area would toggle
+     hover on every frame when the pointer rests near the bottom edge. */
+  .film-grid button:hover strong {
+    color: var(--teal);
   }
 }
 .pass-small .crest {
@@ -1071,10 +1076,5 @@
   }
   .run-promo span span {
     font-size: 15px;
-  }
-}
-@media (hover: hover) {
-  .run-promo:hover {
-    transform: translateY(-2px);
   }
 }

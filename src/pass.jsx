@@ -756,7 +756,7 @@ export function Pass({ data, go, update, passPanel, begin, quick }) {
         </ol>
         {panel === 0 && <CaseReward key={month} month={month} season={s} {...{ data, update, go }} />}
         {now && panel !== 2 ? (
-          <button className="primary wide" onClick={() => go(2)}>
+          <button className="primary wide" onClick={() => go(2, 'games')}>
             Mit Spielen XP sammeln <ChevronRight size={17} />
           </button>
         ) : (

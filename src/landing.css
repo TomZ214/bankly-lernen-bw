@@ -492,7 +492,7 @@
 }
 @media (hover: hover) {
   .cash button:hover:not(:disabled) {
-    transform: translateY(-3px);
+    filter: saturate(1.12) brightness(1.04);
   }
   .cash button:hover:not(:disabled) svg {
     transform: scale(1.05) rotate(-4deg);

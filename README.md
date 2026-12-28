@@ -51,7 +51,9 @@ Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Erg
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 42 zuletzt ergänzten Lektionen. „Üben“ enthält die Spiele und Videos. Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
+Unter „Lernfelder“ zeigt „Neu“ die 42 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
+
+Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 
 Die XP oben öffnen den Saisonpass. Die Saisonpunkte ergeben sich aus den im jeweiligen Kalendermonat verdienten XP und fünf Bonuspunkten für jeden Lerntag, auf den am Vortag ebenfalls eine Lernaktivität entfiel. Die erste Stufe ist mit 20 Punkten erreicht. Weitere Stufen folgen bei 60, 120, 200, 300 und 450 Punkten. Ein Monatswechsel oder eine Pause löscht keine verdienten Extras. Frühere Monate lassen sich auf der Passseite auswählen. Die lokale Sicherung enthält den XP-Verlauf und die angelegten Extras. Auch Sicherungen aus Version 1 können geladen werden.
 

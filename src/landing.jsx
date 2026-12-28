@@ -337,10 +337,10 @@ export function Landing({ data, update, go, close, show, setModal }) {
   const known = Object.keys(data.done).length > 0
   const [happy, cheer] = useState(false)
   const first = findField(2).lessons[0]
-  const enter = (page = START, values = {}) => {
+  const enter = (page = START, panel = 0, values = {}) => {
     update({ ...values, started: true })
     close()
-    go(page)
+    go(page, panel)
   }
   const lesson = () => {
     enter()
@@ -408,7 +408,7 @@ export function Landing({ data, update, go, close, show, setModal }) {
                 type="Lernvideos"
                 title="Rechnen in einer Minute"
                 info={Object.keys(films).length + ' Videos'}
-                onClick={() => enter(2)}
+                onClick={() => enter(2, 'films')}
               >
                 <ScreenArt />
               </Pick>
@@ -418,13 +418,13 @@ export function Landing({ data, update, go, close, show, setModal }) {
                 type="Lernspiele"
                 title="Mit Fino zum Tresor rennen"
                 info="6 Spiele, eins davon in 3D"
-                onClick={() => enter(2)}
+                onClick={() => enter(2, 'games')}
               >
                 <PadArt />
               </Pick>
             </div>
           </section>
-          <Plan data={data} enter={enter} start={(values) => enter(START, values)} />
+          <Plan data={data} enter={enter} start={(values) => enter(START, 0, values)} />
         </div>
         <FieldMap
           open={(f) => {

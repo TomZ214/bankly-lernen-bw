@@ -4,11 +4,12 @@ import { day, label, paths } from './model'
 import { challenges } from './challenge'
 import { Earned } from './pass'
 import { Dialog } from './session'
+import { useKept } from './view'
 
-export function AdvancedPicker({ data, setModal }) {
+export function AdvancedPicker({ data, setModal, view }) {
   const available = paths[data.gap].filter((n) => challenges[n])
   const active = data.view[data.gap]
-  const [picked, pick] = useState(available.includes(active) ? active : available[0])
+  const [picked, pick] = useKept(view, 'case-' + data.gap, available.includes(active) ? active : available[0])
   return (
     <article className="box">
       <h3 className="withicon">

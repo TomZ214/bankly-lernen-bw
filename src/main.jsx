@@ -27,7 +27,8 @@ import {
 import { Flame, Bolt, Scenery, Target, Weights, Coins } from './art'
 import { Covered, LiveFino } from './fino-live'
 import { questionsByGap, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
-import { Pages, SettingsPage, Help, Exam, Practice, Stats, Modal } from './pages'
+import { Practice } from './practice'
+import { Pages, SettingsPage, Help, Exam, Stats, Modal } from './pages'
 import { Session } from './session'
 import { School } from './school'
 import './style.css'
@@ -579,6 +580,7 @@ function App({ account }) {
     setJustOpened(false)
     if (i === 8) setPanel(panel)
     if (i !== page) view.current = {}
+    if (i === 2 && (panel === 'films' || panel === 'games')) view.current['practice-mode'] = panel
     setPage(i)
     setMenu(false)
     setModal(null)

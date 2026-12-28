@@ -15,15 +15,12 @@ import {
   Calculator,
   Layers,
   Lightbulb,
-  Play,
   MapPin,
   Scale,
-  Shuffle,
 } from 'lucide-react'
 import {
   fields,
   questions,
-  questionsByGap,
   lessons,
   paths,
   findField,
@@ -44,18 +41,15 @@ import { askedField, normal, searchKeys, teaches } from './search'
 import { useKept } from './view'
 import { Bolt, Flame } from './art'
 import { Account } from './account'
-import { Games } from './games.jsx'
-import { Review } from './home'
 import { memoryStats } from './memory'
-import { FilmList, LessonFilms } from './films'
+import { LessonFilms } from './films'
 import { PassLink, Profile } from './pass'
 import { CompanionSettings } from './fino'
 import { Backup } from './backup'
 import { guides } from './guides'
-import { cards, concepts } from './cards'
-import { VaultTeaser } from './vault'
+import { cards } from './cards'
 import { challenges } from './challenge'
-import { AdvancedPicker, Advanced, parseInput } from './advanced'
+import { Advanced, parseInput } from './advanced'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { grades } from './run-grades'
@@ -242,108 +236,6 @@ export function Pages(ctx) {
           ))}
         </article>
       )}
-    </div>
-  )
-}
-export function Practice({ data, begin, setModal, videoView, view }) {
-  const pool = questionsByGap[data.gap]
-  const numbers = pool.filter((q) => q.calc)
-  const [field, select] = useKept(view, 'topic-' + data.gap, null)
-  const f = field || findField(data.view[data.gap])
-  const pick = paths[data.gap].map(findField)
-  const mathCards = pick.flatMap((m) => cards[m.lf] || []).filter((pair) => pair[2])
-  const modes = [
-    [Calculator, 'Rechentraining', 'Übe mit Zahlen und Rechenwegen.', numbers, 5, 'blue'],
-    [Shuffle, 'Gemischte Runde', 'Themenmix aus GAP ' + data.gap, pool, 10, 'amber'],
-  ]
-  return (
-    <div className="stack">
-      <Review {...{ data, begin }} wide />
-      <Games {...{ data, begin }} />
-      <VaultTeaser data={data} begin={begin} />
-      <FilmList {...{ data, begin, videoView }} />
-      <AdvancedPicker data={data} setModal={setModal} />
-      <article className="box tone-blue">
-        <h3 className="withicon">
-          <BookOpen />
-          Ein Thema üben
-        </h3>
-        <select
-          aria-label="Thema wählen"
-          value={f.lf}
-          onChange={(e) => select(pick.find((item) => String(item.lf) === e.target.value))}
-        >
-          {pick.map((m) => (
-            <option key={m.lf} value={m.lf}>
-              {label(m.lf)} · {m.title}
-            </option>
-          ))}
-        </select>
-        <button
-          className="primary"
-          onClick={() =>
-            begin({
-              title: f.title,
-              qs: sample(
-                f.lessons.flatMap((l) => l.qs),
-                5,
-              ),
-            })
-          }
-        >
-          5 Fragen starten
-          <Play size={16} />
-        </button>
-      </article>
-      <article className="box tone-violet">
-        <h3 className="withicon">
-          <Layers />
-          Karteikarten
-        </h3>
-        <p>
-          Erkläre einen Begriff oder berechne einen Eurobetrag. Mit „Noch mal“ landet die Karte am Ende der
-          Runde. Die Karten sind zum Selbsttesten und geben keine XP.
-        </p>
-        <div className="card-modes">
-          <button
-            className="primary"
-            onClick={() => setModal({ cards: sample(mathCards), title: 'Rechenkarten · GAP ' + data.gap })}
-          >
-            <Calculator size={18} />
-            {mathCards.length} Rechenkarten
-          </button>
-          <button
-            className="secondary"
-            onClick={() =>
-              setModal({
-                cards: sample(
-                  pick.flatMap((m) => concepts[m.lf] || []),
-                  8,
-                ),
-                title: 'GAP ' + data.gap,
-              })
-            }
-          >
-            <Layers size={18} />8 Begriffskarten
-          </button>
-        </div>
-      </article>
-      {modes.map(([Icon, title, sub, qs, n, tone]) => (
-        <article key={title} className={'box tone-' + tone}>
-          <h3 className="withicon">
-            <Icon />
-            {title}
-          </h3>
-          <p>{sub}</p>
-          <button className="secondary" onClick={() => begin({ title, qs: sample(qs, n) })}>
-            {n} Fragen starten <ArrowRight size={18} />
-          </button>
-        </article>
-      ))}
-      <p>
-        Richtige Antworten entfernen Fragen aus deiner Fehlerliste. Was du gelernt hast, kommt nach 1, 3, 7 und
-        mehr Tagen noch einmal zum Auffrischen. Lektionen schließt du über den Lernpfad oder die Lernfelder ab.
-      </p>
     </div>
   )
 }

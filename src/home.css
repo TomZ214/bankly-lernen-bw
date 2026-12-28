@@ -500,9 +500,8 @@
 }
 @media (hover: hover) {
   .activity-pick:hover,
-  .home-pass:hover,
-  .home-links button:hover {
-    transform: translateY(-3px);
+  .home-pass:hover {
+    filter: saturate(1.12) brightness(1.04);
   }
   .activity-pick:hover .pick-art > * {
     transform: scale(1.05) rotate(-4deg);

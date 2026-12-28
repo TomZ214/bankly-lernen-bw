@@ -16,6 +16,7 @@ import { parseInput } from './advanced'
 import { askedField, normal, searchKeys } from './search'
 import films from './films.json'
 import { useBack } from './back'
+import { useKept } from './view'
 
 const entries = Object.entries(films)
 const nameOf = (lf) =>
@@ -48,9 +49,13 @@ export function LessonFilms({ lesson, begin }) {
     ))
 }
 
-export function FilmList({ data, begin, topics, videoView }) {
+export function FilmList({ data, begin, topics, videoView, store }) {
   const section = useRef(null)
-  const [view, setView] = useState(() => videoView?.current || { query: '', mode: 'all', expanded: false })
+  const [view, setView] = useKept(store, 'film-list', videoView?.current || {
+    query: '',
+    mode: 'all',
+    expanded: false,
+  })
   const { query, mode, expanded } = view
   const asked = askedField(query)
   const words = query.trim() ? normal(query.trim()).split(/\s+/) : []
