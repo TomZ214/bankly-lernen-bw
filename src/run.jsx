@@ -386,12 +386,12 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt])
 
-  function fresh() {
-    course.current = new Course({ next: deck(gap, chosen, data.flash, settings.recent), calm: !!settings.calm })
+  function fresh(recent = settings.recent) {
+    course.current = new Course({ next: deck(gap, chosen, data.flash, recent), calm: !!settings.calm })
     canvas.current.course = course.current
   }
-  function prepare() {
-    fresh()
+  function prepare(recent) {
+    fresh(recent)
     stage.current.attach(course.current)
     inside(false)
     stage.current.view = 'menu'
@@ -440,7 +440,15 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   }
   live.current.pause = pause
   function toMenu() {
-    prepare()
+    const c = course.current
+    // A gate prompt or the rescue question can be visible before the first
+    // answer. Only those prompts should rest, with no score for an early exit.
+    let recent = settings.recent
+    if (!c.passed && !c.saved && c.seen.length) {
+      recent = recentQuestions(recent, c.seen)
+      setting({ recent })
+    }
+    prepare(recent)
     change('menu')
   }
   function stop() {

@@ -504,6 +504,24 @@ function tuning() {
   assert(watch(2, [6, 10, 24, 50], { asked: 7000 }).first > 7000)
   // Without any gain the good picture comes back.
   assert.deepEqual(watch(1, [5, 8, 15, 20], { cap: 33 }).steps, [[0, 0], [1, 0]])
+  assert.deepEqual(watch(2, [10, 15, 55], { cap: 33 }).steps, [[1, 0], [0, 0], [1, 0]])
+  const lifted = new Tuner(() => {}, 2)
+  for (let i = 0; i < 500; i++) lifted.frame(33)
+  for (let i = 0; i < 250; i++) lifted.frame(lifted.level === 2 ? 25 : 16)
+  assert.equal(lifted.level, 1, 'Tune for 60 fps again when the cap lifts')
+  // A phone can cap at 30 fps and still struggle in a later town.
+  const changes = []
+  const limited = new Tuner((level) => changes.push(level), 2)
+  for (let i = 0; i < 500; i++) limited.frame(i % 12 ? 33 : 140)
+  for (let i = 0; i < 100; i++) limited.frame(95, true, true)
+  assert.deepEqual(changes, [1, 2])
+  for (let i = 0; i < 80; i++) limited.frame(55, false)
+  assert.deepEqual(changes, [1, 2], 'Wait for the question to close')
+  for (let i = 0; i < 200; i++) limited.frame(33)
+  assert.deepEqual(changes, [1, 2, 1], 'Keep the sharpest level that sustains the cap')
+  for (let i = 0; i < 180; i++) limited.frame(90)
+  assert.equal(limited.level, 0)
+  assert.equal(limited.soft, 2)
   // What a player chose stays.
   assert.deepEqual(watch(3, [6, 10, 25, 60], { fixed: true }).steps, [])
   assert.deepEqual(watch(1, [6, 10], { fixed: true, cap: 33, odd: 180 }).steps, [])
@@ -621,6 +639,43 @@ async function lose(browser) {
   // From the result straight to the matching lesson
   await p.locator('.run-missed button').first().click()
   await p.locator('dialog').waitFor()
+  return p
+}
+
+// An interrupted question rests too, but looking at it is not a scored run.
+async function restart(browser) {
+  const p = await open(browser, { gap: 2, runner: { coins: 135, level: 0, mute: true } })
+  await p.getByRole('combobox', { name: 'Thema' }).selectOption({ label: 'WiSo BW' })
+  const initial = await p.state()
+  const seen = []
+  for (const chance of [true, false]) {
+    await begin(p)
+    const shown = await p.locator('.lauf canvas').evaluate(({ course: c }, chance) => {
+      if (!chance) c.safeUntil = 100
+      for (let i = 0; i < 1800 && !c.asked && c.phase === 'run'; i++) c.step(1 / 60)
+      return c.seen[0]
+    }, chance)
+    const prompt = await p.locator(chance ? '#run-chance' : '.run-ask h2').innerText()
+    assert.equal(prompt.replaceAll('\u00a0', ' '), blitz.find((q) => q.id === shown).q[0])
+    assert(!seen.includes(shown))
+    seen.push(shown)
+    if (chance) {
+      await p.waitForTimeout(650)
+      await p.goBack()
+    } else {
+      await p.keyboard.press('Escape')
+      await p.getByRole('button', { name: 'Lauf beenden' }).click()
+    }
+    await p.locator('.lauf.menu').waitFor()
+    const after = await p.state()
+    assert.deepEqual(after.runner, { ...initial.runner, recent: seen })
+    for (const key of ['arcade', 'days', 'flash']) assert.deepEqual(after[key], initial[key])
+  }
+  await begin(p)
+  const hand = await p.locator('.lauf canvas').evaluate(
+    ({ course: c }, size) => Array.from({ length: size }, (_, i) => c.next(i).id), LEGS + 1,
+  )
+  assert(hand.every((id) => !seen.includes(id)))
   return p
 }
 
@@ -866,7 +921,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { ticket, win, lose, leave, lost, early, steady, offline, shaders, choice, rewards }
+  const all = { ticket, win, lose, leave, restart, lost, early, steady, offline, shaders, choice, rewards }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []

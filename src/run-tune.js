@@ -78,7 +78,8 @@ export class Tuner {
     this.soft = level || fixed ? 0 : kept
     this.fixed = fixed
     this.settled = fixed && level >= standard.length
-    this.first = null
+    this.capped = false
+    this.probe = null
     this.next = null
     this.rest = PAUSE
     this.rate = 0
@@ -125,18 +126,26 @@ export class Tuner {
       if (avg > 40) plan(level, 1, true)
       return
     }
-    if (avg <= SLOW) {
+    // A browser cap can hide a later slowdown. Keep sampling, ignore the
+    // stable 30 fps plateau and resume normal tuning once the cap lifts.
+    const nearCap = avg > 28 && avg <= 40
+    if (avg <= 28) this.capped = false
+    if (avg <= SLOW || (this.capped && nearCap)) {
+      this.probe = null
       keep(level)
       kept = soft
       return
     }
-    this.first ??= { level, soft, avg }
-    // As slow as at the beginning although there is much less to do: the browser limits the frame rate, for example to
-    // save power.
-    const { first } = this
-    const limited = first.avg > 28 && first.avg < 40 && avg > 28 && avg < 40 && avg > first.avg * 0.9 && (first.level > level || first.soft < soft)
-    if (limited) plan(first.level, 0, true)
-    else if (level > 0) {
+    // Compare adjacent settings. A phone may only reach its cap after the
+    // first drop. Restore the sharpest setting that actually held that rate.
+    const previous = this.probe
+    if (nearCap && previous && avg > previous.avg * 0.9) {
+      this.capped = true
+      this.probe = null
+      return plan(previous.level, previous.soft)
+    }
+    this.probe = nearCap ? { level, soft, avg } : null
+    if (level > 0) {
       const skipLevel = (level > 2 && avg > CRAWL) || (level === 2 && avg > 80)
       plan(level - (skipLevel ? 2 : 1))
     } else if (soft < 2) plan(0, avg > CRAWL ? 2 : soft + 1)
