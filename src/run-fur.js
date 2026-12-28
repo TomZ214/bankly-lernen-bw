@@ -328,17 +328,28 @@ export class Body {
             float a = 1.0;
             #ifdef SHELLS
               // Hairs of one tuft lean towards each other, wet ones stick together in points.
-              vec4 tuft = texture2D(uStrands, at, -0.5);
-              vec4 s = texture2D(uStrands, at + (tuft.ba - 0.5) * mix(0.075, 0.125, uSoak) * h * h, -0.6);
+              #ifdef TUFTS
+                const float bias = -0.5;
+              #else
+                const float bias = 0.12;
+              #endif
+              vec4 tuft = texture2D(uStrands, at, bias);
+              vec4 s = texture2D(uStrands, at + (tuft.ba - 0.5) * mix(0.075, 0.125, uSoak) * h * h, bias - 0.1);
               if (h > 0.001) {
                 if (vLong.x < 0.0012) discard;
                 float over = s.r - h - uSoak * 0.22 * h * length(tuft.ba - 0.5);
                 a = smoothstep(-0.02, 0.10, over + 0.02);
                 if (a < 0.1) discard;
               }
+              #ifndef TUFTS
+                // Lighting should not jump from a dark root to a bright tip
+                // when only two or three shells cover the on-screen fur.
+                h = mix(h, 0.2 + 0.56 * s.r, 0.62);
+              #endif
             #else
-              vec4 s = texture2D(uStrands, at, -0.6);
-              h = s.r;
+              // Filter fine hairs inside a pixel instead of sparkling at each camera step.
+              vec4 s = texture2D(uStrands, at, 0.35);
+              h = mix(0.48, s.r, 0.78);
             #endif
             // Short hair is no brush: its ground is hardly darker than the hair itself.
             float thin = smoothstep(0.008, 0.022, vLong.x);
@@ -706,7 +717,14 @@ export class Body {
   // Seen from afar the hair is only a few pixels long and needs fewer shells.
   layers(renderer, camera) {
     const { mirror } = camera.userData
-    if (this.shells) this.u.uShells.value = Math.min(mirror ? this.shells / 2 : this.shells, Math.max(mirror ? 3 : 5, Math.round(this.pixels(renderer, camera) * (this.many > 64 ? 0.075 : 0.055))))
+    if (this.shells) {
+      const px = this.pixels(renderer, camera)
+      // Medium used all four fur layers even on a tiny silhouette. Save those
+      // vertices for the close-up, when individual hairs actually separate.
+      this.u.uShells.value = this.shells === 4
+        ? Math.min(4, Math.max(2, Math.round(px * 0.015)))
+        : Math.min(mirror ? this.shells / 2 : this.shells, Math.max(mirror ? 3 : 5, Math.round(px * (this.many > 64 ? 0.075 : 0.055))))
+    }
     return this.u.uShells.value
   }
   quality(level) {

@@ -17,6 +17,8 @@ const WAY = 26
 
 function drawSign(c, text, letter, color) {
   const x = c.getContext('2d')
+  // A reused sign keeps its transform. Set it absolutely, including on retries.
+  x.setTransform(c.width / 384, 0, 0, c.height / 226, 0, 0)
   x.clearRect(0, 0, 384, 226)
   x.fillStyle = color
   x.beginPath()
@@ -35,7 +37,7 @@ function drawSign(c, text, letter, color) {
   x.fillStyle = '#fff'
   x.font = '900 34px "Nunito", sans-serif'
   x.fillText(letter, 192, 24)
-  x.fillStyle = '#16304a'
+  x.fillStyle = '#0c2036'
   let size = 66
   let rows = []
   const fits = () => {
@@ -61,8 +63,8 @@ function drawSign(c, text, letter, color) {
 }
 function sheet() {
   const c = document.createElement('canvas')
-  c.width = 384
-  c.height = 226
+  c.width = 576
+  c.height = 339
   const t = new CanvasTexture(c)
   t.colorSpace = SRGBColorSpace
   t.anisotropy = 8

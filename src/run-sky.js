@@ -184,7 +184,7 @@ export class Sky {
     this.far.quality(level)
     this.flyers.quality(level)
     this.horizon.quality(level)
-    this.dome.material.defines = level ? { LEVEL: level, CRISP: 1 } : { LEVEL: 0 }
+    this.dome.material.defines = { LEVEL: level, CRISP: 1 }
     this.dome.material.needsUpdate = true
     this.level = level
     this.count = 0

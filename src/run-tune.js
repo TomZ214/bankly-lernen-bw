@@ -52,18 +52,25 @@ const SLOW = 21
 const CRAWL = 47
 const COUNT = 50
 // In Auto give up sharpness last, on the economical level.
-export const SHARP = [1, 0.8, 0.6]
-// Only the 3D canvas uses this budget. HUD, questions and controls stay at native resolution.
-const ratios = [1.6, 1.875, 2, 3]
-const standard = [1.25, 1.5]
-const pixels = [950000, 1550000, 4200000, 6000000]
+export const SHARP = [1, 0.8, 0.6, 0.4]
+// HUD and questions always use the device's own resolution. The 3D scene gets
+// more pixels on dense phones without allocating a 4K framebuffer on a laptop.
+const ratios = [2, 2.25, 2.25, 3]
+const pixels = [1400000, 1900000, 4200000, 6000000]
+const balanced = [1.6, 1.875]
+const original = [950000, 1550000]
+const economical = [1.25, 1.5]
 export function renderRatio(level, soft, dpr, area, auto = true) {
   const full = Math.min(dpr, ratios[level], Math.sqrt(pixels[level] / area))
   if (!soft) return full
-  // A fixed preset can only give back the extra pixels on dense displays.
-  const base = Math.min(full, standard[level] ?? full)
-  if (!auto && level < standard.length) return base
-  return Math.min(base, (soft === 1 ? full : base) * Math.sqrt(SHARP[soft]))
+  if (level > 1) return full * Math.sqrt(SHARP[soft])
+  // Reuse the old budgets when necessary, including on larger screens.
+  // Reserve the emergency step for very slow devices in Auto.
+  const base = Math.min(dpr, Math.sqrt(original[level] / area))
+  const limit = soft === 1 ? balanced[level] : economical[level]
+  if (!auto) return Math.min(base, limit)
+  if (soft === 3) return Math.min(base, limit) * Math.sqrt(0.6)
+  return Math.min(full * Math.sqrt(SHARP[soft]), limit, base)
 }
 // Milliseconds between two changes, and how long one waits for a calm moment at most
 const PAUSE = 3000
@@ -75,9 +82,12 @@ export class Tuner {
   constructor(set, level, fixed = false) {
     this.set = set
     this.level = level
-    this.soft = level || fixed ? 0 : kept
+    // A previous thermal or battery slowdown must not lock the next run to its lowest resolution.
+    this.soft = level || fixed ? 0 : Math.min(1, kept)
+    this.fast = 0
+    this.recoverAt = 0
     this.fixed = fixed
-    this.settled = fixed && level >= standard.length
+    this.settled = fixed && level >= balanced.length
     this.capped = false
     this.probe = null
     this.next = null
@@ -97,9 +107,11 @@ export class Tuner {
     this.rate += (ms - this.rate) * (this.rate ? 0.04 : 1)
     if (this.settled) return
     this.rest += ms
+    this.recoverAt = Math.max(0, this.recoverAt - ms)
     if (this.next) {
       this.late += ms
-      if (this.rest > PAUSE && (calm || (!this.fixed && this.late > PATIENCE))) this.change()
+      if (this.next.recover && (busy || ms > 40)) this.next = null
+      else if (this.rest > PAUSE && (calm || (!this.fixed && !this.next.recover && this.late > PATIENCE))) this.change()
       return
     }
     if (busy) return
@@ -118,12 +130,19 @@ export class Tuner {
     const avg = usual.reduce((a, b) => a + b) / usual.length
     this.reset(24)
     const { level, soft } = this
-    const plan = (level, soft = 0, last = false) => (this.next = { level, soft, last })
+    const plan = (level, soft = 0) => (this.next = { level, soft })
     this.late = 0
+    // After three stable windows near 60 fps, try one sharper step between
+    // questions. No shader rebuild or change of lighting, even on manual levels.
+    this.fast = soft && avg <= 18 && !this.recoverAt ? this.fast + 1 : 0
+    if (this.fast >= 3) {
+      this.fast = 0
+      this.next = { level, soft: soft - 1, recover: true }
+      return
+    }
     if (this.fixed) {
-      // Only after sustained drops below 25 fps, never for a 30 fps cap.
-      // Wait until the current question is over, without touching Auto's memory.
-      if (avg > 40) plan(level, 1, true)
+      // A stable 30 fps cap is no reason to reduce sharpness.
+      if (avg > 40 && soft < 2) plan(level, avg > 60 ? 2 : soft + 1)
       return
     }
     // A browser cap can hide a later slowdown. Keep sampling, ignore the
@@ -149,22 +168,25 @@ export class Tuner {
       const skipLevel = (level > 2 && avg > CRAWL) || (level === 2 && avg > 80)
       plan(level - (skipLevel ? 2 : 1))
     } else if (soft < 2) plan(0, avg > CRAWL ? 2 : soft + 1)
-    else this.end()
+    else if (soft === 2 && avg > 55) plan(0, 3)
+    else {
+      keep(level)
+      kept = soft
+    }
   }
   change() {
-    const { level, soft, last } = this.next
+    const { level, soft, recover } = this.next
+    // Allow time for the new budget to settle. If the device still struggles,
+    // wait before attempting another increase instead of oscillating.
+    if (!recover && this.recoverAt > 0) this.recoverAt = 45000
+    else if (recover) this.recoverAt = 6000
+    this.fast = 0
     this.next = null
     this.rest = 0
     this.reset(24)
     this.level = level
     this.soft = soft
     this.set(level, soft)
-    if (last) this.end()
-  }
-  end() {
-    this.settled = true
-    if (this.fixed) return
-    keep(this.level)
-    kept = this.level ? 0 : this.soft
+    if (!this.fixed) kept = level ? 0 : soft
   }
 }

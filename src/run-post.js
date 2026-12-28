@@ -178,7 +178,9 @@ export class Post {
         if (q == 0.0) q = go;
         float k = ((p < q ? endP : endQ) < 0.0) != (m < mean) ? 0.5 - min(p, q) / (p + q) : 0.0;
         float lone = smoothstep(0.0, 1.0, clamp(abs(((n + s + e + w) * 2.0 + ne + nw + se + sw) / 12.0 - m) / (hi - lo), 0.0, 1.0));
-        return look(uv + across * max(k, lone * lone * 0.55));
+        // A narrow stroke on a sign should keep its contrast. Only touch
+        // isolated pixels lightly on Medium, which has no multisample resolve.
+        return look(uv + across * max(k, lone * lone * (EDGES == 3 ? 0.32 : 0.55)));
       }
       #endif
       // Four soft samples, weighted by distance, so that shadows do not bleed over edges
@@ -528,7 +530,7 @@ export class Post {
     u.rain.value = fx.rain
     // On Medium recover fine texture contrast using the four taps above.
     // Smoothed silhouettes keep their antialiasing.
-    u.sharp.value = best ? 0.42 : level === 1 ? 0.3 : 0.18
+    u.sharp.value = best ? 0.42 : level === 1 ? 0.36 : 0.18
     u.flare.value = beams && fx.flare ? inView * (1 - look.now.night * 0.7) : 0
     u.sunColor.value.set(look.now.sun.r, look.now.sun.g, look.now.sun.b).multiplyScalar(look.now.power * 0.5)
     u.wide.value = camera.aspect
