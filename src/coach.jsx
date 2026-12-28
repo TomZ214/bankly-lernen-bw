@@ -64,6 +64,7 @@ function Solution({ task }) {
       <span>{task.title}</span>
       <strong>{amount(task.answer, task.unit)}</strong>
       <small>{glue(task.calculation)}</small>
+      {task.explanation && <small>{glue(task.explanation)}</small>}
     </div>
   )
 }
@@ -152,6 +153,7 @@ export function Coach({ exercise, close }) {
                 <p>{item.story}</p>
               </details>
             )}
+            {item.conditions && (solo || index === 1) && <p className="coach-story">{item.conditions}</p>}
             <div className="coach-receipt">
               <div><Icon size={18} /> Angaben</div>
               <dl>
@@ -176,6 +178,7 @@ export function Coach({ exercise, close }) {
             {finished ? (
               <>
                 <p>{item.story}</p>
+                {item.conditions && <p>{item.conditions}</p>}
                 {item.steps.map((s) => <Solution key={s.title} task={s} />)}
                 <div className="coach-end">
                   <button className="primary" ref={next} onClick={() => another(true)}>
@@ -187,6 +190,7 @@ export function Coach({ exercise, close }) {
             ) : (
               <>
                 <Solution task={task} />
+                {task.followup && <p>{task.followup}</p>}
                 <div className="coach-end">
                   <button className="primary" ref={next} onClick={() => goTo(index + 1)}>
                     Weiter <ArrowRight size={18} />

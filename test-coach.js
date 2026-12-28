@@ -51,6 +51,14 @@ for (const [kind, definition] of Object.entries(cases)) {
   assert.equal(new Set(pool.map((o) => JSON.stringify(o.facts))).size, variations)
   for (const exercise of pool) {
     const { steps } = exercise
+    if (kind === 'karte') {
+      const [[first, a], [second, b]] = exercise.facts
+      assert.match(exercise.story, /zweimal/)
+      assert.match(first, /1\. Abhebung vor der Sperranzeige/)
+      assert.match(second, /2\. Abhebung nach der Sperranzeige/)
+      assert.match(steps[0].question, /beide Abhebungen zusammen/)
+      assert.match(guidance(steps[0], Math.abs(number(a) - number(b))), /Kontoständen/)
+    }
     assert.deepEqual(steps.map((s) => cents(s.answer)), expected(exercise).map(cents), kind + ' ' + exercise.number)
     for (const task of steps) {
       assert(task.answer > 0 && cents(task.answer) / 100 === task.answer)
@@ -68,6 +76,11 @@ for (const [kind, definition] of Object.entries(cases)) {
   pools[kind] = pool
 }
 console.log(Object.keys(cases).length * variations + ' Rechenfälle aus den angezeigten Daten nachgerechnet')
+
+const theft = makeCase('karte', 17)
+assert.deepEqual(theft.facts.map(([, value]) => number(value)), [300, 170])
+assert.deepEqual(theft.steps.map((s) => s.answer), [470, 50, 420])
+assert.match(guidance(theft.steps[0], 130), /Addiere/)
 
 const wk = process.argv.includes('--webkit')
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'

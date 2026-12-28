@@ -212,7 +212,7 @@ try {
       await check('370,00 €', /erste Abhebung.*90 € nach/)
       await check('410', /zweimal 50 €/)
       await check('50', /Schadenersatz stimmt/)
-      await check('330', /Mara im Film/)
+      await check('330', /Mara im Film.*zwei Abhebungen.*Addiere/)
       await check('90', /erste Abhebung und die Haftungsgrenze/)
       await check('0', /haftet Nina hier nicht/)
       assert.equal((await state()).clips.karte, undefined)

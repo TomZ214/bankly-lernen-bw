@@ -222,25 +222,39 @@ function card(i, j) {
   const share = Math.min(before, 50)
   const total = full - share
   return {
-    story: 'Ein Dieb hebt mit gestohlener Karte und ausgespähter PIN Geld ab. Mia hat keine Abhebung erlaubt. Sie hätte den Diebstahl bemerken können und war nur leicht fahrlässig. Die Bank fordert den höchstmöglichen Schadenersatz.',
-    facts: [['Vor Sperranzeige', amount(before)], ['Nach Sperranzeige', amount(after)]],
+    story: 'Mit Mias gestohlener Karte und der ausgespähten PIN hebt ein Dieb zweimal Geld ab. Mia hat keine der beiden Abhebungen erlaubt.',
+    conditions: 'Die Bank prüft Karte und PIN (starke Kundenauthentifizierung). Mia hätte den Diebstahl vor der ersten Abhebung bemerken können. Sie handelte nur leicht fahrlässig und ohne Betrugsabsicht. Die Bank verlangt den höchstmöglichen Schadenersatz.',
+    facts: [['1. Abhebung vor der Sperranzeige', amount(before)], ['2. Abhebung nach der Sperranzeige', amount(after)]],
     steps: [
-      step('Erstattung', 'Wie viel muss die Bank insgesamt erstatten?', full,
-        `${amount(before)} + ${amount(after)}`, 'Beide Abhebungen waren unautorisiert. Die Bank muss den Kontostand wiederherstellen (§ 675u BGB).',
-        [[total, 'Die Erstattung kommt zuerst. Ein Anspruch der Bank auf Schadenersatz ist davon getrennt.'],
-         [before, 'Auch die zweite Abhebung war unautorisiert.']]),
-      step('Schadenersatz', 'Wie viel darf die Bank hier insgesamt von Mia verlangen?', share,
-        `Vor der Anzeige zählt der Schaden bis 50 €, hier ${amount(share)}. Danach fallen 0 € an.`,
-        'Hier zählt nur der Schaden vor der Anzeige, begrenzt auf 50 € (§ 675v BGB).',
-        [[50, '50 € sind die Obergrenze. Der tatsächliche Schaden vor der Anzeige ist hier kleiner.'],
-         [before, 'Für den Verlust vor der Anzeige gilt hier eine Haftungsgrenze.'],
-         [100, 'Die Abhebung nach der Sperranzeige löst hier keine zweite Haftung aus.']]),
-      step('Nach der Zahlung', 'Wie viel bleibt Mia von der Erstattung nach Zahlung des Schadenersatzes?', total,
-        `${amount(full)} − ${amount(share)}`, 'Ziehe den begrenzten Schadenersatz für die erste Abhebung von der vollständigen Erstattung ab.',
-        [[full, 'Die Erstattung stimmt. Jetzt fehlt der Schadenersatz für die erste Abhebung.'],
-         [share, 'Das ist Mias eigener Anteil. Gefragt ist, wie viel von der Erstattung übrig bleibt.'],
-         [full - 50, 'Der tatsächliche Schaden vor der Anzeige war kleiner als die Obergrenze.'],
-         [full - share - 50, 'Nach der Sperranzeige haftet Mia hier für die zweite Abhebung nicht.']]),
+      {
+        ...step('Erstattung der Bank', 'Wie viel muss die Bank Mia für beide Abhebungen zusammen erstatten?', full,
+          `${amount(before)} + ${amount(after)}`, 'Addiere beide Abhebungen. Ein möglicher Schadenersatz ist ein eigener Anspruch der Bank.',
+          [[Math.abs(before - after), 'Das wäre der Unterschied zwischen zwei Kontoständen. Hier siehst du zwei Abhebungen. Addiere die Beträge.'],
+           [total, 'Das bleibt Mia nach dem Schadenersatz. Hier geht es zuerst um die volle Erstattung beider Abhebungen.'],
+           [before, 'Auch die zweite Abhebung war nicht autorisiert. Addiere sie zur ersten.']]),
+        explanation: 'Die Bank erstattet beide nicht autorisierten Abhebungen vollständig (§ 675u BGB).',
+        followup: 'Ob Mia etwas an die Bank zahlen muss, prüfen wir getrennt im nächsten Schritt.',
+      },
+      {
+        ...step('Schadenersatz', 'Wie viel Schadenersatz darf die Bank von Mia verlangen?', share,
+          `${amount(share)} vor der Sperranzeige + ${amount(0)} danach`,
+          'Hier zählt nur der Schaden vor der Sperranzeige, begrenzt auf 50 € (§ 675v BGB).',
+          [[50, '50 € sind die Obergrenze. Der Schaden vor der Sperranzeige ist hier kleiner.'],
+           [before, 'Für den Verlust vor der Sperranzeige gilt hier eine Haftungsgrenze.'],
+           [100, 'Für die zweite Abhebung nach der Sperranzeige haftet Mia hier nicht.']]),
+        explanation: 'Vor der Sperranzeige haftet Mia hier mit höchstens 50 € (§ 675v BGB). ' +
+          (before < 50 ? 'Der Schaden war geringer, daher zählt nur die erste Abhebung. ' : '') +
+          'Für die Abhebung nach der Sperranzeige haftet sie nicht.',
+      },
+      {
+        ...step('Davon bleibt Mia', 'Wie viel bleibt Mia von der Erstattung, wenn sie den Schadenersatz gezahlt hat?', total,
+          `${amount(full)} − ${amount(share)}`, 'Ziehe Mias Schadenersatz für die erste Abhebung von der vollständigen Erstattung ab.',
+          [[full, 'Die Erstattung stimmt. Jetzt fehlt der Schadenersatz für die erste Abhebung.'],
+           [share, 'Das ist Mias eigener Anteil. Gefragt ist, wie viel von der Erstattung übrig bleibt.'],
+           [full - 50, 'Der Schaden vor der Sperranzeige war kleiner als die Obergrenze.'],
+           [full - share - 50, 'Nach der Sperranzeige haftet Mia hier für die zweite Abhebung nicht.']]),
+        explanation: `Von der Erstattung bleiben Mia ${amount(total)}. Ihr tatsächlicher Verlust beträgt ${amount(share)}.`,
+      },
     ],
   }
 }

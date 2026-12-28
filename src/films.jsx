@@ -285,7 +285,7 @@ export function Film({ session, data, update, exit, go, setModal, modal }) {
         return 'Du hast zweimal 50 € abgezogen. Für die zweite Abhebung nach der Sperranzeige haftet Nina hier nicht.'
       if (n === 50)
         return 'Der Schadenersatz stimmt. Gesucht ist, was Nina von der gesamten Erstattung nach dieser Zahlung bleibt.'
-      if (n === 330) return 'Das passt zu Mara im Film. Bei Nina gibt es zwei Abhebungen mit anderen Beträgen.'
+      if (n === 330) return '330 € passen zu Mara im Film. Bei Nina sind 420 € und 90 € zwei Abhebungen. Addiere sie zuerst.'
       if (n === 0 || n === 90)
         return 'Für die 90 € nach der Anzeige haftet Nina hier nicht. Berücksichtige auch die erste Abhebung und die Haftungsgrenze.'
     }
