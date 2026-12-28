@@ -4587,5 +4587,101 @@
    "Jede Steuer",
    "Beide Länder haben den Euro. Kosten für andere Dienstleistungen können trotzdem anfallen."
   ]
+ },
+ {
+  "id": "b3-40",
+  "lf": 3,
+  "lesson": "3-13",
+  "q": [
+   "USD je Euro. Die Bank verkauft Euro. Welcher Kurs gilt?",
+   "Briefkurs",
+   "Geldkurs",
+   "Mittelkurs",
+   "Die Kursangabe bezieht sich auf den Euro. Den verkauft die Bank zum Briefkurs."
+  ]
+ },
+ {
+  "id": "b3-41",
+  "lf": 3,
+  "lesson": "3-13",
+  "q": [
+   "Was meint die Geld-Brief-Spanne?",
+   "Abstand beider Kurse",
+   "Voller Rechnungs­betrag",
+   "Pauschale je Auftrag",
+   "Die Spanne ist der Unterschied zwischen Brief- und Geldkurs. Ein gesondertes Entgelt kann hinzukommen."
+  ]
+ },
+ {
+  "id": "b3-42",
+  "lf": 3,
+  "lesson": "3-13",
+  "q": [
+   "Das errechnete Entgelt liegt über dem Minimum. Was gilt?",
+   "Errechnetes Entgelt",
+   "Nur das Minimum",
+   "Die Summe aus beiden",
+   "Das Mindestentgelt ist die Untergrenze. Der höhere errechnete Betrag genügt."
+  ]
+ },
+ {
+  "id": "b10-41",
+  "lf": 10,
+  "lesson": "10-10",
+  "q": [
+   "Die Firma schuldet Dollar. Der Euro fällt zum Dollar. Was steigt?",
+   "Euro für die Tilgung",
+   "Schuld in Dollar",
+   "Vereinbarter Festzins",
+   "Ein schwächerer Euro kauft weniger Dollar. Für denselben Dollarbetrag braucht die Firma mehr Euro."
+  ]
+ },
+ {
+  "id": "b10-42",
+  "lf": 10,
+  "lesson": "10-10",
+  "q": [
+   "Welche Einnahmen passen am besten zu einer fälligen Rate in CHF?",
+   "Franken vor Fälligkeit",
+   "Franken nach Fälligkeit",
+   "Euro vor Fälligkeit",
+   "Ein rechtzeitiger Zahlungseingang in derselben Währung kann den Umtausch ersparen."
+  ]
+ },
+ {
+  "id": "b10-43",
+  "lf": 10,
+  "lesson": "10-10",
+  "q": [
+   "Dollarkredit mit Festzins. Welches Risiko bleibt für Eurozahler?",
+   "Kursrisiko",
+   "Steigender Festzins",
+   "Steigender Nennbetrag",
+   "Der Festzins steht. Wie viele Euro die Firma für Zinsen und Tilgung in Dollar braucht, hängt ohne Kurssicherung vom Wechselkurs ab."
+  ]
+ },
+ {
+  "id": "b12-40",
+  "lf": 12,
+  "lesson": "12-8",
+  "q": [
+   "Jahrgang 1964, Wartezeit von 45 Jahren erfüllt. Abschlagsfrei ab …?",
+   "65 Jahren",
+   "63 Jahren",
+   "Erst mit 67 Jahren",
+   "Für besonders langjährig Versicherte dieses Jahrgangs ist die Altersrente mit 65 ohne Abschlag möglich (§ 38 SGB VI). Die Regelaltersgrenze liegt bei 67."
+  ]
+ },
+ {
+  "id": "b12-41",
+  "lf": 12,
+  "lesson": "12-8",
+  "q": [
+   "Der aktuelle Rentenwert steigt. Was bleibt im Rentenbescheid gleich?",
+   "Bisherige Entgelt­punkte",
+   "Monatliche Brutto­rente",
+   "Eurobetrag je Punkt",
+   "Die Rentenanpassung ändert den Wert der Punkte. Sie fügt keine Entgeltpunkte hinzu."
+  ]
  }
 ]

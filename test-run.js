@@ -15,7 +15,7 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 381)
+  assert.equal(blitz.length, 389)
   const covered = new Set(blitz.map((q) => q.lesson))
   for (const { id, lf } of lessons) {
     if (typeof lf === 'number' || lf === 'W') assert(covered.has(id), id)

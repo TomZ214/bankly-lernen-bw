@@ -5,8 +5,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 162 Lektionen mit 810 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 381 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- 164 Lektionen mit 820 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- „Fino Run“, ein 3D-Laufspiel mit 389 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -45,9 +45,13 @@ Für die Fälle gelten insbesondere [§ 15 BBiG](https://www.gesetze-im-internet
 
 In „Kartenmissbrauch & Phishing“ unterscheiden die Aufgaben die [Erstattung nach § 675u BGB](https://www.gesetze-im-internet.de/bgb/__675u.html), einen möglichen [Schadenersatz nach § 675v BGB](https://www.gesetze-im-internet.de/bgb/__675v.html) und den [Nachweis der Authentifizierung nach § 675w BGB](https://www.gesetze-im-internet.de/bgb/__675w.html).
 
+In LF 3 geht es um Devisenkassakurse und die Abrechnung von Auslandszahlungen. LF 10 verbindet Zinsen und Währungsrisiken beim Vergleich endfälliger Kredite. Die Kurse und Entgelte in den Rechenfällen sind Übungswerte aus der jeweiligen Aufgabe.
+
+Für den Rentenbeginn in LF 12 unterscheiden wir die [Regelaltersrente nach § 35 SGB VI](https://www.gesetze-im-internet.de/sgb_6/__35.html), die [Altersrente für besonders langjährig Versicherte nach § 38 SGB VI](https://www.gesetze-im-internet.de/sgb_6/__38.html) und die Regeln für den [Zugangsfaktor nach § 77 SGB VI](https://www.gesetze-im-internet.de/sgb_6/__77.html).
+
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 57 der 162 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 57 der 164 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Untertitel erscheinen direkt unter dem Bild. Die Zeile bleibt beim Satzwechsel gleich hoch. Beim Vollbild übernimmt der Browser den deutschen WebVTT-Track. Mit den Bedienelementen lassen sich die letzten fünf Sekunden wiederholen, die Untertitel abschalten und das Tempo von 0,75× bis 2× einstellen. Falls das Video unterwegs nicht lädt, bleiben Kurztext und Aufgabe verfügbar.
 

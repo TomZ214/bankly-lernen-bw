@@ -10,7 +10,7 @@ for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   }
 }
 const topics = fields.flatMap((f) => f.lessons)
-assert.equal(topics.length, 162)
+assert.equal(topics.length, 164)
 assert.equal(new Set(topics.map((lesson) => lesson.id)).size, topics.length)
 assert(topics.every((lesson) => !('region' in lesson)))
 for (const id of ['1-11', '2-14', '3-12', '5-13', '6-9', '7-9', '9-10', '10-9', '11-9', '13-10']) {
@@ -34,7 +34,7 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 810)
+assert.equal(prompts.size, 820)
 const theft = topics.find((l) => l.id === '2-12')
 const fmtEuro = (amount) => amount.toLocaleString('de-DE') + ' €'
 assert.match(theft.q[0][0], /Schadenersatz bezahlt/)
@@ -42,6 +42,28 @@ assert.equal(theft.q[0][1], fmtEuro(640 - Math.min(50, 640)))
 assert.match(theft.q[0][4], /640 € vollständig erstatten/)
 assert.equal(theft.q[1][1], fmtEuro(900))
 assert.equal(theft.q[2][1], fmtEuro(0))
+const fx = topics.find((l) => l.id === '3-13')
+function settle(foreign, quote, direction) {
+  const euros = foreign / quote
+  const fee = Math.max(20, euros * 0.0015)
+  return euros + direction * fee
+}
+const pay = settle(12122, 1.1, 1)
+const receive = settle(12122, 1.102, -1)
+assert.match(fx.q[0][1], /1,1000/)
+assert.deepEqual(
+  fx.q.slice(1).map((q) => q[1]),
+  [pay, receive, settle(28800, 0.96, 1), pay - receive].map(fmtEuro),
+)
+const debt = topics.find((l) => l.id === '10-10')
+assert(debt.q[0][1].includes(fmtEuro(86400 / 0.9 - 86400 / 0.96)))
+assert.equal(debt.q[1][1], fmtEuro(72000 * 1.04 / 1.17))
+assert(debt.q[2][1].includes(fmtEuro(100000 * 1.05 - 98000 * 1.02 / 0.96)))
+assert.equal(debt.q[3][1], (57680 / 51500).toFixed(4).replace('.', ',') + ' USD je Euro')
+const pension = topics.find((l) => l.id === '12-8')
+assert.match(pension.note, /45 Jahren.*mit 65 ohne Abschlag/)
+assert.equal(pension.q[2][1], fmtEuro(1500 * (1 - 24 * 0.003)))
+assert.equal(pension.q[3][1], fmtEuro(4 * 0.5 * 42.52))
 console.log(prompts.size + ' eindeutige Fragen')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',

@@ -431,6 +431,48 @@
             "Bei USD je EUR wird der Dollarbetrag durch den Kurs geteilt. Aus 76.000 € werden rund 69.091 €. Darin liegt das Kursrisiko des Exporteurs."
           ]
         ]
+      },
+      {
+        "id": "3-13",
+        "title": "Geldkurs, Briefkurs & Mindestentgelt",
+        "note": "Bei Devisenkassakursen in USD je Euro steht der Euro im Mittelpunkt. Die Bank kauft Euro zum Geldkurs und verkauft sie zum Briefkurs. Teile die Dollar durch den passenden Kurs. Vergleiche das berechnete Entgelt mit dem Mindestbetrag. Das höhere Entgelt erhöht die Belastung oder mindert die Gutschrift.",
+        "q": [
+          [
+            "Eine Firma in Freiburg zahlt eine Rechnung in USD von ihrem Eurokonto. Die Bank nennt je Euro 1,1000 USD Geld und 1,1020 USD Brief. Welchen Kurs wendet sie an?",
+            "1,1000, weil die Bank Euro ankauft.",
+            "1,1020, weil die Bank Dollar verkauft.",
+            "1,1010, weil zwei Währungen beteiligt sind.",
+            "Lies zuerst die Einheit „USD je Euro“. Die Kurse gelten für den Euro. Die Firma gibt Euro ab und die Bank kauft sie zum Geldkurs an. Der Verkauf von Dollar ist die Gegenseite desselben Tauschs."
+          ],
+          [
+            "Ein Importeur überweist 12.122 USD vom Eurokonto. Kurse in USD je Euro, Geld 1,1000 und Brief 1,1020. Die Bank berechnet nur 0,15 % vom Eurogegenwert, mindestens 20 €. Wie viel belastet sie?",
+            "11.040 €",
+            "11.020 €",
+            "11.036,53 €",
+            "Die Bank kauft Euro. 12.122 ÷ 1,1000 = 11.020 €. Davon wären 0,15 % nur 16,53 €. Daher gilt der Mindestbetrag von 20 €. Die Belastung beträgt 11.020 € + 20 € = 11.040 €."
+          ],
+          [
+            "Ein Exporteur erhält 12.122 USD. Er lässt sie in Euro gutschreiben. Kurse in USD je Euro, Geld 1,1000 und Brief 1,1020. Einziges Entgelt 0,15 % vom Eurogegenwert, mindestens 20 €. Was kommt auf dem Eurokonto an?",
+            "10.980 €",
+            "11.000 €",
+            "10.983,50 €",
+            "Die Bank gibt Euro ab. 12.122 ÷ 1,1020 = 11.000 €. Die rechnerischen 16,50 € liegen unter dem Minimum. Vom Gegenwert gehen 20 € ab. Die Bank schreibt 10.980 € gut."
+          ],
+          [
+            "Ein Betrieb zahlt 28.800 CHF von seinem Eurokonto. Geldkurs 0,9600 und Briefkurs 0,9620 CHF je Euro. Die Bank berechnet nur 1,5 ‰ des Eurogegenwerts, mindestens 20 €. Wie hoch ist die Belastung?",
+            "30.045 €",
+            "30.020 €",
+            "30.065 €",
+            "28.800 ÷ 0,9600 = 30.000 €. 1,5 ‰ sind 1,5 ÷ 1.000, also 45 € Entgelt. Damit ist das Minimum schon überschritten. Die Bank berechnet einmal 45 € und belastet insgesamt 30.045 €."
+          ],
+          [
+            "Eine Bank belastet für 12.122 USD vor Entgelt 11.020 €. Beim Rücktausch derselben Dollar schreibt sie vor Entgelt 11.000 € gut. Beide Kurse bleiben gleich. Jeder Tausch kostet zusätzlich 20 €. Um wie viel sinkt der Kontostand insgesamt?",
+            "60 €",
+            "40 €",
+            "20 €",
+            "Auf dem Konto stehen 11.040 € Belastung und 10.980 € Gutschrift. Die Differenz von 60 € besteht aus 20 € für die Spanne zwischen den Kursen und zweimal 20 € Entgelt. Auch bei unverändertem Kurs kostet der Hin- und Rücktausch Geld."
+          ]
+        ]
       }
     ]
   },
@@ -1348,6 +1390,48 @@
             "Viele Verträge können sich auf denselben wirtschaftlichen Risikofaktor konzentrieren. Fällt das Fahrzeugmodell aus der Produktion, könnten mehrere Schuldner parallel in Schwierigkeiten geraten."
           ]
         ]
+      },
+      {
+        "id": "10-10",
+        "title": "Fremdwährungskredit & Kursrisiko",
+        "note": "Bei einem endfälligen Fremdwährungskredit zählt, wie viel Euro die Firma am Ende für Tilgung und Zinsen braucht. Addiere beides in der Kreditwährung. Bei einer Notierung in Fremdwährung je Euro teilst du die Summe durch den Rückzahlungskurs. Vergleiche die Eurobeträge zum gleichen Termin. Ein niedriger Kreditzins allein garantiert keine Ersparnis.",
+        "q": [
+          [
+            "Eine Firma mit Einnahmen in Euro muss in einem Monat 86.400 CHF zurückzahlen. Der Kurs fällt von 0,96 auf 0,90 CHF je Euro. Wie verändert sich der Betrag, den sie dafür in Euro einplanen muss? Entgelte entfallen.",
+            "Er steigt um 6.000 €.",
+            "Er sinkt um 6.000 €.",
+            "Er steigt um 5.184 €.",
+            "Zuerst reichten 86.400 ÷ 0,96 = 90.000 €. Nun braucht sie 86.400 ÷ 0,90 = 96.000 €. Der Euro kauft weniger Franken. Die gleiche Schuld kostet daher 6.000 € mehr."
+          ],
+          [
+            "Ein Betrieb nimmt 72.000 USD für ein Jahr zu 4 % auf. Zinsen und Tilgung zahlt er zusammen am Ende. Dann gilt 1 € = 1,17 USD. Was muss er ohne Entgelte vom Eurokonto aufbringen?",
+            "64.000 €",
+            "61.538,46 €",
+            "62.400 €",
+            "Die Zinsen betragen 72.000 × 0,04 = 2.880 USD. Addiere sie zur Schuld und rechne die Summe in Euro um. 74.880 ÷ 1,17 = 64.000 €. Wer nur 72.000 durch den Kurs teilt, lässt die Zinsen weg."
+          ],
+          [
+            "Zwei Kredite bringen heute je 100.000 €. Zur Wahl stehen 100.000 € zu 5 % oder 98.000 CHF zu 2 %. Beide werden nach einem Jahr samt Zinsen fällig. Dann gilt 1 € = 0,96 CHF. Welcher Kredit kostet ohne Entgelte weniger?",
+            "Der CHF-Kredit um 875 €.",
+            "Der CHF-Kredit um 3.000 €.",
+            "Der Eurokredit um 875 €.",
+            "In Euro werden 105.000 € fällig. In Franken sind es 98.000 × 1,02 = 99.960 CHF. Dafür braucht die Firma 99.960 ÷ 0,96 = 104.125 €. Vom Zinsvorteil bleiben nach dem Währungstausch 875 € übrig."
+          ],
+          [
+            "Für die gleiche Auszahlung wären in einem Jahr entweder 51.500 € oder 57.680 USD zurückzuzahlen. Die Zinsen sind schon enthalten. Bei welchem Kurs kosten beide Rückzahlungen gleich viel? Es fallen keine Gebühren an.",
+            "1,1200 USD je Euro",
+            "0,8929 USD je Euro",
+            "1,1536 USD je Euro",
+            "Gesucht sind Dollar je Euro. 57.680 USD ÷ 51.500 € = 1,12 USD je Euro. Die Probe ergibt 57.680 ÷ 1,12 = 51.500 €. Unterhalb dieses Kurses würde der Dollarkredit mehr Euro kosten."
+          ],
+          [
+            "Eine Firma muss am 30. Juni 42.000 USD für ihren Kredit aufbringen. Welcher sicher verfügbare Zahlungseingang würde den Währungsbedarf für genau diese Rate vollständig decken, ohne dass sie noch tauschen muss?",
+            "42.000 USD am 29. Juni auf ihrem Dollarkonto",
+            "42.000 USD am 31. Juli auf ihrem Dollarkonto",
+            "42.000 € am 29. Juni auf ihrem Eurokonto",
+            "Betrag, Währung und Verfügbarkeit müssen zusammenpassen. Die Firma kann den rechtzeitigen Dollareingang direkt nutzen. Ein späterer Eingang lässt am Fälligkeitstag eine Lücke, ein Euroeingang erfordert noch einen Tausch."
+          ]
+        ]
       }
     ]
   },
@@ -1530,7 +1614,7 @@
       {
         "id": "12-8",
         "title": "Gesetzliche Rente berechnen",
-        "note": "Wer ein Jahr lang genau so viel verdient wie der Durchschnitt, bekommt einen Entgeltpunkt. Monatliche Altersrente = Entgeltpunkte × Zugangsfaktor × aktueller Rentenwert. Zur Regelaltersgrenze ist der Zugangsfaktor 1,0. Wer früher geht, bekommt für immer einen Abschlag.",
+        "note": "Ein Jahr mit beitragspflichtigem Durchschnittsentgelt bringt einen Entgeltpunkt. Für die monatliche Bruttoaltersrente multiplizierst du Entgeltpunkte, Zugangsfaktor und aktuellen Rentenwert. Ab Jahrgang 1964 liegt die Regelaltersgrenze bei 67. Wer die Wartezeit von 45 Jahren erfüllt, kann als besonders langjährig Versicherter schon mit 65 ohne Abschlag in Rente gehen (§ 38 SGB VI).",
         "q": [
           [
             "Eine Bankkauffrau verdient in einem Jahr 62.400 € brutto. Das Durchschnittsentgelt aller Versicherten beträgt im Fall 52.000 €. Wie viele Entgeltpunkte bekommt sie für dieses Jahr?",
@@ -1547,18 +1631,18 @@
             "40 × 1,0 × 42,52 € = 1.700,80 €. Es zählen die gesammelten Punkte und nicht die Arbeitsjahre. Das Ergebnis ist schon die Monatsrente, du teilst also nicht mehr durch zwölf."
           ],
           [
-            "Zur Regelaltersgrenze würde eine Kundin 1.500 € Altersrente bekommen. Sie geht 24 Monate früher. Rechne mit 0,3 % Abschlag je Monat, fehlende Beiträge bleiben außer Betracht. Wie hoch ist ihre Rente?",
+            "Eine Kundin nimmt ihre Altersrente für langjährig Versicherte 24 Monate vor der für sie maßgeblichen Altersgrenze in Anspruch. Ohne Abschlag wären es 1.500 € im Monat. Rechne nur mit 0,3 % Abschlag je Monat. Wie hoch ist ihre Bruttorente?",
             "1.392 €",
             "1.491 €",
             "1.446 €",
-            "24 × 0,3 % = 7,2 % Abschlag. 1.500 € × 7,2 % = 108 €, es bleiben 1.392 €. Der Abschlag gilt nicht nur bis zur Regelaltersgrenze, sondern für die gesamte Rentenzeit."
+            "24 × 0,3 % = 7,2 % Abschlag. Der Zugangsfaktor sinkt von 1 auf 0,928. 1.500 € × 0,928 = 1.392 €. Der reduzierte Faktor bleibt bestehen (§ 77 SGB VI). Für besonders langjährig Versicherte gelten eigene Voraussetzungen für einen abschlagsfreien Beginn."
           ],
           [
-            "Eine Kundin verdient genau das Durchschnittsentgelt. Sie überlegt, vier Jahre lang auf halbe Stelle mit halbem Gehalt zu gehen. Um wie viel sinkt dadurch ihre spätere Monatsrente bei einem Rentenwert von 42,52 €? Rechne ohne Zeiten für Kinder oder Pflege.",
+            "Eine Kundin verdient vier Jahre lang jeweils die Hälfte des Durchschnittsentgelts statt des vollen Durchschnitts. Wie viel monatliche Bruttoaltersrente fehlt ihr bei einem Rentenwert von 42,52 € und Zugangsfaktor 1? Weitere Zeiten bleiben außer Betracht.",
             "85,04 €",
             "170,08 €",
             "42,52 €",
-            "Pro Jahr sammelt sie 0,5 statt 1,0 Entgeltpunkte. In vier Jahren fehlen 2 Punkte. 2 × 42,52 € = 85,04 € weniger Rente im Monat, und das lebenslang."
+            "Pro Jahr sammelt sie 0,5 statt 1,0 Entgeltpunkte. In vier Jahren fehlen 2 Punkte. Bei diesem Rentenwert sind das 2 × 42,52 € = 85,04 € monatlich. Ändert sich der Rentenwert, ändert sich auch der Eurobetrag."
           ],
           [
             "Zum 1. Juli wird der aktuelle Rentenwert erhöht. Ein Kunde bezieht schon seit Jahren Altersrente und zahlt keine Beiträge mehr. Was ändert sich für ihn?",
