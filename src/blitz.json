@@ -4683,5 +4683,138 @@
    "Eurobetrag je Punkt",
    "Die Rentenanpassung ändert den Wert der Punkte. Sie fügt keine Entgeltpunkte hinzu."
   ]
+ },
+ {
+  "id": "bW-52",
+  "lf": "W",
+  "lesson": "W-5",
+  "q": [
+   "Was regelt ein Manteltarifvertrag typischerweise?",
+   "Urlaubs­dauer",
+   "Einzelne Gehalts­beträge",
+   "Beitrags­sätze der Kasse",
+   "Der Manteltarifvertrag bündelt allgemeine Arbeitsbedingungen wie Urlaub und Arbeitszeit. Gehaltsbeträge stehen meist im Entgelttarifvertrag."
+  ]
+ },
+ {
+  "id": "bW-53",
+  "lf": "W",
+  "lesson": "W-5",
+  "q": [
+   "Wer schließt den Flächentarifvertrag auf Beschäftigtenseite?",
+   "Gewerkschaft",
+   "Betriebsrat",
+   "Aufsichtsrat",
+   "Die Gewerkschaft handelt den Flächentarifvertrag mit dem Arbeitgeberverband aus."
+  ]
+ },
+ {
+  "id": "bW-54",
+  "lf": "W",
+  "lesson": "W-5",
+  "q": [
+   "Welche Klausel im Tarifvertrag räumt dem Betrieb Spielraum ein?",
+   "Öffnungs­klausel",
+   "Friedens­pflicht",
+   "Nachwirkung",
+   "Eine Öffnungsklausel legt fest, was die Betriebspartner vor Ort ergänzen oder anders regeln dürfen."
+  ]
+ },
+ {
+  "id": "bW-55",
+  "lf": "W",
+  "lesson": "W-5",
+  "q": [
+   "Wie wirkt eine Betriebsvereinbarung laut § 77 BetrVG grundsätzlich?",
+   "direkt und zwingend",
+   "nur nach Einzel­vertrag",
+   "als Empfehlung",
+   "Eine wirksame Betriebsvereinbarung gilt in ihrem Geltungsbereich unmittelbar und zwingend (§ 77 Abs. 4 BetrVG)."
+  ]
+ },
+ {
+  "id": "bW-56",
+  "lf": "W",
+  "lesson": "W-6",
+  "q": [
+   "Lohnquote 65 %. Wie hoch ist die Gewinnquote?",
+   "35 %",
+   "65 %",
+   "45 %",
+   "Lohn- und Gewinnquote ergeben zusammen 100 %. 100 % − 65 % = 35 %."
+  ],
+  "calc": true
+ },
+ {
+  "id": "bW-57",
+  "lf": "W",
+  "lesson": "W-6",
+  "q": [
+   "Welches BIP zeigt die Wirtschaftsleistung ohne Preiseffekte?",
+   "Reales BIP",
+   "Nominales BIP",
+   "Nominales BIP je Kopf",
+   "Das reale BIP ist preisbereinigt. Eine Division durch die Einwohnerzahl allein beseitigt Preiseffekte nicht."
+  ]
+ },
+ {
+  "id": "bW-58",
+  "lf": "W",
+  "lesson": "W-6",
+  "q": [
+   "Gleiches reales BIP, mehr Einwohner. Reales BIP je Einwohner?",
+   "Weniger",
+   "Mehr",
+   "Gleich viel",
+   "Teilst du dieselbe Wirtschaftsleistung durch mehr Einwohner, fällt der Wert pro Kopf."
+  ]
+ },
+ {
+  "id": "bW-59",
+  "lf": "W",
+  "lesson": "W-6",
+  "q": [
+   "Welcher Wert steht in der Mitte von fünf sortierten Einkommen?",
+   "Median",
+   "Arithme­tisches Mittel",
+   "Spannweite",
+   "Der Median ist hier der dritte Wert. Ein einzelnes sehr hohes Einkommen beeinflusst vor allem das arithmetische Mittel."
+  ]
+ },
+ {
+  "id": "bW-60",
+  "lf": "W",
+  "lesson": "W-7",
+  "q": [
+   "Geringere Opportunitätskosten beim Handel bedeuten einen …",
+   "komparativen Vorteil",
+   "absoluten Vorteil",
+   "Währungs­vorteil",
+   "Vergleiche, wie viel vom anderen Gut für eine Einheit aufgegeben wird. Das sind die Opportunitätskosten."
+  ]
+ },
+ {
+  "id": "bW-61",
+  "lf": "W",
+  "lesson": "W-7",
+  "q": [
+   "Wie beschränkt eine Einfuhrquote den Import?",
+   "Durch ein Mengen­limit",
+   "Durch eine Abgabe",
+   "Durch höhere Zinsen",
+   "Einfuhrquoten begrenzen die Menge. Beim Zoll fällt dagegen eine Abgabe auf die Einfuhr an."
+  ]
+ },
+ {
+  "id": "bW-62",
+  "lf": "W",
+  "lesson": "W-7",
+  "q": [
+   "Beide Lieferanten brauchen dieselbe Fabrik. Was droht bei Stillstand?",
+   "Gemeinsamer Ausfall",
+   "Doppelter Zoll",
+   "Höherer Wechsel­kurs",
+   "Fällt das einzige Werk für das Vorprodukt aus, können beide Lieferketten gleichzeitig betroffen sein."
+  ]
  }
 ]

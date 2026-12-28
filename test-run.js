@@ -15,7 +15,10 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 389)
+  assert.equal(blitz.length, 400)
+  const wiso = blitz.filter((q) => q.lf === 'W')
+  assert.equal(wiso.length, 38)
+  for (const id of ['W-5', 'W-6', 'W-7']) assert(wiso.filter(q => q.lesson === id).length >= 3)
   const covered = new Set(blitz.map((q) => q.lesson))
   for (const { id, lf } of lessons) {
     if (typeof lf === 'number' || lf === 'W') assert(covered.has(id), id)
@@ -587,7 +590,7 @@ async function shaders(browser) {
 async function lose(browser) {
   const p = await open(browser, { gap: 2, theme: 'dark' }, { width: 844, height: 390 })
   await p.getByRole('combobox', { name: 'Thema' }).selectOption({ label: 'WiSo BW' })
-  await p.getByText('0 von 27 Fragen sicher', { exact: false }).waitFor()
+  await p.getByText('0 von ' + blitz.filter(q => q.lf === 'W').length + ' Fragen sicher', { exact: false }).waitFor()
   await begin(p)
   const prompts = new Set()
   for (let i = 0; i < 3; i++) {

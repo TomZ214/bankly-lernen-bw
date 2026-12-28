@@ -1914,6 +1914,132 @@
             "Eine Richtlinie gibt den Staaten ein Ziel vor. Sie müssen es in eigenes Recht umsetzen. So kam das neue Kreditrecht zum 20. November 2026. Eine EU-Verordnung wie die DSGVO gilt dagegen unmittelbar."
           ]
         ]
+      },
+      {
+        "id": "W-5",
+        "title": "I · Tarifvertrag & Betriebsvereinbarung",
+        "note": "In einer Privatbank verhandeln die Tarifparteien über Gehälter und Arbeitsbedingungen. Vor Ort regeln Arbeitgeber und Betriebsrat die betrieblichen Einzelheiten im Rahmen ihrer Befugnisse. Prüfe zuerst, was Gesetz und Tarifvertrag schon vorgeben und welchen Spielraum sie lassen.",
+        "q": [
+          [
+            "Eine Bankangestellte wechselt von der Tarifgruppe 4 in die Gruppe 5. Sie kennt ihre Berufsjahre und möchte das neue monatliche Grundgehalt nachschlagen. Wo sucht sie zuerst?",
+            "In der Tabelle des Entgelttarifvertrags",
+            "In der Betriebsvereinbarung zur Arbeitszeit",
+            "Im Tarifvertrag über vermögenswirksame Leistungen",
+            "Der Entgelt- oder Gehaltstarifvertrag enthält die tariflichen Gehaltsbeträge. Für die passende Tabellenzelle braucht sie in diesem Fall Gruppe und Berufsjahre."
+          ],
+          [
+            "Die Tarifparteien regeln Urlaubsdauer, regelmäßige Wochenarbeitszeit und Kündigungsfristen gemeinsam für mehrere Jahre. Welcher Vertrag ist dafür typisch?",
+            "Manteltarifvertrag",
+            "Entgelttarifvertrag",
+            "Betriebsvereinbarung",
+            "Der Manteltarifvertrag fasst allgemeine Arbeitsbedingungen zusammen. Die Gehaltstabelle kann unabhängig davon in einer eigenen Tarifrunde neu verhandelt werden."
+          ],
+          [
+            "In einer Privatbank ist die Wochenarbeitszeit tariflich festgelegt. Für die Lage der Mittagspause gibt es im gesetzlichen Rahmen mehrere Möglichkeiten. Der Tarifvertrag macht hierzu keine Vorgaben. Wer hat ein Mitbestimmungsrecht bei der allgemeinen Pausenregelung?",
+            "Der Betriebsrat der Bank",
+            "Die Jugend- und Auszubildendenvertretung allein",
+            "Die für die Bank zuständige Industrie- und Handelskammer",
+            "§ 87 Abs. 1 Nr. 2 BetrVG erfasst unter anderem die Lage der Pausen. Wo Gesetz und Tarifvertrag Spielraum lassen, bestimmt der Betriebsrat mit. Die JAV kann die Interessen der Auszubildenden über ihn einbringen."
+          ],
+          [
+            "Bank und Betriebsrat wollen die tarifliche Grundvergütung durch ein betriebliches Vergütungsmodell ergänzen. Welche Regelung im Tarifvertrag kann ihnen das nach § 77 Abs. 3 BetrVG erlauben?",
+            "Eine Öffnungsklausel zur Grundvergütung",
+            "Eine Klausel zur Kündigungsfrist des Tarifvertrags",
+            "Eine Regelung zur Laufzeit der Entgelttabelle",
+            "§ 77 Abs. 3 BetrVG schützt tariflich geregelte oder üblicherweise tariflich geregelte Arbeitsbedingungen. Erst eine entsprechende Öffnung erlaubt hier eine ergänzende Betriebsvereinbarung innerhalb der festgelegten Grenzen."
+          ],
+          [
+            "Ein Tarifabschluss erhöht das monatliche Bruttogehalt von 2.900 € zunächst um 4 %. Sechs Monate später steigt dieses neue Gehalt um weitere 2,5 %. Wie hoch ist das neue Monatsbrutto nach beiden Stufen?",
+            "3.091,40 €",
+            "3.088,50 €",
+            "3.016,00 €",
+            "Nach der ersten Stufe sind es 2.900 € × 1,04 = 3.016 €. Die zweite Erhöhung beträgt 2,5 % von 3.016 €, also 75,40 €. Zusammen ergibt das 3.091,40 €. Beim bloßen Addieren der Prozentsätze fehlen 2,90 €."
+          ]
+        ]
+      },
+      {
+        "id": "W-6",
+        "title": "II · Einkommen, BIP & Wohlstand",
+        "note": "Drei Fragen helfen beim Einordnen von Wachstumszahlen. Wie viel davon ist nur Preissteigerung? Wie viele Menschen teilen sich die Wirtschaftsleistung? Wie sind die Einkommen verteilt? Das Bruttoinlandsprodukt (BIP) allein beantwortet diese Fragen nicht.",
+        "q": [
+          [
+            "In einem Modell beträgt das Volkseinkommen 1.200 Mrd. €. Davon entfallen 864 Mrd. € auf das Arbeitnehmerentgelt. Wie hoch ist die Gewinnquote, also der Anteil der Unternehmens- und Vermögenseinkommen?",
+            "28 %",
+            "72 %",
+            "38,89 %",
+            "Vom Volkseinkommen bleiben 1.200 − 864 = 336 Mrd. € für Unternehmens- und Vermögenseinkommen. Teile 336 durch 1.200. Die 72 % sind die Lohnquote. Beide Quoten ergeben zusammen 100 %."
+          ],
+          [
+            "Das nominale BIP steigt von 400 auf 436,8 Mrd. €. Der BIP-Deflator, der Preisindex der inländischen Produktion, steigt von 100 auf 104. Wie stark wächst das reale BIP?",
+            "Um 5 %",
+            "Um 5,2 %",
+            "Um 9,2 %",
+            "Rechne zuerst in Preisen des Basisjahres. 436,8 ÷ 1,04 = 420 Mrd. €. Gegenüber 400 Mrd. € sind das 20 ÷ 400 = 5 % mehr. Wer 4 % einfach von 9,2 % abzieht, erhält mit 5,2 % nur einen Näherungswert."
+          ],
+          [
+            "Das reale BIP steigt um 1 %, die Einwohnerzahl gleichzeitig um 2 %. Wie verändert sich das reale BIP je Einwohner? Runde auf zwei Nachkommastellen.",
+            "Es sinkt um 0,98 %.",
+            "Es sinkt um 1,00 %.",
+            "Es steigt um 0,98 %.",
+            "Der Gesamtbetrag wächst langsamer als die Einwohnerzahl. Teile die beiden Wachstumsfaktoren. 1,01 ÷ 1,02 ≈ 0,990196. Gegenüber 1 ist das ein Rückgang um rund 0,98 %."
+          ],
+          [
+            "Eine Angehörige übernimmt bislang unbezahlt die Pflege ihres Vaters. Jetzt erbringt ein inländischer Pflegedienst dieselbe Leistung gegen Entgelt. Alles andere bleibt gleich. Was lässt sich daraus ableiten?",
+            "Das BIP steigt. Ob die Familie besser lebt, bleibt offen.",
+            "Das BIP bleibt gleich, weil die Pflegedauer gleich bleibt.",
+            "Das BIP sinkt um die zusätzlichen Ausgaben der Familie.",
+            "Der Pflegedienst erzeugt erfasste Wertschöpfung. Unbezahlte familiäre Pflege geht grundsätzlich nicht ins BIP ein. Die gewonnene Freizeit, die Kosten und die persönliche Situation muss man für ein Urteil über den Wohlstand gesondert betrachten."
+          ],
+          [
+            "Fünf Einpersonenhaushalte haben monatliche Nettoeinkommen von 2.100 €, 2.300 €, 2.300 €, 2.650 € und 10.000 €. Nur das höchste Einkommen verdoppelt sich. Was passiert mit dem Median?",
+            "Er bleibt bei 2.300 €.",
+            "Er steigt auf 5.870 €.",
+            "Er steigt auf 2.650 €.",
+            "Sortiere die fünf Werte. In beiden Fällen steht an dritter Stelle 2.300 €. Der Mittelwert steigt dagegen von 3.870 € auf 5.870 €. Ein höherer Durchschnitt bedeutet also nicht, dass die Mitte mehr verdient."
+          ]
+        ]
+      },
+      {
+        "id": "W-7",
+        "title": "III · Internationale Arbeitsteilung",
+        "note": "Ein Betrieb kann bei beiden Produkten schneller sein und trotzdem von Handel profitieren. Entscheidend ist, wie viel er für eine zusätzliche Einheit des anderen Produkts aufgibt. Vergleiche beim Einkauf außerdem die Gesamtkosten und prüfe, ob Lieferanten von derselben Vorstufe abhängen.",
+        "q": [
+          [
+            "Ein Firmenkunde hat zwei Werke. Pro Tag fertigt Werk A entweder 120 Sensoren oder 30 Steuergeräte, Werk B entweder 80 Sensoren oder 10 Steuergeräte. Bei konstanten Tauschverhältnissen soll ein weiteres Steuergerät entstehen. Wo ist der Verzicht auf Sensoren kleiner?",
+            "In Werk A mit 4 Sensoren je Steuergerät",
+            "In Werk B mit 0,125 Sensoren je Steuergerät",
+            "In Werk A mit 0,25 Sensoren je Steuergerät",
+            "Werk A gibt 120 ÷ 30 = 4 Sensoren je Steuergerät auf, Werk B dagegen 80 ÷ 10 = 8. Werk A hat bei Steuergeräten den komparativen Kostenvorteil."
+          ],
+          [
+            "Für ein Steuergerät verzichtet Betrieb A auf 4 Sensoren, Betrieb B auf 8 Sensoren. A liefert ein Steuergerät an B. Bei welchem Tauschpreis sparen beide gegenüber der Eigenfertigung? Transportkosten entfallen.",
+            "6 Sensoren",
+            "4 Sensoren",
+            "9 Sensoren",
+            "A bekommt 6 statt der aufgegebenen 4 Sensoren. B gibt 6 statt 8 ab. Beide gewinnen je 2 Sensoren. Bei einem Preis von 4 wäre A gerade gleichgestellt, bei 9 hätte B einen Nachteil."
+          ],
+          [
+            "Eine Bank prüft die Kalkulation eines Importeurs. Der Zollwert einer Lieferung beträgt 8.000 € und entspricht dem Einkaufspreis. Im Modell fallen 5 % Zoll und danach 350 € Transport an. Ein regionaler Anbieter verlangt 8.650 € frei Haus. Wie schneidet der Import ohne weitere Kosten oder Steuern ab?",
+            "Er ist 100 € teurer.",
+            "Er ist 300 € günstiger.",
+            "Er ist 117,50 € teurer.",
+            "Der Zoll beträgt 8.000 € × 5 % = 400 €. Den nachgelagerten Transport addierst du erst danach. 8.000 € + 400 € + 350 € = 8.750 €. Der regionale Anbieter liegt 100 € darunter."
+          ],
+          [
+            "Ein Zulieferer fällt aus. Er deckte 60 % des Monatsbedarfs an Chips. Die übrigen Lieferungen laufen weiter. Ein Ersatzlieferant deckt zusätzlich 22 % des gesamten Monatsbedarfs, der Lagerbestand weitere 8 % des Monatsbedarfs. Welcher Anteil fehlt noch?",
+            "30 %",
+            "38 %",
+            "70 %",
+            "Die übrigen Lieferanten decken 40 %. Dazu kommen 22 % aus der Ersatzlieferung und 8 % aus dem Lager. 70 % sind verfügbar. Es fehlen 100 % − 70 % = 30 %."
+          ],
+          [
+            "Zwei direkte Lieferanten beziehen denselben Spezialchip aus einer einzigen Fabrik. Die Bank prüft das Risiko eines Produktionsstopps. Welche Maßnahme des Firmenkunden senkt die Abhängigkeit von dieser Fabrik am stärksten?",
+            "Einen kompatiblen Chip aus einem unabhängigen Werk testen und freigeben",
+            "Die Bestellungen gleichmäßig auf beide direkten Lieferanten verteilen",
+            "Die Rechnungen der beiden Lieferanten in unterschiedlichen Währungen vereinbaren",
+            "Beide Lieferketten haben denselben Engpass. Erst eine technisch verfügbare und unabhängige Quelle kann einen Ausfall dieser Fabrik abfangen. Die Rechnungswährung beeinflusst vor allem das Wechselkursrisiko."
+          ]
+        ]
       }
     ]
   }

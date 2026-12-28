@@ -77,7 +77,7 @@ try {
   await text('Lernfelder')
   await text('Neu')
   const recent = JSON.parse(readFileSync('src/mehr.json')).flatMap((f) => f.lessons.map((l) => l.title))
-  assert(recent.length >= 44)
+  assert(recent.length >= 47)
   assert.deepEqual((await p.locator('.fresh .line strong').allTextContents()).sort(), recent.sort())
   await text('Kartenmissbrauch & Phishing')
   await p.locator('dialog').waitFor()

@@ -10,7 +10,7 @@ for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   }
 }
 const topics = fields.flatMap((f) => f.lessons)
-assert.equal(topics.length, 164)
+assert.equal(topics.length, 167)
 assert.equal(new Set(topics.map((lesson) => lesson.id)).size, topics.length)
 assert(topics.every((lesson) => !('region' in lesson)))
 for (const id of ['1-11', '2-14', '3-12', '5-13', '6-9', '7-9', '9-10', '10-9', '11-9', '13-10']) {
@@ -34,7 +34,24 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 820)
+assert.equal(prompts.size, 835)
+const wiso = fields.find(f => f.lf === 'W')
+const solution = (id, index) => wiso.lessons.find(l => l.id === id).q[index][1]
+const amount = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+assert.equal(solution('W-5', 4), amount(2900 * 1.04 * 1.025) + ' €')
+assert.equal(solution('W-6', 0), (1200 - 864) * 100 / 1200 + ' %')
+assert.equal(solution('W-6', 1), 'Um ' + Math.round((436.8 / 1.04 / 400 - 1) * 100) + ' %')
+assert.equal(solution('W-6', 2), 'Es sinkt um ' + amount((1 - 1.01 / 1.02) * 100) + ' %.')
+for (const top of [10000, 20000]) {
+  const incomes = [2100, 2300, 2300, 2650, top]
+  const median = incomes[Math.floor(incomes.length / 2)]
+  assert.equal(solution('W-6', 4), 'Er bleibt bei ' + median.toLocaleString('de-DE') + ' €.')
+}
+assert.equal(solution('W-7', 0), 'In Werk A mit ' + (120 / 30) + ' Sensoren je Steuergerät')
+assert(wiso.lessons.find(l => l.id === 'W-7').q[1].slice(1, 4)
+  .every((option, i) => (parseInt(option) > 4 && parseInt(option) < 8) === (i === 0)))
+assert.equal(solution('W-7', 2), 'Er ist ' + (8000 * 1.05 + 350 - 8650) + ' € teurer.')
+assert.equal(solution('W-7', 3), (60 - 22 - 8) + ' %')
 const theft = topics.find((l) => l.id === '2-12')
 const fmtEuro = (amount) => amount.toLocaleString('de-DE') + ' €'
 assert.match(theft.q[0][0], /Schadenersatz bezahlt/)

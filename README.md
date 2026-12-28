@@ -5,8 +5,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 164 Lektionen mit 820 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 389 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- 167 Lektionen mit 835 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- „Fino Run“, ein 3D-Laufspiel mit 400 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
@@ -44,6 +44,8 @@ Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab.
 
 ## Berufsschule in Baden-Württemberg
 
+Für WiSo BW gibt es acht Lektionen mit 40 Aufgaben. Der Fall zum Tarifabschluss übt die Gehaltsberechnung in zwei Stufen. Die weiteren Fälle behandeln unter anderem die Verteilung von Einkommen, den Unterschied zwischen realem BIP und Wohlstand sowie die Kosten und Risiken internationaler Arbeitsteilung. Grundlage sind die Kompetenzbereiche I bis III des Bildungsplans und für die betriebliche Mitbestimmung [§ 77 BetrVG](https://www.gesetze-im-internet.de/betrvg/__77.html) und [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html).
+
 Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop gibt es eine gemeinsame Themenauswahl für ganz Baden-Württemberg. Die Suche findet Fachbegriffe und Lernfelder wie „LF 2“. Übergreifende Aufgaben aus beiden Prüfungsteilen stehen unter „Praxisfälle aus dem Bankalltag“. Im Lernpfad behalten sie ihre Zuordnung zu GAP 1 und GAP 2. Die Auswahl wird über die bestehenden Lektions-IDs gespeichert.
 
 Die zehn Fälle für LF 1, 2, 3, 5, 6, 7, 9, 10, 11 und 13 sind eigene, fiktive Übungen zum Bildungsplan BW. Anregungen für Blockunterricht und englischsprachige Geschäftsdokumente geben die [Willy-Hellpach-Schule Heidelberg](https://willy-hellpach-schule.de/bildungsangebot/kaufmaennische-berufsschule-wirtschaft-verwaltung) und die [Kaufmännische Schule 1 Stuttgart](https://www.ks1-stuttgart.de/index.php/bildungsgaenge/berufsschule/finanzdienstleistungen/bank/bankkaufmann). Die Aufgaben stammen von Bankly und treffen keine Aussage über lokale Prüfungsschwerpunkte.
@@ -58,7 +60,7 @@ Für den Rentenbeginn in LF 12 unterscheiden wir die [Regelaltersrente nach § 3
 
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 57 der 164 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 57 der 167 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Untertitel erscheinen direkt unter dem Bild. Die Zeile bleibt beim Satzwechsel gleich hoch. Beim Vollbild übernimmt der Browser den deutschen WebVTT-Track. Mit den Bedienelementen lassen sich die letzten fünf Sekunden wiederholen, die Untertitel abschalten und das Tempo von 0,75× bis 2× einstellen. Falls das Video unterwegs nicht lädt, bleiben Kurztext und Aufgabe verfügbar.
 
@@ -66,7 +68,7 @@ Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Erg
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 44 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
+Unter „Lernfelder“ zeigt „Neu“ die 47 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
 
 Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 
