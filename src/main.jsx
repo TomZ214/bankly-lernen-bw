@@ -606,7 +606,7 @@ function App({ account }) {
     if (!data.introduced) update({ introduced: true })
     setModal(null)
     if (!session) place.current = window.scrollY
-    start((prev) => ({ ...cfg, seq: (prev?.seq || 0) + 1 }))
+    start((prev) => ({ ...cfg, book: cfg.book ?? prev?.book, seq: (prev?.seq || 0) + 1 }))
     window.scrollTo(0, 0)
   }
   // Another tab may have finished it.
@@ -665,6 +665,7 @@ function App({ account }) {
             if (!session.film) back.current = place.current
             if (session.pathLesson && next === 'lesson') setModal(session.pathLesson)
             if (session.lessonVideo) setModal(session.lessonVideo)
+            if (session.book) setModal({ book: session.book })
           }}
         />
         {modal?.coach && <Modal {...ctx} />}

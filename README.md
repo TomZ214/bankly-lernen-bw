@@ -22,6 +22,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
 - Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
 
+Im Fehlerheft unter „Üben“ und „Statistik“ findest du offene Quizfragen aus beiden Prüfungsteilen. Du kannst nach Fragen, Themen oder Lernfeldern suchen und unter „Schule“ nur deine ausgewählten Themen durchgehen. Die Lösungswege, Merksätze und passenden Videos helfen beim Nacharbeiten. Erst eine abgeschlossene Runde entfernt die richtig beantworteten Fragen aus dem Heft.
+
 Nach einer Runde führt „Fehler ansehen“ direkt zu den Erklärungen für falsche und unbeantwortete Fragen. Bei Probeprüfungen und Klassenarbeiten lässt sich auch ein einzelnes Lernfeld oder Thema über die Ergebnisübersicht öffnen. Die Nummern entsprechen der ursprünglichen Runde. Erst wenn eine neue Übung abgeschlossen wird, ändert sich der Lernstand.
 
 Unter „Üben → Rechnen → Rechencoach“ findest du Fälle zu Kartenmissbrauch, Devisen, Zinsrechnung, Kreditraten, Anleihen, Fremdwährungskrediten und Skonto. Du rechnest zuerst in drei Schritten und kannst anschließend einen neuen Fall direkt lösen. Wenn du dabei Hilfe brauchst, bleiben die Zahlen beim Wechsel in die einzelnen Schritte gleich. Sechs Videos und passende Fehler in der Auswertung führen direkt in den Coach. Diese Übungen funktionieren offline und verändern weder XP noch das Ergebnis der vorherigen Runde.

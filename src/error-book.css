@@ -1,0 +1,241 @@
+.book-link,
+.book-list button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  border-radius: 17px;
+  background: var(--violet-wash);
+  border: 1.5px solid var(--violet-edge);
+  border-bottom-width: 3px;
+  padding: 14px;
+  color: var(--violet);
+  line-height: 1.35;
+  font-weight: 850;
+}
+.book-link span:not(.book-cover),
+.book-list button span {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.book-link strong,
+.book-link small,
+.book-list small {
+  display: block;
+}
+.book-link small {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 3px;
+  color: var(--copy);
+}
+.book-cover {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 41px;
+  height: 46px;
+  background: linear-gradient(125deg,#9169ef 0%,#703aca 88%);
+  border-radius: 5px 10px 10px 5px;
+  border-bottom: 3px solid #fff;
+  box-shadow: inset 4px 0 #4625965c, 0 2px #6035ad, 0 6px 12px #734fbc2b;
+  transform: rotate(-6deg);
+}
+.error-book .eyebrow {
+  display: block;
+  color: var(--violet);
+}
+.error-book h2 {
+  overflow-wrap: anywhere;
+  margin-bottom: 17px;
+}
+.error-book p {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--copy);
+}
+.book-scope {
+  display: flex;
+  background: var(--soft);
+  border-radius: 15px;
+  gap: 2px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+.book-scope button {
+  flex: 1;
+  color: var(--copy);
+  font-weight: 850;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 0 2px;
+  font-size: 14px;
+}
+.book-scope [aria-pressed=true] {
+  background: var(--card);
+  box-shadow: 0 2px 4px #0f17271f;
+  color: var(--violet);
+}
+.error-book .search {
+  padding: 12px;
+  color: var(--copy);
+}
+.error-book input {
+  font-size: 16px;
+}
+.book-subtotal {
+  margin: 15px 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--copy);
+}
+.book-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.book-list button,
+.book-question {
+  border-radius: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  padding: 13px;
+  gap: 8px;
+}
+.book-list button {
+  font-size: 15px;
+  color: var(--copy);
+  border-bottom-width: 3px;
+}
+.book-list small {
+  font-size: 12px;
+  color: var(--copy);
+  margin-bottom: 3px;
+  letter-spacing: .02em;
+}
+.book-list b {
+  background: var(--violet-wash);
+  color: var(--violet);
+  border-radius: 10px;
+  font-size: 15px;
+  min-width: 30px;
+  padding: 5px;
+  text-align: center;
+}
+.book-list button:hover,
+.book-link:hover {
+  border-color: var(--violet);
+}
+.book-list button:active,
+.book-link:active {
+  background: var(--soft);
+}
+.book-back,
+.book-footer,
+.book-single,
+.error-book summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--violet);
+  list-style: none;
+  cursor: pointer;
+}
+.book-back {
+  margin: -7px 0 8px;
+  color: var(--copy);
+}
+.error-book .wide {
+  margin-top: 3px;
+}
+.book-footer {
+  justify-content: center;
+  color: var(--copy);
+}
+.book-question {
+  margin-bottom: 11px;
+}
+.book-question h3 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.48;
+}
+.book-answer {
+  padding: 12px;
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  border-radius: 12px;
+  color: var(--success);
+  background: var(--pale);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+.book-answer svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.book-single {
+  color: var(--teal);
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin: 4px 0 -7px;
+}
+.error-book summary::-webkit-details-marker {
+  display: none;
+}
+.error-book summary svg:last-child {
+  margin-left: auto;
+}
+.error-book details[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.book-note {
+  padding: 2px 13px;
+  background: var(--gold-wash);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.book-note summary {
+  color: var(--gold);
+}
+.book-note p {
+  color: var(--ink);
+  margin-top: 0;
+}
+.book-clear {
+  padding-top: 15px;
+  text-align: center;
+}
+.book-clear svg {
+  margin-bottom: 10px;
+  color: var(--teal);
+}
+.dialogbody:has(.error-book) > .x {
+  position: relative;
+  top: 0;
+}
+@media (max-width: 440px) {
+  .dialogbody:has(.error-book) {
+    padding: 20px 16px;
+  }
+  .error-book h2 {
+    font-size: 23px;
+  }
+  .book-list button {
+    padding: 12px 10px;
+  }
+  .book-link {
+    padding: 12px;
+    gap: 10px;
+  }
+  .book-scope button {
+    font-size: 13px;
+  }
+}

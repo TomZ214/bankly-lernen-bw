@@ -325,11 +325,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           {first && correct < qs.length && (
             <p>
               Deine offenen Fragen findest du unter{' '}
-              {session.school
-                ? '„Klassenarbeit“.'
-                : findField(qs[0].lf).gap === data.gap
-                  ? '„Üben“.'
-                  : '„Üben“, wenn du dort GAP ' + findField(qs[0].lf).gap + ' wählst.'}
+              {session.school ? '„Klassenarbeit“.' : '„Üben“ im Fehlerheft.'}
             </p>
           )}
           <div className="actions" onClickCapture={(e) => hasty() && e.stopPropagation()}>
@@ -351,7 +347,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
               </button>
             ) : (
               <button className="primary" onClick={() => (lesson ? toPath() : exit(session.school ? 'school' : undefined))}>
-                {lesson ? 'Zum Lernpfad' : session.school ? 'Zu meinen Themen' : 'Fertig'}
+                {lesson ? 'Zum Lernpfad' : session.book ? 'Zum Fehlerheft' : session.school ? 'Zu meinen Themen' : 'Fertig'}
                 <ArrowRight size={19} />
               </button>
             )}

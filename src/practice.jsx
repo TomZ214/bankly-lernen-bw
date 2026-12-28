@@ -5,6 +5,7 @@ import { drawPractice, sample } from './random'
 import { useKept } from './view'
 import { useBack } from './back'
 import { Review } from './home'
+import { ErrorBookLink } from './error-book'
 import { AdvancedPicker } from './advanced'
 import { Games } from './games.jsx'
 import { VaultTeaser } from './vault'
@@ -174,6 +175,7 @@ export function Practice({ data, begin, setModal, videoView, view }) {
       </div>
       <div className="stack" id="practice-content" key={mode}>
         {!focused && <Review {...{ data, begin }} wide />}
+        {!focused && <ErrorBookLink {...{ data, setModal }} />}
         {show('games') && (
           <>
             <Games {...{ data, begin }} />

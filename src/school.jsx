@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { ErrorBookLink } from './error-book'
 import {
   ArrowRight,
   ArrowLeft,
@@ -157,6 +158,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
             Probearbeit starten
           </button>
         </div>
+        {errors.length > 0 && <ErrorBookLink school {...{ data, setModal }} />}
         {errors.length > 0 && (
           <button
             className="line study-sheet"

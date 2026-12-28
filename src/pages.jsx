@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { arrive } from './motion'
+import { ErrorBook, ErrorBookLink } from './error-book'
 import {
   ArrowRight,
   Monitor,
@@ -272,7 +273,7 @@ function Memory({ data }) {
     </article>
   )
 }
-export function Stats({ data, show, go }) {
+export function Stats({ data, show, go, setModal }) {
   const plan = pace(data.gap, data.date, data)
   const [all, showAll] = useState(false)
   return (
@@ -292,6 +293,7 @@ export function Stats({ data, show, go }) {
           </div>
         ))}
       </div>
+      <ErrorBookLink {...{ data, setModal }} />
       {data.date && (
         <article className="tip exam-date">
           <span className="sheet" aria-hidden="true">
@@ -804,6 +806,7 @@ function Cards({ deck, close }) {
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
   const close = () => setModal(m.returnTo ?? null)
+  if (m.book) return <ErrorBook {...ctx} close={close} />
   if (m.coach) return <Coach exercise={m.coach} close={close} />
   if (m.guide) {
     const g = guides[m.guide]
