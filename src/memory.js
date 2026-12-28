@@ -27,6 +27,28 @@ export function remember(memo, qs, isRight) {
   })
   return next
 }
+// One next appointment per question. Overdue entries and dates beyond the
+// current step (e.g. after a clock correction) follow the same rules as review().
+export function schedule(data, pool) {
+  const today = day()
+  const isDue = dueOn(today)
+  const open = new Set(data.mistakes)
+  const byDay = new Map()
+  let errors = 0
+  for (const q of pool) {
+    if (open.has(q.id)) {
+      errors++
+      continue
+    }
+    const note = noteOf(data.memo, q.id)
+    if (!note) continue
+    const date = isDue(note) ? today : note[1]
+    if (!byDay.has(date)) byDay.set(date, [])
+    byDay.get(date).push(q)
+  }
+  return { byDay, errors }
+}
+
 // Statistics only need a count. No second pass or sorted list of questions.
 export function memoryStats(data, pool) {
   const open = new Set(data.mistakes)

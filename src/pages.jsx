@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { arrive } from './motion'
 import { ErrorBook, ErrorBookLink } from './error-book'
+import { Schedule, ScheduleLink } from './schedule'
 import {
   ArrowRight,
   Monitor,
@@ -241,7 +242,7 @@ export function Pages(ctx) {
     </div>
   )
 }
-function Memory({ data }) {
+function Memory({ data, setModal }) {
   const { parts, soon } = memoryStats(data, questions)
   const known = parts[0] + parts[1] + parts[2]
   if (!known) return null
@@ -270,6 +271,7 @@ function Memory({ data }) {
           </div>
         ))}
       </dl>
+      <ScheduleLink {...{ data, setModal }} />
     </article>
   )
 }
@@ -357,7 +359,7 @@ export function Stats({ data, show, go, setModal }) {
           <ChevronRight size={18} />
         </button>
       </article>
-      <Memory data={data} />
+      <Memory {...{ data, setModal }} />
       <article className="box">
         <h3>Profi-Fälle & Tresore</h3>
         <p>{Object.keys(data.solved).length} von 13 Profi-Fällen gelöst</p>
@@ -812,6 +814,7 @@ function Cards({ deck, close }) {
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
   const close = () => setModal(m.returnTo ?? null)
+  if (m.schedule) return <Schedule {...ctx} close={close} />
   if (m.book) return <ErrorBook {...ctx} close={close} />
   if (m.coach) return <Coach exercise={m.coach} close={close} />
   if (m.guide) {
@@ -943,7 +946,7 @@ export function Modal(ctx) {
         </button>
         <LessonFilms lesson={m} begin={begin} />
         {['7-0', '7-1', '7-4', '7-7'].includes(m.id) && (
-          <button className="secondary wide" onClick={() => begin({ game: 'ledger', returnLesson: m })}>
+          <button className="secondary wide" onClick={() => begin({ game: 'ledger', returnPanel: m })}>
             <BookOpen size={19} />
             Spiel · Buchungswerkstatt
           </button>

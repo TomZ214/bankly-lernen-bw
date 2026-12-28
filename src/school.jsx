@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { ErrorBookLink } from './error-book'
+import { ScheduleLink } from './schedule'
 import {
   ArrowRight,
   ArrowLeft,
@@ -158,6 +159,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
             Probearbeit starten
           </button>
         </div>
+        {pool.some((q) => data.memo[q.id]) && <ScheduleLink school {...{ data, setModal }} />}
         {errors.length > 0 && <ErrorBookLink school {...{ data, setModal }} />}
         {errors.length > 0 && (
           <button

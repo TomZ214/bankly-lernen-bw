@@ -7,6 +7,7 @@ import { Dialog } from './session'
 import { LessonFilms } from './films'
 import { coachFor } from './coach-cases'
 import { CoachLink } from './coach'
+import { ReviewScope } from './schedule'
 import './error-book.css'
 
 export function ErrorBookLink({ data, setModal, school = false }) {
@@ -56,7 +57,8 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
   const group = groups.find((g) => g.lesson.id === topic)
   const pool = groups.flatMap((g) => g.qs)
   const n = Math.min(10, pool.length)
-  const run = (qs) => begin({ title: 'Fehlerheft', qs: drawPractice(qs, 10), book: view })
+  const returnPanel = { book: view, returnTo: modal.returnTo }
+  const run = (qs) => begin({ title: 'Fehlerheft', qs: drawPractice(qs, 10), returnPanel })
   const select = (lesson) => update({ scope, query, topic: lesson.id, limit })
   const reset = () => update({ scope: 'all' })
   const previous = useRef(null)
@@ -94,7 +96,7 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
                     <div className="book-answer"><Check size={17} /> {q.answer}</div>
                     <p>{glue(q.explanation)}</p>
                     {coachFor[q.id] && (
-                      <CoachLink kind={coachFor[q.id]} setModal={(cfg) => setModal({ ...cfg, returnTo: { book: view } })} />
+                      <CoachLink kind={coachFor[q.id]} setModal={(cfg) => setModal({ ...cfg, returnTo: returnPanel })} />
                     )}
                   </details>
                   {group.qs.length > 1 && (
@@ -106,7 +108,7 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
                 <summary><Lightbulb size={17} /> Merksatz <ChevronDown size={18} /></summary>
                 <p>{glue(lesson.note)}</p>
               </details>
-              <LessonFilms lesson={lesson} begin={({ film }) => begin({ film, book: view })} />
+              <LessonFilms lesson={lesson} begin={({ film }) => begin({ film, returnPanel })} />
               <button className="wide book-footer" onClick={back}><ArrowLeft size={17} /> Zur Themenliste</button>
             </>
           ) : (
@@ -135,14 +137,7 @@ export function ErrorBook({ modal, data, setModal, close, begin }) {
           </div>
         ) : (
           <>
-            <div className="book-scope" role="group" aria-label="Fehler filtern">
-              {[['all', 'Alle'], [1, 'GAP 1'], [2, 'GAP 2'], ['school', 'Schule']].map(([value, name]) =>
-                (value !== 'school' || data.subjects.length > 0) && (
-                  <button key={value} aria-pressed={scope === value}
-                    onClick={() => update({ scope: value, query })}>{name}</button>
-                )
-              )}
-            </div>
+            <ReviewScope data={data} scope={scope} title="Fehler filtern" select={(scope) => update({ scope, query })} />
             <label className="search">
               <Search size={18} />
               <input type="search" aria-label="Fehlerheft durchsuchen" placeholder="Thema, Frage oder LF 3"

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
+import { ScheduleLink } from './schedule'
 import { canRun, equipment, season, targets, runTarget, unclaimedCoins } from './season'
 import { Bolt, Flame, Weights } from './art'
 import { Crest } from './pass'
@@ -51,7 +52,7 @@ export function GapSwitch({ gap, change }) {
   )
 }
 
-export function Week({ data, go }) {
+export function Week({ data, go, setModal }) {
   const today = (new Date().getDay() + 6) % 7,
     chain = streak(data.days)
   return (
@@ -84,6 +85,7 @@ export function Week({ data, go }) {
         <Flame size={21} />
         {chain ? chain + (chain === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Starte heute deine Serie!'}
       </div>
+      {setModal && <ScheduleLink {...{ data, setModal }} />}
     </article>
   )
 }

@@ -347,7 +347,10 @@ export function Session({ account, data, update, session, exit, go, show, begin,
               </button>
             ) : (
               <button className="primary" onClick={() => (lesson ? toPath() : exit(session.school ? 'school' : undefined))}>
-                {lesson ? 'Zum Lernpfad' : session.book ? 'Zum Fehlerheft' : session.school ? 'Zu meinen Themen' : 'Fertig'}
+                {lesson ? 'Zum Lernpfad'
+                  : session.returnPanel?.book ? 'Zum Fehlerheft'
+                  : session.returnPanel?.schedule ? 'Zum Wiederholungsplan'
+                  : session.school ? 'Zu meinen Themen' : 'Fertig'}
                 <ArrowRight size={19} />
               </button>
             )}

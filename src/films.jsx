@@ -44,7 +44,7 @@ export function LessonFilms({ lesson, begin }) {
   return entries
     .filter(([, f]) => f.lessons.includes(lesson.id))
     .map(([key, f]) => (
-      <button className="secondary wide" key={key} onClick={() => begin({ film: key, returnLesson: lesson })}>
+      <button className="secondary wide" key={key} onClick={() => begin({ film: key, returnPanel: lesson })}>
         <CirclePlay size={19} />
         Video · {f.title}
       </button>

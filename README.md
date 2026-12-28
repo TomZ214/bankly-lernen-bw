@@ -22,6 +22,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Kurztests, Probeprüfungen mit 30 Fragen und Note nach dem IHK-Schlüssel, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
 - Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
+- Interaktiver Wiederholungsplan unter „Deine Woche“, „Statistik“ und in der Schulauswahl. Er zeigt je Frage den nächsten Termin. Überfällige Fragen zählen für heute, offene Fehler bleiben im Fehlerheft. Vorab richtig beantwortete Fragen behalten ihren Termin.
 
 Im Fehlerheft unter „Üben“ und „Statistik“ findest du offene Quizfragen aus beiden Prüfungsteilen. Du kannst nach Fragen, Themen oder Lernfeldern suchen und unter „Schule“ nur deine ausgewählten Themen durchgehen. Die Lösungswege, Merksätze und passenden Videos helfen beim Nacharbeiten. Erst eine abgeschlossene Runde entfernt die richtig beantworteten Fragen aus dem Heft.
 
