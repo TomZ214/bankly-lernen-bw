@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, Bookmark, ChevronDown } from 'lucide-react'
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, Bookmark, ChevronDown, Trash2 } from 'lucide-react'
 import { sample, day, label, findField, glue, paths, plural } from './model'
 import { Solutions } from './solutions'
 import { AmountText, QuestionText } from './question'
@@ -375,11 +375,6 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       </main>
     )
   }
-  const kept = quit && started && keptRound(account.user)?.resume
-  const canResume = kept && kept.id === id && kept.idx === idx &&
-    kept.checked === checked &&
-    JSON.stringify(kept.answers) === JSON.stringify(answers) &&
-    JSON.stringify(kept.flags) === JSON.stringify(flags)
   return (
     <main className={minutes ? 'session quiz timed' : 'session quiz'}>
       <div className="sessionbar">
@@ -475,33 +470,72 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         </Dialog>
       )}
       {quit && (
-        <Dialog close={() => ask(false)}>
-          <h2 id="dialogtitle">Runde verlassen?</h2>
-          <p>
-            {canResume
-              ? 'Mit „Später fortsetzen“ findest du die Runde unter „Start“ wieder. Mit „Runde abbrechen“ löschst du diesen Zwischenstand.'
-              : started ? 'Beim Abbruch geht dein Zwischenstand verloren.' : 'Du hast noch keine Frage beantwortet.'}
-            {minutes && canResume ? ' Die Zeit läuft weiter.' : ''}
-          </p>
-          <button className="primary wide" onClick={() => ask(false)}>
-            Weiterlernen
-          </button>
-          {canResume && (
-            <button className="secondary wide" onClick={() => exit('resume-later')}>Später fortsetzen</button>
-          )}
-          <button
-            className="secondary wide"
-            onClick={() => {
-              // If nothing was answered or marked, an earlier round may still be there.
-              if (minutes && Date.now() >= end) return tick(0)
-              if (started) dropRound(account.user, id)
-              exit()
-            }}
-          >
-            Runde abbrechen
-          </button>
-        </Dialog>
+        <LeaveRound user={account.user} total={qs.length} close={() => ask(false)}
+          draft={{ id, idx, checked, answers, flags }} started={started} time={minutes ? time : null}
+          leave={(action) => {
+            if (minutes && Date.now() >= end) return tick(0)
+            if (action === 'discard') dropRound(account.user, id)
+            exit(action === 'resume-later' ? action : undefined)
+          }} />
       )}
     </main>
+  )
+}
+
+function watchDraft(refresh) {
+  window.addEventListener('storage', refresh)
+  document.addEventListener('visibilitychange', refresh)
+  return () => {
+    window.removeEventListener('storage', refresh)
+    document.removeEventListener('visibilitychange', refresh)
+  }
+}
+
+function LeaveRound({ user, total, close, draft, started, time, leave }) {
+  function status() {
+    if (!started) return 'empty'
+    const saved = keptRound(user)?.resume
+    if (!saved) return 'unsaved'
+    // Two tabs can be working on different questions in the very same round.
+    return saved.id === draft.id && saved.idx === draft.idx && saved.checked === draft.checked &&
+      JSON.stringify(saved.answers) === JSON.stringify(draft.answers) &&
+      JSON.stringify(saved.flags) === JSON.stringify(draft.flags) ? 'current' : 'different'
+  }
+  const state = useSyncExternalStore(watchDraft, status)
+  const current = state === 'current'
+  return (
+    <Dialog close={close}>
+      <div className="leave-round">
+        <small className="eyebrow">Frage {draft.idx + 1} von {total}</small>
+        <h2 id="dialogtitle">Runde verlassen?</h2>
+        {time != null && (
+          <div className="leave-time">
+            <Clock3 size={17} aria-hidden="true" /> Die Zeit läuft weiter
+            <b role="timer">{clock(time)}</b>
+          </div>
+        )}
+        {!current && <p role="status">
+          {state === 'empty' ? 'Du hast noch keine Frage beantwortet.'
+            : state === 'different' ? 'Du hast in einem anderen Tab weitergelernt. Dein neuer Zwischenstand bleibt erhalten.'
+            : 'Wenn du jetzt abbrichst, kannst du diese Runde später nicht fortsetzen.'}
+        </p>}
+        <button className="primary wide" onClick={close}>Weiterlernen</button>
+        {current && (
+          <button className="leave-option" aria-labelledby="keep-label" aria-describedby="keep-hint"
+            onClick={() => leave('resume-later')}>
+            <Bookmark size={20} aria-hidden="true" />
+            <span><b id="keep-label">Später fortsetzen</b>
+              <small id="keep-hint">Unter „Start“ wieder öffnen.</small></span>
+          </button>
+        )}
+        <button className="leave-option discard-round" aria-labelledby="discard-label"
+          aria-describedby={current ? 'discard-hint' : undefined}
+          onClick={() => leave(current && status() === 'current' ? 'discard' : 'close')}>
+          {current ? <Trash2 size={20} aria-hidden="true" /> : <X size={20} aria-hidden="true" />}
+          <span><b id="discard-label">Runde abbrechen</b>
+            {current && <small id="discard-hint">Löscht deinen Zwischenstand.</small>}</span>
+        </button>
+      </div>
+    </Dialog>
   )
 }

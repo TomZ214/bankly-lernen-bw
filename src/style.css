@@ -1237,6 +1237,79 @@ body:has(dialog[open]) {
   letter-spacing: -.025em;
   font-weight: 900;
 }
+.leave-round .eyebrow {
+  display: block;
+  padding-right: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.quiz .leave-round h2 {
+  margin: 0;
+}
+.leave-round p, .leave-time {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.leave-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  font-weight: 660;
+}
+.leave-time b {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.leave-round .primary {
+  margin: 18px 0 10px;
+}
+.leave-option {
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 13px;
+  padding: 14px 5px;
+  color: var(--blue);
+  line-height: 1.32;
+}
+.leave-option svg, .leave-time svg {
+  flex: none;
+}
+.leave-option small {
+  display: block;
+  margin-top: 3px;
+  color: var(--copy);
+  font-size: 14px;
+  font-weight: 520;
+}
+.discard-round {
+  color: var(--danger);
+  margin-bottom: -10px;
+}
+.leave-option + .leave-option {
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 500px) and (max-height: 440px) {
+  .dialogbody:has(.leave-round) {
+    padding: 14px 20px;
+  }
+  .leave-round .primary {
+    margin: 10px 0 2px;
+  }
+  .leave-time {
+    margin-top: 6px;
+  }
+  .leave-option {
+    padding-block: 8px;
+  }
+}
+@media (hover: hover) {
+  .leave-option:hover b {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
 .question-amount { white-space: nowrap; }
 .question-facts {
   display: inline-block;

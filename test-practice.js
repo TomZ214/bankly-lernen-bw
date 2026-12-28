@@ -93,8 +93,9 @@ try {
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bankly.runde:gast')))
     assert.equal(new Set(saved.ids).size, n)
     await page.locator('.sessionbar button').tap()
-    await page.getByText('Runde abbrechen').tap()
+    await page.getByRole('button', { name: 'Runde abbrechen', exact: true }).tap()
     await modes.waitFor()
+    assert.equal(await page.evaluate(() => localStorage.getItem('bankly.runde:gast')), null)
     return saved.ids
   }
   await page.goto(url)

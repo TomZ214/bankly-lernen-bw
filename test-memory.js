@@ -125,14 +125,33 @@ try {
   await page.reload()
   assert.equal(await page.locator('.activity-pick.resume').count(), 0)
 
-  // A round given up on purpose does not come back.
+  // Closing an old copy must not discard a newer answer, even with the same round ID.
   await page.locator('.activity-pick.learn').click()
   await page.locator('dialog .primary').click()
   await answer(true)
-  assert(await round())
+  const firstDraft = JSON.parse(await round())
   await page.locator('.sessionbar button').click()
+  const resumeButton = page.getByRole('button', { name: 'Später fortsetzen' })
+  await resumeButton.waitFor()
+  const newer = await context.newPage()
+  watch(newer)
+  await newer.goto(url)
+  await newer.locator('.activity-pick.resume').click()
+  await newer.locator('.choice').first().click()
+  await resumeButton.waitFor({ state: 'hidden' })
+  const secondDraft = JSON.parse(await round())
+  assert.equal(firstDraft.id, secondDraft.id)
+  assert.equal(firstDraft.idx, secondDraft.idx)
+  assert.notDeepEqual(firstDraft.answers, secondDraft.answers)
+  assert.match(await page.locator('dialog').textContent(), /bleibt erhalten/)
   await page.getByRole('button', { name: 'Runde abbrechen' }).click()
+  assert.deepEqual(JSON.parse(await round()), secondDraft)
+
+  // Only deliberately abandoning the up-to-date copy removes the saved round.
+  await newer.locator('.sessionbar button').click()
+  await newer.getByRole('button', { name: 'Runde abbrechen' }).click()
   assert.equal(await round(), null)
+  await newer.close()
   // Broken or outdated rounds are ignored.
   for (const value of ['{', '{"ids":["x"]}', 'null', JSON.stringify({ title: 'x', ids: ['2-0-0'], at: 0, order: [[]], idx: 0, answers: [] })]) {
     await page.evaluate((v) => localStorage.setItem('bankly.runde:gast', v), value)
