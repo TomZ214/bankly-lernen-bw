@@ -56,6 +56,7 @@ import { Coach } from './coach'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { ExamCalculator } from './exam-calculator'
+import { GateReview } from './gate-review'
 import { grades } from './run-grades'
 import { measured } from './run-tune'
 export { Exam } from './exam'
@@ -815,6 +816,7 @@ function Cards({ deck, close }) {
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
   const close = () => setModal(m.returnTo ?? null)
+  if (m.gateReview) return <GateReview {...ctx} close={close} />
   if (m.calculator) return <ExamCalculator close={close} />
   if (m.schedule) return <Schedule {...ctx} close={close} />
   if (m.book) return <ErrorBook {...ctx} close={close} />

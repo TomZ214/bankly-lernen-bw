@@ -1036,7 +1036,16 @@ function Result({ data, go, result: r, start, exit, menu, setModal }) {
         </div>
         {r.missed.length > 0 && (
           <div className="run-missed">
-            <h2>Zum Wiederholen in späteren Läufen</h2>
+            <h2>Verpasste Tore</h2>
+            <button
+              className="secondary wide run-train"
+              onClick={() => {
+                exit()
+                setModal({ gateReview: r.missed.map((q) => q.id) })
+              }}
+            >
+              <RotateCcw size={17} /> Ohne Zeitdruck üben
+            </button>
             {r.missed.map((q) => {
               const lesson = lessons.find((l) => l.id === q.lesson)
               return (

@@ -1,0 +1,138 @@
+.gate-launch {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 10px 14px;
+  gap: 12px;
+  text-align: left;
+  border-radius: 18px;
+  border: 2px solid var(--violet-edge);
+  color: var(--violet);
+  background: var(--violet-wash);
+  box-shadow: 0 3px var(--violet-edge);
+}
+.gate-launch span { flex: 1; }
+.gate-launch small {
+  display: block;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--copy);
+}
+.gate-art { width: 52px; }
+.gate-launch:active { box-shadow: 0 1px var(--violet-edge); }
+.dialogbody:has(.gate-review) > .x {
+  position: relative;
+  top: 0;
+  width: 44px;
+  height: 44px;
+}
+.gate-review {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.gate-crumb, .gate-track {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 900;
+  gap: 6px;
+}
+.gate-crumb {
+  color: var(--violet);
+  padding-right: 36px;
+  min-height: 28px;
+}
+.gate-track { margin: 12px 0; color: var(--copy); }
+.gate-track span { margin-right: 6px; }
+.gate-track i {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+  border-radius: 5px;
+}
+.gate-track .now { background: var(--violet); }
+.gate-track .hit { background: var(--teal); }
+.gate-track .miss { background: var(--danger); }
+.gate-review h2 {
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 900;
+  line-height: 1.3;
+  padding: 0;
+  text-wrap: pretty;
+}
+.gate-options {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.gate-options button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 9px 13px;
+  min-height: 50px;
+  background: var(--card);
+  border-radius: 15px;
+  --rim: var(--edge);
+  border: 2px solid var(--rim);
+  box-shadow: 0 3px var(--rim);
+  font-weight: 850;
+  color: var(--ink);
+}
+.gate-options button:enabled:active { box-shadow: 0 1px var(--rim); }
+.gate-options b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 9px;
+  font-size: 14px;
+  background: var(--soft);
+  color: var(--copy);
+}
+.gate-options :is(.hit, .miss) b { color: inherit; background: var(--card); }
+.gate-options .hit, .gate-feedback.hit {
+  color: var(--success);
+  background: var(--pale);
+  --rim: var(--pale-edge);
+}
+.gate-options .miss, .gate-feedback.miss {
+  color: var(--danger);
+  background: var(--mist);
+  --rim: var(--mist-edge);
+}
+.gate-feedback {
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--rim);
+}
+.gate-feedback p, .gate-note, .gate-finish p {
+  margin-top: 5px;
+  color: var(--copy);
+  font-size: 15px;
+}
+.gate-feedback p { color: var(--ink); }
+.gate-review .wide { margin-top: 15px; }
+.gate-bottom { border-radius: 15px; scroll-margin-bottom: 20px; }
+.gate-finish { text-align: center; }
+.gate-finish .gate-art { width: 92px; margin: 1px 0 6px; }
+@media (hover: hover) {
+  .gate-options button:enabled:hover { --rim: var(--violet-edge); background: var(--violet-wash); }
+  .gate-launch:hover { border-color: var(--violet); }
+}
+@media (max-width: 380px), (max-height: 600px) {
+  .dialogbody:has(.gate-review) { padding: 16px 16px 22px; }
+  .gate-launch { padding: 10px; gap: 8px; }
+  .gate-launch .gate-art { width: 40px; }
+  .gate-track { margin: 9px 0; }
+  .gate-options { gap: 8px; margin: 10px 0 13px; }
+  .gate-options button { min-height: 46px; padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gate-options button.hit b, .gate-finish .gate-art { animation: gate-pulse .33s ease-out both; }
+  @keyframes gate-pulse {
+    from { transform: scale(.7); }
+    60% { transform: scale(1.13) rotate(-5deg); }
+    to { transform: none; }
+  }
+}

@@ -178,7 +178,7 @@ export function Practice({ data, begin, setModal, videoView, view }) {
         {!focused && <ErrorBookLink {...{ data, setModal }} />}
         {show('games') && (
           <>
-            <Games {...{ data, begin }} />
+            <Games {...{ data, begin, setModal }} />
             <VaultTeaser data={data} begin={begin} />
           </>
         )}

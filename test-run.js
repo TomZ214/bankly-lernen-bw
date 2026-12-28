@@ -640,8 +640,9 @@ async function lose(browser) {
   assert(Object.keys(data.flash).length >= 3 && Object.keys(data.flash).every((id) => id.startsWith('bW-')))
   assert(Object.values(data.flash).every((n) => n === 0))
   // From the result straight to the matching lesson
-  await p.locator('.run-missed button').first().click()
+  await p.locator('.run-missed article button').first().click()
   await p.locator('dialog').waitFor()
+  assert.equal(await p.locator('.gate-review').count(), 0)
   return p
 }
 

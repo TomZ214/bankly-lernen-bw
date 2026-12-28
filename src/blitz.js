@@ -1,14 +1,8 @@
-import list from './blitz.json'
 import { findField, paths } from './model'
 import { deal } from './run-deck.js'
+import { blitz, LEARNED } from './run-questions'
+export { blitz, LEARNED, recall } from './run-questions'
 
-// Short questions for "Fino Run". Saved progress refers to the IDs. Never change or reuse an ID.
-const tight = (text) => text.replace(/ (?=[€%])/g, '\u00a0')
-export const blitz = list.map(({ id, lf, lesson, calc = false, q }) => {
-  const [prompt, a, b, c, explanation] = q.map(tight)
-  return { id, lf, lesson, calc, prompt, options: [a, b, c], explanation }
-})
-export const LEARNED = 3
 export const pool = (gap, lf) =>
   blitz.filter((q) => (lf ? q.lf === lf : findField(q.lf).gap === gap))
 // A field needs enough questions for a whole run without repetition.
@@ -18,9 +12,4 @@ export const learned = (gap, flash, lf) => pool(gap, lf).filter((q) => flash[q.i
 export function deck(gap, lf, flash, recent) {
   const cards = deal(pool(gap, lf), flash, recent)
   return (index) => cards[index]
-}
-export function recall(flash, answers) {
-  const now = { ...flash }
-  for (const { q, ok } of answers) now[q.id] = ok ? Math.min(LEARNED, (now[q.id] || 0) + 1) : 0
-  return now
 }

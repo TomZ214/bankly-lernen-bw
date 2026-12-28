@@ -43,7 +43,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 402, height: 874 } })
   await context.addInitScript(() => {
     if (location.protocol !== 'about:' && !localStorage.getItem('bankly.de.v1'))
-      localStorage.setItem('bankly.de.v1', '{"started":true,"introduced":true,"startAnimation":false}')
+      localStorage.setItem('bankly.de.v1', '{"started":true,"introduced":true,"startAnimation":false,"runner":{"coins":20},"flash":{"b1-1":0}}')
   })
   const page = await context.newPage()
   const errors = []
@@ -124,6 +124,18 @@ try {
   await page.goto(url)
   await complete()
 
+  // Only training was used on this phone. A background update should keep
+  // the question bank available without adding the full game.
+  const bank = game.find((name) => name.startsWith('/assets/run-questions-'))
+  assert(bank)
+  async function train() {
+    await page.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+    await page.locator('.gate-launch').click()
+    await page.locator('.gate-options').waitFor()
+  }
+  await page.evaluate(async (path) => (await fetch(path)).text(), bank)
+  await until(async () => (await stored()).includes(bank), 'The gate questions are not cached')
+
   // On a slow connection the stored page opens first, and the new one is there the next time.
   version = 2
   delay = 4600
@@ -147,8 +159,17 @@ try {
   assert(names.includes('/assets/' + second))
   assert.equal(names.filter((name) => /^\/assets\/index-.*js$/.test(name)).length, 1)
   assert(!names.some((name) => name.startsWith('/.netlify') || name.startsWith('/filme')))
+  assert.deepEqual(names.filter((name) => game.includes(name)), [bank])
+  mode = 'off'
+  await page.reload()
+  await complete()
+  await train()
+  await page.locator('.gate-options').getByText('7 Jahre', { exact: true }).click()
+  await page.locator('.gate-feedback.hit').waitFor()
+  assert.deepEqual((await stored()).filter((name) => game.includes(name)), [bank])
+  mode = 'on'
   // Loading one game asset marks the game as used. The next update needs
-  // both JS modules and the stylesheet, even if the player went offline.
+  // the full game and the stylesheet, even if the player went offline.
   const css = game.find((name) => name.endsWith('.css'))
   await page.evaluate(async (path) => (await fetch(path)).text(), css)
   await until(async () => (await stored()).includes(css), 'The game stylesheet is not cached')

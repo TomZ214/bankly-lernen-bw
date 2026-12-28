@@ -37,15 +37,19 @@ async function fill() {
   const entry = new Set(linked(html))
   if (!entry.size) return
   const files = new Set(entry)
-  // Whoever has played the game gets its new version as well.
-  const played = (await store.keys()).some((request) => request.url.includes('/assets/run-'))
+  // Reviewing a missed gate alone should never trigger a 3D download.
+  const cached = await store.keys()
+  const played = cached.some(({ url }) => /\/assets\/run-(?!questions-)/.test(url))
+  const reviewed = cached.some(({ url }) => url.includes('/assets/run-questions-'))
   await Promise.all([...entry].map(async (path) => {
     const asset = await get(store, path)
     if (path.endsWith('.css')) {
       for (const link of linked(await asset.text())) files.add(link)
-    } else if (played && path.endsWith('.js')) {
+    } else if ((played || reviewed) && path.endsWith('.js')) {
       const game = (await asset.text()).match(/\brun-[\w-]+\.(js|css)/g) || []
-      for (const name of game) files.add('/assets/' + name)
+      for (const name of game) {
+        if (played || name.startsWith('run-questions-')) files.add('/assets/' + name)
+      }
     }
   }))
   const extra = [...files].filter((path) => !entry.has(path))

@@ -890,7 +890,7 @@ html.running body {
   align-items: center;
   color: var(--success);
 }
-.run-missed button {
+.run-missed article button {
   justify-self: start;
   display: flex;
   align-items: center;
@@ -900,6 +900,9 @@ html.running body {
   font-size: 15px;
   color: var(--success);
   text-align: left;
+}
+.run-missed .run-train {
+  margin: 8px 0 16px;
 }
 .run-missed svg {
   flex: none;

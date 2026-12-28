@@ -94,6 +94,8 @@ Ein Abbruch in einem älteren Tab löscht nur dessen eigene Runde. Gegen doppelt
 
 ## Fino Run
 
+„Ohne Zeitdruck üben“ öffnet nach dem Lauf die verpassten Tore dieser Runde. Unter „Üben → Spiele → Verpasste Tore üben“ stehen auch offene Fragen aus früheren Läufen beider Prüfungsteile bereit. Pro Runde gibt es bis zu fünf verschiedene Tore. Jede Korrektur zählt sofort als erster von drei Treffern. Fehler bleiben zur Wiederholung offen. Das Training gibt keine XP, Münzen oder Rekorde und lädt die 3D-Engine nicht.
+
 Fino Run wird dauerhaft frei, sobald du in einem Monat Stufe 2 im Saisonpass erreichst (60 Saisonpunkte einschließlich Serienbonus). Auch frühere Monate und bereits gespielte Läufe zählen für den Zugang. Bis dahin führt die Spielkarte zum Pass, wo du direkt mit fünf Fragen Punkte sammeln kannst. Die anderen Lernspiele bleiben von Anfang an verfügbar.
 
 Im Saisonpass lassen sich Freischaltungen gleich nach einer Runde anlegen. Fino trägt sein Outfit auf der Startseite und im Lernpfad. Die saisonalen Outfits lassen sich mit der Krone und der goldenen Karte des Meisterfuchses kombinieren. Die Himmelskulissen ergänzen die Stadt um Ballons oder Polarlichter. Unter „Sammlung“ kannst du Extras aus verschiedenen Monaten kombinieren.

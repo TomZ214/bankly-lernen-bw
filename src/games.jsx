@@ -4,6 +4,7 @@ import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } fro
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
 import { Ledger, LedgerCard } from './ledger.jsx'
+import { GateLink } from './gate-review'
 import { gameRounds } from './games'
 import { day, plural } from './model'
 import { Dialog } from './session'
@@ -92,12 +93,13 @@ function Art({ detect }) {
   )
 }
 
-export function Games({ begin, data }) {
+export function Games({ begin, data, setModal }) {
   const month = day().slice(0, 7)
   const unlocked = canRun(data, month)
   const points = unlocked ? 0 : season(data.days, month).points
   return (
     <div className="game-grid">
+      {unlocked && Object.values(data.flash).includes(0) && <GateLink setModal={setModal} />}
       <button className="run-promo" onClick={() => begin({ game: 'run' })}>
         <span>
           <small>{unlocked ? '3D-Laufspiel' : 'Saisonpass · Stufe 2'}</small>
