@@ -6,7 +6,7 @@ const speeds = [0.75, 1, 1.25, 1.5, 2]
 
 // A separate caption area keeps the calculation legible above the native controls.
 // The browser still renders the same WebVTT track in fullscreen or picture-in-picture.
-export function FilmPlayer({ src, title }) {
+export function FilmPlayer({ src, title, covered }) {
   const video = useRef(null)
   const [mode, change] = useState('hidden')
   const [line, speak] = useState('')
@@ -14,6 +14,9 @@ export function FilmPlayer({ src, title }) {
   const [rate, speed] = useState(1)
   const [problem, fail] = useState(false)
   const [noTrack, missing] = useState(false)
+  useEffect(() => {
+    if (covered) video.current?.pause()
+  }, [covered])
   useEffect(() => {
     const player = video.current
     const tracks = player.textTracks

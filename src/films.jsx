@@ -18,6 +18,7 @@ import films from './films.json'
 import { useBack } from './back'
 import { useKept } from './view'
 import { FilmPlayer } from './film-player'
+import { CoachLink } from './coach'
 
 const entries = Object.entries(films)
 const nameOf = (lf) =>
@@ -172,7 +173,7 @@ export function FilmList({ data, begin, topics, videoView, store }) {
   )
 }
 
-export function Film({ session, data, update, exit, go }) {
+export function Film({ session, data, update, exit, go, setModal, modal }) {
   const key = session.film,
     f = films[key],
     src = '/filme/' + key
@@ -356,7 +357,7 @@ export function Film({ session, data, update, exit, go }) {
         </small>
       </div>
       <h1>{f.title}</h1>
-      <FilmPlayer key={src} src={src} title={f.title} />
+      <FilmPlayer key={src} src={src} title={f.title} covered={!!modal?.coach} />
       <details className="film-notes">
         <summary>Zum Nachlesen · KI-Stimme</summary>
         <p>{f.transcript}</p>
@@ -407,6 +408,7 @@ export function Film({ session, data, update, exit, go }) {
           )}
         </div>
         {result?.xp > 0 && <Earned {...{ data, go, xp: result.xp }} />}
+        {finished && <CoachLink kind={key} setModal={setModal} />}
         <div className="film-actions">
           {finished ? (
             <>

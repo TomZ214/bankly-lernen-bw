@@ -163,6 +163,16 @@ try {
   assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + second)
   const success = await page.evaluate((files) => Promise.all(files.map(async (path) => (await fetch(path)).ok)), game)
   assert(success.every(Boolean))
+  // The coach must still work when the phone loses its connection after launch.
+  for (const name of ['Üben', 'Rechnen', 'Rechencoach']) {
+    await page.getByText(name, { exact: true }).filter({ visible: true }).first().click()
+  }
+  await page.locator('.coach-option.case-rate').click()
+  await page.locator('#coach-number').fill('0')
+  await page.locator('.coach-end .primary').click()
+  await page.locator('.coach-tip').waitFor()
+  await page.getByText('Schritt zeigen').click()
+  await page.locator('.coach-checked .shown').waitFor()
   assert.deepEqual(errors, [])
   console.log('Start ohne Netz, bei Serverfehler und hängender Verbindung (' + stalled + ' ms) sowie neue Version OK')
 } finally {

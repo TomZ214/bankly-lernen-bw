@@ -50,6 +50,7 @@ import { guides } from './guides'
 import { cards } from './cards'
 import { challenges } from './challenge'
 import { Advanced, parseInput } from './advanced'
+import { Coach } from './coach'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { grades } from './run-grades'
@@ -803,6 +804,7 @@ function Cards({ deck, close }) {
 export function Modal(ctx) {
   const { modal: m, setModal, data, f, update, begin, show, go } = ctx
   const close = () => setModal(m.returnTo ?? null)
+  if (m.coach) return <Coach exercise={m.coach} close={close} />
   if (m.guide) {
     const g = guides[m.guide]
     return (

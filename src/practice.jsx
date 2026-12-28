@@ -11,6 +11,7 @@ import { VaultTeaser } from './vault'
 import { FilmList } from './films'
 import { cards, concepts } from './cards'
 import { ModeIcon } from './practice-art'
+import { Arithmetic } from './coach'
 import './practice.css'
 
 const modes = [
@@ -183,7 +184,11 @@ export function Practice({ data, begin, setModal, videoView, view }) {
         {show('cases') && <AdvancedPicker {...{ data, setModal, view }} />}
         {show('topic') && <Round {...round} kind="topic" />}
         {show('cards') && <Cards {...{ data, pick, setModal }} />}
-        {show('calc') && <Round {...round} kind="calc" />}
+        {mode === 'calc' ? (
+          <Arithmetic gap={data.gap} {...{ setModal, view }}>
+            <Round {...round} kind="calc" />
+          </Arithmetic>
+        ) : !focused && <Round {...round} kind="calc" />}
         {show('mix') && <Round {...round} kind="mix" />}
         {!focused && (
           <p>

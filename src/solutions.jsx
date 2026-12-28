@@ -1,9 +1,11 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { ArrowUp, Check, ChevronRight, Lightbulb, RotateCcw, X } from 'lucide-react'
 import { findField, glue, label, plural, sample } from './model'
+import { CoachLink } from './coach'
+import { coachFor } from './coach-cases'
 import './solutions.css'
 
-function Answer({ q, number, answer, wrong }) {
+function Answer({ q, number, answer, wrong, setModal }) {
   const lesson = wrong && findField(q.lf).lessons.find((l) => q.id.startsWith(l.id + '-'))
   return (
     <article className={'box review' + (wrong ? ' missed' : '')}>
@@ -20,6 +22,7 @@ function Answer({ q, number, answer, wrong }) {
         <span>Richtig · {q.answer}</span>
       </p>
       <p>{glue(q.explanation)}</p>
+      {wrong && coachFor[q.id] && <CoachLink kind={coachFor[q.id]} setModal={setModal} />}
       {lesson?.note && (
         <details>
           <summary><Lightbulb size={17} /> Merksatz zur Lektion <ChevronRight size={17} /></summary>
@@ -32,7 +35,7 @@ function Answer({ q, number, answer, wrong }) {
 
 // Keep answer numbers and topic totals tied to the original round, even when
 // the last questions were unanswered or the reader switches filters.
-export function Solutions({ session, answers, filter, setFilter, begin, resultTitle }) {
+export function Solutions({ session, answers, filter, setFilter, begin, resultTitle, setModal }) {
   const { qs, minutes, school } = session
   const heading = useRef(null)
   const topics = new Map()
@@ -97,7 +100,7 @@ export function Solutions({ session, answers, filter, setFilter, begin, resultTi
           </div>
         )}
         <div className="stack">
-          {visible.map((row) => <Answer key={row.q.id} {...row} />)}
+          {visible.map((row) => <Answer key={row.q.id} {...row} setModal={setModal} />)}
         </div>
         {filter?.errors && (
           <button

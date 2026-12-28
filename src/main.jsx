@@ -666,6 +666,7 @@ function App({ account }) {
             if (session.lessonVideo) setModal(session.lessonVideo)
           }}
         />
+        {modal?.coach && <Modal {...ctx} />}
       </RewardContext.Provider>
     )
   }

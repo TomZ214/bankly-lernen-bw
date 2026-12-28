@@ -96,7 +96,7 @@ function following(lesson, data) {
   const others = paths[field.gap].filter((lf) => lf !== field.lf).flatMap((lf) => findField(lf).lessons)
   return [...rest, ...others].find((l) => !data.done[l.id])
 }
-export function Session({ account, data, update, session, exit, go, show, begin, lesson: open }) {
+export function Session({ account, data, update, session, exit, go, show, begin, lesson: open, setModal }) {
   const { title, qs, lesson, minutes, resume } = session
   const [shuffled] = useState(() => resume?.order || qs.map((q) => sample(q.options)))
   const [idx, at] = useState(resume?.idx || 0),
@@ -344,7 +344,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
             )}
           </div>
         </div>
-        <Solutions {...{ session, answers, filter, setFilter, begin, resultTitle }} />
+        <Solutions {...{ session, answers, filter, setFilter, begin, resultTitle, setModal }} />
         <button className="secondary wide" onClick={exit}>
           Schließen
         </button>

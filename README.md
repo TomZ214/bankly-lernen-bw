@@ -9,6 +9,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - „Fino Run“, ein 3D-Laufspiel mit 389 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
+- Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
@@ -22,6 +23,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
 
 Nach einer Runde führt „Fehler ansehen“ direkt zu den Erklärungen für falsche und unbeantwortete Fragen. Bei Probeprüfungen und Klassenarbeiten lässt sich auch ein einzelnes Lernfeld oder Thema über die Ergebnisübersicht öffnen. Die Nummern entsprechen der ursprünglichen Runde. Erst wenn eine neue Übung abgeschlossen wird, ändert sich der Lernstand.
+
+Unter „Üben → Rechnen → Rechencoach“ findest du Fälle zu Kartenmissbrauch, Devisen, Zinsrechnung, Kreditraten, Anleihen, Fremdwährungskrediten und Skonto. Du rechnest zuerst in drei Schritten und kannst anschließend einen neuen Fall direkt lösen. Wenn du dabei Hilfe brauchst, bleiben die Zahlen beim Wechsel in die einzelnen Schritte gleich. Sechs Videos und passende Fehler in der Auswertung führen direkt in den Coach. Diese Übungen funktionieren offline und verändern weder XP noch das Ergebnis der vorherigen Runde.
 
 ## Start und Begrüßung
 
