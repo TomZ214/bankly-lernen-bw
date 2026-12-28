@@ -64,29 +64,30 @@ function Hands() {
   )
 }
 
+// Keep the sun round even when the landscape is cropped on a phone.
+function SkyLight({ scene }) {
+  if (scene?.style === 'night') return null // The polar lights already include a moon.
+  return (
+    <div className="river-light depth far" aria-hidden="true">
+      <div className="sunlight" />
+      <svg className="moonlight glow" viewBox="650 15 60 60">
+        <path fill="#fff3ba" d="M676 20a24 24 0 1 0 23 36a27 27 0 0 1-23-36" />
+      </svg>
+    </div>
+  )
+}
+
 // The river and the town stay behind Fino as the banner changes width. What is far away moves more than what is near, as
 // if somebody walked slowly around Fino.
 export function Riverside({ scene }) {
+  return <><SkyLight scene={scene} /><Town scene={scene} /></>
+}
+
+function Town({ scene }) {
   return (
     <div className="riverside" aria-hidden="true">
       {scene && <RewardSky scene={scene} />}
       <div className="depth far">
-        <Layer of={river} name="sunlight" box={[272, 11, 200, 200]}>
-          <circle cx="372" cy="111" r="85" fill="#ffffdd" opacity=".24" />
-          <circle cx="372" cy="111" r="64" fill="#fffdd5" opacity=".5" />
-          <circle cx="372" cy="111" r="46" fill="#ffefab" />
-        </Layer>
-        <Layer of={river} name="moonlight glow" box={[637, 4, 88, 88]}>
-          <radialGradient id="moon-glow">
-            <stop offset=".3" stopColor="#fff3ba" stopOpacity=".38" />
-            <stop offset=".65" stopColor="#fff3ba" stopOpacity=".1" />
-            <stop offset="1" stopColor="#fff3ba" stopOpacity="0" />
-          </radialGradient>
-          <circle cx="681" cy="48" r="44" fill="url(#moon-glow)" />
-        </Layer>
-        <Layer of={river} name="moonlight" box={[650, 15, 60, 60]}>
-          <path fill="#fff3ba" d="M676 20a24 24 0 1 0 23 36a27 27 0 0 1-23-36" />
-        </Layer>
         <Stars name="one" list={[[431, 132, 1], [585, 20, 0.67], [262, 28, 0.42], [505, 66, 0.4], [336, 62, 0.36]]} />
         <Stars name="two" list={[[625, 106, 1], [188, 54, 0.66], [470, 24, 0.5], [398, 40, 0.34], [548, 96, 0.36]]} />
         <Stars name="three" list={[[358, 122, 0.56], [300, 88, 0.36], [442, 82, 0.42], [528, 34, 0.38], [650, 96, 0.34]]} />

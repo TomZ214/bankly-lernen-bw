@@ -8,7 +8,7 @@ export function BankingHall() {
       <defs>
         <linearGradient id="hall-sky" x2="0" y2="1">
           <stop stopColor="var(--sky)" />
-          <stop offset="1" stopColor="var(--cream)" />
+          <stop offset="1" stopColor="var(--horizon)" />
         </linearGradient>
         <clipPath id="hall-view">
           {arches.map((x) => <path key={x} d={'M' + x + ' 261V116a76 76 0 0 1 152 0v145Z'} />)}
@@ -24,7 +24,7 @@ export function BankingHall() {
       ))}
       <g clipPath="url(#hall-view)">
         <rect width="640" height="280" fill="url(#hall-sky)" />
-        <circle className="sunlight" cx="148" cy="106" r="44" fill="#ffffd9" />
+        <circle className="sunlight" cx="148" cy="106" r="44" fill="var(--sun)" />
         <g className="moonlight" fill="#fff3ba">
           <path d="M173 73a36 36 0 1 0 18 58a40 40 0 0 1-18-58" />
           {[[191,74],[127,90],[89,133],[177,147],[519,98],[564,127],[588,78]].map(([x,y]) =>

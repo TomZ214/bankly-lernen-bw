@@ -27,6 +27,41 @@ try {
     await p.reload()
     await loc('.home').waitFor()
   }
+  async function daylight() {
+    const tab = await browser.newPage({
+      viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Berlin',
+      reducedMotion: 'reduce', colorScheme: 'dark',
+    })
+    tab.on('pageerror', (e) => errors.push(e.message))
+    await tab.clock.install({ time: new Date('2026-06-11T04:59:30+02:00') })
+    const url = new URL(process.env.APP_URL || 'http://127.0.0.1:3000/?lernen')
+    await tab.goto(url.origin)
+    await tab.locator('.landing .welcome-land[data-sky="night"] .moonlight').waitFor()
+    await tab.goto(url.href)
+    const banner = tab.locator('.river-view')
+    const check = async (sky) => {
+      await tab.locator('.river-view[data-sky="' + sky + '"]').waitFor({ timeout: 5000 })
+      assert.equal(await banner.locator('.sunlight').isVisible(), sky !== 'night')
+      assert.equal(await banner.locator('.moonlight').isVisible(), sky === 'night')
+      assert.equal(await banner.locator('.birds').isVisible(), sky !== 'night')
+      assert.equal(await banner.locator('.comet').isVisible(), sky === 'night')
+    }
+    await check('night')
+    await tab.clock.fastForward(31000)
+    await check('morning')
+    await tab.clock.fastForward(4 * 3600000)
+    await check('day')
+    await tab.emulateMedia({ colorScheme: 'light' })
+    await tab.locator('html[data-theme="light"]').waitFor()
+    await check('day')
+    await tab.clock.fastForward(8 * 3600000)
+    await check('evening')
+    await tab.clock.fastForward(4 * 3600000)
+    await check('night')
+    await tab.locator('.hello .primary').click()
+    await tab.locator('.hero[data-sky="night"]').waitFor()
+    await tab.close()
+  }
   // Both banners: everything moves, but only in ways that the graphics chip can do alone. Fino is glad when he is tapped,
   // and nothing moves out of sight.
   async function moving() {
@@ -179,6 +214,7 @@ try {
     subjects: ['2-2', '3-0'],
   })
   await loc('.welcome-land.landscape-night').waitFor()
+  assert.equal(await loc('.welcome-land').getAttribute('data-sky'), 'night')
   assert.equal(await loc('.welcome-stars svg').count(), 6)
   assert.match(await loc('.home-links').textContent(), /2 Themen gewählt.*Noch 2 Tage/)
   assert.match(await loc('.home-pass').textContent(), /Stufe 2.*63 \/ 120/)
@@ -206,11 +242,13 @@ try {
   await loc('.home').waitFor()
   await restore({ hints: false, worn: { ...worn, scene: '2026-06-2' } })
   await loc('.landscape-day').waitFor()
+  assert.equal(await loc('.welcome-land').getAttribute('data-sky'), 'day')
   assert.equal(await loc('.home-voice').count(), 0)
   // Without movement the still picture stays.
   assert.equal(await loc('.fino-whole').count(), 0)
   assert(await loc('.fino-still').isVisible())
   assert.equal(await p.evaluate(() => document.querySelector('.welcome-land').getAnimations({ subtree: true }).length), 0)
+  await daylight()
   await moving()
   assert.deepEqual(errors, [])
   console.log(

@@ -50,6 +50,15 @@ const coins = [
   [106, 28, 6.5, ' coin-side'],
   [387, 98, 7.5, ' coin-side'],
 ]
+// The default sky follows local time. An equipped sky is an explicit choice.
+export function bannerSky(scene, hour = new Date().getHours()) {
+  if (scene) return scene.style
+  if (hour < 5 || hour >= 21) return 'night'
+  if (hour < 9) return 'morning'
+  if (hour < 17) return 'day'
+  return 'evening'
+}
+
 // The same sky in the reward card, in its preview and over the two landscapes.
 export function RewardSky({ scene, thumbnail = false }) {
   const id = React.useId()

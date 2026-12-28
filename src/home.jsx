@@ -19,7 +19,7 @@ import { day, findField, label, paths, questionsByGap, streak } from './model'
 import { review } from './memory'
 import { ScheduleLink } from './schedule'
 import { canRun, equipment, season, runTarget, unclaimedCoins } from './season'
-import { Bolt, Flame, Weights } from './art'
+import { bannerSky, Bolt, Flame, Weights } from './art'
 import { Crest, SeasonProgress } from './pass'
 import { HomeGreeting } from './fino'
 import { LiveFino } from './fino-live'
@@ -92,7 +92,8 @@ export function Week({ data, go, setModal }) {
 
 function Banner({ data, go, justOpened, f }) {
   const { scene, trail, avatar, title } = equipment(data)
-  const hour = new Date().getHours()
+  const now = new Date()
+  const hour = now.getHours()
   const greeting = hour < 5 || hour >= 18 ? 'Guten Abend!' : hour < 12 ? 'Guten Morgen!' : 'Guten Tag!'
   const xp = data.days[day()] || 0
   const copy =
@@ -107,7 +108,8 @@ function Banner({ data, go, justOpened, f }) {
     <section
       ref={panorama}
       {...interactive}
-      className={'welcome-land' + (scene ? ' landscape-' + scene.style : '')}
+      className={'welcome-land river-view' + (scene ? ' landscape-' + scene.style : '')}
+      data-sky={bannerSky(scene, hour)}
       style={{ '--sky-tone': scene?.color, '--trail-tone': trail?.color }}
     >
       <Riverside scene={scene} />
@@ -146,8 +148,8 @@ function Banner({ data, go, justOpened, f }) {
       <div className="hello">
         <div className="home-date">
           <CalendarDays size={17} strokeWidth={2.5} />
-          <span>{dateLabel.format(new Date())}</span>
-          <span>{shortDate.format(new Date())}</span>
+          <span>{dateLabel.format(now)}</span>
+          <span>{shortDate.format(now)}</span>
         </div>
         <h1>{greeting}</h1>
         <p>{copy}</p>

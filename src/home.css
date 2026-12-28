@@ -15,16 +15,30 @@
   --leaf: #62c38e;
   --tree: #36b88b;
   --pine: #1d9e81;
-  --sky: #a4e7f4;
+  --sky: #73d5fa;
+  --horizon: #dcf7ee;
+  --sun: #fff3a5;
   --paper: #def9f0;
   position: relative;
   isolation: isolate;
-  background:
-    linear-gradient(107deg, var(--paper) 17%, transparent 73%),
-    linear-gradient(178deg, var(--sky) 0%, #dcf7ee 74%);
+  background: linear-gradient(177deg, var(--sky), var(--horizon) 58%);
   padding: clamp(28px, 3.2cqw, 38px) clamp(26px, 4cqw, 48px);
   border-radius: 26px;
   overflow: hidden;
+}
+.river-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(98deg, var(--paper) 23%, transparent 65%);
+}
+.river-light {
+  container-type: size;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
 }
 .riverside {
   width: 72%;
@@ -54,6 +68,67 @@
 .moonlight {
   display: none;
 }
+.river-light .moonlight {
+  position: absolute;
+  top: 7%;
+  right: 3%;
+  width: min(9cqw, 26cqh);
+  filter: drop-shadow(0 0 12px #fff3ba99);
+}
+.river-light .sunlight {
+  position: absolute;
+  left: var(--sun-x, 66%);
+  top: var(--sun-y, 24%);
+  translate: -50% -50%;
+  width: min(13cqw, 30cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 1.3cqw #fff9d24a, 0 0 0 2.8cqw #fff9d228, 0 0 7cqw #fff4ad;
+}
+.welcome-land[data-sky='morning'] {
+  --sky: #8bc6f7;
+  --horizon: #ffda92;
+  --sun: #fffada;
+  --paper: #ffefce;
+  --far: #dcc3b4;
+  --hill: #9dcac0;
+  --cream: #fff3cd;
+  --tiles: #f58751;
+  --house: #ffdfbe;
+  --roof: #597589;
+  --bridge: #819fa4;
+  --glass: #8faca9;
+  --water: #75c4d5;
+  --sun-x: 64%;
+  --sun-y: 39%;
+}
+.welcome-land[data-sky='evening'] {
+  --sky: #7960af;
+  --horizon: #ffa65d;
+  --sun: #fff2aa;
+  --paper: #ffece2;
+  --far: #ba778d;
+  --hill: #875e85;
+  --cream: #ffc59f;
+  --house: #cf8792;
+  --roof: #5c416e;
+  --tiles: #b04a58;
+  --bridge: #563d67;
+  --glass: #ffea91;
+  --water: #8a71a1;
+  --leaf: #517a82;
+  --tree: #365570;
+  --pine: #303b61;
+  --grass: #385477;
+  --cloud: #ffdcc0;
+  --reflection: #ffd499;
+  --sun-x: 67%;
+  --sun-y: 40%;
+}
+.river-view[data-sky='evening'] {
+  background: linear-gradient(177deg, var(--sky), #f68e8e 33%, var(--horizon) 51%);
+}
 .landscape-day {
   --sky: color-mix(in srgb, var(--sky-tone) 52%, white);
   --paper: color-mix(in srgb, var(--sky-tone) 13%, white);
@@ -62,8 +137,9 @@
   --roof: color-mix(in srgb, var(--sky-tone) 90%, #173b6d);
   --water: color-mix(in srgb, var(--sky-tone) 42%, white);
 }
-[data-theme='dark'] .welcome-land,
-.welcome-land.landscape-night {
+.welcome-land[data-sky='night'] {
+  --sky: #101e46;
+  --horizon: var(--sky-tone, #276f95);
   --paper: #132c49;
   --far: color-mix(in srgb, var(--sky-tone, #4685ae) 66%, #16224b);
   --hill: color-mix(in srgb, var(--sky-tone, #428e98) 50%, #13214b);
@@ -78,10 +154,6 @@
   --leaf: #238375;
   --tree: #166165;
   --pine: #103449;
-  background:
-    linear-gradient(105deg, var(--paper) 24%, transparent 75%),
-    linear-gradient(157deg, #0d193c 35%, var(--sky-tone, #23768f) 87%);
-  color: #f9fbff;
   .moonlight {
     display: block;
   }
@@ -91,21 +163,25 @@
   .clouds {
     opacity: 0.12;
   }
-  .home-date,
-  .hello p {
-    color: #cef0f5;
-  }
 }
-[data-theme='dark'] .landscape-day {
-  background:
-    linear-gradient(100deg, #152a44 14%, transparent 70%), linear-gradient(176deg, #203756, var(--sky-tone));
-  .moonlight {
-    display: none;
-  }
-  .sunlight {
-    display: block;
-    opacity: 0.7;
-  }
+[data-theme='dark'] .river-view,
+.river-view[data-sky='night'] {
+  --paper: #153349;
+  color: #f8fcff;
+}
+[data-theme='dark'] .river-view[data-sky='evening'] {
+  --paper: #352e51;
+}
+.river-view[data-sky='night'] {
+  --paper: #122541;
+}
+[data-theme='dark'] .river-view::before,
+.river-view[data-sky='night']::before {
+  background: linear-gradient(93deg, var(--paper) 17%, color-mix(in srgb, var(--paper) 93%, transparent) 38%, transparent 70%);
+}
+[data-theme='dark'] .welcome-land :is(.home-date, .hello p),
+.river-view[data-sky='night'] :is(.home-date, .hello p) {
+  color: #dcf2f7;
 }
 .week .iconbtn span,
 .home-date span:last-child {
@@ -751,8 +827,21 @@
     width: 26%;
     left: 42%;
   }
-  .moonlight {
-    margin-left: -14.4%;
+  .river-view[data-sky='day'] {
+    --sun-x: 81%;
+    --sun-y: 18%;
+  }
+  .river-view[data-sky='morning'] {
+    --sun-x: 69%;
+    --sun-y: 26%;
+  }
+  .river-view[data-sky='evening'] {
+    --sun-x: 82%;
+    --sun-y: 29%;
+  }
+  [data-theme='dark'] .river-view::before,
+  .river-view[data-sky='night']::before {
+    background: linear-gradient(76deg, var(--paper) 22%, color-mix(in srgb, var(--paper) 90%, transparent) 48%, transparent 69%);
   }
   .speech.home-voice {
     font-size: 12px;

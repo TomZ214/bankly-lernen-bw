@@ -14,7 +14,7 @@ import {
   Trophy,
   Search,
 } from 'lucide-react'
-import { Bolt, Target } from './art'
+import { bannerSky, Bolt, Target } from './art'
 import { BranchArt, PadArt, ScreenArt } from './home-art'
 import { BankingHall, Money } from './landing-art'
 import { LiveFino } from './fino-live'
@@ -330,7 +330,7 @@ export function Landing({ data, update, go, close, show, setModal }) {
         </div>
       </header>
       <main className="landing-wrap home">
-        <section className="welcome-land" ref={panorama} {...interactive}>
+        <section className="welcome-land" data-sky={bannerSky()} ref={panorama} {...interactive}>
           <BankingHall />
           <LiveFino className={'welcome-fox' + (happy ? ' happy' : '')} />
           <div className="teller-counter" aria-hidden="true"><span>Fino</span></div>

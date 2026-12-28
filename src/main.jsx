@@ -26,7 +26,7 @@ import {
   X,
   Play,
 } from 'lucide-react'
-import { Flame, Bolt, Scenery, Coins } from './art'
+import { bannerSky, Flame, Bolt, Scenery, Coins } from './art'
 import { Covered, LiveFino } from './fino-live'
 import { questionsByGap, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Practice } from './practice'
@@ -316,6 +316,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
         ref={panorama}
         {...interactive}
         className={'hero ' + (scene ? 'prize-scene ' + scene.style : '')}
+        data-sky={bannerSky(scene)}
         style={scene ? { '--badge': scene.color } : undefined}
       >
         <Scenery scene={scene} />
@@ -577,26 +578,36 @@ function App({ account }) {
     const visible = () => {
       if (document.hidden) return
       adopt()
-      // The night may have passed.
-      setDate(currentHour())
     }
     window.addEventListener('storage', changed)
-    window.addEventListener('pageshow', adopt)
+    window.addEventListener('pageshow', visible)
     document.addEventListener('visibilitychange', visible)
     return () => {
       window.removeEventListener('storage', changed)
-      window.removeEventListener('pageshow', adopt)
+      window.removeEventListener('pageshow', visible)
       document.removeEventListener('visibilitychange', visible)
     }
   }, [storageKey])
   useEffect(() => {
-    const tick = setInterval(() => setDate(currentHour()), 30000)
+    // Align the existing date check with the wall clock, including when returning from standby.
+    let tick
+    const sync = () => {
+      clearTimeout(tick)
+      if (document.hidden) return
+      setDate(currentHour())
+      tick = setTimeout(sync, 60000 - Date.now() % 60000)
+    }
+    sync()
+    window.addEventListener('pageshow', sync)
+    document.addEventListener('visibilitychange', sync)
     const close = (e) => {
       if (e.key === 'Escape') setMenu(false)
     }
     window.addEventListener('keydown', close)
     return () => {
-      clearInterval(tick)
+      clearTimeout(tick)
+      window.removeEventListener('pageshow', sync)
+      document.removeEventListener('visibilitychange', sync)
       window.removeEventListener('keydown', close)
     }
   }, [])

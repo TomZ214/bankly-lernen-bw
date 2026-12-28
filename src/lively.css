@@ -12,6 +12,31 @@
 .scene {
   container-type: size;
 }
+/* The learning path looks out over the same town. Keep the text side on the user's theme. */
+.hero:not(.prize-scene) .scene {
+  --sky: #82dbfc;
+  --horizon: #caf4dd;
+  background: linear-gradient(170deg, var(--sky), var(--horizon) 75%);
+  mask-image: linear-gradient(90deg, transparent 9%, #0003 36%, black 79%);
+}
+.hero[data-sky='morning'] .scene {
+  --sky: #92c9f8;
+  --horizon: #ffce8a;
+}
+.hero[data-sky='evening'] .scene {
+  --sky: #7454a5;
+  --horizon: #ff9465;
+}
+.hero[data-sky='evening'] .scene .tint {
+  filter: hue-rotate(121deg);
+}
+.hero[data-sky='night']:not(.prize-scene) .scene {
+  --sky: #101c48;
+  --horizon: #275b87;
+}
+.hero[data-sky='night'] .scene-land {
+  opacity: .33;
+}
 /* Fills the scene like a background picture and keeps its lower right corner. */
 .scene-cover {
   position: absolute;
@@ -25,7 +50,7 @@
   inset: 0;
 }
 .riverside .clouds {
-  fill: #fff;
+  fill: var(--cloud, #fff);
   opacity: 0.86;
 }
 .layer.stars {
@@ -33,7 +58,7 @@
 }
 .glitter {
   fill: none;
-  stroke: #e0fff8;
+  stroke: var(--reflection, #e0fff8);
   stroke-width: 3;
   stroke-linecap: round;
   opacity: 0.65;
@@ -53,12 +78,12 @@
   margin: -7px;
   background: radial-gradient(circle, #fff7c4 0 14%, #ffdf77 20%, #ffd75e55 38%, #ffd75e00 70%);
 }
-:is([data-theme='dark'] .welcome-land:not(.landscape-day), .landscape-night) .firefly {
+:is([data-sky='night'], [data-sky='evening']) .firefly {
   display: block;
 }
-[data-theme='dark'] .birds,
-.landscape-night .birds,
-:root:not([data-theme='dark']) .welcome-land:not(.landscape-night) .comet {
+[data-sky='night'] .birds,
+.welcome-land:not([data-sky='night']) :is(.comet, .stars),
+.welcome-land:is([data-sky='morning'], [data-sky='day']) .lamp {
   display: none;
 }
 .coin {

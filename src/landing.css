@@ -59,7 +59,6 @@
   --lit: #60878c;
   --frame: #0f394c;
   --paper: #13303f;
-  --sky: #183567;
   background: var(--paper);
   color: #f6f9ff;
 }

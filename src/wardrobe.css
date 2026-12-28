@@ -157,9 +157,6 @@
 .scene > .reward-sky {
   width: 82%;
 }
-.riverside:has(.reward-sky.night) .moonlight:not(.stars) {
-  display: none;
-}
 .sky:has(.reward-sky) {
   aspect-ratio: 1;
 }
