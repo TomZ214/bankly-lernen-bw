@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen } from 'lucide-react'
+import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen, Calculator } from 'lucide-react'
 import { sample, questions } from './model'
 import { Dialog, clock } from './session'
+import { areas } from './exam-score'
 
 const menu = [
-  ['Konten führen und Anschaffungen finanzieren', 20, 90, [2, 3, 4, 5, 'A']],
-  ['Vermögen aufbauen und Risiken absichern', 20, 90, [8, 12, 'B']],
-  ['Finanzierungsvorhaben begleiten', 20, 90, [9, 13, 'B']],
-  ['Wirtschafts- und Sozialkunde', 10, 60, [1, 6, 10, 'W']],
+  [areas[0], 90, [2, 3, 4, 5, 'A']],
+  [areas[1], 90, [8, 12, 'B']],
+  [areas[2], 90, [9, 13, 'B']],
+  [areas[4], 60, [1, 6, 10, 'W']],
 ]
 const consult = [
   [
@@ -151,12 +152,14 @@ export function CaseDialog({ modal, close }) {
 export function Exam({ data, begin, setModal, go }) {
   const gap = data.gap
   // Every field contributes the same number of questions as long as it has some.
-  function test([title, , , numbers], size, minutes) {
+  function test([{ title }, , numbers], size, minutes) {
     const groups = sample(numbers).map((n) =>
       sample(questions.filter((q) => q.lf === n && (!q.examField || numbers.includes(q.examField)))),
     )
     const qs = []
-    while (qs.length < size) for (const g of groups) if (g.length && qs.length < size) qs.push(g.pop())
+    while (qs.length < size && groups.some(g => g.length)) {
+      for (const g of groups) if (g.length && qs.length < size) qs.push(g.pop())
+    }
     begin({ title, qs: sample(qs), minutes })
   }
   return (
@@ -169,15 +172,20 @@ export function Exam({ data, begin, setModal, go }) {
           Der Kurztest hat 10 Fragen in 12 Minuten, die Probeprüfung 30 in 35 Minuten. Du kannst Fragen
           markieren und deine Antworten bis zur Abgabe ändern. Die Angaben pro Bereich gelten für die echte Prüfung.
         </p>
+        <button className="score-link" onClick={() => setModal({ calculator: true })} aria-haspopup="dialog">
+          <Calculator size={23} />
+          <span>GAP-Rechner<small>Wie viele Punkte brauche ich noch?</small></span>
+          <ArrowRight size={19} />
+        </button>
       </div>
       {menu
         .filter((m, i) => (gap === 1 ? i === 0 : i > 0))
         .map((m) => (
-          <article key={m[0]} className="box">
+          <article key={m[0].title} className="box">
             <small className="eyebrow">
-              Schriftlich · {m[2]} Min. · {m[1]} %
+              Schriftlich · {m[1]} Min. · {m[0].weight} %
             </small>
-            <h3>{m[0]}</h3>
+            <h3>{m[0].title}</h3>
             <div className="exam-actions">
               <button className="primary" onClick={() => test(m, 10, 12)}>
                 <ClipboardCheck size={18} />
@@ -192,8 +200,8 @@ export function Exam({ data, begin, setModal, go }) {
         ))}
       {gap === 2 && (
         <article className="box">
-          <small className="eyebrow">Mündlich · 15 + 30 Min. · 30 %</small>
-          <h3>Kunden beraten</h3>
+          <small className="eyebrow">Mündlich · 15 + 30 Min. · {areas[3].weight} %</small>
+          <h3>{areas[3].title}</h3>
           <p>Wähle zum Üben eine von fünf Situationen. In der Prüfung stehen zwei zur Wahl.</p>
           {consult.map((item) => (
             <button key={item[0]} className="line" onClick={() => setModal({ item, oral: true })}>

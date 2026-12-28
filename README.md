@@ -46,6 +46,8 @@ Markierte Prüfungsfragen bleiben bis zum Verlassen der Auswertung sichtbar. Üb
 
 ## Berufsschule in Baden-Württemberg
 
+Unter „Prüfung“ simuliert der GAP-Rechner die fünf IHK-Prüfungsbereiche für Bankkaufleute. Trage ganze Punkte ein und lasse unbekannte Ergebnisse frei. Für mehrere Lücken zeigt Bankly, welche gemeinsame Punktzahl für dein Ziel ausreicht. Das ist eine mögliche Verteilung. Mit vollständigen Angaben prüft der Rechner alle vier Bestehensregeln und mögliche mündliche Ergänzungen getrennt nach Bereich. Er vergleicht ohne vorherige Rundung und verwirft die Eingaben beim Schließen. Grundlage sind [§ 15](https://www.gesetze-im-internet.de/bankkflausbv/__15.html) und [§ 16 BankkflAusbV](https://www.gesetze-im-internet.de/bankkflausbv/__16.html). Verbindlich ist der IHK-Bescheid.
+
 Für WiSo BW gibt es acht Lektionen mit 40 Aufgaben. Der Fall zum Tarifabschluss übt die Gehaltsberechnung in zwei Stufen. Die weiteren Fälle behandeln unter anderem die Verteilung von Einkommen, den Unterschied zwischen realem BIP und Wohlstand sowie die Kosten und Risiken internationaler Arbeitsteilung. Grundlage sind die Kompetenzbereiche I bis III des Bildungsplans und für die betriebliche Mitbestimmung [§ 77 BetrVG](https://www.gesetze-im-internet.de/betrvg/__77.html) und [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html).
 
 Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop gibt es eine gemeinsame Themenauswahl für ganz Baden-Württemberg. Die Suche findet Fachbegriffe und Lernfelder wie „LF 2“. Übergreifende Aufgaben aus beiden Prüfungsteilen stehen unter „Praxisfälle aus dem Bankalltag“. Im Lernpfad behalten sie ihre Zuordnung zu GAP 1 und GAP 2. Die Auswahl wird über die bestehenden Lektions-IDs gespeichert.

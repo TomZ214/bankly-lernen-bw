@@ -5,6 +5,7 @@ import { Solutions } from './solutions'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound, keptRound } from './round'
 import { ExamTools, Overview } from './exam-navigation'
+import { mark } from './exam-score'
 import { Fino } from './fino'
 import { Earned, SeasonCheer } from './pass'
 import { DayGoal, Tally } from './reward'
@@ -75,19 +76,7 @@ export function Dialog({ children, close, unsaved }) {
     </dialog>
   )
 }
-// The key used by the chambers of commerce, with whole points out of 100
-const marks = [
-  [92, 'sehr gut'],
-  [81, 'gut'],
-  [67, 'befriedigend'],
-  [50, 'ausreichend'],
-  [30, 'mangelhaft'],
-  [0, 'ungenügend'],
-]
-export function mark(points) {
-  const i = marks.findIndex(([from]) => points >= from)
-  return i + 1 + ' (' + marks[i][1] + ')'
-}
+export { mark }
 export const clock = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
 // The next open lesson of the field, then of the exam part.
 function following(lesson, data) {
