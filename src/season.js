@@ -24,9 +24,28 @@ function streakBonus(days, date) {
   return prev.toISOString().slice(0, 10) in days ? 5 : 0
 }
 
+// A public playtest shortcut only. It never grants account rights, XP or pass rewards.
+const runCodeKey = 'bankly.fino.dev'
+function runCodeActive() {
+  try {
+    return localStorage.getItem(runCodeKey) === 'on'
+  } catch {
+    return false
+  }
+}
+export function setRunCode(code) {
+  if (code !== '7094') return false
+  localStorage.setItem(runCodeKey, 'on')
+  return true
+}
+
+export function canRun(data, currentMonth) {
+  return earnedRun(data, currentMonth) || runCodeActive()
+}
+
 // Keep prior players, even after a zero-XP run. A graphics setting isn't a run.
 // Otherwise the same monthly ledger as the pass grants permanent access.
-export function canRun({ days, arcade, runner }, currentMonth) {
+function earnedRun({ days, arcade, runner }, currentMonth) {
   if (
     arcade?.['run-1']?.count > 0 ||
     arcade?.['run-2']?.count > 0 ||

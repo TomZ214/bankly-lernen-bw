@@ -55,7 +55,7 @@ import { challenges } from './challenge'
 import { Advanced, parseInput } from './advanced'
 import { Coach } from './coach'
 import { makeCase } from './coach-cases'
-import { equipment, runTarget } from './season'
+import { equipment, runTarget, canRun, setRunCode } from './season'
 import { LibraryArt, SubjectArt } from './library-art'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
@@ -527,6 +527,34 @@ export function Stats({ data, show, go, setModal }) {
     </div>
   )
 }
+function RunCode({ begin }) {
+  const [error, notify] = useState('')
+  const apply = (e) => {
+    e.preventDefault()
+    try {
+      if (!setRunCode(e.currentTarget.elements.devCode.value.trim())) {
+        return notify('Der Code stimmt nicht. Bitte versuche es noch einmal.')
+      }
+    } catch {
+      return notify('Der Browser konnte die Einstellung nicht speichern.')
+    }
+    begin({ game: 'run' })
+  }
+  return (
+    <article className="box run-code">
+      <h3><label htmlFor="run-dev-code">Dev-Code für Fino Run</label></h3>
+      <p>Mit einem Code kannst du Fino Run schon vor Stufe 2 spielen.</p>
+      <form onSubmit={apply}>
+        <input id="run-dev-code" name="devCode" type="text" inputMode="numeric" autoComplete="off"
+          placeholder="Dev-Code" aria-invalid={!!error} aria-describedby={error ? 'code-error' : undefined}
+          onChange={() => notify('')} />
+        <button type="submit" className="primary">Freischalten <ArrowRight size={17} /></button>
+      </form>
+      {error && <p id="code-error" role="alert">{error}</p>}
+    </article>
+  )
+}
+
 function RunSettings({ data, update }) {
   const { level: _, ...rest } = data.runner
   const at = grades.find(([n]) => n === data.runner.level) || grades[0]
@@ -553,10 +581,11 @@ function RunSettings({ data, update }) {
     </article>
   )
 }
-export function SettingsPage({ account, data, update, replaceProfile, hasDamage, setModal, go, setLaunching }) {
+export function SettingsPage({ account, data, update, replaceProfile, hasDamage, setModal, go, setLaunching, begin }) {
   return (
     <div className="stack">
       <Account {...{ account, data }} update={replaceProfile} />
+      {!canRun(data, day().slice(0, 7)) && <RunCode begin={begin} />}
       <article className="box">
         <h3>Darstellung</h3>
         <div className="goals themes" role="group" aria-label="Farbschema">

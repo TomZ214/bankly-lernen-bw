@@ -809,6 +809,42 @@ async function early(browser) {
   await p.locator('.lauf.pause .run-quality small').getByText(/Bildpunkte/).waitFor()
   return p
 }
+async function code(browser) {
+  const p = await browser.newPage({ viewport: { width: 360, height: 812 }, hasTouch: true, isMobile: true, colorScheme: 'dark' })
+  p.setDefaultTimeout(45000)
+  p.errors = []
+  p.on('pageerror', (err) => p.errors.push(err.message))
+  await p.addInitScript(() => {
+    if (!localStorage.getItem('bankly.de.v1')) localStorage.setItem('bankly.de.v1',
+      JSON.stringify({ started: true, introduced: true, startAnimation: false, days: {}, runner: { level: 0 } }))
+  })
+  await p.goto(url)
+  await p.locator('.profile').click()
+  const profile = () => p.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))
+  const before = await profile()
+  const input = p.getByLabel('Dev-Code für Fino Run', { exact: true })
+  await input.waitFor()
+  assert(await input.isVisible())
+  await input.fill('70940')
+  await p.locator('.run-code .primary').click()
+  await p.locator('.run-code [role=alert]').waitFor()
+  assert.equal(await p.locator('.lauf').count(), 0)
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  await input.fill('7094')
+  await input.press('Enter')
+  await p.locator('.lauf.menu').waitFor()
+  assert.deepEqual(await profile(), before)
+  await p.reload()
+  const practice = () => p.locator('.mobileNav').getByText('Üben').click()
+  await practice()
+  await p.locator('.run-promo').getByText('Loslaufen').waitFor()
+  await p.locator('.profile').click()
+  await p.getByRole('group', { name: 'Grafik in „Fino Run“' }).waitFor()
+  assert.equal(await p.locator('.run-code').count(), 0)
+  assert.deepEqual(await profile(), before)
+  return p
+}
+
 // The choice in the settings of the app is the one the game starts with.
 async function choice(browser) {
   const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 })
@@ -821,6 +857,7 @@ async function choice(browser) {
   const box = p.getByRole('group', { name: 'Grafik in „Fino Run“' })
   await p.locator('.profile').click()
   assert.equal(await box.getByRole('button', { name: 'Auto' }).getAttribute('aria-pressed'), 'true')
+  assert.equal(await p.locator('.run-code').count(), 0)
   for (const [i, name] of ['Einfach', 'Mittel', 'Hoch', 'Ultra'].entries()) {
     await box.getByRole('button', { name }).click()
     assert.equal(await box.locator('[aria-pressed=true]').innerText(), name)
@@ -985,7 +1022,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { ticket, win, lose, leave, restart, lost, early, steady, offline, shaders, choice, rewards }
+  const all = { ticket, code, win, lose, leave, restart, lost, early, steady, offline, shaders, choice, rewards }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []
