@@ -30,7 +30,7 @@ import { bannerSky, Flame, Bolt, Scenery, Coins } from './art'
 import { Covered, LiveFino } from './fino-live'
 import { questionsByGap, paths, findField, label, sample, day, streak, sum, defaults, readProfile, key, score, plural } from './model'
 import { Practice } from './practice'
-import { Pages, SettingsPage, Help, Exam, Stats, Modal } from './pages'
+import { CatalogHeading, Pages, SettingsPage, Help, Exam, Stats, Modal } from './pages'
 import { Session } from './session'
 import { School } from './school'
 import './style.css'
@@ -738,7 +738,7 @@ function App({ account }) {
             {damaged !== null && <DamagedProgress raw={damaged} settings={page === 5 ? null : () => go(5)} />}
             {!onHome && (
               <div className="heading between">
-                <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>
+                {page === 1 ? <CatalogHeading data={data} /> : <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>}
                 {[0, 2, 3].includes(page) && (
                   <GapSwitch
                     gap={data.gap}

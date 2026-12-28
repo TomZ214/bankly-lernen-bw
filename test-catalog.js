@@ -60,6 +60,23 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 
     await nav('Lernfelder')
+    assert.equal(await loc('.catalog-title p').textContent(), '1 Lektion geschafft')
+    const rows = loc('.catalog .fieldrow')
+    const pictures = loc('.catalog .subject-art[aria-hidden="true"]')
+    assert.equal(await rows.count(), 16)
+    assert.equal(await pictures.count(), 16)
+    assert.equal(new Set(await pictures.evaluateAll((items) => items.map((el) => el.innerHTML))).size, 16)
+    assert.equal(await loc('.library-art .fino-head').count(), 1)
+    assert.equal(await loc('.library-art .fino-arm').count(), 0)
+    assert.equal(await rows.first().locator('.field-count').textContent(), '12 Lektionen')
+    assert.equal(await rows.first().locator('progress').count(), 0)
+    assert.equal(await rows.nth(1).locator('.field-count').textContent(), '1 von 15')
+    assert.notEqual(await rows.nth(13).locator('strong').textContent(), await rows.nth(15).locator('strong').textContent())
+    await rows.first().click()
+    assert.equal(await rows.first().getAttribute('aria-expanded'), 'true')
+    assert.equal(await rows.first().locator('.detail').evaluate((el) => getComputedStyle(el).animationName), 'none')
+    await rows.first().click()
+    await fit()
     await search.fill('LF 2')
     assert.equal(await loc('main .fieldrow').count(), 1)
     assert.equal(await loc('main .fieldrow progress').getAttribute('value'), '1')
@@ -70,6 +87,7 @@ try {
     await loc('.fieldrow').last().scrollIntoViewIfNeeded()
     await visible(search)
     await search.fill('Leitzins')
+    assert.match(await rows.first().locator('.field-count').textContent(), /Treffer/)
     await visible(loc('.drawer .line').first())
     await fit()
 
@@ -108,7 +126,7 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     wk ? 'WebKit' : 'Chromium',
-    'Register, Fortschritt, Mehrfachauswahl, Suche, Rückkehr und Tastatur bei 320/390/1366 px OK',
+    '16 Motive, reduzierte Bewegung, Fortschritt, Mehrfachauswahl, Suche, Rückkehr und Tastatur bei 320/390/1366 px OK',
   )
 } finally {
   await browser.close()

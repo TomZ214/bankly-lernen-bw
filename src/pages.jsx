@@ -55,7 +55,8 @@ import { challenges } from './challenge'
 import { Advanced, parseInput } from './advanced'
 import { Coach } from './coach'
 import { makeCase } from './coach-cases'
-import { runTarget } from './season'
+import { equipment, runTarget } from './season'
+import { LibraryArt, SubjectArt } from './library-art'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { ExamCalculator } from './exam-calculator'
@@ -104,15 +105,64 @@ export function CatalogSearch({ query, search, input, label, placeholder }) {
     </div>
   )
 }
-export function FieldTile({ lf, register }) {
+export function CatalogHeading({ data }) {
+  const { avatar, title } = equipment(data)
+  const done = fields.reduce((n, field) => n + score(field, data), 0)
+  return (
+    <>
+      <div className="catalog-title">
+        <h1>Lernfelder</h1>
+        <p>{done ? plural(done, 'Lektion', 'Lektionen') + ' geschafft' : lessons.length + ' Lektionen'}</p>
+      </div>
+      <LibraryArt avatar={avatar} title={title} />
+    </>
+  )
+}
+
+function FieldTile({ lf }) {
   const Icon = lf === 'W' ? Scale : MapPin
   const at = typeof lf === 'number' ? lf - 1 : lf === 'A' ? 3 : lf === 'B' ? 4 : 2
   return (
-    <i className={register ? 'catalog-index' : 'icon-tile tone-' + tones[at % 5]} aria-hidden="true">
-      {typeof lf === 'number' ? register ? String(lf).padStart(2, '0') : lf : <Icon size={21} />}
+    <i className={'icon-tile tone-' + tones[at % 5]} aria-hidden="true">
+      {typeof lf === 'number' ? lf : <Icon size={21} />}
     </i>
   )
 }
+function FieldSummary({ f, completed, found, title }) {
+  const size = f.lessons.length
+  const complete = completed === size
+  return (
+    <>
+      <SubjectArt lf={f.lf} />
+      <span className="field-head">
+        <small>
+          <b>{label(f.lf)}</b> · GAP {f.gap}
+        </small>
+        <strong>{title}</strong>
+        <span className="field-count" aria-hidden={found ? undefined : true}>
+          {found ? (
+            found.length + ' Treffer'
+          ) : complete ? (
+            <>
+              <Check size={15} strokeWidth={3} />
+              Geschafft
+            </>
+          ) : completed ? (
+            completed + ' von ' + size
+          ) : (
+            size + ' Lektionen'
+          )}
+        </span>
+        <span className="catalog-access">
+          {completed} von {size} Lektionen abgeschlossen
+        </span>
+        {completed > 0 && !complete && <progress max={size} value={completed} aria-hidden="true" />}
+      </span>
+      <ChevronDown />
+    </>
+  )
+}
+
 // found: only these lessons match the search
 function Field({ f, data, show, details = false, lesson, setModal, view, found, term }) {
   // What has been closed in one search is open again in the next.
@@ -121,44 +171,45 @@ function Field({ f, data, show, details = false, lesson, setModal, view, found, 
   const completed = score(f, data)
   const size = f.lessons.length
   const drawer = React.useId()
+  // The two BW case collections share a title. Show which topics each one covers.
+  const [title, description] = typeof f.lf === 'number' ? [f.title, f.full] : f.full.split(' · ')
   return (
-    <article className="field" ref={details ? arrive : undefined}>
+    <article
+      className="field"
+      data-progress={details && completed ? (completed === size ? 'done' : 'started') : undefined}
+      ref={details ? arrive : undefined}
+    >
       <button
         className="fieldrow"
         onClick={() => (details ? toggle(!expanded) : show(f))}
         aria-expanded={details ? expanded : undefined}
         aria-controls={expanded ? drawer : undefined}
       >
-        <FieldTile lf={f.lf} register={details} />
-        <span>
-          {details ? (
-            <small>
-              <span className="catalog-access">{label(f.lf)} · </span>
-              GAP {f.gap}
-              {found && ' · ' + found.length + ' Treffer'}
-            </small>
-          ) : (
-            <small className="eyebrow">
-              {label(f.lf)} · GAP {f.gap}
-            </small>
-          )}
-          <strong>{f.title}</strong>
-          {!details && <progress max={size} value={completed} aria-hidden="true" />}
-        </span>
-        <b className={completed === size ? 'is-complete' : ''}>
-          <span aria-hidden="true">
-            {completed}/{size}
-          </span>
-          <span className="catalog-access">
-            {completed} von {size} Lektionen abgeschlossen
-          </span>
-          {details && <progress max={size} value={completed} aria-hidden="true" />}
-        </b>
-        {details ? <ChevronDown className={expanded ? 'rotate' : ''} /> : <ChevronRight />}
+        {details ? (
+          <FieldSummary f={f} completed={completed} found={found} title={title} />
+        ) : (
+          <>
+            <FieldTile lf={f.lf} />
+            <span>
+              <small className="eyebrow">
+                {label(f.lf)} · GAP {f.gap}
+              </small>
+              <strong>{f.title}</strong>
+              <progress max={size} value={completed} aria-hidden="true" />
+            </span>
+            <b className={completed === size ? 'is-complete' : ''}>
+              <span aria-hidden="true">{completed}/{size}</span>
+              <span className="catalog-access">
+                {completed} von {size} Lektionen abgeschlossen
+              </span>
+            </b>
+            <ChevronRight />
+          </>
+        )}
       </button>
       {expanded && (
         <div id={drawer} className="drawer">
-          {!found && <p>{f.full}</p>}
+          {!found && description && <p>{description}</p>}
           {!found && guides[f.lf] && (
             <button className="line" onClick={() => setModal({ guide: f.lf })}>
               <BookOpen />
@@ -234,7 +285,7 @@ export function Pages(ctx) {
         )
     : []
   return (
-    <div className="stack catalog" ref={register}>
+    <div className="stack catalog" ref={register} data-searching={term ? true : undefined}>
       <div className="catalog-tools">
         <CatalogSearch
           {...{ query, input }}

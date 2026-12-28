@@ -49,7 +49,7 @@ function Lids({ kind, lines, cover }) {
   )
 }
 
-export function LiveFino({ className, alt = '', avatar, title }) {
+export function LiveFino({ className, alt = '', avatar, title, headOnly = false }) {
   const box = useRef(null)
   const [ready, setReady] = useState(false)
   const [glad, cheer] = useState(0)
@@ -61,6 +61,9 @@ export function LiveFino({ className, alt = '', avatar, title }) {
       if (reducedMotion.matches) {
         setReady(false)
         cheer(0)
+      } else if (headOnly) {
+        // The portrait already uses the three head layers, even without motion.
+        setReady(true)
       } else {
         load().then((all) => active && all && !reducedMotion.matches && setReady(true))
       }
@@ -71,7 +74,7 @@ export function LiveFino({ className, alt = '', avatar, title }) {
       active = false
       reducedMotion.removeEventListener('change', sync)
     }
-  }, [covered])
+  }, [covered, headOnly])
   // He is glad when somebody taps him. The text of the banner lies above him, so the banner listens.
   useEffect(() => {
     if (!ready) return
@@ -98,21 +101,25 @@ export function LiveFino({ className, alt = '', avatar, title }) {
   }, [covered])
   return (
     <div ref={box} className={className + ' fino-live' + (ready ? ' ready' : '') + (glad ? ' glad' : '')}>
-      <img className="fino-still" src="/fox.webp" alt={alt} fetchPriority="high" />
-      {!ready && (
+      {!headOnly && <img className="fino-still" src="/fox.webp" alt={alt} fetchPriority="high" />}
+      {!headOnly && !ready && (
         <>
           <Scarf avatar={avatar} className="fino-gear" />
           <Headwear avatar={avatar} title={title} className="fino-gear" />
           <GoldCard title={title} className="fino-gear" />
         </>
       )}
-      {ready && (
+      {(ready || headOnly) && (
         <div className="fino-whole" key={glad}>
-          <div className="fino-tail">
-            <Part name="schweif" />
-          </div>
-          <Part name="rumpf" />
-          <Scarf avatar={avatar} />
+          {!headOnly && (
+            <>
+              <div className="fino-tail">
+                <Part name="schweif" />
+              </div>
+              <Part name="rumpf" />
+              <Scarf avatar={avatar} />
+            </>
+          )}
           <div className="fino-head">
             <div className="fino-look">
               <div className="fino-nod">
@@ -130,21 +137,25 @@ export function LiveFino({ className, alt = '', avatar, title }) {
               </div>
             </div>
           </div>
-          <div className="fino-arm">
-            <div className="fino-wave">
-              <Part name="arm" />
-              <GoldCard title={title} />
-              <svg viewBox="0 0 600 600" aria-hidden="true">
-                <clipPath id="fino-card">
-                  <path d="M26 236L164 206.5Q180 206 184 223L202 317Q204 334 190 339L136 350Q130 330 104 330Q74 334 60 362L44 366Q27 368 23 350L7 262Q4 243 26 236Z" />
-                </clipPath>
-                <g clipPath="url(#fino-card)">
-                  <path className="fino-shine" d="M-80 180H-46L-6 400H-40ZM-34 180H-24L16 400H6Z" fill="#fff" opacity=".3" />
-                </g>
-              </svg>
-            </div>
-          </div>
-          <Part name="aermel" />
+          {!headOnly && (
+            <>
+              <div className="fino-arm">
+                <div className="fino-wave">
+                  <Part name="arm" />
+                  <GoldCard title={title} />
+                  <svg viewBox="0 0 600 600" aria-hidden="true">
+                    <clipPath id="fino-card">
+                      <path d="M26 236L164 206.5Q180 206 184 223L202 317Q204 334 190 339L136 350Q130 330 104 330Q74 334 60 362L44 366Q27 368 23 350L7 262Q4 243 26 236Z" />
+                    </clipPath>
+                    <g clipPath="url(#fino-card)">
+                      <path className="fino-shine" d="M-80 180H-46L-6 400H-40ZM-34 180H-24L16 400H6Z" fill="#fff" opacity=".3" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <Part name="aermel" />
+            </>
+          )}
           {glad > 0 && (
             <svg className="fino-sparks" viewBox="0 0 600 600" aria-hidden="true">
               <path d="M92 159Q108 147 115 161Q126 137 144 150Q165 171 122 206Q72 179 92 159" fill="#ff6464" stroke="white" strokeWidth="7" />
