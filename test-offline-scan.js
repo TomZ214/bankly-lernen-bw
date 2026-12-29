@@ -26,7 +26,7 @@ const store = {
   delete: (request) => saved.delete(new URL(request.url).pathname),
 }
 const worker = {
-  URL, self: { addEventListener() {} }, caches: { open: () => store },
+  URL, Response, setTimeout, clearTimeout, self: { addEventListener() {} }, caches: { open: async () => store },
   fetch: async (path) => response(path, files.get(path) ?? readFileSync('dist' + path)),
 }
 runInNewContext(readFileSync('dist/sw.js', 'utf8'), worker)
@@ -66,3 +66,45 @@ assert(saved.has(extra) && saved.has(dependency))
 files.set('/', html)
 await worker.fill()
 assert(!saved.has(extra) && !saved.has(dependency))
+
+// An old refresh is still waiting for a missing picture when a new release
+// arrives. It must not restore the old HTML after the new code replaced it.
+// Simulate a device without the game, which also imports the old entry.
+for (const path of game) saved.delete(path)
+const main = scripts.find((path) => path.startsWith('/assets/index-'))
+const replacement = '/assets/index-NextVer2.js'
+const picture = '/fino/kopf.webp'
+assert(saved.delete(picture))
+const started = Promise.withResolvers()
+const resume = Promise.withResolvers()
+const original = worker.fetch
+worker.fetch = async (path) => {
+  if (path === picture) {
+    worker.fetch = original
+    started.resolve()
+    await resume.promise
+  }
+  return original(path)
+}
+const previous = worker.fill()
+await started.promise
+files.set('/', html.replaceAll(main, replacement))
+files.set(replacement, readFileSync('dist' + main))
+const update = worker.fill()
+await new Promise(setImmediate)
+resume.resolve()
+await Promise.all([previous, update])
+assert.equal(await store.match('/').text(), files.get('/'))
+assert(!saved.has(main))
+assert(files.get('/').match(/\/assets\/[\w.-]+/g).every((path) => saved.has(path)))
+
+// Another tab finishes updating while the navigation itself is in flight.
+// The fallback must point at the files still present when the request fails.
+const navigation = Promise.withResolvers()
+worker.fetch = (path) => path === '/?lernen' ? navigation.promise : original(path)
+const opening = worker.open({ request: '/?lernen', waitUntil() {} })
+files.set('/', html)
+await worker.fill()
+assert(!saved.has(replacement))
+navigation.reject(Error('offline'))
+assert.equal(await (await opening).text(), html)

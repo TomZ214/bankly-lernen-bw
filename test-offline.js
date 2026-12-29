@@ -12,7 +12,9 @@ let mode = 'on',
   codes = 0,
   delay = 0
 const main = fs.readdirSync('dist/assets').find((name) => /^index-.*\.js$/.test(name))
+const lessons = fs.readdirSync('dist/assets').find((name) => /^lessons-.*\.js$/.test(name))
 const second = 'index-NeueVer2.js'
+const nextLessons = 'lessons-NeueVer2.js'
 const assets = []
 const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://x')
@@ -31,9 +33,15 @@ const server = http.createServer(async (req, res) => {
   let file = pathname === '/' ? 'index.html' : pathname.slice(1)
   if (version === 2 && file === 'assets/' + main) return res.writeHead(404).end()
   if (version === 2 && file === 'assets/' + second) file = 'assets/' + main
+  if (version === 2 && file === 'assets/' + nextLessons) {
+    if (mode === 'missing') return res.writeHead(503).end('offline')
+    file = 'assets/' + lessons
+  }
   if (!fs.existsSync(path.join('dist', file))) return res.writeHead(404).end()
   let body = fs.readFileSync(path.join('dist', file))
   if (file === 'index.html' && version === 2) body = body.toString().replaceAll(main, second)
+  if (version === 2 && (file === 'index.html' || file === 'assets/' + main))
+    body = body.toString().replaceAll(lessons, nextLessons)
   // Vite includes Vary: Origin even on the immutable module and font files.
   if (file.startsWith('assets/')) res.setHeader('Vary', 'Origin')
   res.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
@@ -56,11 +64,13 @@ try {
   await page.goto(url)
   await page.locator('.home').waitFor()
   await page.evaluate(async () => {
+    await caches.open('unrelated')
     await navigator.serviceWorker.register('/sw.js')
     await navigator.serviceWorker.ready
     if (!navigator.serviceWorker.controller)
       await new Promise((done) => navigator.serviceWorker.addEventListener('controllerchange', done, { once: true }))
   })
+  assert(await page.evaluate(() => caches.has('unrelated')))
   const stored = () =>
     page.evaluate(async () => {
       const store = await caches.open('bankly-1')
@@ -148,8 +158,29 @@ try {
   version = 2
   mode = 'filter'
   await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + main)
   await page.waitForTimeout(500)
   assert(!(await stored()).includes('/assets/' + second))
+  // The new entry itself loads, but a required module fails. Stay on the
+  // working version now and on a second start with no connection at all.
+  mode = 'missing'
+  await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + main)
+  assert((await storedPage()).includes(main))
+  assert(!(await stored()).includes('/assets/' + nextLessons))
+  mode = 'off'
+  await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + main)
+  // Once the module is available, this very navigation should run version 2.
+  mode = 'on'
+  await page.reload()
+  await complete()
+  assert.equal(await page.locator('script[type=module]').getAttribute('src'), '/assets/' + second)
+  assert((await storedPage()).includes(nextLessons))
+  assert((await stored()).includes('/assets/' + nextLessons))
   version = 1
   mode = 'on'
   await page.goto(url)

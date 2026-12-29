@@ -1,4 +1,4 @@
-// Lets Bankly start without a connection. Online the page always comes from the server, so a new version shows up at once.
+// Start with the latest working version of Bankly, even if an update stalls halfway.
 // Saved movies live in IndexedDB. Never cache video streams or account requests.
 const STORE = 'bankly-1'
 const PAGE = '/'
@@ -19,22 +19,33 @@ const NON_GAME_CHUNK = /^\/assets\/(?:lessons|react|rolldown-runtime)-[\w-]{8}\.
 // Filters in company networks and hotels like to answer everything with a page of their own.
 const good = (answer) => answer.status === 200 && !/html/.test(answer.headers.get('content-type'))
 // A failure may come from the memory of the browser, so the second attempt goes past it.
-async function load(what) {
-  const answer = await fetch(what)
-  return good(answer) ? answer : fetch(what, { cache: 'reload' })
+async function load(what, signal) {
+  const answer = await fetch(what, { signal })
+  return good(answer) ? answer : fetch(what, { cache: 'reload', signal })
 }
-async function get(store, path) {
+async function get(store, path, signal) {
   const saved = await store.match(path, { ignoreVary: path.startsWith('/assets/') })
-  if (saved) return saved
-  const answer = await load(path)
+  if (saved && good(saved)) return saved
+  const answer = await load(path, signal)
   if (!good(answer)) throw new Error(path)
   await store.put(path, answer.clone())
   return answer
 }
-// The page is only replaced once everything it needs is here.
-async function fill() {
+// An installing worker and the active one share this cache. Serialize the
+// entire refresh so neither can prune the other's files before publication.
+let pending = Promise.resolve()
+function fill(prune = true) {
+  const run = () => refresh(prune)
+  if (self.navigator?.locks) return self.navigator.locks.request(STORE, run)
+  const next = pending.then(run)
+  pending = next.catch(() => {})
+  return next
+}
+async function refresh(prune) {
+  // A stalled connection must not keep subsequent updates waiting indefinitely.
+  const signal = self.AbortSignal?.timeout?.(15000)
   const store = await caches.open(STORE)
-  const page = await fetch(PAGE, { cache: 'no-cache' })
+  const page = await fetch(PAGE, { cache: 'no-cache', signal })
   if (page.status !== 200 || page.redirected) return
   const html = await page.clone().text()
   const entry = new Set(linked(html))
@@ -45,7 +56,7 @@ async function fill() {
   const played = cached.some(({ url }) => /\/assets\/run-(?!questions-)/.test(url))
   const reviewed = cached.some(({ url }) => url.includes('/assets/run-questions-'))
   await Promise.all([...entry].map(async (path) => {
-    const asset = await get(store, path)
+    const asset = await get(store, path, signal)
     if (path.endsWith('.css')) {
       for (const link of linked(await asset.text())) files.add(link)
     } else if ((played || reviewed) && path.endsWith('.js') && !NON_GAME_CHUNK.test(path)) {
@@ -56,12 +67,12 @@ async function fill() {
     }
   }))
   const extra = [...files].filter((path) => !entry.has(path))
-  await Promise.all([...extra, ...PICTURES].map((path) => get(store, path)))
-  const old = await (await store.match(PAGE))?.text()
+  await Promise.all([...extra, ...PICTURES].map((path) => get(store, path, signal)))
   await store.put(PAGE, page)
-  if (old === html) return
-  // Leftovers of the previous version
-  for (const request of await store.keys()) {
+  // A slow navigation may already be starting the previous version. Let the
+  // idle refresh after startup remove its files, and leave newer requests alone.
+  if (!prune) return
+  for (const request of cached) {
     const { pathname } = new URL(request.url)
     if (pathname.startsWith('/assets/') && !files.has(pathname) && !(await belongs(store, files, pathname)))
       await store.delete(request)
@@ -79,14 +90,7 @@ self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(fill())
 })
-self.addEventListener('activate', (e) =>
-  e.waitUntil(
-    caches
-      .keys()
-      .then((names) => Promise.all(names.filter((name) => name !== STORE).map((name) => caches.delete(name))))
-      .then(() => self.clients.claim()),
-  ),
-)
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()))
 self.addEventListener('message', (e) => {
   if (e.data === 'fill') {
     // A pending video download needs to know when it can recheck the cache.
@@ -95,21 +99,28 @@ self.addEventListener('message', (e) => {
 })
 
 async function open(e) {
-  const saved = caches.open(STORE).then((store) => store.match(PAGE))
-  const online = fetch(e.request)
-  let slow = false
-  const late = new Promise((done) => setTimeout(done, SLOW)).then(() => {
-    slow = true
-    return saved
-  })
-  // Otherwise somebody with a slow connection could stay on an old version for good.
-  e.waitUntil(online.then(() => slow && fill()).catch(() => {}))
+  // Read the fallback when needed. Another tab can replace the cached
+  // page and remove its old modules while this request is in flight.
+  const store = caches.open(STORE).catch(() => {})
+  const saved = async () => (await store)?.match(PAGE)
+  const online = fetch(e.request).then(async (answer) => {
+    const previous = await saved()
+    if (answer.status >= 500) return previous || answer
+    if (!previous || answer.redirected || answer.status !== 200) return answer
+    const [before, after] = await Promise.all([previous.text(), answer.clone().text()])
+    if (before === after) return answer
+    // Never cache a navigation URL or its response. Stage the public page
+    // with its new modules before handing it to the browser.
+    await fill(false)
+    return (await saved()) || answer
+  }).catch(async () => (await saved()) || Response.error())
+  e.waitUntil(online)
+  let timer
+  const late = new Promise((done) => { timer = setTimeout(() => done(saved()), SLOW) })
   try {
-    const answer = (await Promise.race([online, late])) || (await online)
-    // The host has a problem of its own.
-    return answer.status >= 500 ? (await saved) || answer : answer
-  } catch {
-    return (await saved) || Response.error()
+    return (await Promise.race([online, late])) || online
+  } finally {
+    clearTimeout(timer)
   }
 }
 // Only for same-origin, content-hashed public assets. A worker fetch may omit
