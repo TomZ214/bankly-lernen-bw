@@ -49,9 +49,14 @@ async function start(width, extra = {}) {
 }
 
 try {
-  // Switching from a focused answer button to a number must keep the new answer on Enter.
+  // Enter confirms the number choice only once, even when held down.
   for (const timed of [false, true]) {
     const { page, loc, text, round } = await start(375, { subjects: ['2-12'], study: true })
+    const holdEnter = async () => {
+      await page.keyboard.down('Enter')
+      await page.keyboard.down('Enter')
+      await page.keyboard.up('Enter')
+    }
     await text('Schule')
     await text(timed ? 'Probearbeit starten' : 'Jetzt üben')
     const choices = loc('.choice')
@@ -64,13 +69,32 @@ try {
     const expected = await second.locator('.choice-text').textContent()
     await page.keyboard.press('2')
     assert.equal(await second.getAttribute('aria-pressed'), 'true')
-    await page.keyboard.press('Enter')
+    await holdEnter()
     if (timed) await loc('.sessionbar b').filter({ hasText: '2 / 5' }).waitFor()
     else await loc('.feedback').waitFor()
     const saved = await round()
     assert.deepEqual(saved.answers, [expected])
     assert.equal(saved.checked, !timed)
     assert.equal(saved.idx, timed ? 1 : 0)
+    if (timed) {
+      // Enter on the bookmark itself still marks the question. A digit then takes focus back.
+      const mark = page.getByRole('button', { name: 'Frage markieren' })
+      await mark.focus()
+      await holdEnter()
+      assert.equal(await mark.getAttribute('aria-pressed'), 'true')
+      const third = await choices.last().locator('.choice-text').textContent()
+      await page.keyboard.down('3')
+      assert(await loc('.session h2').evaluate((el) => el === document.activeElement))
+      await page.keyboard.press('Enter')
+      await loc('.sessionbar b').filter({ hasText: '3 / 5' }).waitFor()
+      // The still-held number must not fill in question 3.
+      await page.keyboard.down('3')
+      await page.keyboard.up('3')
+      assert.equal(await loc('.choice.picked').count(), 0)
+      const draft = await round()
+      assert.deepEqual(draft.answers, [expected, third])
+      assert.deepEqual(draft.flags, [1])
+    }
     await page.close()
   }
   // A test with gaps. Changing the first answer must not erase the last.

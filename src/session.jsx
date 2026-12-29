@@ -242,10 +242,16 @@ export function Session({ account, data, update, session, exit, go, show, begin,
   useEffect(() => {
     const keydown = (e) => {
       if (quit || result || overview || e.altKey || e.ctrlKey || e.metaKey) return
-      if (['1', '2', '3'].includes(e.key)) {
+      const digit = ['1', '2', '3'].includes(e.key)
+      // Holding a key must not skip the explanation, answer the next question or click a button twice.
+      if (e.repeat && (digit || e.key === 'Enter')) {
+        e.preventDefault()
+        return
+      }
+      if (digit && !checked) {
         select(shuffled[idx][Number(e.key) - 1])
-        // Return to the question so Enter cannot click the previously focused answer.
-        if (e.target.matches?.('.choice')) heading.current?.focus({ preventScroll: true })
+        // Enter now confirms this answer, even if a navigation or mark button had focus.
+        if (e.target.matches?.('button')) heading.current?.focus({ preventScroll: true })
       }
       if (e.key === 'Escape') {
         e.preventDefault()

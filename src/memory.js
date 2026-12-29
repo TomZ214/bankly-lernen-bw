@@ -4,6 +4,14 @@ import { day, isDay, plural, sample } from './model'
 const gaps = [1, 3, 7, 14, 30, 60, 120]
 export const isNote = (n) => Array.isArray(n) && n.length === 2 && Number.isInteger(n[0]) && n[0] >= 0 && n[0] < gaps.length && isDay(n[1])
 const noteOf = (memo, id) => (isNote(memo[id]) ? memo[id] : null)
+
+// Wrong answers get a note. Unanswered exam questions only enter the error book.
+export function answeredIds({ memo }, pool) {
+  const ids = new Set()
+  for (const { id } of pool) if (noteOf(memo, id)) ids.add(id)
+  return ids
+}
+
 // A day further ahead than the step allows comes from a clock that was wrong.
 // Compute each step's latest possible date at most once per scan. Never
 // retain deadlines across days or a change to the device clock.

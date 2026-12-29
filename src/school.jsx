@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { fields, label, lessons, plural, sample } from './model'
-import { isNote } from './memory'
+import { answeredIds } from './memory'
 import { catalogHits, parseSearch } from './search'
 import { FilmList } from './films'
 import { useKept } from './view'
@@ -103,8 +103,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
   const [expanded, toggle] = useKept(view, 'study-topics', false)
   const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)
   const minutes = Math.ceil(count * 1.5)
-  // The error book also contains questions left blank in a timed test.
-  const seen = new Set(pool.filter((q) => isNote(data.memo[q.id])).map((q) => q.id))
+  const seen = answeredIds(data, pool)
   const answered = seen.size
   const coaches = [...new Set(pool.map((q) => coachFor[q.id]).filter(Boolean))]
   const { guides: sheets, cards } = studyLinks(selection)

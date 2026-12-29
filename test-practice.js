@@ -10,7 +10,8 @@ const questions = fields.flatMap((f) =>
 )
 const one = questions.filter((q) => q.lf === 3)
 const key = (q) => q.id.slice(0, q.id.lastIndexOf('-'))
-const count = new Set(one.map(key)).size
+const subjects = [...new Set(one.map(key))]
+const count = subjects.length
 const seen = new Set(one.slice(4).map((q) => q.id))
 for (let i = 0; i < 50; i++) {
   assert.equal(new Set(drawPractice(questions, 16).map((q) => q.lf)).size, 16)
@@ -71,13 +72,18 @@ try {
   })
   page.on('pageerror', (e) => errors.push(e.message))
   page.setDefaultTimeout(9000)
+  // Both exam mistakes stay in the error book. Only the wrong answer has a memory note.
+  const skipped = one[0].id
   await page.addInitScript(
-    (ids) => {
-      const memo = Object.fromEntries(ids.slice(1).map((id) => [id, [1, '2026-10-10']]))
-      const data = { mistakes: [ids[0]], memo, started: true, introduced: true, hints: false, startAnimation: false }
+    ({ ids, skipped, subjects }) => {
+      const memo = Object.fromEntries(ids.map((id, i) => [id, [i ? 1 : 0, '2026-10-10']]))
+      const data = {
+        mistakes: [skipped, ids[0]], memo, subjects, study: true,
+        started: true, introduced: true, hints: false, startAnimation: false,
+      }
       localStorage.setItem('bankly.de.v1', JSON.stringify(data))
     },
-    [...seen],
+    { ids: [...seen], skipped, subjects },
   )
   const modes = page.getByRole('group', { name: 'Übungsart' })
   const choose = (name) => modes.getByRole('button', { name, exact: true }).tap()
@@ -99,6 +105,9 @@ try {
     return saved.ids
   }
   await page.goto(url)
+  await page.locator('.mobileNav').getByText('Schule', { exact: true }).tap()
+  assert.equal(await page.locator('.study-progress strong').innerText(), seen.size + ' von ' + one.length + ' geübt')
+  await page.getByText('2 Fehler aus diesen Themen wiederholen', { exact: true }).waitFor()
   await page.locator('.mobileNav').getByText('Üben', { exact: true }).tap()
   assert.equal(await selected(), 'Alle')
   for (const [width, height] of sizes) {
@@ -142,8 +151,10 @@ try {
   await lengths.getByText('15').tap()
   const fresh = page.getByRole('checkbox', { name: 'Neue Fragen bevorzugen' })
   assert(await fresh.isChecked())
+  assert.equal(await page.locator('.round-count small').innerText(), '4 von ' + one.length + ' neu')
   const ids = await launch(15)
   assert(ids.every((id, idx) => id.startsWith('3-') && seen.has(id) === (idx >= 4)))
+  assert(ids.slice(0, 4).includes(skipped))
   assert.equal(await selected(), 'Themen')
   assert.equal(await page.getByLabel('Thema wählen').inputValue(), '3')
   assert.equal(await lengths.locator('[aria-pressed=true]').innerText(), '15')

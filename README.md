@@ -52,7 +52,7 @@ Für WiSo BW gibt es acht Lektionen mit 40 Aufgaben. Der Fall zum Tarifabschluss
 
 Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop gibt es eine gemeinsame Themenauswahl für ganz Baden-Württemberg. Die Suche findet Fachbegriffe und Lernfelder wie „LF 2“. Übergreifende Aufgaben aus beiden Prüfungsteilen stehen unter „Praxisfälle aus dem Bankalltag“. Im Lernpfad behalten sie ihre Zuordnung zu GAP 1 und GAP 2. Die Auswahl wird über die bestehenden Lektions-IDs gespeichert.
 
-Bei „Jetzt üben“ haben noch ungesehene Fragen pro Thema Vorrang. Mit jeder abgeschlossenen Runde aktualisiert sich der Stand über den gewählten Themen. Er zählt auch geübte Fragen aus anderen Bereichen. Die Probearbeit mischt unabhängig davon. Die Lernzettel, Rechenkarten und der Rechencoach unter „Stoff wiederholen“ richten sich nach den einzelnen gewählten Lektionen.
+Bei „Jetzt üben“ haben Fragen Vorrang, die du im jeweiligen Thema noch nicht beantwortet hast. Mit jeder abgeschlossenen Runde aktualisiert sich der Stand über den gewählten Themen. Er zählt auch geübte Fragen aus anderen Bereichen. Die Probearbeit mischt unabhängig davon. Die Lernzettel, Rechenkarten und der Rechencoach unter „Stoff wiederholen“ richten sich nach den einzelnen gewählten Lektionen.
 
 Mit „Arbeitsblatt erstellen“ kannst du deine Themen und die gewählte Fragenzahl ausdrucken oder über die Druckfunktion deines Browsers als PDF sichern. Blättere durch die Aufgaben oder mische sie neu. Die Lösungen stehen auf Wunsch auf eigenen Seiten. Die Bogennummer verbindet Aufgaben und Lösungen. Die Vorschau verändert weder XP noch Lernstand.
 
@@ -78,7 +78,7 @@ Beträge können mit Komma oder Dezimalpunkt eingegeben werden. Für falsche Erg
 
 ## Neue Themen, XP und Saisonpass
 
-Unter „Lernfelder“ zeigt „Neu“ die 47 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen ohne Eintrag in Lernstand und Fehlerliste. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
+Unter „Lernfelder“ zeigt „Neu“ die 47 zuletzt ergänzten Lektionen. In „Üben“ führen acht Schaltflächen zur Übersicht und den einzelnen Übungsarten. Für Themen, Rechnen und Mix lassen sich bis zu 20 Fragen auswählen. „Neue Fragen bevorzugen“ zieht zuerst Fragen, zu denen noch keine Antwort im Lernstand steht. Leer abgegebene Prüfungsfragen bleiben dadurch neu und sind zusätzlich im Fehlerheft zu finden. Falsch beantwortete Fragen zählen als geübt. Innerhalb einer Runde wechseln sich Lernfelder oder bei nur einem Lernfeld die Lektionen ab. Die Auswahl bleibt beim Wechsel zwischen Übungsarten und nach der Rückkehr aus einer Runde erhalten.
 
 Die Videodateien werden erst beim Öffnen des jeweiligen Films geladen. Die [Produktionshinweise](media/README.md) beschreiben die eigene Animation und die synthetische Stimme.
 

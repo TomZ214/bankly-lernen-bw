@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowRight, BookOpen, Calculator, Layers, Shuffle } from 'lucide-react'
 import { findField, label, paths, plural, questionsByGap } from './model'
+import { answeredIds } from './memory'
 import { drawPractice, sample } from './random'
 import { useKept } from './view'
 import { useBack } from './back'
@@ -84,8 +85,8 @@ function Round({ kind, data, view, begin, pick, focused }) {
   const options = calc ? pick.filter((f) => pool.some((q) => q.lf === f.lf)) : pick
   const field = topic || focused ? findField(focus) : null
   const qs = field ? pool.filter((q) => q.lf === focus) : pool
-  const seen = new Set([...Object.keys(data.memo), ...data.mistakes])
-  const fresh = qs.filter((q) => !seen.has(q.id)).length
+  const seen = answeredIds(data, qs)
+  const fresh = qs.length - seen.size
   const lengths = [5, 10, 15, 20].filter((v) => v < qs.length)
   if (qs.length <= 20) lengths.push(qs.length)
   const n = lengths.find((v) => v >= (focused ? length : size)) ?? lengths.at(-1)
