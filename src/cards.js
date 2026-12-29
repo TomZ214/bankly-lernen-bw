@@ -278,16 +278,9 @@ export const concepts = {
   ],
 }
 
-// School notes and concept cards use [title, answer]. Only the calculation cards
-// need a third entry for the numeric check and its hint.
-export const cards = Object.fromEntries(
-  Object.entries(concepts).map(([lf, deck]) => [
-    lf,
-    [
-      ...deck,
-      ...calculations
-        .filter((task) => task.lf === Number(lf))
-        .map((task) => [task.title, task.solution, task]),
-    ],
-  ]),
-)
+// Keep the concept-only decks intact. WiSo BW ('W') starts with calculations.
+export const cards = Object.fromEntries(Object.entries(concepts).map(([lf, deck]) => [lf, [...deck]]))
+for (const task of calculations) {
+  const deck = (cards[task.lf] ??= [])
+  deck.push([task.title, task.solution, task])
+}

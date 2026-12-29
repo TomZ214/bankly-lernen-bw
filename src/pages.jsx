@@ -51,6 +51,7 @@ import { CompanionSettings } from './fino'
 import { Backup } from './backup'
 import { guides } from './guides'
 import { cards } from './cards'
+import { AmountText } from './question'
 import { challenges } from './challenge'
 import { Advanced, parseInput } from './advanced'
 import { Coach } from './coach'
@@ -959,7 +960,7 @@ function CalculationInput({ task, flip }) {
         </span>
       </label>
       <div id="card-hint" ref={hint} role="status">
-        {message && <p className="bad">{message}</p>}
+        {message && <p className="bad"><AmountText text={message} /></p>}
       </div>
       <button type="submit" className="primary wide">
         Ergebnis prüfen
@@ -993,7 +994,7 @@ function Cards({ deck, close }) {
       <h2 id="dialogtitle" ref={heading} aria-live="polite">
         {title || 'Alle Karten geschafft!'}
       </h2>
-      {task && <p>{task.prompt}</p>}
+      {task && <p><AmountText text={task.prompt} /></p>}
       {!queue.length ? (
         <button className="primary wide" onClick={close}>
           Fertig
@@ -1007,7 +1008,7 @@ function Cards({ deck, close }) {
                 {task.answer.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
               </strong>
             )}
-            <p>{answer}</p>
+            <p><AmountText text={answer} /></p>
           </div>
           <div className="actions">
             <button className="secondary" onClick={() => proceed(true)}>

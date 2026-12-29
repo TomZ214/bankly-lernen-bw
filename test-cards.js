@@ -21,6 +21,18 @@ const answers = new Map([
   ['Konditionsbeitrag einer Einlage', ((320000 * 27) / 1000 - (320000 * 21) / 1000) / 2],
   ['Selbstbehalt vor der Erstattung', ((4000 - 300) * 4) / 5],
   ['Erste Auszahlung beim Factoring', (40000 * (90 - 2)) / 100 - (36000 * 6) / 1200],
+  ['Absagen beim Filialworkshop', 340 + 420 + 6 * 15 - 26 * (20 - 15)],
+  ['Gehaltseingang und Freiposten', (600 + (11 + 7 - 2 * 5) * 35) / 100],
+  ['Teilretoure vor dem Skonto', (1400 + Math.round(((80 - 8) * 650 * 90 * 98) / 10000)) / 100],
+  ['Export mit zwei Wechselkursen', Math.round((55000 / 1.10 + 33000 / 1.20) * (100 - 0.12)) / 100],
+  ['Zinsstaffel nach einer Auszahlung', (10000 * 0.024 + 5000 * 0.012 + 2 * 8000 * 0.024) / 3],
+  ['Kreditrate vor der nächsten Jahresprämie', (2150 - 1480 - (720 - 420) / 3) * 0.8],
+  ['Zusätzliche Einzelwertberichtigung', 95000 - 14000 - 28000 - 51000 + 4500],
+  ['Restbetrag nach der Wiederanlage', ((250 * 180) % (49 * 104)) / 100],
+  ['Freie Zeit für Beratung', ((200 * 12) / 60 / 2) * 44 - 315],
+  ['Gliedertaxe mit Progression', (160000 * (25 + 2 * (70 / 2 - 25))) / 100],
+  ['Tariferhöhung beim Wechsel in Teilzeit', (6 * 3000 * 1.04 + 450) * 0.8],
+  ['Reales BIP je Einwohner', 8_736_000_000 / (200000 * 1.04) / 1.05],
 ])
 assert.equal(answers.size, calculations.length)
 assert.equal(Object.values(concepts).flat().length, 62)
@@ -30,9 +42,10 @@ assert.equal(
       .flat()
       .map((c) => c[0]),
   ).size,
-  78,
+  90,
 )
-assert.equal(new Set(calculations.map((t) => t.lf)).size, 13)
+assert.equal(new Set(calculations.map((t) => t.lf)).size, 14)
+assert.equal(cards.W.length, 2)
 for (const task of calculations) {
   assert.equal(task.answer, answers.get(task.title), task.title)
   assert(cards[task.lf].some((pair) => pair[2] === task))
@@ -75,16 +88,18 @@ try {
     await p.setViewportSize({ width: gap === 1 ? 320 : 1080, height: gap === 1 ? 640 : 800 })
     await p.emulateMedia({ colorScheme: gap === 1 ? 'dark' : 'light' })
     const before = await state()
-    await text('8 Rechenkarten')
+    const size = 14
+    await text(size + ' Rechenkarten')
     const seen = new Set()
     const first = await loc('dialog h2').textContent()
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i <= size; i++) {
+      if (gap === 2 && i === 1) await p.setViewportSize({ width: 320, height: 640 })
       await input.waitFor()
       await inDialog('dialog h2')
       const title = await loc('dialog h2').textContent()
       const task = calculations.find((t) => t.title === title)
-      assert.equal(task.lf <= 5 ? 1 : 2, gap)
-      if (i === 8) assert.equal(title, first)
+      assert.equal(task.lf === 'W' || task.lf > 5 ? 2 : 1, gap)
+      if (i === size) assert.equal(title, first)
       else assert(!seen.has(title))
       seen.add(title)
       assert.equal(await input.inputValue(), '')
@@ -124,7 +139,7 @@ try {
       if (i === 2) await shot('card-right' + gap)
       await text('Weiter')
     }
-    assert.equal(seen.size, 8)
+    assert.equal(seen.size, size)
     await p.getByText('Alle Karten geschafft!').waitFor()
     await text('Fertig')
     await text('8 Begriffskarten')
@@ -134,7 +149,35 @@ try {
     assert.deepEqual(await state(), before)
   }
   await text('Lernfelder')
+  await p.setViewportSize({ width: 320, height: 568 })
   const search = loc('main input[type=search]')
+  await search.fill('BIP-Deflator')
+  const wiso = p.getByRole('button', { name: 'Reales BIP je Einwohner' })
+  await loc('.filters').getByText('GAP 1').click()
+  assert.equal(await wiso.count(), 0)
+  await loc('.filters').getByText('GAP 2').click()
+  await wiso.click()
+  assert.match(await loc('dialog .eyebrow').textContent(), /WiSo BW/)
+  await p.keyboard.press('Escape')
+  await search.fill('WiSo BW')
+  await loc('.catalog .fieldrow').click()
+  await text('2 Karteikarten')
+  for (const [title, , task] of cards.W) {
+    assert.equal(await loc('dialog h2').textContent(), title)
+    await input.focus()
+    await p.keyboard.type(task.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 }))
+    await p.keyboard.press('Enter')
+    assert.match(await loc('dialog .tip').textContent(), /Richtig!/)
+    await inDialog('dialog .tip')
+    await inDialog('dialog .actions')
+    await fit()
+    const amounts = loc('dialog .tip .question-amount')
+    assert(await amounts.evaluateAll((els) => els.length && els.every((el) => el.getClientRects().length === 1)))
+    await text('Weiter')
+  }
+  await text('Fertig')
+  await loc('.filters').getByText('Alle', { exact: true }).click()
+  await p.setViewportSize({ width: 1080, height: 800 })
   await search.fill('junge Aktie zu 32')
   await text('Fehlende Bezugsrechte zukaufen')
   await input.fill('609,20 Euro')
@@ -152,7 +195,7 @@ try {
   await text('Fertig')
   assert.deepEqual(errors, [])
   console.log(
-    'Alle 16 Rechenkarten in 13 Lernfeldern nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Begriffskarten, 320 px dunkel und Desktop hell OK.',
+    '28 Rechenkarten in 13 Lernfeldern und WiSo BW nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Filter, Begriffskarten, 320 px und Desktop OK.',
   )
 } finally {
   await browser.close()

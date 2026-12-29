@@ -18,7 +18,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - 25 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
-- 78 durchsuchbare Karteikarten, davon 62 Begriffskarten und 16 Rechenkarten mit freier Eingabe, Hinweisen und Rechenweg
+- 90 durchsuchbare Karteikarten, davon 62 Begriffskarten und 28 Rechenkarten mit freier Eingabe, Hinweisen und Rechenweg für alle 13 Lernfelder und WiSo BW
 - Kurztests, Probeprüfungen mit 30 Fragen und Note nach dem IHK-Schlüssel, sechs offene Übungsfälle und fünf Szenarien zur Gesprächssimulation
 - Tagesziele, XP, Lernserie, Fehlertraining und Prüfungs-Countdown
 - Auffrischen gelernter Fragen in wachsenden Abständen und Fortsetzen abgebrochener Runden
