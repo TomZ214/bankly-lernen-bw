@@ -16,6 +16,7 @@ import { useBack } from './back'
 // Pass a question as "unsaved" while the dialog holds input that would be lost on closing.
 export function Dialog({ children, close, unsaved }) {
   const ref = useRef(null),
+    editor = useRef(null),
     pressed = useRef(false),
     mounted = useRef(false)
   const [asking, ask] = useState(false)
@@ -33,16 +34,31 @@ export function Dialog({ children, close, unsaved }) {
     }
   }, [])
   const leave = () => (unsaved ? ask(true) : close())
-  // Pressed again, it leads back like "Weitermachen".
-  useBack(true, () => (confirming ? ask(false) : leave()))
+  const resume = () => {
+    ask(false)
+    // Keep the tap and focus together so the phone can reopen its keyboard.
+    // A timed conversation can have a confirmation even without notes.
+    if (editor.current?.value.trim()) editor.current.focus()
+  }
+  const back = () => (confirming ? resume() : leave())
+  useBack(true, back)
   return (
     <dialog
       ref={ref}
       aria-labelledby="dialogtitle"
+      onFocus={(e) => {
+        if (e.target.matches('input, textarea')) editor.current = e.target
+      }}
+      onKeyDown={(e) => {
+        // A second native Escape can close the dialog without a cancelable event.
+        if (!unsaved || e.key !== 'Escape' || e.nativeEvent.isComposing) return
+        e.preventDefault()
+        if (!e.repeat) back()
+      }}
       onCancel={(e) => {
         if (e.target !== ref.current) return
         if (unsaved) e.preventDefault()
-        leave()
+        back()
       }}
       onClose={(e) => {
         // Browsers may close a dialog on repeated Escape without asking.
@@ -65,7 +81,7 @@ export function Dialog({ children, close, unsaved }) {
           <div className="discard" role="alertdialog" aria-label={unsaved}>
             <strong>{unsaved}</strong>
             <div>
-              <button className="primary" autoFocus onClick={() => ask(false)}>
+              <button className="primary" autoFocus onClick={resume}>
                 Weitermachen
               </button>
               <button className="secondary" onClick={close}>

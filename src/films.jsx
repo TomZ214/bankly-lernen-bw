@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   CirclePlay,
   BookOpen,
@@ -366,14 +367,13 @@ export function Film({ session, data, update, exit, go, setModal, modal }) {
     setResult({ kind: 'correct', title: 'Richtig!', detail: f.why, xp })
   }
   function retry() {
-    if (finished) {
+    // Enable the field before focusing, still inside the tap that opens the iOS keyboard.
+    if (finished) flushSync(() => {
       setValue('')
       setResult(null)
-    }
-    requestAnimationFrame(() => {
-      input.current?.focus()
-      input.current?.select()
     })
+    input.current.focus()
+    input.current.select()
   }
   return (
     <main className="session film">

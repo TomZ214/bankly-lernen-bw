@@ -89,9 +89,24 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Page overflow')
   const input = loc('.film input')
   const feedback = loc('#film-feedback')
-  async function check(value, expect) {
-    await input.fill(value)
-    await text('Antwort prüfen')
+  async function check(value, expect, retry) {
+    if (retry) {
+      // Observe the original click before a deferred focus can mask a missing phone keyboard.
+      await input.evaluate((field) => {
+        window.addEventListener('click', () => {
+          field.readyOnClick = document.activeElement === field &&
+            field.selectionStart === 0 && field.selectionEnd === field.value.length
+        }, { once: true })
+      })
+      await text(retry)
+      assert(await input.evaluate((field) => field.readyOnClick), retry)
+      await page.keyboard.type(value)
+      assert.equal(await input.inputValue(), value)
+      await page.keyboard.press('Enter')
+    } else {
+      await input.fill(value)
+      await text('Antwort prüfen')
+    }
     await feedback.waitFor()
     assert.match(await feedback.textContent(), expect, value)
     assert(
@@ -120,22 +135,21 @@ try {
   await filter.selectOption('2')
   await loc('.film-filters input').fill('Tilgung')
   await play('rate')
-  for (const [amount, expect] of [
+  for (const [amount, expect, retry] of [
     ['abc', /Eurobetrag/],
-    ['200', /ersten Monat/],
+    ['200', /ersten Monat/, 'Eingabe ändern'],
     ['401,33 €', /Tilgung im zweiten/],
     ['2.384', /Jahreszins/],
     ['198,66', /zu niedrig/],
     ['198,6666', /Runde auf Cent/],
     ['198.667', /Runde auf Cent/],
   ]) {
-    await check(amount, expect)
+    await check(amount, expect, retry)
     if (amount === '200') await snap('film-wrong', '.film form')
   }
   await text('Lösung anzeigen · ohne XP')
   assert.match(await feedback.textContent(), /198,67.*Ohne XP/)
-  await text('Noch einmal üben')
-  await check('198.67 €', /Richtig!.*Ohne XP/)
+  await check('198.67 €', /Richtig!.*Ohne XP/, 'Noch einmal üben')
   await text('Fertig')
   assert.equal(await loc('.film-filters input').inputValue(), 'Tilgung')
   assert.equal((await state()).clips.rate, undefined)

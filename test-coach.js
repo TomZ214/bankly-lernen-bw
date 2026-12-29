@@ -183,8 +183,20 @@ try {
       assert.equal(await input.getAttribute('aria-invalid'), 'true')
       await page.goBack()
       await loc('.discard').waitFor()
-      await text('Weitermachen')
+      await loc('.discard .primary').tap()
       assert.equal(await input.inputValue(), '80,40,4')
+      // Locator.fill or locator.press would silently put the focus back themselves.
+      assert(await input.evaluate((field) => document.activeElement === field))
+      await page.keyboard.type('5')
+      assert.match(await input.inputValue(), /5$/)
+      for (const back of [() => page.goBack(), () => page.keyboard.press('Escape')]) {
+        await back()
+        await loc('.discard').waitFor()
+        await back()
+        await loc('.discard').waitFor({ state: 'detached' })
+        assert(await input.evaluate((field) => document.activeElement === field))
+        assert.match(await input.inputValue(), /5$/)
+      }
     }
     for (const [idx, step] of first.steps.entries()) {
       if (idx > 0) assert.equal(await loc('.coach-tip').count(), 0)
@@ -280,6 +292,12 @@ try {
   await loc('.coach-checked .solved').waitFor()
   assert.match(await loc('.coach-line').innerText(), /§ 675u BGB.*getrennt im nächsten Schritt/)
   await dialog.getByLabel('Schließen').click()
+  await done()
+  await loc('.coach-option.case-karte').tap()
+  await input.tap()
+  await page.keyboard.type('7')
+  await dialog.getByLabel('Schließen').tap()
+  await loc('.discard .secondary').tap()
   await done()
   await loc('.switch').getByText('GAP 2').tap()
   await page.setViewportSize({ width: 375, height: 812 })
