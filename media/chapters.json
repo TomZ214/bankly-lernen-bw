@@ -390,5 +390,23 @@
       ["Wie viel bleibt Mara?", "Die Bank verlangt den Höchstbetrag", "380 € − 50 €", "= 330 €", "Die Bank fordert diese 50 € ein. Von der Erstattung bleiben Mara also 330 €.", "Die Bank fordert diese fünfzig Euro ein. Von der Erstattung bleiben Mara also dreihundertdreißig Euro."],
       ["Nach der Sperranzeige", "Erneuter Missbrauch der Karte", "Kein Betrug durch Mara", "Mara zahlt 0 €", "Nach der Sperranzeige wird die Karte erneut benutzt. Dafür haftet Mara nicht. Anders wäre es, wenn sie selbst betrügt."]
     ]
+  },
+  "abruf": {
+    "chapter": "GAP 2    /    BAUFINANZIERUNG",
+    "symbol": "€",
+    "kind": "drawdown",
+    "sentenceCues": true,
+    "captionLine": 66,
+    "graph": [300000, 120000, 60000, 0.002],
+    "revealAt": [1.35, 6, 4.55, 5.55, 4.1, 3.8, 1.65],
+    "scenes": [
+      ["Zinsen vor der Auszahlung?", "Noras Hausbau in Ulm", "Kreditzusage", "300.000 €", "Die Bank sagt Nora 300.000 € zu. Warum zahlt sie Zinsen auf Geld, das sie noch gar nicht abgerufen hat?", "Die Bank sagt Nora dreihunderttausend Euro zu. Warum zahlt sie Zinsen auf Geld, das sie noch gar nicht abgerufen hat?"],
+      ["Ab wann kostet das Warten?", "Laut Vertrag ab April", "Auf den ungenutzten Teil", "0,2 % pro Monat", "Bis Ende März hält die Bank das Geld kostenlos bereit. Ab April kostet der ungenutzte Teil jeden Monat 0,2 % Bereitstellungszinsen.", "Bis Ende März hält die Bank das Geld kostenlos bereit. Ab April kostet der ungenutzte Teil jeden Monat null Komma zwei Prozent Bereitstellungszinsen."],
+      ["Wie viel liegt im April noch bereit?", "Zusage abzüglich Auszahlung", "300.000 € − 120.000 €", "= 180.000 €", "Bis Ende März nutzt Nora 120.000 €. Im April liegen noch 180.000 € bereit.", "Bis Ende März nutzt Nora hundertzwanzigtausend Euro. Im April liegen noch hundertachtzigtausend Euro bereit."],
+      ["Was kostet der April?", "Monatszins · 0,2 % = 0,002", "180.000 € × 0,002", "= 360 €", "Multipliziere diese 180.000 € mit 0,002. Für April sind das 360 €.", "Multipliziere diese hundertachtzigtausend Euro mit null Komma null null zwei. Für April sind das dreihundertsechzig Euro."],
+      ["Der nächste Bauabschnitt", "Weiterer Abruf am 1. Mai", "180.000 € − 60.000 €", "= 120.000 €", "Am ersten Mai fließen weitere 60.000 €. Noch 120.000 € liegen für Nora bereit.", "Am ersten Mai fließen weitere sechzigtausend Euro. Noch hundertzwanzigtausend Euro liegen für Nora bereit."],
+      ["Was kostet der Mai?", "Bereitstellungszinsen im Mai", "120.000 € × 0,002", "= 240 €", "Der Zinssatz bleibt gleich. Auf den kleineren Rest fallen im Mai nur noch 240 € an.", "Der Zinssatz bleibt gleich. Auf den kleineren Rest fallen im Mai nur noch zweihundertvierzig Euro an."],
+      ["Beide Monate zusammen", "Nur die Bereitstellungszinsen", "360 € + 240 €", "= 600 €", "Für beide Monate zahlt Nora 600 € Bereitstellungszinsen. Die Sollzinsen für das ausgezahlte Geld rechnet sie getrennt.", "Für beide Monate zahlt Nora sechshundert Euro Bereitstellungszinsen. Die Sollzinsen für das ausgezahlte Geld rechnet sie getrennt."]
+    ]
   }
 }

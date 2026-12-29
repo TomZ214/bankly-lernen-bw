@@ -15,7 +15,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
 - Am Schalter mit vier verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Immobilienfinanzierung und Anleihen
 - Buchungswerkstatt mit 20 Bankbelegen für Lernfeld 7. Wähle die Konten für Soll und Haben. Pro Beleg gibt es 3 XP im ersten Versuch oder 1 XP nach einem Tipp. Gespeichert wird nach fünf Belegen. Das Spiel ist auch in den passenden Lektionen verlinkt.
-- 24 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
+- 25 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps
 - Kostenloser monatlicher Saisonpass mit sechs Stufen, drei Missionen, persönlicher Sammlung und monatlichem Rechenfall
 - 78 durchsuchbare Karteikarten, davon 62 Begriffskarten und 16 Rechenkarten mit freier Eingabe, Hinweisen und Rechenweg
@@ -64,7 +64,9 @@ Für den Rentenbeginn in LF 12 unterscheiden wir die [Regelaltersrente nach § 3
 
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 57 der 167 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 58 der 167 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+
+Im Video zu „Baufortschritt und Abrufkosten“ (LF 9) zeigen fünf Bausteine, auf welchen Betrag nach einem zweiten Abruf noch Bereitstellungszinsen anfallen. Die Aufgabe zum Nachrechnen nutzt einen anderen Monatszins und andere Beträge.
 
 Untertitel erscheinen direkt unter dem Bild. Die Zeile bleibt beim Satzwechsel gleich hoch. Beim Vollbild übernimmt der Browser den deutschen WebVTT-Track. Mit den Bedienelementen lassen sich die letzten fünf Sekunden wiederholen, die Untertitel abschalten und das Tempo von 0,75× bis 2× einstellen. Falls das Video unterwegs nicht lädt, bleiben Kurztext und Aufgabe verfügbar.
 

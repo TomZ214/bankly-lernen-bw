@@ -32,6 +32,7 @@ const solutions = {
   schutz: [68000, 92000].reduce((sum, own) => sum + Math.min(100000, own + 40000 / 2), 0),
   // Both debits are reversed. Only the pre-notification loss gives rise to a claim here.
   karte: (420 - Math.min(420, 50)) + 90,
+  abruf: (2 * (360000 - 150000) - 90000) / 400,
 }
 const lessonIds = new Set()
 const fields = new Map()
@@ -186,7 +187,7 @@ try {
       await check('6', /passen zum Video/)
       assert.equal((await state()).clips.bezug, undefined)
     }
-    if (['dispo', 'miete', 'schutz', 'karte'].includes(key)) {
+    if (['dispo', 'miete', 'schutz', 'karte', 'abruf'].includes(key)) {
       await snap(key + '-caption', '.film video')
       const captions = await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues, (c) => [c.startTime, c.endTime, c.text]),
@@ -201,10 +202,27 @@ try {
         assert(lines.split('\n').length <= 2)
       }
     }
-    if (key === 'schutz' || key === 'karte') {
+    if (['schutz', 'karte', 'abruf'].includes(key)) {
       assert(await loc('video').evaluate((v) =>
         Array.from(v.textTracks[0].cues).every((cue) => !cue.snapToLines && cue.line === 66),
       ), 'Untertitel unter dem Diagramm')
+    }
+    if (key === 'abruf') {
+      assert.deepEqual(f.lessons, ['9-6'])
+      const { graph: [credit, first, second, rate], scenes } = JSON.parse(fs.readFileSync('media/chapters.json')).abruf
+      const unused = [credit - first, credit - first - second]
+      const [april, may] = unused.map((rest) => rest * rate)
+      assert.deepEqual([april, may, april + may], [360, 240, 600])
+      assert.deepEqual([3, 5, 6].map((i) => scenes[i][3]), ['= 360 €', '= 240 €', '= 600 €'])
+      await check('525,00', /Juni stimmt/)
+      await check('300', /Juli stimmt/)
+      await check('1.050 €', /Juli sinkt/)
+      await check('600', /Nora im Film/)
+      await check('975', /ausgezahlten Beträgen/)
+      await check('1 800 Euro', /schon ausgezahlt/)
+      await check('68.75', /durch zwölf/)
+      await check('8250', /Faktor 0,0025/)
+      assert.equal((await state()).clips.abruf, undefined)
     }
     if (key === 'karte') {
       assert.deepEqual(f.lessons, ['2-12'])
@@ -291,6 +309,7 @@ try {
     'Periodengerechte Abgrenzung',
     'Einlagensicherung im Ernstfall',
     'Kartenmissbrauch & Phishing',
+    'Baufortschritt und Abrufkosten',
   ]) {
     await school.fill(topic)
     await page.getByLabel(topic, { exact: true }).check()
@@ -299,8 +318,12 @@ try {
   await loc('.videos').waitFor()
   assert.deepEqual(
     (await loc('[data-film]').evaluateAll((nodes) => nodes.map((n) => n.dataset.film))).sort(),
-    ['bezug', 'dispo', 'import', 'karte', 'konto', 'miete', 'schutz'],
+    ['abruf', 'bezug', 'dispo', 'import', 'karte', 'konto', 'miete', 'schutz'],
   )
+  await play('abruf')
+  await check('825,00 €', /Richtig!.*Wiederholung.*Ohne XP/)
+  await fit()
+  await text('Fertig')
   await play('karte')
   await check('460,00 Euro', /Richtig!.*Wiederholung.*Ohne XP/)
   await fit()

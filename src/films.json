@@ -376,5 +376,19 @@
     "hint": "Addiere zuerst die beiden nicht autorisierten Abhebungen. Prüfe dann, für welche davon die Bank Schadenersatz verlangen darf. Welche Obergrenze gilt hier?",
     "why": "Die Bank erstattet beide Abhebungen in voller Höhe. Das sind 420 € + 90 € = 510 €. Für die erste kann sie hier 50 € Schadenersatz verlangen. Für die zweite haftet Nina nach der Sperranzeige nicht. Ihr bleiben 510 € − 50 € = 460 €.",
     "transcript": "Um 10:10 Uhr hebt ein Dieb mit Maras Karte und der ausgespähten PIN 380 € ab. Die PIN allein belegt hier keine Zustimmung (§ 675w BGB). Die Bank muss die nicht autorisierte Abhebung vollständig erstatten (§ 675u BGB). Um 10:15 Uhr meldet Mara den Diebstahl. Sie hätte ihn bereits vor der Abhebung bemerken können und war nur leicht fahrlässig. Bei dieser Abhebung mit Karte und PIN darf die Bank bis zu 50 € Schadenersatz verlangen (§ 675v BGB). Sie fordert den Höchstbetrag. Von der Erstattung bleiben Mara 380 € − 50 € = 330 €. Für einen weiteren Missbrauch um 10:20 Uhr haftet Mara nach der Sperranzeige ohne eigene Betrugsabsicht nicht."
+  },
+  "abruf": {
+    "title": "Was kostet das Warten beim Hausbau?",
+    "duration": "0:56",
+    "topic": "Bereitstellungszinsen",
+    "lf": 9,
+    "lessons": [
+      "9-6"
+    ],
+    "question": "Die Bank hat 360.000 € zugesagt. Bis Ende Mai hat Luis 150.000 € abgerufen. Ab Juni zahlt er monatlich 0,25 % auf den noch nicht abgerufenen Betrag. Am 1. Juli ruft er weitere 90.000 € ab. Sonst ändert sich nichts. Wie hoch sind die Bereitstellungszinsen für Juni und Juli zusammen?",
+    "answer": 825,
+    "hint": "Ziehe von der Zusage alle bisherigen Auszahlungen ab. Für Juli sinkt der Rest um weitere 90.000 €. Rechne für jeden Monat mit 0,25 % und addiere beide Zinsbeträge.",
+    "why": "Im Juni liegen 360.000 € − 150.000 € = 210.000 € bereit. Das kostet 210.000 € × 0,0025 = 525 €. Ab dem 1. Juli bleiben 210.000 € − 90.000 € = 120.000 €. Dafür fallen 300 € an. Zusammen sind es 525 € + 300 € = 825 €.",
+    "transcript": "Die Bank sagt Nora 300.000 € für den Hausbau in Ulm zu. Bis Ende März fallen laut Vertrag keine Bereitstellungszinsen an. Ab April berechnet die Bank 0,2 % pro Monat auf den ungenutzten Teil. Nora hat bis Ende März 120.000 € abgerufen. Für April zahlt sie daher 180.000 € × 0,002 = 360 €. Am 1. Mai ruft sie weitere 60.000 € ab. Im Mai bleiben 120.000 € ungenutzt. Das kostet 120.000 € × 0,002 = 240 €. Die Bereitstellungszinsen ergeben zusammen 600 €. Die Sollzinsen auf den ausgezahlten Kredit kommen getrennt dazu."
   }
 }

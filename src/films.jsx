@@ -276,6 +276,21 @@ export function Film({ session, data, update, exit, go, setModal, modal }) {
       if (n === 100000) return 'Diese Grenze gilt je Person. Addiere noch den gedeckten Betrag von Mira.'
       if (n === 12000) return 'So viel liegt bei Ben über der Grenze. Ziehe den Betrag von der Summe aller Einlagen ab.'
     }
+    if (key === 'abruf') {
+      if (n === 525) return 'Der Juni stimmt. Wie viel liegt nach dem Abruf am 1. Juli noch bereit?'
+      if (n === 300) return 'Der Juli stimmt. Im Juni lagen noch 90.000 € mehr bereit. Addiere die Zinsen für beide Monate.'
+      if (n === 1050)
+        return 'So viel kosten zwei Monate mit je 210.000 €. Im Juli sinkt der ungenutzte Betrag um 90.000 €.'
+      if (n === 600)
+        return '600 € passen zu Nora im Film. Bei Luis gelten 0,25 % und der zweite Abruf senkt erst im Juli die Zinsen.'
+      if (n === 975)
+        return 'Du hast mit den ausgezahlten Beträgen gerechnet. Bereitstellungszinsen fallen hier auf den ungenutzten Teil an.'
+      if (n === 1800)
+        return 'Ein Teil der 360.000 € ist schon ausgezahlt. Ziehe für jeden Monat die bisherigen Auszahlungen ab.'
+      if (n === 68.75)
+        return 'Die 0,25 % gelten schon für einen Monat. Du musst den Betrag nicht noch einmal durch zwölf teilen.'
+      if (n === 8250 || n === 82.5) return 'Prüfe das Komma. 0,25 % entsprechen dem Faktor 0,0025.'
+    }
     if (key === 'karte') {
       if (n === 510)
         return 'Die volle Erstattung stimmt. Jetzt fehlt der getrennte Schadenersatz für die Abhebung vor der Sperranzeige.'

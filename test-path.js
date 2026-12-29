@@ -112,6 +112,7 @@ try {
       2: ['karte', '510', /zu hoch.*Schadenersatz/, '460,00', 'Kartenmissbrauch & Phishing'],
       4: ['schutz', '200.000', /zu hoch.*Spielraum/, '188.000,00', 'Einlagensicherung im Ernstfall'],
       7: ['miete', '5.130', /zu hoch.*Kaution/, '4.410,00', 'Periodengerechte Abgrenzung'],
+      9: ['abruf', '525', /zu niedrig.*Juni stimmt/, '825,00', 'Baufortschritt und Abrufkosten'],
     }[lf]
     if (example) {
       await p.setViewportSize({ width: 320, height: 700 })

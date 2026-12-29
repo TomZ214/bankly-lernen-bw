@@ -20,6 +20,7 @@ function draw({ t, marks, name, chapter }) {
           rent: '#99eaff',
           deposits: '#78f0ce',
           card: '#72efd6',
+          drawdown: '#81efe0',
           discount: '#d3b3ff',
           ticket: '#ffe092',
           compare: '#6ee4ff',
@@ -78,6 +79,7 @@ function draw({ t, marks, name, chapter }) {
           rent: '#323962',
           deposits: '#15425e',
           card: '#224269',
+          drawdown: '#184c62',
           discount: '#3e2956',
           ticket: '#22415c',
           compare: '#153f57',
@@ -142,7 +144,130 @@ function draw({ t, marks, name, chapter }) {
       if (part > 0) rect(left, y + 29, ((432 * n) / max) * part, 36, 14, color)
     }
     const intro = ease(t / 1.05)
-    if (kind === 'card') {
+    if (kind === 'drawdown') {
+      const [limit, first, next, rate] = graph
+      const blue = '#92b8ff'
+      const april = limit - first
+      const may = april - next
+      if (phase === 0) {
+        // A little building site. The crane lowers the roof onto the new house.
+        const path = (points, color, width = 0) => {
+          g.beginPath()
+          for (const [x, y] of points) g.lineTo(x, y)
+          if (width) {
+            g.lineWidth = width
+            g.strokeStyle = color
+            g.stroke()
+          } else {
+            g.fillStyle = color
+            g.fill()
+          }
+        }
+        const landed = reveal(1.35, 3.45)
+        const raised = reveal(5, 1.65)
+        const x = 278 - 76 * (1 - intro) + 82 * raised
+        const y = 362 - 62 * (1 - landed)
+        const cable = y - 32 - 60 * raised
+        rect(64, 534, 432, 20, 10, '#0f2a45')
+        for (const [cx, h] of [[121, 106], [82, 73], [375, 94]]) {
+          rect(cx - 5, 490, 10, 46, 3, '#699cb2')
+          for (const v of [0, 29]) path([[cx, 492 - h + v], [cx - 44, 475 + v], [cx + 44, 475 + v]], '#32899a')
+        }
+        // Lattice mast and jib.
+        for (let i = 0; i < 7; i++) {
+          const a = 261 + i * 39
+          path([[413, a], [447, a + 39], [413, a + 39], [447, a]], '#e99d45', 5)
+        }
+        for (const a of [406, 445]) rect(a, 247, 10, 287, 3, amber)
+        for (let i = 0; i < 7; i++) {
+          const a = 181 + i * 44
+          path([[a, 250], [a + 22, 227], [a + 44, 250]], '#eeaa51', 5)
+        }
+        rect(175, 222, 321, 8, 4, '#ffe49a')
+        rect(175, 247, 321, 10, 5, amber)
+        rect(386, 258, 69, 54, 7, amber)
+        rect(393, 265, 36, 30, 4, navy)
+        rect(435, 265, 12, 30, 3, navy)
+        rect(393, 516, 75, 20, 5, pen)
+        rect(x - 3, 252, 6, cable - 252, 3, '#c6e7fa')
+        rect(x - 17, 243, 34, 20, 5, '#d78a3b')
+        rect(x - 12, cable - 7, 24, 21, 6, amber)
+        if (raised < 1)
+          path([[x - 81, y + 53], [x, cable + 8], [x + 81, y + 53]], '#d8edff', 5 * (1 - raised))
+        animate(0, () => {
+          rect(190, 424, 175, 109, 3, '#ffefce')
+          rect(190, 424, 175, 16, 2, '#c1d6de')
+          rect(255, 462, 46, 71, 5, '#285573')
+          rect(285, 494, 8, 8, 4, amber)
+          for (const a of [202, 313]) {
+            rect(a, 458, 40, 43, 4, '#287091')
+            rect(a + 5, 464, 13, 30, 2, '#84e1ed')
+            rect(a + 22, 464, 13, 30, 2, '#84e1ed')
+          }
+          rect(169, 529, 215, 10, 4, pen)
+        })
+        const center = 278 - 76 * (1 - intro)
+        path([[center - 109, y + 63], [center, y - 13], [center + 109, y + 63]], '#1eaeab')
+        path([[center - 109, y + 63], [center, y - 13], [center + 109, y + 63]], accent, 12)
+        rect(center - 16, y + 16, 32, 32, 16, '#175b75')
+      } else if (phase === 1) {
+        // The end of the free period is fixed between March and April.
+        for (const [i, month] of ['Jan', 'Feb', 'Mär', 'Apr', 'Mai'].entries()) {
+          const x = left + i * 88
+          const color = i < 3 ? blue : accent
+          animate(i < 3 ? i * 0.38 : 3.42 + (i - 3) * 0.6, () => {
+            rect(x, 310, 78, 93, 12, '#edf6ff')
+            rect(x, 310, 78, 29, 9, color)
+            for (const offset of [16, 53]) rect(x + offset, 299, 9, 24, 3, '#7697b0')
+            text(month, x + 39, 373, 30, navy)
+          })
+        }
+        animate(1.34, () => {
+          rect(left, 424, 254, 5, 3, blue)
+          text('0 €', 191, 473, 40, blue)
+        })
+        animate(wait, () => {
+          rect(328, 424, 166, 5, 3, accent)
+          text('0,2 %', 411, 473, 40, accent)
+        })
+      } else if (phase < 6) {
+        // Each tile represents €60,000. The third one switches sides on 1 May.
+        const paid = phase === 2 ? first * reveal(0.7, 1.65)
+          : phase === 3 ? first : phase === 4 ? first + next * reveal(1.1, 1.95) : first + next
+        const share = (paid / limit) * 5
+        rect(left, 234, 428, 68, 18, soft)
+        text('Zusage', 86, 270, 37, '#fff', 'left')
+        text(euro(limit), 473, 270, 36, '#fff', 'right')
+        for (let i = 0; i < 5; i++) {
+          const x = left + i * 87
+          const used = Math.max(0, Math.min(1, share - i))
+          rect(x, 328, 78, 71, 12, accent)
+          if (used > 0) rect(x, 328 - 10 * Math.sin(PI * used), 78, used * 71, 12, blue)
+          // Mark money already used with a tick as well as a separate colour.
+          if (used === 1) {
+            g.beginPath()
+            g.moveTo(x + 21, 365)
+            g.lineTo(x + 34, 377)
+            g.lineTo(x + 58, 350)
+            g.strokeStyle = navy
+            g.lineWidth = 8
+            g.stroke()
+          }
+        }
+        const row = (y, title, amount, color) => {
+          rect(left, y - 12, 24, 24, 7, color)
+          text(title, 104, y + 2, 33, color, 'left')
+          if (paid === 0 || paid === first || paid === first + next)
+            text(euro(amount), 492, y + 2, 37, color, 'right')
+        }
+        row(457, 'Abgerufen', paid, blue)
+        row(523, 'Noch bereit', limit - paid, accent)
+      } else {
+        const max = april * rate
+        meter(274, max, max, 'April', euro(max), blue, reveal(0.08))
+        meter(434, may * rate, max, 'Mai', euro(may * rate), accent, reveal(0.65))
+      }
+    } else if (kind === 'card') {
       const [amount, claim] = graph
       const coral = '#ffab92'
       const dot = (x, y, r, color) => rect(x - r, y - r, r * 2, r * 2, r, color)
