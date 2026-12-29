@@ -33,6 +33,8 @@ const answers = new Map([
   ['Gliedertaxe mit Progression', (160000 * (25 + 2 * (70 / 2 - 25))) / 100],
   ['Tariferhöhung beim Wechsel in Teilzeit', (6 * 3000 * 1.04 + 450) * 0.8],
   ['Reales BIP je Einwohner', 8_736_000_000 / (200000 * 1.04) / 1.05],
+  ['Rücklastschriften beim Ruderverein', (2 * 6800 + 1850 - 11000) / 100],
+  ['Teilverkauf aus dem Fondssparplan', (((90 / 36 + 90 / 45) * 5180) / 2 - 290) / 100],
 ])
 assert.equal(answers.size, calculations.length)
 assert.equal(Object.values(concepts).flat().length, 62)
@@ -42,12 +44,15 @@ assert.equal(
       .flat()
       .map((c) => c[0]),
   ).size,
-  90,
+  92,
 )
 assert.equal(new Set(calculations.map((t) => t.lf)).size, 14)
 assert.equal(cards.W.length, 2)
 for (const task of calculations) {
   assert.equal(task.answer, answers.get(task.title), task.title)
+  const euros = task.answer.toLocaleString('de-DE', { minimumFractionDigits: Number.isInteger(task.answer) ? 0 : 2 }) + ' €'
+  assert(task.hint && !task.hint.includes(euros), task.title)
+  assert(task.solution.includes(euros), task.title)
   assert(cards[task.lf].some((pair) => pair[2] === task))
 }
 const browser = await chromium.launch({
@@ -88,7 +93,7 @@ try {
     await p.setViewportSize({ width: gap === 1 ? 320 : 1080, height: gap === 1 ? 640 : 800 })
     await p.emulateMedia({ colorScheme: gap === 1 ? 'dark' : 'light' })
     const before = await state()
-    const size = 14
+    const size = 15
     await text(size + ' Rechenkarten')
     const seen = new Set()
     const first = await loc('dialog h2').textContent()
@@ -195,7 +200,7 @@ try {
   await text('Fertig')
   assert.deepEqual(errors, [])
   console.log(
-    '28 Rechenkarten in 13 Lernfeldern und WiSo BW nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Filter, Begriffskarten, 320 px und Desktop OK.',
+    '30 Rechenkarten in 13 Lernfeldern und WiSo BW nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Filter, Begriffskarten, 320 px und Desktop OK.',
   )
 } finally {
   await browser.close()

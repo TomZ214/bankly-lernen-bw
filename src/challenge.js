@@ -140,7 +140,7 @@ export const challenges = {
   9: {
     title: 'Kauf mit Renovierung und Rücklage',
     prompt:
-      'Ein Paar kauft in Esslingen eine Wohnung für 425.000 €. Rechne mit 5 % Grunderwerbsteuer und 2 % für Notar und Grundbuch, jeweils vom Kaufpreis. Die Renovierung kostet 24.750 €. Von 112.500 € Ersparnissen bleiben 13.000 € als Reserve unangetastet. Weitere Kosten gibt es nicht. Der Rest wird zu 3,6 % Sollzins und 2,5 % anfänglicher Tilgung pro Jahr finanziert. Welche anfängliche Monatsrate ergibt sich bei zwölf gleichen Raten, gerundet auf Cent?',
+      'Ein Paar kauft in Esslingen eine Wohnung für 425.000 €. Die Grunderwerbsteuer beträgt 5 % des Kaufpreises. Für Notar und Grundbuch fallen zusammen 2 % des Kaufpreises an. Die Renovierung kostet 24.750 €. Von 112.500 € Ersparnissen bleiben 13.000 € als Reserve unangetastet. Weitere Kosten gibt es nicht. Der Rest wird zu 3,6 % Sollzins und 2,5 % anfänglicher Tilgung pro Jahr finanziert. Welche anfängliche Monatsrate ergibt sich bei zwölf gleichen Raten, gerundet auf Cent?',
     unit: '€',
     answer: 1931.67,
     tip: 'Ermittle die Gesamtkosten und ziehe nur das einsetzbare Eigenkapital ab. Aus dem Kredit folgt die Annuität.',

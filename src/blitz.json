@@ -5174,7 +5174,7 @@
    "Betrag und Fälligkeit",
    "Saldo und Kreditrahmen",
    "Gebühr und Wertstellung",
-   "Mit Betrag und Fälligkeit kann das Mitglied planen, wann es wie viel Geld auf dem Konto braucht."
+   "Mit Betrag und Fälligkeit weiß der Zahler, wann er wie viel Geld auf dem Konto braucht."
   ]
  },
  {
@@ -5182,8 +5182,8 @@
   "lf": 3,
   "lesson": "3-14",
   "q": [
-   "Zwei Einzüge, ein Mandat. Was unterscheidet die Zahlungen?",
-   "Je eine End-to-End-Referenz",
+   "Zwei Einzüge, ein Mandat. Was kann der Verein je Zahlung neu vergeben?",
+   "Eine End-to-End-Referenz",
    "Die Mandats­referenz",
    "Die Gläubiger-ID",
    "Der Verein kann jedem Einzug eine eigene End-to-End-Referenz geben. So lässt sich eine Rücklast­schrift dem passenden Beitrag zuordnen."

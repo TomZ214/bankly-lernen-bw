@@ -371,9 +371,9 @@ export const cases = {
           ],
           [
             'Die Nachzahlung beginnt doch erst nach der Pause. Könnten 14 Monate reichen, wenn der Versicherer die Frist zinsfrei verlängert?',
-            'Bei 50 € Spielraum reichen 14 Monate für 700 €. Für die letzten 20 € brauchen Sie noch einen Monat.',
+            'Nein. In 14 Monaten könnten Sie höchstens 700 € nachzahlen. Bei 15 gleichen Raten wären es 48 € im Monat.',
             'Ja, bei rund 50 € Nachzahlung über 14 Monate kommen Sie mit den 170 € monatlich hin.',
-            'Vom Monatsbudget bleiben 170 € − 120 € = 50 €. Für 720 € braucht Samir mindestens 15 Monate. Eine längere Frist müsste er erst vereinbaren.',
+            '720 € ÷ 15 = 48 €. Mit dem laufenden Beitrag zahlt Samir dann 120 € + 48 € = 168 € im Monat. Der Versicherer müsste der Verlängerung zustimmen.',
           ],
         ],
       ],

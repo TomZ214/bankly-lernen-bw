@@ -58,7 +58,7 @@ export const calculations = [
     answer: 5630,
     hint: 'Ermittle zuerst den Zielbetrag. Ziehe dann das heutige Guthaben und alle zwölf Einzahlungen ab.',
     solution:
-      'Das Mindestguthaben liegt bei 26.000 €. Nach zwölf Monaten sind 17.250 € + 12 × 260 € = 20.370 € angespart. Es fehlen 5.630 €. Für die Zuteilung können weitere Bedingungen gelten.',
+      'Das Mindestguthaben liegt bei 26.000 €. Nach den zwölf Einzahlungen sind 17.250 € + 12 × 260 € = 20.370 € angespart. Es fehlen 5.630 €. Für die Zuteilung können weitere Bedingungen gelten.',
   },
   {
     lf: 5,
@@ -278,5 +278,25 @@ export const calculations = [
     hint: 'Bereinige zuerst das nominale BIP um die Preisentwicklung. Teile durch die heutige Bevölkerungszahl und achte auf die Einheit Millionen.',
     solution:
       'Real sind es 8.736 × 100 ÷ 105 = 8.320 Millionen Euro. Heute leben dort 200.000 × 1,04 = 208.000 Menschen. Pro Kopf ergeben sich 8.320.000.000 € ÷ 208.000 = 40.000 €.',
+  },
+  {
+    lf: 3,
+    title: 'Rücklastschriften beim Ruderverein',
+    prompt:
+      'Der Ruderverein zieht für zwei Geschwister je 68 € Jahresbeitrag ein. Beide Lastschriften gehen zurück. Ihr Vater überweist 110 €, davon laut Verwendungszweck 18,50 € für ein Trikot und den Rest für die Beiträge. Wie viel fehlt noch an Beiträgen?',
+    answer: 44.5,
+    hint: 'Beide Beiträge sind wieder offen. Welcher Teil der Überweisung bleibt nach Abzug des Trikotpreises für die Beiträge?',
+    solution:
+      'Nach den Rücklastschriften fehlen 2 × 68 € = 136 €. Auf die Beiträge entfallen 110 € − 18,50 € = 91,50 €. Offen bleiben 136 € − 91,50 € = 44,50 €.',
+  },
+  {
+    lf: 8,
+    title: 'Teilverkauf aus dem Fondssparplan',
+    prompt:
+      'Mara investiert zweimal je 90 € in denselben Fonds, erst zu 36 €, dann zu 45 € je Anteil. Sie verkauft die Hälfte dieser Anteile zu je 51,80 €. Bruchteile sind möglich. Die Käufe waren gebührenfrei. Beim Verkauf zieht die Bank 2,90 € vom Erlös ab. Wie viel erhält Mara vor Steuern?',
+    answer: 113.65,
+    hint: 'Teile jede Rate durch ihren Kaufkurs. Halbiere die Summe der Anteile und ziehe das Entgelt erst vom Verkaufserlös ab.',
+    solution:
+      'Die Käufe ergeben 90 € ÷ 36 € = 2,5 und 90 € ÷ 45 € = 2 Anteile. Mara verkauft 4,5 ÷ 2 = 2,25 Anteile. Sie erhält 2,25 × 51,80 € − 2,90 € = 113,65 €.',
   },
 ]

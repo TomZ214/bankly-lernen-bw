@@ -21,7 +21,13 @@ assert.deepEqual(links('2-0', 'A-2', '2-0'), links('A-2'))
 assert.deepEqual(links('A-2').guides, [2])
 assert.deepEqual(titles('A-2'), ['Gehaltseingang und Freiposten'])
 assert.deepEqual(titles('2-10'), ['Geldautomat in Prag'])
+assert.deepEqual(titles('3-14'), ['Rücklastschriften beim Ruderverein'])
 assert.deepEqual(titles('B-2', '8-2'), ['Restbetrag nach der Wiederanlage'])
+assert.deepEqual(titles('8-11'), ['Teilverkauf aus dem Fondssparplan'])
+assert.deepEqual(titles('8-11', '3-14', '8-11'), [
+  'Rücklastschriften beim Ruderverein',
+  'Teilverkauf aus dem Fondssparplan',
+])
 assert.deepEqual(titles('W-6'), ['Reales BIP je Einwohner'])
 assert.deepEqual(links('4-5', '1-0', '2-10'), links('2-10', '1-0', '4-5'))
 
@@ -47,7 +53,7 @@ assert.equal(challenges['12-rente'].answer, +(2400 * 1.03 * 1.02 - 1560 - 5160 /
 
 const all = studyLinks(lessons)
 assert.deepEqual(all.guides, Object.keys(guides).map(Number))
-assert.equal(all.cards.length, 27)
+assert.equal(all.cards.length, 29)
 assert.equal(new Set(all.cards).size, all.cards.length)
 assert(all.cards.every((pair) => pair[2] && cards[pair[2].lf].includes(pair)))
 // Five short practice sessions should cover the same set as one long one,
