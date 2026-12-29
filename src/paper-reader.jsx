@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight, Files, FolderOpen, LockKeyhole, Minus, Plus, Trash2 } from 'lucide-react'
-import { keepEarlyModules } from './offline'
+import { ChevronDown, ChevronLeft, ChevronRight, Download, Files, FolderOpen, LockKeyhole, Minus, Plus, Trash2 } from 'lucide-react'
+import { keepEarlyModules, keepEarlySheet } from './offline'
 import './paper-reader.css'
 
 const accept = '.pdf,application/pdf,image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif'
@@ -190,19 +190,31 @@ function Book({ files, pdf }) {
   )
 }
 
-function Document({ files }) {
+// Only built-in sheets have a URL. Never submit the user's files or their names.
+async function sheetBytes(url, signal) {
+  const response = await keepEarlySheet(fetch(url, { signal }))
+  if (!response.ok || response.redirected || !/^application\/pdf\b/i.test(response.headers.get('content-type')))
+    throw new Error('Sheet unavailable')
+  return response.arrayBuffer()
+}
+
+function Document({ files, sheet }) {
+  const [attempt, retry] = useState(0)
   const [book, setBook] = useState(null)
   useEffect(() => {
     let closed = false, task
+    const controller = new AbortController()
     function release() {
+      controller.abort()
       task?.destroy().catch(() => {})
       task = null
     }
     async function read() {
-      if (!isPdf(files[0])) return null
-      const { openPaperPdf } = await import('./paper-pdf')
-      if (closed) return
-      const bytes = await files[0].arrayBuffer()
+      if (!sheet && !isPdf(files[0])) return null
+      const [{ openPaperPdf }, bytes] = await Promise.all([
+        import('./paper-pdf'),
+        sheet ? sheetBytes(sheet.url, controller.signal) : files[0].arrayBuffer(),
+      ])
       if (closed) return
       task = openPaperPdf(bytes)
       return task.promise
@@ -212,6 +224,10 @@ function Document({ files }) {
     }).catch(error => {
       if (closed) return
       release()
+      if (sheet) {
+        setBook({ files, message: 'Das Übungsblatt konnte nicht geladen werden. Unter „Antworten“ kannst du die Aufgaben trotzdem lesen und bearbeiten.' })
+        return
+      }
       let message = 'Die PDF konnte nicht geöffnet werden. Prüfe deine Verbindung oder wähle Bilder der Seiten.'
       if (error.name === 'PasswordException')
         message = 'Diese PDF ist passwortgeschützt. Wähle eine PDF ohne Passwort oder Bilder der Seiten.'
@@ -225,13 +241,33 @@ function Document({ files }) {
       closed = true
       release()
     }
-  }, [files])
+  }, [files, sheet, attempt])
   if (book?.files !== files) return <div className="paper-reader-wait" role="status">Bogen wird geöffnet …</div>
-  if (book.message) return <div className="paper-reader-issue" role="alert">{book.message}</div>
+  if (book.message) return (
+    <div className="paper-reader-issue" role="alert">
+      {book.message}
+      {sheet && <button type="button" onClick={() => { setBook(null); retry(n => n + 1) }}>Erneut versuchen</button>}
+    </div>
+  )
   return <Book files={files} pdf={book.pdf} />
 }
 
-export function PaperReader({ files, onChange }) {
+export function PaperReader({ files, sheet, onChange }) {
+  if (sheet) return (
+    <section className="paper-reader" aria-label="Bankly-Übungsblatt">
+      <div className="paper-reader-files">
+        <span>Lösung auf Seite 2</span>
+        <a className="past-link" href={sheet.url} download={sheet.filename}>
+          <Download size={16} aria-hidden="true" /> PDF sichern
+        </a>
+      </div>
+      <Document files={files} sheet={sheet} />
+    </section>
+  )
+  return <PrivateReader files={files} onChange={onChange} />
+}
+
+function PrivateReader({ files, onChange }) {
   const input = useRef(null)
   const choose = useRef(null)
   const [issue, setIssue] = useState('')

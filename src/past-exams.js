@@ -45,7 +45,7 @@ const hints = {
   vermoegen: {
     w2024: [{ ref: 'Aufgabe 1.5', revealsAnswer: true, topic: 'Für die Wertstellung der Belastung gilt der 11. November 2024.', url: vermoegen }],
     w2022: [
-      { ref: 'Anlage 10', topic: 'In Zeile 2, Spalte 1 ist das Bruttojahreseinkommen des Vorjahres gemeint.', url: vermoegen },
+      { ref: 'Anlage 10', revealsAnswer: true, topic: 'In Zeile 2, Spalte 1 ist das Bruttojahreseinkommen des Vorjahres gemeint.', url: vermoegen },
       { ref: 'Aufgabe 2.2.2', revealsAnswer: true, topic: 'Die volle Kinderzulage für bis Ende 2007 geborene Kinder beträgt im damaligen Fall 185 €.', url: vermoegen },
     ],
   },

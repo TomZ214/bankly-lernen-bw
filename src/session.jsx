@@ -165,7 +165,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     right = answer === q.answer,
     last = idx === qs.length - 1,
     review = minutes && (last ? unanswered > 0 || flags.length > 0 : unanswered === 0)
-  const finish = () => {
+  const finish = (event) => {
     if (sent.current) return
     if (minutes && !expired && Date.now() >= end) return expire()
     sent.current = true
@@ -201,7 +201,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         done,
         results,
       })
-    tap.current.at = performance.now()
+    arm(event)
     const advanced =
       first && pass && lesson &&
       findField(lesson.lf).lessons.find((l) => !data.done[l.id])?.id === lesson.id
@@ -212,10 +212,28 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     if (expired && !result) finish()
   }, [expired])
   // The buttons follow each other in the same place. A double tap must neither skip the explanation nor the result.
-  const tap = useRef({ touch: false, at: -Infinity })
-  const hasty = () => tap.current.touch && performance.now() - tap.current.at < 400
-  function move(index) {
+  const tap = useRef({ started: null, at: -Infinity })
+  function press(event) {
+    // A finger can land in the guard interval and lift after it ends.
+    tap.current.started = event.pointerType === 'touch' ? performance.now() : null
+  }
+  // WebKit can label the click following a touch as a mouse click. Trust
+  // pointerdown for that distinction. Keyboard activation has no click count.
+  const touch = (event) => tap.current.started !== null && event?.detail > 0
+  function arm(event) {
+    tap.current.at = touch(event) ? performance.now() : -Infinity
+  }
+  function hasty(event) {
+    return touch(event) && tap.current.started - tap.current.at < 400
+  }
+  function guardResult(event) {
+    if (!hasty(event)) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+  function move(index, event) {
     if (minutes && Date.now() >= end) return expire()
+    arm(event)
     list(false)
     check(false)
     at(index)
@@ -225,23 +243,24 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     if (Date.now() >= end) return expire()
     markForLater((current) => current.includes(idx) ? current.filter((i) => i !== idx) : [...current, idx])
   }
-  function advance() {
+  function advance(event) {
     if (minutes && Date.now() >= end) return expire()
     if ((!answer && !minutes) || result) return
-    if ((checked || (minutes && !answer)) && hasty()) return
+    if (hasty(event)) return
     if (!minutes && !checked) {
-      tap.current.at = performance.now()
+      arm(event)
       check(true)
       return
     }
     if (review) return list(true)
-    if (last) return finish()
-    if (minutes) tap.current.at = performance.now()
-    move(idx + 1)
+    if (last) return finish(event)
+    move(idx + 1, event)
   }
   const select = (opt) => {
     if (minutes && Date.now() >= end) return expire()
     if (checked) return
+    // Selecting an answer is a fresh action, even in a fast timed test.
+    tap.current.at = -Infinity
     // Editing an earlier question must preserve every later choice.
     const changed = answers.slice()
     while (changed.length < idx) changed.push(null)
@@ -280,7 +299,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     const firstError = qs.findIndex((q, i) => answers[i] !== q.answer)
     const issue = qs[firstError]
     return (
-      <main className="session results">
+      <main className="session results" onPointerDownCapture={press} onClickCapture={guardResult}>
         <div className="center">
           {first && <SeasonCheer win={pass} data={data} />}
           <small>{title}</small>
@@ -313,7 +332,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           {missed > 0 && (
             <button
               className="review-jump"
-              onClick={() => !hasty() && setFilter({ mode: 'errors', jump: true })}
+              onClick={() => setFilter({ mode: 'errors', jump: true })}
               aria-controls="solutions"
             >
               <BookOpenCheck size={21} />
@@ -327,7 +346,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           {flags.length > 0 && (
             <button
               className="review-marked"
-              onClick={() => !hasty() && setFilter({ mode: 'marked', jump: true })}
+              onClick={() => setFilter({ mode: 'marked', jump: true })}
               aria-controls="solutions"
             >
               <Bookmark size={20} fill="currentColor" />
@@ -343,7 +362,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
                 : 'Für den Abschluss brauchst du 4 von 5 richtigen Antworten in einer Runde.'}
             </p>
           )}
-          <div className="actions" onClickCapture={(e) => hasty() && e.stopPropagation()}>
+          <div className="actions">
             {next ? (
               <button
                 className="primary"
@@ -407,7 +426,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     )
   }
   const quiz = (
-    <main className={minutes ? 'session quiz timed' : 'session quiz'}>
+    <main className={minutes ? 'session quiz timed' : 'session quiz'} onPointerDownCapture={press}>
       <div className="sessionbar">
         <button aria-label="Runde verlassen" className="iconbtn" onClick={() => ask(true)}>
           <X />
@@ -485,7 +504,6 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         )}
         <button
           className={minutes && !answer ? 'secondary wide next' : 'primary wide next'}
-          onPointerDown={(e) => (tap.current.touch = e.pointerType === 'touch')}
           onClick={advance}
           disabled={!answer && !minutes}
         >

@@ -5,6 +5,7 @@ import { useKept } from './view'
 import { pastExams, pastSources, relatedPractice } from './past-exams'
 import { pastResults } from './past-results'
 import { PaperWork } from './paper-work'
+import { PastSheets } from './past-sheets'
 import './past-archive.css'
 
 const subjects = {
@@ -195,6 +196,7 @@ function Archive({ gap, view, openPaper, begin }) {
           <ChevronRight size={18} />
         </button>
       )}
+      <PastSheets openPaper={openPaper} />
       <Results {...{ term, subject }} />
       <section className="past-panel past-more">
         <h3>{subject.hints.length ? 'Weitere Termine mit Korrekturen' : 'Termine mit Korrekturen'}</h3>

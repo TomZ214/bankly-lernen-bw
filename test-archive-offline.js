@@ -38,7 +38,7 @@ const pem = execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-no
   { stdio: ['ignore', 'pipe', 'ignore'] })
 const key = new X509Certificate(pem).publicKey.export({ type: 'spki', format: 'der' })
 const pin = createHash('sha256').update(key).digest('base64')
-const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css',
+const types = { html: 'text/html', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', pdf: 'application/pdf',
   svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json' }
 const requests = []
 let install, offline
@@ -58,11 +58,14 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || 
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
 const archive = 'https://127.0.0.1:' + server.address().port + '/?pruefung=bw'
 const assets = readdirSync('dist/assets', { recursive: true }).map(name => '/assets/' + name)
-const pdf = /\/assets\/(?:paper-pdf-|pdf\.worker\.|pdfjs-)/
+const pdf = /\/assets\/(?:paper-pdf-|pdf\.worker\.|pdfjs-|[\w-]+\.pdf\b)/
+const sheet = assets.find(path => /^\/assets\/wiso-[\w-]{8}\.pdf$/.test(path))
 try {
-  for (const phase of ['archive', 'after', 'before']) {
-    const withScan = phase !== 'archive'
-    const url = withScan ? archive : archive + '&auszug=s2024'
+  for (const phase of ['archive', 'after', 'before', 'sheet-after', 'sheet-before']) {
+    const withSheet = phase.startsWith('sheet-')
+    const early = phase.endsWith('before')
+    const withPdf = phase !== 'archive'
+    const url = withPdf ? archive : archive + '&auszug=s2024'
     requests.length = 0
     offline = false
     install = Promise.withResolvers()
@@ -78,14 +81,35 @@ try {
       assert.equal(response.fromServiceWorker(), offline)
       await page.locator('.past-open, .home, .landing, .exam [role=alert]').first().waitFor()
       assert.equal(await page.locator('.home, .landing').count(), 0)
-      if (!withScan) assert.equal(await page.locator('.past-sample a').count(), 1)
+      if (!withPdf) assert.equal(await page.locator('.past-sample a').count(), 1)
       assert.equal(await page.locator('.past-open').count(), 1, await page.locator('.exam').innerText())
+      if (withSheet) {
+        await page.locator('.past-sheets summary').click()
+        const ids = await page.locator('.past-sheets [data-sheet]').evaluateAll(nodes => nodes.map(n => n.dataset.sheet))
+        assert.deepEqual(ids.sort(), ['usd', 'valuta', 'wiso'])
+        return
+      }
       await page.locator('.past-open').click()
       await page.locator('.paper-reader').waitFor()
       assert.equal(await page.locator('.paper-reader canvas').count(), 0)
     }
     const read = async () => {
       const before = await state()
+      if (withSheet) {
+        await page.locator('[data-sheet="wiso"]').click()
+        const reader = page.locator('.paper-reader')
+        await reader.getByText('1 / 2', { exact: true }).waitFor()
+        await reader.locator('.paper-reader-view canvas').waitFor()
+        await reader.locator('.paper-reader-text summary').click()
+        const text = reader.locator('.paper-reader-transcript')
+        await text.filter({ hasText: 'Welcher Plan lohnt sich?' }).waitFor()
+        await reader.getByRole('button', { name: 'Nächste Seite' }).click()
+        await reader.getByText('2 / 2', { exact: true }).waitFor()
+        await reader.locator('.paper-reader-view canvas').waitFor()
+        await text.filter({ hasText: 'Plan C liefert den höchsten Gewinn' }).waitFor()
+        assert.deepEqual(await state(), before)
+        return
+      }
       const input = page.locator('.paper-reader input[type=file]')
       await input.setInputFiles(scan())
       const canvas = page.locator('.paper-reader-view canvas')
@@ -99,16 +123,17 @@ try {
     // manual registration, cache warmup or second online navigation.
     await open()
     assert(!requests.some(({ path }) => pdf.test(path)))
-    if (phase === 'before') await read()
+    if (early) await read()
     install.resolve()
     await page.waitForFunction(() => !!navigator.serviceWorker.controller)
-    if (phase === 'after') await read()
+    if (withPdf && !early) await read()
     // The first worker cannot tell which decoder an already-running PDF
     // worker imported. Only this early PDF case needs both scan modules.
     const expected = assets.filter(path => /\/past-archive-/.test(path) ||
-      (withScan && /\/(paper-pdf-|pdf\.worker\.|openjpeg_nowasm_fallback)/.test(path)) ||
-      (phase === 'before' && path.endsWith('/jbig2_nowasm_fallback.js')))
-    assert.equal(expected.length, { archive: 2, after: 5, before: 6 }[phase])
+      (withPdf && /\/(paper-pdf-|pdf\.worker\.)/.test(path)) ||
+      ((early || phase === 'after') && path.endsWith('/openjpeg_nowasm_fallback.js')) ||
+      (early && path.endsWith('/jbig2_nowasm_fallback.js')) || (withSheet && path === sheet))
+    assert.equal(expected.length, { archive: 2, after: 5, before: 6, 'sheet-after': 5, 'sheet-before': 7 }[phase])
     let stored
     for (let i = 0; i < 80; i++) {
       stored = await page.evaluate(async () => (await (await caches.open('bankly-1')).keys()).map(r => r.url.replace(location.origin, '')))
@@ -116,6 +141,15 @@ try {
       await page.waitForTimeout(50)
     }
     assert.deepEqual(expected.filter(path => !stored.includes(path)), [], 'Missing offline assets (' + phase + ')')
+    if (withSheet) {
+      // Pruning may neither drop this sheet nor prefetch any of its siblings.
+      await page.evaluate(() => new Promise(resolve => {
+        const channel = new MessageChannel()
+        channel.port1.onmessage = () => resolve()
+        navigator.serviceWorker.controller.postMessage('fill', [channel.port2])
+      }))
+      assert.deepEqual(requests.filter(r => r.path.endsWith('.pdf')).map(r => r.path), [sheet])
+    }
     // Every cached body must be byte-for-byte identical to a public build file.
     const hashes = await page.evaluate(async () => {
       const cache = await caches.open('bankly-1')
@@ -129,13 +163,47 @@ try {
       assert.deepEqual(hash, [...createHash('sha256').update(readFileSync(file)).digest()], file)
     }
     const pdfPaths = paths => new Set(paths.filter(path => pdf.test(path)))
-    assert.deepEqual(pdfPaths(stored), pdfPaths(expected))
+    assert.deepEqual(pdfPaths(hashes.map(([path]) => path)), pdfPaths(expected))
     assert.deepEqual(pdfPaths(requests.map(({ path }) => path)), pdfPaths(expected))
     assert(requests.every(({ method, path }) => method === 'GET' && !path.includes('privat-archiv-test')))
     offline = true
     await context.setOffline(true)
     await open()
-    if (withScan) await read()
+    if (withPdf) await read()
+    // Neither visit fetched a Bankly sheet. Try once with no PDF modules
+    // at all, then with the reader from the scan and a restored connection.
+    if (phase === 'archive' || phase === 'after') {
+      await page.locator('.dialogbody > .x').click()
+      await page.locator('.past-sheets summary').click()
+      const before = await state()
+      await page.locator('[data-sheet="usd"]').click()
+      const retry = page.locator('.paper-reader').getByRole('button', { name: 'Erneut versuchen' })
+      const tab = name => page.locator('.paper-tabs').getByText(name, { exact: true }).click()
+      await retry.waitFor()
+      await tab('Antworten')
+      await page.locator('.paper-prompt').filter({ hasText: /Kurs/i }).waitFor()
+      const facts = page.locator('details.paper-facts')
+      if (!await facts.evaluate(el => el.open)) await facts.locator('summary').click()
+      await page.locator('details.paper-facts[open]').waitFor()
+      assert.match(await facts.innerText(), /1,1210/)
+      const answer = page.getByLabel('Antwort und Lösungsweg')
+      await answer.fill('Mein Rechenweg ohne Netz')
+      await tab('Bogen')
+      if (phase === 'archive') {
+        await retry.click()
+        await retry.waitFor()
+        await tab('Antworten')
+        assert.equal(await answer.inputValue(), 'Mein Rechenweg ohne Netz')
+        await tab('Bogen')
+      }
+      offline = false
+      await context.setOffline(false)
+      await retry.click()
+      await page.locator('.paper-reader-view canvas').waitFor()
+      await tab('Antworten')
+      assert.equal(await answer.inputValue(), 'Mein Rechenweg ohne Netz')
+      assert.deepEqual(await state(), before)
+    }
     await context.close()
     console.log('BW-Direktlink als neuer Gast offline OK', phase)
   }

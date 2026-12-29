@@ -903,8 +903,9 @@ export function Help({ showLanding, setModal }) {
           werden beim Schließen verworfen. Sichere deine Antworten bei Bedarf vorher als Textdatei.
         </p>
         <p>
-          Die Übungen zu einzelnen Terminen stammen von Bankly. Sie greifen Themen aus öffentlichen
-          Korrekturen auf. Die U-Form-Leseproben dienen dem fachlichen Vergleich. Die dort
+          Unter „Ohne Heft üben“ findest du drei eigene Bankly-Fälle zu Prüfungsthemen.
+          Auf Seite 2 stehen der Rechenweg und die Punkte für jede Teilaufgabe.
+          Die U-Form-Leseproben dienen dem fachlichen Vergleich. Die dort
           angebotenen bundesweiten Originalprüfungen gelten nicht für BW.
         </p>
         <p>

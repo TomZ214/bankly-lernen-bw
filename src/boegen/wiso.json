@@ -1,0 +1,65 @@
+{
+  "context": [
+    "Eine Werkstatt näht Fahrradtaschen. Für ihr Kreditgespräch vergleicht sie sechs Pläne für denselben Monat. In jedem Plan verkauft sie alle Taschen zum angegebenen Nettopreis.",
+    "Pro Monat fallen 1.800 € Fixkosten an. Jede Tasche kostet zusätzlich 10 € in der Herstellung. In der Tabelle stehen bereits die gesamten Kosten je Plan."
+  ],
+  "facts": [],
+  "columns": [
+    "Plan",
+    "Taschen",
+    "Stückpreis",
+    "Kosten"
+  ],
+  "rows": [
+    [
+      "A",
+      "160",
+      "27 €",
+      "3.400 €"
+    ],
+    [
+      "B",
+      "200",
+      "25 €",
+      "3.800 €"
+    ],
+    [
+      "C",
+      "240",
+      "23 €",
+      "4.200 €"
+    ],
+    [
+      "D",
+      "280",
+      "21 €",
+      "4.600 €"
+    ],
+    [
+      "E",
+      "320",
+      "19 €",
+      "5.000 €"
+    ],
+    [
+      "F",
+      "360",
+      "17 €",
+      "5.400 €"
+    ]
+  ],
+  "questions": [
+    {
+      "prompt": "Berechne für jeden Plan Erlös und Gewinn. Jede richtige Zahl zählt einen halben Punkt.",
+      "marks": 6
+    },
+    {
+      "prompt": "Welcher Plan bringt den höchsten Umsatz, welcher den höchsten Gewinn? Begründe den Unterschied. Auf wie viel Gewinn verzichtet die Werkstatt, wenn sie den Umsatz maximiert?",
+      "marks": 3
+    },
+    {
+      "prompt": "Jetzt gilt ein fester Nettopreis von 23 € je Tasche. Jede ganze Stückzahl ist möglich. Wie viele Taschen muss sie mindestens verkaufen, um keinen Verlust zu machen? Prüfe auch die nächstkleinere Menge.",
+      "marks": 3
+    }
+  ]
+}

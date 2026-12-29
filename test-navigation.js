@@ -97,6 +97,39 @@ try {
     }
     await page.close()
   }
+  // Both questions already have an answer. One double tap should move only once.
+  {
+    const { page, loc, text, round } = await start(375, { subjects: ['2-12'], study: true })
+    await text('Schule')
+    await text('Probearbeit starten')
+    const next = loc('.timed .next')
+    const question = async (n) => assert.equal((await loc('.sessionbar b').innerText()).trim(), n + ' / 5')
+    await loc('.choice').first().tap()
+    await next.tap()
+    await question(2)
+    await loc('.choice').last().tap()
+    const saved = await round()
+    assert.equal(saved.answers.length, 2)
+    await loc('.prev-question').tap()
+    await question(1)
+    await page.clock.pauseAt(new Date('2026-10-12T10:01:00+02:00'))
+    await next.tap()
+    await question(2)
+    assert.equal((await next.innerText()).trim(), 'Weiter')
+    const afterFirst = await round()
+    assert.deepEqual(afterFirst.answers, saved.answers)
+    await page.clock.fastForward(120)
+    await next.tap()
+    await question(2)
+    assert.equal(await loc('.choice.picked .choice-text').textContent(), saved.answers[1])
+    assert.deepEqual(await round(), afterFirst)
+    await page.clock.fastForward(330)
+    await next.tap()
+    await question(3)
+    assert.equal(await loc('.choice.picked').count(), 0)
+    assert.deepEqual((await round()).answers, saved.answers)
+    await page.close()
+  }
   // A test with gaps. Changing the first answer must not erase the last.
   {
     const { page, loc, text, profile, round, overview, mark, grid, go, next, pick } = await start(320)
@@ -356,7 +389,7 @@ try {
     await page.close()
   }
   assert.deepEqual(errors, [])
-  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · 30/10/5 Fragen, Sprünge, Markierungen, Korrektur, Abgabe, alte Spielstände, Frist und Gesprächsphasen')
+  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · 30/10/5 Fragen, Doppeltipp, Sprünge, Markierungen, Korrektur, Abgabe, alte Spielstände, Frist und Gesprächsphasen')
 } finally {
   await browser.close()
 }

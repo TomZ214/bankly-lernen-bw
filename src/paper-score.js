@@ -32,11 +32,19 @@ const format = new Intl.NumberFormat('de-DE').format
 export const pointLabel = ({ earned, possible }) =>
   `${format(earned)} von ${format(possible)} ${possible === 1 ? 'Punkt' : 'Punkten'}`
 
-export function paperScore(answers) {
+export function paperScore(answers, marks) {
   const count = answers.filter(hasPaperAnswer).length
-  const rows = answers.map(check)
+  // A printed Bankly sheet has fixed marks. They never count as user input.
+  const rows = answers.map((answer, i) => {
+    if (!marks) return check(answer)
+    return answer.earned.trim() ? check({ earned: answer.earned, possible: String(marks[i]) }) : null
+  })
   const problem = rows.findIndex(row => row?.issue)
   const marked = rows.filter(Boolean)
+  if (marks && problem === -1 && marked.length < marks.length) {
+    const progress = marked.length + ' von ' + marks.length + ' Aufgaben bewertet'
+    return { count, rows, problem, total: null, progress }
+  }
   if (problem !== -1 || !marked.length) return { count, rows, problem, total: null }
 
   // Sum thousandths first. The percentage uses the sum of points, never an average of percentages.
@@ -52,19 +60,21 @@ export function paperScore(answers) {
 }
 
 export function paperNotes(gap, term, subject, answers) {
-  const { rows, total, problem } = paperScore(answers)
+  const marks = subject.sheet?.marks
+  const { rows, total, problem, progress } = paperScore(answers, marks)
   const exam = subject.minutes === null ? 'Berufsschulabschluss' : 'GAP ' + gap
   const lines = [`Bankly · ${exam} · ${term.label}`, subject.title, 'Meine Antworten']
   answers.forEach((answer, i) => {
     if (!hasPaperAnswer(answer)) return
-    const number = answer.number.trim()
+    const number = marks ? String(i + 1) : answer.number.trim()
     lines.push('', 'Antwort ' + (i + 1) + (number ? ' · Aufgabe ' + number : ''))
     if (answer.text) lines.push(answer.text)
     if (rows[i]?.issue) {
-      lines.push(`Erreicht ${answer.earned.trim() || '–'} · Möglich ${answer.possible.trim() || '–'}`, rows[i].issue)
+      lines.push(`Erreicht ${answer.earned.trim() || '–'} · Möglich ${marks ? marks[i] : answer.possible.trim() || '–'}`, rows[i].issue)
     } else if (rows[i]) lines.push(pointLabel(rows[i]))
   })
   if (total) lines.push('', 'Selbstkontrolle · ' + total.scope, pointLabel(total) + ' · ' + total.percent, 'Kein offizielles Ergebnis.')
+  if (progress) lines.push('', 'Selbstkontrolle · ' + progress)
   if (problem !== -1) lines.push('', 'Selbstkontrolle offen. Bitte prüfe die Punkte.')
   return lines.join('\n') + '\n'
 }

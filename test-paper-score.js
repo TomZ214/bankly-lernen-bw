@@ -38,3 +38,27 @@ assert.doesNotMatch(notes(answers), /Antwort 4/)
 assert.match(notes([marked, row('x', '3')]), /Erreicht x · Möglich 3/)
 assert.doesNotMatch(notes([marked, row('', '3')]), /%/)
 console.log('Eigene Antworten, Teilpunkte, Selbstkontrolle und TXT-Ausgabe geprüft.')
+
+// A fixed practice sheet is blank until the user writes or marks a task.
+// A partial mark must never appear as a final percentage.
+const marks = [3, 4, 5]
+const sheet = { title: 'Rechnung in US-Dollar', minutes: 12, sheet: { marks } }
+const training = { label: 'Bankly-Übung' }
+const first = [row('3'), row('', '', 'Zweiter Rechenweg'), row()]
+assert.equal(paperScore([row(), row(), row()], marks).count, 0)
+assert.equal(paperScore(first, marks).total, null)
+assert.equal(paperScore(first, marks).progress, '1 von 3 Aufgaben bewertet')
+assert.equal(paperScore([row('0'), row(), row('1,5')], marks).progress, '2 von 3 Aufgaben bewertet')
+const partial = paperNotes(1, training, sheet, first)
+assert.match(partial, /Aufgabe 2\nZweiter Rechenweg/)
+assert.match(partial, /1 von 3 Aufgaben bewertet/)
+assert.doesNotMatch(partial, /%|Aufgabe 3/)
+const over = [row('3'), row('4.5'), row('0')]
+assert.equal(paperScore(over, marks).problem, 1)
+assert.match(paperNotes(1, training, sheet, over), /Möglich 4\nDu hast mehr Punkte/)
+const complete = [row('2,5'), row('0'), row('5')]
+assert.deepEqual(paperScore(complete, marks).total, {
+  earned: 7.5, possible: 12, percent: '62,5 %', scope: '3 von 3 Aufgaben bewertet',
+})
+assert.match(paperNotes(1, training, sheet, complete), /7,5 von 12 Punkten · 62,5 %/)
+console.log('Bankly-Blätter · vorgegebene Punkte, leere und unvollständige Selbstkontrolle sowie Gesamtergebnis geprüft.')

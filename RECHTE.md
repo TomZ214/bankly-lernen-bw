@@ -15,6 +15,8 @@ Technische Checkliste für das Entwicklungsteam. Die Prüfung umfasst die Projek
 
 Die Landeswerte in `src/past-results.js` sind aggregierte Fakten der IHK-Prüfungsstatistik. Das Datum der Erhebung und die Kennungen für Land, Beruf, Fach und Termin sind dort dokumentiert. Die Berichte werden verlinkt. Von Lernenden im Browser geöffnete Inhalte werden nicht veröffentlicht, hochgeladen, im Profil gespeichert oder als Backup synchronisiert.
 
+Die drei PDF-Dateien und ihre Illustrationen in `src/boegen` sind eigene Bankly-Fälle. Rechenbeispiele, Texte, Grafiken und Lösungswege entstehen aus `media/boegen`. Die Quellenverweise auf Seite 2 nennen die jeweils thematisch verwandte Berichtigung. Die Namen der Termine bezeichnen dort die Quelle und nicht das Entstehungsjahr der Bankly-Aufgaben. Die eingebetteten Schriften DM Sans und Nunito stehen unter der SIL Open Font License.
+
 Die lokale Anzeige nutzt PDF.js (Apache 2.0) und bei Bedarf lokale Bilddecoder. Die [Softwarehinweise](public/THIRD-PARTY-NOTICES.txt) enthalten auch die Hinweise zu den mitgelieferten OpenJPEG-, JBIG2- und QCMS-Komponenten sowie core-js und Brotli. Beim Aktualisieren von `pdfjs-dist` die Drittanbieterhinweise erneut abgleichen.
 
 ## Vor der Veröffentlichung im Store

@@ -1,0 +1,63 @@
+.past-sheets { padding-block: 0; }
+.past-sheets summary, .past-sheets button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  gap: 12px;
+  width: 100%;
+  line-height: 1.35;
+  padding-block: 14px;
+}
+.past-sheets summary { list-style: none; }
+.past-sheets summary::-webkit-details-marker { display: none; }
+.past-sheets span { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.past-sheets b { font-size: 16px; }
+.past-sheets small { color: var(--copy); font-weight: 580; font-size: 14px; }
+.past-sheets svg { color: var(--teal); flex-shrink: 0; }
+.past-sheets[open] summary svg { transform: rotate(180deg); }
+.past-sheets p { margin: 0 0 13px; }
+.past-sheets button { border-top: 1px solid var(--line); }
+.past-sheets img { object-fit: contain; width: clamp(44px, 14cqi, 68px); flex-shrink: 0; }
+.past-sheets .past-sheets-art {
+  position: relative;
+  flex: 0 0 46px;
+  height: 45px;
+}
+.past-sheets-art i {
+  position: absolute;
+  width: 26px;
+  height: 34px;
+  top: 5px;
+  left: 1px;
+  border-radius: 4px;
+  background: #e7ae4b;
+  transform: rotate(-15deg);
+  box-shadow: 0 2px 3px #142c4430;
+}
+.past-sheets-art i:nth-child(2) { background: #62c8bc; left: 9px; transform: rotate(-3deg); }
+.past-sheets-art i:last-child {
+  left: 16px;
+  background: #f9fbfe;
+  transform: rotate(10deg);
+  border: 1px solid #c1e1ea;
+}
+.past-sheets-art i:last-child::before {
+  content: '';
+  position: absolute;
+  inset: 6px 5px;
+  border-top: 5px solid #168875;
+  background: repeating-linear-gradient(transparent 0 4px, #8babc0 4px 6px);
+}
+@media (hover: hover) {
+  .past-sheets :is(summary, button):hover b { color: var(--teal); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .past-sheets-art i { transition: transform .24s ease; }
+  .past-sheets[open] i:first-child { transform: translateX(-3px) rotate(-23deg); }
+  .past-sheets[open] i:last-child { transform: translateX(3px) rotate(18deg); }
+}
+@container (max-width: 345px) {
+  .past-sheets summary, .past-sheets button { gap: 8px; }
+  .past-sheets :is(img, .past-sheets-art) { display: none; }
+}

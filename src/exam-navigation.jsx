@@ -71,7 +71,7 @@ export function Overview({ answers, flags, unanswered, index, total, move, finis
           )}
           {unanswered < total && (
             <button className={(target === undefined ? 'primary' : 'secondary') + ' wide'}
-              onClick={() => unanswered ? ask(true) : finish()}>
+              onClick={(e) => unanswered ? ask(true) : finish(e)}>
               {unanswered ? 'Vorzeitig abgeben' : 'Jetzt auswerten'}
             </button>
           )}

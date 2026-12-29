@@ -7,6 +7,9 @@ import { runInNewContext } from 'node:vm'
 const html = readFileSync('dist/index.html', 'utf8')
 const scripts = html.match(/\/assets\/[\w-]+\.js/g)
 const assets = readdirSync('dist/assets', { recursive: true }).map((name) => '/assets/' + name)
+const sheets = assets.filter((path) => /^\/assets\/(?:usd|valuta|wiso)-[\w-]{8}\.pdf$/.test(path))
+assert.deepEqual(sheets.map(path => path.split('/').pop().split('-')[0]).sort(), ['usd', 'valuta', 'wiso'])
+const sheet = sheets.find(path => path.startsWith('/assets/wiso-'))
 const game = assets.filter((path) => path.startsWith('/assets/run-'))
 const bank = game.find((path) => path.startsWith('/assets/run-questions-'))
 const files = new Map([['/', html]])
@@ -15,7 +18,7 @@ const reads = []
 function response(path, bytes) {
   const res = new Response(bytes)
   res.text = () => {
-    if (/\.m?js$/.test(path)) reads.push(path)
+    if (/\.(?:m?js|pdf)$/.test(path)) reads.push(path)
     return Response.prototype.text.call(res)
   }
   return res
@@ -26,13 +29,20 @@ const store = {
   put: async (path, res) => saved.set(path, await res.arrayBuffer()),
   delete: (request) => saved.delete(new URL(request.url).pathname),
 }
+const handlers = {}
 const worker = {
-  URL, Response, setTimeout, clearTimeout, self: { addEventListener() {} }, caches: { open: async () => store },
+  URL, Response, setTimeout, clearTimeout, location: { origin: 'https://bankly.test' },
+  self: { addEventListener(name, fn) { handlers[name] = fn } }, caches: { open: async () => store },
   fetch: async (path) => response(path, files.get(path) ?? readFileSync('dist' + path)),
 }
 runInNewContext(readFileSync('dist/sw.js', 'utf8'), worker)
 await worker.fill()
 assert(!game.some((path) => saved.has(path)))
+assert(!sheets.some(path => saved.has(path)))
+for (const path of ['/assets/private.pdf', sheet + '?file=private.pdf']) {
+  const request = new Request('https://bankly.test' + path)
+  handlers.fetch({ request, respondWith: () => assert.fail('Unexpected PDF cache access') })
+}
 assert.deepEqual(reads, [])
 const independent = scripts.filter((path) => /^\/assets\/(lessons|react|rolldown-runtime)-[\w-]{8}\.js$/.test(path))
 assert(independent.length, 'Expected a separate runtime or lesson chunk')
@@ -117,7 +127,7 @@ const style = assets.find((path) => /\/past-archive-.*\.css$/.test(path))
 const reader = assets.find((path) => /\/paper-pdf-.*\.js$/.test(path))
 const pdfWorker = assets.find((path) => /\/pdf\.worker\.min-.*\.mjs$/.test(path))
 const decoder = assets.find((path) => path.endsWith('/openjpeg_nowasm_fallback.js'))
-const visited = [archive, style, reader, pdfWorker, decoder]
+const visited = [archive, style, reader, pdfWorker, decoder, sheet]
 assert(visited.every((path) => path && !saved.has(path)))
 async function visit(path) {
   let write
@@ -142,6 +152,14 @@ await checkModules([], [main])
 await visit(archive)
 await visit(style)
 await checkModules([main], [archive, style])
+// Only the selected public PDF survives cleanup. Never read a PDF as JS,
+// fetch a sibling, or retain an older version with the same sheet ID.
+const oldSheet = '/assets/wiso-Previous.pdf'
+await store.put(oldSheet, new Response('old sheet'))
+await visit(sheet)
+await checkModules([main, archive], [archive, style, sheet])
+assert(!saved.has(oldSheet))
+assert.deepEqual(sheets.filter(path => saved.has(path)), [sheet])
 await visit(reader)
 await visit(pdfWorker)
 await visit(decoder)

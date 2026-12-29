@@ -30,14 +30,16 @@ dialog:not(.bankly-launch):has(.paper-work.with-paper) { width: min(1050px, 96vw
     top: 0;
     z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     gap: 5px;
     background: var(--card);
     margin-block: -6px 6px;
     padding-block: 8px;
   }
-  .paper-tabs + .paper-columns :is(button, input, textarea, select, summary, [tabindex]) { scroll-margin-block-start: 62px; }
+  .paper-tabs + .paper-columns :is(button, input, textarea, select, summary, [tabindex]) { scroll-margin-block-start: max(62px, 3.8rem); }
   .paper-tabs button {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: max-content;
     font: 750 15px/1.3 var(--display);
     color: var(--copy);
     border-radius: 11px;
@@ -114,6 +116,10 @@ dialog:not(.bankly-launch):has(.paper-work.with-paper) { width: min(1050px, 96vw
     gap: clamp(18px, 3cqi, 32px);
   }
   .paper-columns .paper-answers { border: 0; padding-top: 0; }
+}
+@container (max-width: 280px) {
+  .paper-tabs { margin-inline: -5px; }
+  .paper-tabs button { letter-spacing: -.015em; }
 }
 @container (max-width: 312px) {
   .paper-bar { gap: 0 10px; }

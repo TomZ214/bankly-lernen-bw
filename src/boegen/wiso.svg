@@ -1,0 +1,12 @@
+<svg viewBox="0 0 170 128" aria-label="Fahrradtasche am Gepäckträger" role="img" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="89" cy="63" r="61" fill="#e1f6ee"></circle><path d="M7 116H161" stroke="#799897" stroke-width="2.1" stroke-linecap="round"></path>
+  <circle cx="102" cy="71" r="45" fill="white" stroke="#223b52" stroke-width="6"></circle>
+  <g stroke="#92abb7" stroke-width="1.7"><path d="M102 27V115 M58 71H145 M71 40L133 102 M71 102L133 40 M86 30L118 112 M86 112L118 30 M62 54L142 88 M62 88L142 54"></path></g>
+  <g stroke="#223b52" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M39 17H143l10 5 M47 18L102 71L139 18"></path><circle cx="102" cy="71" r="4" fill="white"></circle></g>
+  <g stroke="#075855" stroke-width="2.6" stroke-linejoin="round"><path d="M26 32H99L89 96Q88 102 81 102H41Q33 102 32 96Z" fill="#24c69e"></path>
+  <path d="M34 31H95L84 83Q83 90 76 90H31Z" fill="#7cede0" opacity=".58" stroke="none"></path>
+  <rect x="22" y="23" width="81" height="22" rx="8" fill="#00a885"></rect><path d="M52 15V11Q52 7 56 7H70Q75 7 75 12V15" fill="none"></path>
+  <path d="M40 17H49V52H40ZM76 17H85V52H76Z" fill="#ffdb7c"></path>
+  <path d="M42 75H83L80 90H45Z" fill="#058a70"></path><path d="M45 75L47 69H78L80 75" fill="none"></path></g>
+  <circle cx="144" cy="26" r="5.2" fill="#e98934" stroke="#223b52" stroke-width="2.2"></circle>
+  </svg>

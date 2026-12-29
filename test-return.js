@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { chromium } from 'playwright-core'
+import { chromium, webkit } from 'playwright-core'
 
 // Ways back, taps and search, each with a profile of its own
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
 const key = 'bankly.de.v1'
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-  args: ['--no-sandbox'],
-})
+const wk = process.argv.includes('--webkit')
+const browser = wk
+  ? await webkit.launch({ executablePath: webkit.executablePath() })
+  : await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] })
 const errors = []
 async function open(profile = {}, now) {
   const context = await browser.newContext({ viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true })
@@ -91,31 +91,84 @@ async function place() {
   assert(stop.y > 100 && stop.y < 700, 'Stop at ' + stop.y)
 }
 async function doubleTap() {
-  const page = await open()
+  const now = new Date('2026-09-10T07:00:00')
+  const page = await open({}, now)
   await page.locator('.home-links button', { hasText: 'Schnellübung' }).tap()
   await page.locator('.choice').first().tap()
-  const box = await page.locator('.next').boundingBox()
+  // Keep the first random choice, then make two correct choices and two errors.
+  const profile = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key)
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('bankly.runde:gast'))?.ids?.length === 5)
+  const before = await profile()
+  const { ids, order } = await page.evaluate(() => JSON.parse(localStorage.getItem('bankly.runde:gast')))
+  const answers = new Map(
+    ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr']
+      .flatMap((file) => JSON.parse(readFileSync('src/' + file + '.json')))
+      .flatMap((field) => field.lessons)
+      .flatMap((lesson) => lesson.q.map((q, i) => [lesson.id + '-' + i, q[1]])),
+  )
+  assert(ids.every((id) => answers.has(id)))
+  const right = [order[0][0] === answers.get(ids[0]), true, false, true, false]
+  const correct = right.filter(Boolean).length
+  // Browser automation can take longer than the 400 ms guard on a busy machine.
+  // Hold the app's clock still between actions and advance it by the actual gap.
+  await page.clock.pauseAt(new Date(+now + 60000))
+  const next = page.locator('.next')
+  const box = await next.boundingBox()
   const at = [box.x + box.width / 2, box.y + box.height / 2]
   await page.touchscreen.tap(...at)
+  await page.clock.fastForward(110)
   await page.touchscreen.tap(...at)
-  await page.waitForTimeout(100)
   await page.locator('.feedback').waitFor()
   assert.match(await page.locator('.sessionbar b').innerText(), /1 \/ 5/)
-  await page.waitForTimeout(450)
+  await page.clock.fastForward(350)
   await page.touchscreen.tap(...at)
   await page.locator('.feedback').waitFor({ state: 'detached' })
   assert.match(await page.locator('.sessionbar b').innerText(), /2 \/ 5/)
   for (let i = 1; i < 5; i++) {
-    await page.locator('.choice').first().click()
-    await page.locator('.next').click()
-    if (i < 4) await page.locator('.next').click()
+    const choice = order[i].findIndex((option) => (option === answers.get(ids[i])) === right[i])
+    assert(choice >= 0)
+    await page.locator('.choice').nth(choice).click()
+    await next.tap()
+    if (i < 4) {
+      // A deliberate switch to a keyboard or mouse is never a second touch.
+      await page.clock.fastForward(100)
+      if (i === 1) await next.press('Enter')
+      else await next.click()
+      await page.locator('.feedback').waitFor({ state: 'detached' })
+      assert.equal((await page.locator('.sessionbar b').innerText()).trim(), (i + 2) + ' / 5')
+    }
   }
-  // The result has buttons in the same place.
-  await page.waitForTimeout(450)
-  await page.locator('.next').tap()
-  const buttons = await page.locator('.results .actions button').all()
-  for (const button of buttons) await button.tap({ force: true, noWaitAfter: true, timeout: 300 }).catch(() => {})
-  await page.locator('.results').waitFor()
+  await page.clock.fastForward(450)
+  await next.tap()
+  const result = page.locator('.results')
+  const actions = result.locator('.actions button')
+  await actions.first().waitFor()
+  await page.clock.fastForward(120)
+  for (const button of await actions.all()) {
+    await button.tap({ force: true })
+    assert(await result.isVisible(), 'A second touch must not leave the results')
+  }
+  // The next contact starts at 290 ms, but its click arrives at 470 ms.
+  const done = actions.first()
+  const touch = { pointerType: 'touch', pointerId: 7, isPrimary: true }
+  await page.clock.fastForward(170)
+  await done.dispatchEvent('pointerdown', touch)
+  await page.clock.fastForward(180)
+  await done.dispatchEvent('pointerup', touch)
+  await done.evaluate((el, props) => el.dispatchEvent(new PointerEvent('click',
+    { ...props, bubbles: true, cancelable: true, detail: 1 })), touch)
+  assert(await result.isVisible(), 'The touch began during the guard')
+  await done.tap({ force: true })
+  await result.waitFor({ state: 'detached' })
+  await page.clock.resume()
+  await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k))?.results?.length > 0, key)
+  const after = await profile()
+  const xp = (p) => Object.values(p.days ?? {}).reduce((a, b) => a + b, 0)
+  assert.deepEqual(after.results, [{ title: 'Schnellübung · GAP 1', day: '2026-09-10', correct, total: 5, exam: false }])
+  assert.equal(after.total - (before.total ?? 0), 5)
+  assert.equal(after.correct - (before.correct ?? 0), correct)
+  assert.equal(xp(after) - xp(before), correct * 5)
+  assert.deepEqual(after.mistakes, ids.filter((id, i) => !right[i]))
 }
 // The area around the middle of a control that reacts to a finger
 async function reach(page, selector) {
@@ -244,7 +297,7 @@ async function numbers() {
 }
 try {
   const parts = { companion, search, place, doubleTap, fingers, backButton, tabs, numbers, drawer }
-  const names = Object.keys(parts)
+  const names = process.argv.includes('--touch') ? ['doubleTap'] : Object.keys(parts)
   // Three at a time, so that slow computers keep up.
   while (names.length)
     await Promise.all(
@@ -256,7 +309,9 @@ try {
       ),
     )
   assert.deepEqual(errors, [])
-  console.log('Finos Tipp, Suche, Rückkehr an die Stelle, Doppeltipp, Tippflächen, Zurück-Taste, zweiter Tab und Nachtwechsel OK')
+  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · ' + (process.argv.includes('--touch')
+    ? 'Doppeltipp, Auswertung, XP und Fehlerbuch'
+    : 'Finos Tipp, Suche, Rückkehr an die Stelle, Doppeltipp, XP, Tippflächen, Zurück-Taste, zweiter Tab und Nachtwechsel'))
 } finally {
   await browser.close()
 }

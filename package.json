@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "test": "node test.js && node test-play.js && node test-bugs.js && node test-account.js && node test-sync-state.js && node test-sync.js && node test-launch.js && node test-films.js && node test-player.js && node test-film-download.js && node test-office.js && node test-ledger.js && node test-path.js && node test-home.js && node test-motion.js && node test-cards.js && node test-landing.js && node test-robust.js && node test-details.js && node test-catalog.js && node test-memory.js && node test-schedule.js && node test-study-links.js && node test-study-plan.js && node test-worksheet.js && node test-navigation.js && node test-exam-score.js && npm run test:archive && node test-return.js && node test-practice.js && node test-coach.js && node test-error-book.js && node test-gate-review.js && node test-offline-scan.js && node test-offline.js && node test-run.js",
-    "test:archive": "node test-past-exams-data.js && node test-past-results.js && node test-paper-score.js && node test-past-exams.js && node test-paper-reader.js && node test-paper-work.js && node test-archive-offline.js",
+    "test:archive": "node test-past-exams-data.js && node test-past-results.js && node test-paper-score.js && node test-past-exams.js && node test-paper-reader.js && node test-paper-work.js && node test-past-sheets.js && node test-archive-offline.js",
     "test:load": "node test-load.js",
     "preview": "vite preview"
   },

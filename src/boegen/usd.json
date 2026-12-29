@@ -1,0 +1,44 @@
+{
+  "context": [
+    "Ein Tübinger Tonstudio hat für ein US-Museum einen Audioguide produziert. Das Museum hat bereits 25 % der Rechnung angezahlt. Jetzt überweist es den gesamten Restbetrag in USD.",
+    "Die Bank tauscht die USD in EUR und zieht ihr Entgelt ab. Weitere Kosten fallen nicht an."
+  ],
+  "facts": [
+    [
+      "Gutschrift auf dem Eurokonto",
+      "5.102 EUR"
+    ],
+    [
+      "Bankentgelt",
+      "18 EUR"
+    ],
+    [
+      "Währung der Rechnung",
+      "US-Dollar (USD)"
+    ],
+    [
+      "EUR-Ankauf der Bank · Geldkurs",
+      "1,1210 USD je 1 EUR"
+    ],
+    [
+      "EUR-Verkauf der Bank · Briefkurs",
+      "1,1250 USD je 1 EUR"
+    ]
+  ],
+  "columns": [],
+  "rows": [],
+  "questions": [
+    {
+      "prompt": "Welchen Kurs verwendet die Bank? Begründe deine Wahl aus Sicht der Bank.",
+      "marks": 3
+    },
+    {
+      "prompt": "Wie hoch war der Eurogegenwert vor dem Entgeltabzug? Berechne daraus, wie viele US-Dollar das Museum diesmal überwiesen hat. Notiere beide Rechenwege mit Einheiten.",
+      "marks": 4
+    },
+    {
+      "prompt": "Berechne den ursprünglichen Rechnungsbetrag und die Anzahlung in USD. Prüfe mit beiden Beträgen, ob die Gutschrift auf dem Eurokonto stimmt.",
+      "marks": 5
+    }
+  ]
+}

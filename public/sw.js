@@ -15,6 +15,7 @@ const linked = (text) => text.match(/\/assets\/[\w.-]+/g) || []
 // These Vite data and runtime chunks cannot import app features. Cache them
 // normally, and keep scanning unfamiliar chunk names or hash formats.
 const STATIC_CHUNK = /^\/assets\/(?:lessons|react|rolldown-runtime)-[\w-]{8}\.js$/
+const SHEET = /^\/assets\/(?:usd|valuta|wiso)-[\w-]{8}\.pdf$/
 
 // Filters in company networks and hotels like to answer everything with a page of their own.
 const good = (answer) => answer.status === 200 && !/html/.test(answer.headers.get('content-type'))
@@ -61,6 +62,7 @@ async function refresh(prune) {
   const used = new Set()
   if (prune) for (const [path] of cached) {
     if (entry.has(path) || STATIC_CHUNK.test(path)) continue
+    if (SHEET.test(path)) optional.set(path, path.slice('/assets/'.length))
     const name = path.match(/^\/assets\/(?!index-|run-)([\w.-]+(?:\/|\.(?:m?js|css)$))/)
     if (name) optional.set(path, name[1])
   }
@@ -191,9 +193,10 @@ async function gameAsset(event) {
 }
 self.addEventListener('fetch', (e) => {
   const { request } = e
-  const { origin, pathname } = new URL(request.url)
+  const { origin, pathname, search } = new URL(request.url)
   if (request.method !== 'GET' || origin !== location.origin || request.headers.has('range')) return
   if (pathname.startsWith('/.netlify') || pathname === '/sw.js') return
+  if (/\.pdf$/i.test(pathname) && (search || !SHEET.test(pathname))) return
   // A saved movie needs today's cover, not the older one from the gallery cache.
   if (pathname.startsWith('/filme/') && request.cache === 'no-cache') return
   if (request.mode === 'navigate') {

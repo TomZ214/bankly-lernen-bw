@@ -1,0 +1,21 @@
+<svg viewBox="0 0 174 134" role="img" aria-label="Kaufauftrag mit Kursverlauf und Euro-Münze" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="87" cy="68" r="63" fill="#def6ee"></circle>
+    <path d="M12 122H163" stroke="#799897" stroke-width="2.2" stroke-linecap="round"></path>
+    <g fill="none" stroke="#203c52" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="28" y="13" width="93" height="103" rx="8" fill="#a2e8d4" transform="rotate(-9 75 65)"></rect>
+      <rect x="38" y="12" width="96" height="110" rx="9" fill="#fff"></rect>
+      <path d="M38 36V21a9 9 0 0 1 9-9h78a9 9 0 0 1 9 9v15Z" fill="#087965"></path>
+      <path d="M50 24h21" stroke="#fff" stroke-width="4"></path>
+      <circle cx="120" cy="24" r="3.3" stroke="none" fill="#ffdb7c"></circle>
+      <path d="M51 46v42h70 M51 60h70 M51 74h70 M69 46v42 M87 46v42 M105 46v42" stroke="#d7e5e9" stroke-width="1.5"></path>
+      <path d="m52 79 15-12 11 4 16-17 10 5 15-12v40H52Z" fill="#a5efda" stroke="none"></path>
+      <path d="m52 79 15-12 11 4 16-17 10 5 15-12" stroke="#00745d" stroke-width="3.6"></path>
+      <circle cx="119" cy="47" r="4" fill="#ffdb7c" stroke="#075855" stroke-width="2.2"></circle>
+      <path d="M52 99h37M52 109h25" stroke="#8da8b4" stroke-width="3.5"></path>
+      <circle cx="133" cy="98" r="24" fill="#e99c2d"></circle>
+      <circle cx="129" cy="98" r="24" fill="#ffd675"></circle>
+      <circle cx="129" cy="98" r="18.8" stroke="#e6a438" stroke-width="1.6"></circle>
+      <path d="M138 89c-7-6-16-2-16 9s9 15 16 9 M118 95h15 M118 101h13" stroke-width="3.5"></path>
+    </g>
+    <path d="M151 30q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10Z" fill="#059678"></path>
+  </svg>

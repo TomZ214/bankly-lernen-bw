@@ -34,6 +34,8 @@
   flex-wrap: wrap;
   gap: 2px;
 }
+.paper-reader-files > span { color: var(--copy); font-size: 14px; font-weight: 650; }
+.paper-reader-issue button { display: block; text-decoration: underline; }
 .paper-reader-files button {
   padding: 0 5px;
   gap: 6px;

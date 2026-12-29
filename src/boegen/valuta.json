@@ -1,0 +1,36 @@
+{
+  "context": [
+    "Frau Seidel kauft über ihre Bank in Ulm Aktien eines deutschen Unternehmens. Die Börse führt den Auftrag am Freitag, 15. November 2024, vollständig aus.",
+    "Die Bank berechnet 0,60 % des Kurswerts als Provision, mindestens 24,00 €. Dazu kommt ein Handelsplatzentgelt von 5,40 €. Weitere Kosten oder Kontobewegungen fallen nicht an."
+  ],
+  "facts": [
+    [
+      "Stückzahl",
+      "75 Aktien"
+    ],
+    [
+      "Kurs je Aktie",
+      "48,60 €"
+    ],
+    [
+      "Guthaben vor dem Kauf",
+      "3.700,00 €"
+    ]
+  ],
+  "columns": [],
+  "rows": [],
+  "questions": [
+    {
+      "prompt": "Berechne den Kurswert aller Aktien. Wie hoch ist die Provision, die Frau Seidel tatsächlich zahlen muss? Begründe deine Antwort mit einer Rechnung.",
+      "marks": 4
+    },
+    {
+      "prompt": "Mit welchem Gesamtbetrag belastet die Bank das Verrechnungskonto von Frau Seidel? Berechne auch das verbleibende Guthaben.",
+      "marks": 4
+    },
+    {
+      "prompt": "Für diesen Kauf gilt T + 2. Die Abwicklung erfolgt zwei Börsentage nach dem Handelstag. Montag und Dienstag sind Börsentage. Samstag und Sonntag zählen nicht mit.\nNenne beide Börsentage mit Datum. Wann wird die Belastung wertgestellt?",
+      "marks": 4
+    }
+  ]
+}

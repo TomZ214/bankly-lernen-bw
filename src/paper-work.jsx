@@ -10,6 +10,7 @@ export function PaperWork({ gap, term, subject, close, detached }) {
   // A file belongs to this one dialog. No file handles, names or notes are
   // part of the user's profile, the shared practice round or the synced data.
   const [files, setFiles] = useState([])
+  const hasPaper = Boolean(subject.sheet || files.length)
   const [writing, setWriting] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [end, setEnd] = useState(0)
@@ -27,7 +28,7 @@ export function PaperWork({ gap, term, subject, close, detached }) {
   const unsaved = dirty ? 'Deine Antworten und Punkte verwerfen?' : end && !expired ? 'Zeitlauf beenden?' : ''
   return (
     <Dialog close={close} unsaved={unsaved}>
-      <div className={'paper-work' + (files.length ? ' with-paper' : '')}>
+      <div className={'paper-work' + (hasPaper ? ' with-paper' : '')}>
         {detached && (
           <p role="alert" className="paper-detached">
             Deine Anmeldung ist abgelaufen. Du kannst hier weiterschreiben und deine Antworten als TXT sichern.
@@ -55,7 +56,7 @@ export function PaperWork({ gap, term, subject, close, detached }) {
             </details>
           )}
         </div>
-        {files.length > 0 && (
+        {hasPaper && (
           <div className="paper-tabs" role="group" aria-label="Ansicht wechseln">
             {['Bogen', 'Antworten'].map((name, i) => (
               <button key={name} type="button" aria-pressed={writing === !!i} onClick={e => {
@@ -69,11 +70,11 @@ export function PaperWork({ gap, term, subject, close, detached }) {
           className={'paper-columns' + (writing ? ' writing' : '')}
           onFocusCapture={e => {
             // Remember which pane the learner used in landscape before rotating back.
-            if (files.length) setWriting(!!e.target.closest('.paper-answers'))
+            if (hasPaper) setWriting(!!e.target.closest('.paper-answers'))
           }}
         >
           <div className="paper-original">
-            {!files.length && (subject.sample ? (
+            {!hasPaper && (subject.sample ? (
               <p>
                 <a className="past-link" href={subject.sample.url} target="_blank" rel="noopener noreferrer">
                   GRIPS-Auszug im Webarchiv · PDF-Seite {subject.sample.page} <ExternalLink size={16} aria-hidden="true" />
@@ -81,7 +82,7 @@ export function PaperWork({ gap, term, subject, close, detached }) {
                 {subject.minutes ? 'Die Zeit gilt für den vollständigen Bogen.' : 'Nur zur Ansicht im neuen Tab.'}
               </p>
             ) : <p>Leg dein Heft bereit oder öffne den Bogen hier.</p>)}
-            <PaperReader files={files} onChange={next => { setFiles(next); setWriting(false) }} />
+            <PaperReader files={files} sheet={subject.sheet} onChange={next => { setFiles(next); setWriting(false) }} />
           </div>
           <PaperAnswers gap={gap} term={term} subject={subject} onDirty={setDirty} />
         </div>
