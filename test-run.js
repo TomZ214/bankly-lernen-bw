@@ -983,7 +983,8 @@ async function early(browser) {
   return p
 }
 async function code(browser) {
-  const p = await browser.newPage({ viewport: { width: 360, height: 812 }, hasTouch: true, isMobile: true, colorScheme: 'dark' })
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 812 }, hasTouch: true, isMobile: true, colorScheme: 'dark' })
+  const p = await ctx.newPage()
   p.setDefaultTimeout(45000)
   p.errors = []
   p.on('pageerror', (err) => p.errors.push(err.message))
@@ -998,13 +999,27 @@ async function code(browser) {
   const input = p.getByLabel('Dev-Code für Fino Run', { exact: true })
   await input.waitFor()
   assert(await input.isVisible())
+  // This device setting should propagate even if neither profile changed.
+  const second = await ctx.newPage()
+  second.setDefaultTimeout(9000)
+  second.on('pageerror', (err) => p.errors.push(err.message))
+  await second.goto(url)
+  await second.locator('.profile').click()
+  const otherInput = second.locator('#run-dev-code')
+  await otherInput.waitFor()
   await input.fill('70940')
   await p.locator('.run-code .primary').click()
   await p.locator('.run-code [role=alert]').waitFor()
   assert.equal(await p.locator('.lauf').count(), 0)
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  assert(await otherInput.isVisible())
   await input.fill('7094')
   await input.press('Enter')
+  await otherInput.waitFor({ state: 'detached' })
+  await second.locator('.mobileNav').getByText('Üben', { exact: true }).click()
+  await second.locator('.run-promo').getByText('Loslaufen').waitFor()
+  assert.equal(await second.locator('.lauf').count(), 0)
+  await second.close()
   await p.locator('.lauf.menu').waitFor()
   assert.deepEqual(await profile(), before)
   await p.reload()

@@ -37,7 +37,7 @@ import './style.css'
 import './theme.css'
 import './extras.css'
 import { Profile, PassLink, Pass, RewardContext } from './pass'
-import { canRun, equipment } from './season'
+import { canRun, equipment, runCodeActive, watchRunCode } from './season'
 import { Game } from './games.jsx'
 import { Film } from './films'
 import films from './films.json'
@@ -490,6 +490,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
   )
 }
 function App({ account }) {
+  React.useSyncExternalStore(watchRunCode, runCodeActive)
   const storageKey = account.user ? key + ':account:' + account.user.id : key
   const [{ data, prior, damaged }, setProfile] = useState(() => ({
     data: defaults,

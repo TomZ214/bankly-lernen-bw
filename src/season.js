@@ -26,11 +26,28 @@ function streakBonus(days, date) {
 
 // A public playtest shortcut only. It never grants account rights, XP or pass rewards.
 const runCodeKey = 'bankly.fino.dev'
-function runCodeActive() {
+export function runCodeActive() {
   try {
     return localStorage.getItem(runCodeKey) === 'on'
   } catch {
     return false
+  }
+}
+// A device unlock never changes a profile, so listen for it separately.
+export function watchRunCode(refresh) {
+  const change = (e) => {
+    if (e.key === runCodeKey || e.key === null) refresh()
+  }
+  const visible = () => {
+    if (!document.hidden) refresh()
+  }
+  window.addEventListener('storage', change)
+  window.addEventListener('pageshow', visible)
+  document.addEventListener('visibilitychange', visible)
+  return () => {
+    window.removeEventListener('storage', change)
+    window.removeEventListener('pageshow', visible)
+    document.removeEventListener('visibilitychange', visible)
   }
 }
 export function setRunCode(code) {
