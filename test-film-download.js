@@ -8,14 +8,81 @@ const browser = wk
   ? await webkit.launch({ executablePath: webkit.executablePath() })
   : await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] })
 
-try {
+const errors = []
+async function open() {
   const page = await browser.newPage({
     viewport: { width: 320, height: 690 }, hasTouch: true, isMobile: true,
     locale: 'de-DE', colorScheme: wk ? 'light' : 'dark', reducedMotion: 'reduce',
   })
-  const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.setDefaultTimeout(16000)
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('bankly.de.v1')) localStorage.setItem('bankly.de.v1', JSON.stringify({
+      started: true, introduced: true, hints: false, startAnimation: false, gap: 2, view: { 1: 2, 2: 9 }, days: {},
+    }))
+  })
+  await page.goto(url)
+  await page.locator('.mobileNav').getByText('Lernpfad').tap()
+  await page.locator('[data-clip=abruf]').tap()
+  await page.waitForFunction(() => document.querySelector('video')?.textTracks[0]?.cues?.length === 14)
+  return page
+}
+
+async function buffering(beforeSave, missingRange = false) {
+  const page = await open()
+  const video = page.locator('video')
+  await page.locator('.clip-tools [aria-pressed=true]').tap()
+  await video.evaluate(async (v) => {
+    v.muted = true
+    v.playbackRate = 1.5
+    v.currentTime = 18
+    await v.play()
+  })
+  await page.waitForFunction(() => {
+    const v = document.querySelector('video')
+    return v.currentTime > 18 && v.readyState >= v.HAVE_FUTURE_DATA
+  })
+  // Simulate just the stream running out of data. The download and subsequent
+  // local playback use the actual files without depending on browser buffering.
+  const stall = () => video.evaluate((v, missingRange) => {
+    if (!navigator.onLine || v.paused || v.error || v.currentSrc.startsWith('blob:')) throw Error('Expected a playing stream')
+    v.muted = true
+    v.focus()
+    if (missingRange) {
+      // WebKit can keep reporting enough data when a byte-range request hangs.
+      Object.defineProperty(v, 'seeking', { value: true })
+      v.dispatchEvent(new Event('seeking'))
+    } else {
+      Object.defineProperty(v, 'readyState', { value: v.HAVE_CURRENT_DATA })
+      v.dispatchEvent(new Event('waiting'))
+    }
+    return v.currentTime
+  }, missingRange)
+  let position
+  if (beforeSave) position = await stall()
+  await page.locator('.clip-save').tap()
+  await page.locator('.clip-available').waitFor()
+  if (!beforeSave) {
+    // Completing a download alone must leave an intact stream playing.
+    const time = await video.evaluate((v) => v.currentTime)
+    await page.waitForFunction((t) => document.querySelector('video').currentTime > t, time)
+    position = await stall()
+  }
+  await page.waitForFunction((time) => {
+    const v = document.querySelector('video')
+    return v.currentSrc.startsWith('blob:') && !v.seeking && !v.paused && v.currentTime > time + .1 &&
+      v.muted && v.playbackRate === 1.5 && v.textTracks[0]?.mode === 'disabled'
+  }, position)
+  if (!beforeSave) assert(await video.evaluate((v) => document.activeElement === v))
+  await page.close()
+}
+
+try {
+  await buffering(true)
+  await buffering(false)
+  await buffering(true, true)
+  await buffering(false, true)
+  const page = await open()
   const find = (selector) => page.locator(selector)
   const profile = () => page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')))
   const count = () => page.evaluate(() => new Promise((resolve, reject) => {
@@ -34,15 +101,6 @@ try {
     await find('.mobileNav').getByText('Üben', { exact: true }).tap()
     await find('.film-filters select').selectOption('saved')
   }
-  await page.addInitScript(() => {
-    if (!localStorage.getItem('bankly.de.v1')) localStorage.setItem('bankly.de.v1', JSON.stringify({
-      started: true, introduced: true, hints: false, startAnimation: false, gap: 2, view: { 1: 2, 2: 9 }, days: {},
-    }))
-  })
-  await page.goto(url)
-  await find('.mobileNav').getByText('Lernpfad').tap()
-  await find('[data-clip=abruf]').tap()
-  await page.waitForFunction(() => document.querySelector('video')?.textTracks[0]?.cues?.length === 14)
   const save = find('.clip-save')
   // An HTTP 200 of the expected length with the wrong subtitles still has to fail.
   const path = '**/filme/abruf.vtt'
@@ -73,13 +131,29 @@ try {
 
   await find('.clip-tools select').selectOption('1.5')
   await find('.clip-tools [aria-pressed=true]').tap()
+  // Some decoders report a successful initial seek on a new blob but
+  // immediately snap to zero. Reproduce this once, using real media events.
+  await page.evaluate(() => {
+    document.addEventListener('seeking', function rewind(event) {
+      const player = event.target
+      if (!player.currentSrc?.startsWith('blob:')) return
+      document.removeEventListener('seeking', rewind, true)
+      if (player.currentTime > 0) player.currentTime = 0
+    }, true)
+  })
   await find('video').evaluate((v) => { v.currentTime = 18 })
   await save.tap()
   await find('.clip-available').waitFor()
   await page.waitForFunction(() => {
     const v = document.querySelector('video')
-    return v.currentSrc.startsWith('blob:') && !v.seeking && Math.abs(v.currentTime - 18) < .15 &&
+    return v.currentSrc.startsWith('blob:') && v.paused && !v.seeking && Math.abs(v.currentTime - 18) < .15 &&
       v.playbackRate === 1.5 && v.textTracks[0]?.mode === 'disabled'
+  })
+  // Deliberately restarting the video after that must still work.
+  await find('video').evaluate((v) => { v.currentTime = 0 })
+  await page.waitForFunction(() => {
+    const v = document.querySelector('video')
+    return !v.seeking && v.currentTime < .1 && v.paused
   })
   assert.deepEqual(await count(), [1, 1])
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -99,8 +173,18 @@ try {
     video.currentTime = 41.7
     await video.play()
   })
-  await page.waitForFunction(() => document.querySelector('video').currentTime > 41.8)
-  await find('video').evaluate((v) => v.pause())
+  await page.waitForFunction(() => {
+    const v = document.querySelector('video')
+    return !v.paused && !v.seeking && v.currentTime > 41.8
+  })
+  // The target cue ends at 42.281 s. Check it at an exact paused position
+  // regardless of the delay between Playwright calls on a busy machine.
+  await find('video').evaluate((v) => { v.pause(); v.currentTime = 41.7 })
+  await page.waitForFunction(() => {
+    const v = document.querySelector('video')
+    return v.paused && !v.seeking && Math.abs(v.currentTime - 41.7) < .1 &&
+      v.textTracks[0].activeCues?.[0]?.text === 'Der Zinssatz bleibt gleich.'
+  })
   assert.equal(await find('video').evaluate((v) => v.videoWidth), 1200)
   await find('.clip-caption').getByText(/Zinssatz bleibt/).waitFor()
   await find('.film input').fill('825')
@@ -117,7 +201,7 @@ try {
   assert.equal((await profile()).clips.abruf, true)
   assert.deepEqual((await profile()).days, solved.days)
   assert.deepEqual(errors, [])
-  console.log((wk ? 'WebKit' : 'Chromium') + ' · Offline-Video OK · falsche VTT, Speicher voll, Position, Tempo, Untertitel, Offline-Start, Aufgabe, Löschen ohne XP-Verlust')
+  console.log((wk ? 'WebKit' : 'Chromium') + ' · Offline-Video OK · Pufferstopp vor/nach Download, falsche VTT, Speicher voll, Position, Tempo, Untertitel, Offline-Start, Aufgabe, Löschen ohne XP-Verlust')
 } finally {
   await browser.close()
 }
