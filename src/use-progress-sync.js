@@ -156,18 +156,25 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
       guard(run)(force)
     }, delay)
   }
-  const changed = guard(() => {
+  const hasChanges = () => {
     const state = get()
-    if (state?.mode !== 'on' || current.current.damaged) return
-    if (!wantsRead && (state.pending || !same(local(), state.base))) schedule(false, document.hidden ? 0 : 350)
+    return state?.mode === 'on' && !current.current.damaged && (state.pending || !same(local(), state.base))
+  }
+  const changed = guard(() => {
+    if (!wantsRead && hasChanges()) schedule(false, document.hidden ? 0 : 350)
   })
   const wake = guard(() => {
     if (!document.hidden && get()?.mode === 'on') schedule(true, 80)
   })
   const flush = guard(() => {
-    const state = get()
-    if (state?.mode === 'on' && !current.current.damaged && (state.pending || !same(local(), state.base)))
-      return run(false)
+    if (hasChanges()) return run(false)
+  })
+  const online = guard(async () => {
+    if (!document.hidden) return wake()
+    // The in-flight request may still confirm the upload. Only unsent work
+    // needs a revision check when the learner is already on another device.
+    if (active) await active.promise
+    if (!active && hasChanges()) return run(true)
   })
   const visible = () => {
     if (document.hidden) {
@@ -217,7 +224,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
   })()
   addEventListener('focus', wake)
   addEventListener('pageshow', wake)
-  addEventListener('online', wake)
+  addEventListener('online', online)
   addEventListener('pagehide', flush)
   addEventListener('storage', tab)
   document.addEventListener('visibilitychange', visible)
@@ -235,7 +242,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
       cancel()
       removeEventListener('focus', wake)
       removeEventListener('pageshow', wake)
-      removeEventListener('online', wake)
+      removeEventListener('online', online)
       removeEventListener('pagehide', flush)
       removeEventListener('storage', tab)
       document.removeEventListener('visibilitychange', visible)

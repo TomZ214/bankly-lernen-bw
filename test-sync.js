@@ -90,6 +90,12 @@ async function device(phone, seed) {
   const status = (value) => page.locator('.sync-panel[data-sync="' + value + '"]').waitFor()
   const read = (k = profileKey) => page.evaluate((name) => JSON.parse(localStorage.getItem(name)), k)
   const focus = () => page.evaluate(() => dispatchEvent(new Event('focus')))
+  // Headless pages do not reliably become hidden when another device is opened.
+  const hidden = (value) => page.evaluate((hide) => {
+    if (hide) Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    else delete document.hidden
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, value)
   const wait = (path, value) => page.waitForFunction(([k, path, value]) => {
     const obj = JSON.parse(localStorage.getItem(k))
     return path.reduce((v, field) => v?.[field], obj) === value
@@ -107,7 +113,7 @@ async function device(phone, seed) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
   assert.equal((await read()).theme, theme)
   for (const [k, v] of Object.entries(hardware)) assert.equal((await read()).runner[k], v)
-  return { context, page, text, read, edit, status, focus, wait, requests, delayChecks: (promise) => { hold = promise } }
+  return { context, page, text, read, edit, status, focus, hidden, wait, requests, delayChecks: (promise) => { hold = promise } }
 }
 try {
   const phone = await device(true, { days: { [day]: 45 }, runner: { coins: 230, best: 13, recent: ['b1-1'] } })
@@ -145,12 +151,28 @@ try {
   await desk.edit({ goal: 50 })
   await desk.wait(['base', 'goal'], 50)
   assert.equal(snapshot().profile.total, 0)
+  // The learner switches devices before the phone reconnects. Keep both changes
+  // without reopening the phone or uploading its stale snapshot first.
+  await phone.hidden(true)
+  const beforeReconnect = phone.requests.length
+  const check = Promise.withResolvers()
+  phone.delayChecks(check.promise)
+  const reconnect = phone.page.waitForRequest('**/.netlify/functions/abgleich')
   await phone.context.setOffline(false)
+  assert.equal((await reconnect).method(), 'GET')
+  await phone.page.evaluate(() => dispatchEvent(new Event('online')))
+  check.resolve()
   await phone.wait(['base', 'total'], 5)
   assert.equal((await phone.read()).goal, 50)
+  assert.equal(snapshot().profile.correct, 4)
+  assert.equal(Object.values(snapshot().profile.days).reduce((a, b) => a + b, 0), 65)
+  // Another online event while hidden and clean must not start a background poll.
+  await phone.page.evaluate(() => dispatchEvent(new Event('online')))
   await desk.focus()
   await desk.wait(['base', 'total'], 5)
+  assert.deepEqual(phone.requests.slice(beforeReconnect), ['GET', 'PUT'])
   assert.deepEqual(progressOf(await desk.read()), progressOf(await phone.read()))
+  await phone.hidden(false)
   assert.equal((await desk.read()).runner.level, 3)
   assert.equal((await phone.read()).runner.level, 1)
   assert.deepEqual(manual.files.get(id), backup)
@@ -200,6 +222,10 @@ try {
   await desk.status('current')
   assert.equal(snapshot().profile.goal, 100)
 
+  // An offline change on the hidden phone must not bring a deleted profile back.
+  await phone.context.setOffline(true)
+  await phone.edit({ goal: 30 })
+  await phone.hidden(true)
   // A quiet background check may already be on the wire when deletion is confirmed.
   await desk.text('Synchronisierten Lernstand löschen')
   const release = Promise.withResolvers()
@@ -210,9 +236,12 @@ try {
   await desk.page.locator('dialog .primary').click()
   release.resolve()
   await desk.status('deleted')
-  await phone.focus()
+  const beforeDeletionCheck = phone.requests.length
+  await phone.context.setOffline(false)
   await phone.wait(['mode'], 'off')
+  assert.deepEqual(phone.requests.slice(beforeDeletionCheck), ['GET'])
   assert.equal(snapshot(), null)
+  assert.equal((await phone.read()).goal, 30)
   assert.equal((await phone.read()).total, 5)
   assert.deepEqual(manual.files.get(id), backup)
   assert.deepEqual(errors, [])
