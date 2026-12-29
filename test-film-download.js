@@ -88,6 +88,10 @@ try {
   await openShelf()
   await find('[data-film=abruf] .clip-saved').waitFor()
   assert.equal(await find('[data-film]').count(), 1)
+  const search = find('.film-filters input')
+  await search.fill('LF 3 Zinsen')
+  assert.equal(await find('[data-film]').count(), 0)
+  await search.fill('Zinsen LF 9')
   await find('[data-film=abruf]').tap()
   await page.waitForFunction(() => document.querySelector('video')?.textTracks[0]?.cues?.length === 14)
   await find('video').evaluate(async (video) => {

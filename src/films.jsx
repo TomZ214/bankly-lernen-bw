@@ -14,7 +14,7 @@ import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
 import { arrive } from './motion'
 import { parseInput } from './advanced'
-import { askedField, normal, searchKeys } from './search'
+import { normal, parseSearch, searchKeys } from './search'
 import films from './films.json'
 import { useBack } from './back'
 import { useKept } from './view'
@@ -69,16 +69,14 @@ export function FilmList({ data, begin, topics, videoView, store }) {
   const { query, mode, expanded } = view
   const covers = useSavedCovers()
   const online = useOnline()
-  const asked = askedField(query)
-  const words = query.trim() ? normal(query.trim()).split(/\s+/) : []
+  const { inField, matches } = parseSearch(query)
   const matching = entries.filter(([, f]) => !topics || f.lessons.some((id) => topics.includes(id)))
   const filtered = matching.filter(([key, f]) => {
     if (mode === 'open' && data.clips[key]) return false
     if (mode === 'saved' && !covers?.[key]) return false
     if (mode === 'bw' && typeof f.lf === 'number') return false
     if ((mode === '1' || mode === '2') && findField(f.lf).gap !== Number(mode)) return false
-    if (asked) return f.lf === asked
-    return words.every((word) => searchText[key].includes(word))
+    return inField(f.lf) && matches(searchText[key])
   })
   // Surface saved lessons first on a train while keeping all texts and exercises accessible.
   if (!online && covers) filtered.sort(([a], [b]) => Number(!!covers[b]) - Number(!!covers[a]))

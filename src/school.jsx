@@ -11,8 +11,8 @@ import {
   RotateCcw,
   X,
 } from 'lucide-react'
-import { fields, findField, label, lessons, plural, sample } from './model'
-import { askedField, normal, teaches } from './search'
+import { fields, label, lessons, plural, sample } from './model'
+import { catalogHits, parseSearch } from './search'
 import { FilmList } from './films'
 import { useKept } from './view'
 import { guides } from './guides'
@@ -231,19 +231,11 @@ export function School({ data, update, begin, setModal, view }) {
   }
   if (data.study && selection.length)
     return <Study {...{ data, selection, begin, setModal, view }} edit={() => plan(false)} />
-  const term = normal(query.trim())
-  const asked = askedField(query)
+  const lookup = parseSearch(query)
+  const { term } = lookup
   const found = schoolFields.flatMap((field) => {
-    if (asked && field.lf !== asked) return []
-    const whole =
-      !term ||
-      field.lf === asked ||
-      normal([label(field.lf), field.title, field.full].join(' ')).includes(term)
-    const visible = whole
-      ? field.lessons
-      : field.lessons.filter(
-          (l) => teaches(l, term) || (field.lf === 'BW' && normal(findField(l.lf).full).includes(term)),
-        )
+    if (!lookup.inField(field.lf)) return []
+    const visible = catalogHits(field, lookup).found ?? field.lessons
     return visible.length ? [{ field, visible }] : []
   })
   return (

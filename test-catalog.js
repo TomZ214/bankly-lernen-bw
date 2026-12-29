@@ -77,6 +77,31 @@ try {
     assert.equal(await rows.first().locator('.detail').evaluate((el) => getComputedStyle(el).animationName), 'none')
     await rows.first().click()
     await fit()
+    const phishing = 'Kartenmissbrauch & Phishing'
+    for (const text of ['LF 2 Phishing', 'Kartenmissbrauch Phishing', 'Phishing Kartenmissbrauch']) {
+      await search.fill(text)
+      assert.equal(await rows.count(), 1, text)
+      assert.equal(await loc('.drawer .line').count(), 1, text)
+      assert((await loc('.drawer .line').textContent()).includes(phishing), text)
+    }
+    await search.fill('LF3 Devisen')
+    assert.equal(await rows.count(), 1)
+    assert.equal(await loc('.drawer .line').count(), 2)
+    assert.equal(await button('Sorten, Devisen oder Bankenorderscheck?').count(), 1)
+    await loc('.filters').getByText('Neu').click()
+    assert.deepEqual(await loc('.fresh .line strong').allTextContents(), ['Geldkurs, Briefkurs & Mindestentgelt'])
+    await loc('.filters').getByText('Alle', { exact: true }).click()
+    await search.fill('Lastschrift  Lernfeld 2:  Ueberweisung')
+    assert.equal(await button('Welche Fristen unterscheiden Überweisung und Lastschrift?').count(), 1)
+    await search.fill('LF 3 AG')
+    assert.deepEqual(await loc('.catalog .box .line').allTextContents(), ['Wer vertritt die Gesellschaft?'])
+    await search.fill('WiSo BIP')
+    assert.equal(await rows.count(), 1)
+    assert.equal(await button('Reales BIP je Einwohner').count(), 1)
+    for (const text of ['LF 1 Vorsorge', 'LF 1 LF 2', 'LF 2 Mietkaution Phishing']) {
+      await search.fill(text)
+      assert.equal(await loc('.catalog-empty').count(), 1, text)
+    }
     await search.fill('LF 2')
     assert.equal(await loc('main .fieldrow').count(), 1)
     assert.equal(await loc('main .fieldrow progress').getAttribute('value'), '1')
@@ -105,6 +130,16 @@ try {
     await visible(search)
     await loc('.chips button').last().press('Escape')
     assert(await summary.evaluate((el) => el === document.activeElement))
+    for (const text of ['LF2 Phishing', 'Phishing Kartenmissbrauch', 'Kartenmissbrauch Phishing']) {
+      await search.fill(text)
+      assert.equal(await loc('.topic-option').count(), 1, text)
+      assert.equal(await page.getByRole('checkbox', { name: phishing }).count(), 1, text)
+    }
+    await search.fill('Devisen Lernfeld 3')
+    assert.equal(await loc('.fieldrow').count(), 1)
+    assert.equal(await loc('.topic-option').count(), 2)
+    await search.fill('LF 2 Devisen')
+    assert.equal(await loc('.topic-option').count(), 0)
     await search.fill('Hausgeld')
     await page.getByRole('checkbox', { name: /Wohnungskauf/ }).check()
     await button('Lernen').click()

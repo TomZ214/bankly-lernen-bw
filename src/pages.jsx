@@ -40,7 +40,7 @@ import {
   plural,
   glue,
 } from './model'
-import { askedField, normal, searchKeys, teaches } from './search'
+import { catalogHits, parseSearch, searchKeys } from './search'
 import { useKept } from './view'
 import { Bolt, Flame } from './art'
 import { Account } from './account'
@@ -265,26 +265,21 @@ export function Pages(ctx) {
     search(value)
     change(next)
   }
-  const term = normal(query.trim()),
-    asked = askedField(query)
-  const named = (f) =>
-    asked ? f.lf === asked : normal([label(f.lf), f.title, f.full].join(' ')).includes(term)
-  // Two letters occur everywhere in the questions.
-  const matches = (l) => !asked && (term.length > 2 ? teaches(l, term) : normal(l.title).includes(term))
-  const fresh = filter === 3 ? lessons.filter((l) => l.recent && (named(findField(l.lf)) || matches(l))) : []
-  const hits = fields
-    .filter((f) => !filter || f.gap === filter)
-    .map((f) => [f, named(f) ? null : f.lessons.filter(matches)])
-    .filter(([, found]) => !found || found.length)
-  const foundCards = term
-    ? fields
-        .filter((f) => (!filter || f.gap === filter) && cards[f.lf])
-        .flatMap((f) =>
-          cards[f.lf]
-            .filter(([title, answer, task]) => normal([title, answer, task?.prompt].join(' ')).includes(term))
-            .map((pair) => [f, pair]),
-        )
-    : []
+  const lookup = parseSearch(query)
+  const { term } = lookup
+  const hits = []
+  const fresh = []
+  const foundCards = []
+  for (const f of fields) {
+    if (!lookup.inField(f.lf) || (filter && filter !== 3 && f.gap !== filter)) continue
+    const { found, cards: pairs } = catalogHits(f, lookup, filter === 3 ? [] : cards[f.lf])
+    if (filter === 3) {
+      fresh.push(...(found ?? f.lessons).filter((l) => l.recent))
+      continue
+    }
+    if (!found || found.length) hits.push([f, found])
+    for (const pair of pairs) foundCards.push([f, pair])
+  }
   return (
     <div className="stack catalog" ref={register} data-searching={term ? true : undefined}>
       <div className="catalog-tools">

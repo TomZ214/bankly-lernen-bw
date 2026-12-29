@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpenCheck, Check, ChevronDown, ChevronRight, Lightbulb, Search } from 'lucide-react'
 import { findField, glue, label, lessons, plural } from './model'
 import { drawPractice } from './random'
-import { askedField, normal, searchKeys } from './search'
+import { normal, parseSearch, searchKeys } from './search'
 import { Dialog } from './session'
 import { LessonFilms } from './films'
 import { coachFor } from './coach-cases'
@@ -30,19 +30,18 @@ export function ErrorBookLink({ data, setModal, school = false }) {
 function groupsFor(data, scope, query) {
   const open = new Set(data.mistakes)
   const school = new Set(data.subjects)
-  const field = askedField(query)
-  const words = field ? [] : normal(query.trim()).split(/\s+/).filter(Boolean)
+  const { tests, inField, matches } = parseSearch(query)
   const groups = []
   for (const lesson of lessons) {
     const lf = findField(lesson.lf)
     if (scope === 'school' && !school.has(lesson.id)) continue
     if (typeof scope === 'number' && lf.gap !== scope) continue
-    if (field && field !== lf.lf) continue
+    if (!inField(lf.lf)) continue
     const qs = lesson.qs.filter((q) => {
       if (!open.has(q.id)) return false
-      if (!words.length) return true
+      if (!tests.length) return true
       const haystack = normal([lesson.title, label(lf.lf), lf.title, q.prompt].join(' '))
-      return words.every((word) => haystack.includes(word))
+      return matches(haystack)
     })
     if (qs.length) groups.push({ lesson, qs })
   }

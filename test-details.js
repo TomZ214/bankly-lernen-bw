@@ -44,6 +44,8 @@ async function search() {
     const hits = await page.locator('.film-grid button').evaluateAll((buttons) => buttons.map((b) => b.dataset.film))
     assert.deepEqual(hits.sort(), expected, text)
   }
+  assert.equal(await count('.film-grid button', 'LF1 Brutto'), 1)
+  assert.equal(await count('.film-grid button', 'Lernfeld 1 Kaufkraft'), 0)
   await nav(page, 'Lernfelder')
   for (const text of ['LF 4', 'Lernfeld 1']) assert.equal(await count('main .fieldrow', text), 1, text)
   assert((await count('main .fieldrow', 'Ueberweisung')) > 0)
