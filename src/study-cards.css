@@ -1,0 +1,130 @@
+/* The close control scrolls away with the heading. It must not float over
+   the task or a correction on a small screen. */
+.dialogbody:has(> .study-deck) > .x {
+  position: relative;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  margin-bottom: -40px;
+}
+.dialogbody .study-deck .eyebrow {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding-right: 46px;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.dialogbody .study-deck h2 {
+  padding: 0;
+  text-wrap: pretty;
+}
+.deck-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 780;
+  color: var(--copy);
+  font-variant-numeric: tabular-nums;
+}
+.deck-count progress {
+  min-width: 20px;
+  flex: 1;
+  height: 7px;
+}
+.study-deck .tip {
+  scroll-margin-block: 12px;
+}
+.study-deck :is(.tip, h2):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.study-deck .tip p:first-child {
+  margin-top: 0;
+}
+.study-deck .actions > button {
+  flex: 1 1 auto;
+  min-height: 46px;
+}
+.calculation .card-previous {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.card-previous strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.deck-tally {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin: 18px 0;
+  border-radius: 16px;
+  background: var(--pale);
+  color: var(--success);
+  line-height: 1.35;
+  font-weight: 700;
+}
+.deck-single {
+  color: var(--ink);
+  line-height: 1.35;
+  font-weight: 780;
+  text-wrap: pretty;
+}
+.deck-single small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--copy);
+  font-weight: 650;
+}
+.deck-review summary {
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--teal);
+  padding-block: 10px;
+}
+.deck-review ol {
+  margin: 0;
+  padding-left: 1.6em;
+  color: var(--copy);
+  line-height: 1.4;
+}
+.deck-review li + li {
+  margin-top: 6px;
+}
+.deck-tally svg {
+  flex: none;
+}
+.deck-tally strong {
+  display: block;
+  font: 900 23px/1.26 var(--display);
+  margin-bottom: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck-tally svg {
+    animation: deck-stack .42s cubic-bezier(.15, .95, .38, 1.24) both;
+  }
+  .deck-tick {
+    stroke-dasharray: 24;
+    animation: deck-mark .24s .22s ease-out both;
+  }
+  .study-deck .tip {
+    animation: deck-turn .2s ease-out;
+  }
+}
+@keyframes deck-stack {
+  from { transform: translateY(6px) scale(.8) rotate(-8deg); opacity: 0; }
+}
+@keyframes deck-mark {
+  from { stroke-dashoffset: 24; }
+}
+@keyframes deck-turn {
+  from { transform: translateY(-4px); opacity: 0; }
+}

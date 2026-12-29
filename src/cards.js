@@ -35,7 +35,7 @@ export const concepts = {
     ],
     [
       'Welche Fristen unterscheiden Überweisung und Lastschrift?',
-      'Für elektronische Euro-Überweisungen im EWR grundsätzlich bis Ende des folgenden Geschäftstags nach Zugang beim Zahlungsdienstleister. Bei autorisierter SEPA-Basislastschrift Erstattung innerhalb von acht Wochen ab Belastung.',
+      'Bei einer elektronischen Euro-Standardüberweisung im EWR muss das Geld grundsätzlich bis Ende des nächsten Geschäftstags nach Auftragseingang bei der Empfängerbank sein. Bei einer autorisierten SEPA-Basislastschrift kann der Zahler binnen acht Wochen ab Belastung ohne Begründung Erstattung verlangen.',
     ],
     [
       'Was schützt beim Mobile Payment?',
@@ -181,7 +181,7 @@ export const concepts = {
   9: [
     [
       'Was prüfst du bei Bau und Kauf?',
-      'Gesamtkosten samt Erwerbsnebenkosten, Eigenmitteln, Reserven und laufender Belastung. Einkommensbelege, Objektunterlagen und Grundbuchauszug einholen. Ein Erbbaurecht erlaubt ein Bauwerk auf fremdem Grund gegen meist laufenden Erbbauzins.',
+      'Kaufpreis, Nebenkosten und Umbauten ergeben die Gesamtkosten. Ziehe nur einsetzbare Eigenmittel ab, die Reserve bleibt frei. Prüfe Einkommen, monatliche Belastung, Objektunterlagen und Grundbuch. Ein Erbbaurecht erlaubt ein Bauwerk auf fremdem Grund, meist gegen Erbbauzins.',
     ],
     [
       'Welches Bewertungsverfahren passt?',
@@ -265,7 +265,7 @@ export const concepts = {
     ],
     [
       'Was zeigen Zahlungsziele?',
-      'Debitorenziel = durchschnittliche Kundenforderungen / Zielumsätze × Periodentage. Kreditorenziel entsprechend mit Lieferverbindlichkeiten und Zieleinkäufen. Steigende Forderungslaufzeiten können Liquidität binden.',
+      'Debitorenziel = durchschnittliche Kundenforderungen / Zielumsätze × Periodentage. Kreditorenziel entsprechend mit Lieferverbindlichkeiten und Zieleinkäufen. Rechne je Quotient entweder mit zwei Brutto- oder mit zwei Nettowerten. Längere Forderungslaufzeiten können Liquidität binden.',
     ],
     [
       'Was unterscheidet Darlehen und Aval?',

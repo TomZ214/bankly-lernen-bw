@@ -1,4 +1,4 @@
-import { chromium } from 'playwright-core'
+import { chromium, webkit } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { cards, concepts } from './src/cards.js'
 import { calculations } from './src/calculations.js'
@@ -55,10 +55,10 @@ for (const task of calculations) {
   assert(task.solution.includes(euros), task.title)
   assert(cards[task.lf].some((pair) => pair[2] === task))
 }
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-  args: ['--no-sandbox'],
-})
+const wk = process.argv.includes('--webkit')
+const browser = wk
+  ? await webkit.launch({ executablePath: webkit.executablePath() })
+  : await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] })
 try {
   const p = await browser.newPage({ reducedMotion: 'reduce' })
   const errors = []
@@ -86,6 +86,17 @@ try {
         (d) => d.scrollWidth <= d.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth,
       ),
     )
+  const retry = loc('dialog .deck-retry')
+  const summary = async (count) => {
+    await p.getByText('Alle Karten geschafft!').waitFor()
+    await loc('dialog h2:focus').waitFor()
+    assert.match(await loc('dialog .deck-summary').innerText(), /\d/)
+    if (count) {
+      const label = count === 1 ? '1 Karte wiederholen' : count + ' Karten wiederholen'
+      assert.equal((await retry.innerText()).trim(), label)
+    } else assert.equal(await retry.count(), 0)
+    await fit()
+  }
   await p.goto(process.env.APP_URL || 'http://127.0.0.1:3000')
   await text('Üben')
   for (const gap of [1, 2]) {
@@ -145,7 +156,11 @@ try {
       await text('Weiter')
     }
     assert.equal(seen.size, size)
-    await p.getByText('Alle Karten geschafft!').waitFor()
+    // The first card had a wrong answer, a revealed solution and a second pass.
+    await summary(size)
+    await loc('.deck-review summary').click()
+    assert.deepEqual(new Set(await loc('.deck-review li').allTextContents()), seen)
+    await loc('.deck-review summary').click()
     await text('Fertig')
     await text('8 Begriffskarten')
     await text('Antwort zeigen')
@@ -166,11 +181,33 @@ try {
   await p.keyboard.press('Escape')
   await search.fill('WiSo BW')
   await loc('.catalog .fieldrow').click()
+  const beforeCards = await state()
+  const missed = cards.W[1][2]
   await text('2 Karteikarten')
   for (const [title, , task] of cards.W) {
     assert.equal(await loc('dialog h2').textContent(), title)
     await input.focus()
-    await p.keyboard.type(task.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 }))
+    if (task === missed) {
+      await p.keyboard.type('123')
+      await text('Ergebnis prüfen')
+      assert.equal(await input.getAttribute('aria-invalid'), 'true')
+      assert(await input.evaluate((el) =>
+        el === document.activeElement && el.selectionStart === 0 && el.selectionEnd === 3,
+      ))
+    } else {
+      // A formatting error alone must not put this card in the retry deck.
+      await p.keyboard.type('abc')
+      await p.keyboard.press('Enter')
+      assert.match(await loc('#card-hint').textContent(), /Eurobetrag/)
+      await input.fill('')
+    }
+    const amount = task.answer.toLocaleString('de-DE', { minimumFractionDigits: 2 })
+    await p.keyboard.type(amount[0])
+    if (task === missed) {
+      assert.equal(await input.getAttribute('aria-invalid'), 'false')
+      assert((await loc('#card-hint').textContent()).includes(task.hint))
+    }
+    await p.keyboard.type(amount.slice(1))
     await p.keyboard.press('Enter')
     assert.match(await loc('dialog .tip').textContent(), /Richtig!/)
     await inDialog('dialog .tip')
@@ -180,6 +217,20 @@ try {
     assert(await amounts.evaluateAll((els) => els.length && els.every((el) => el.getClientRects().length === 1)))
     await text('Weiter')
   }
+  await summary(1)
+  assert((await loc('.deck-single').innerText()).includes(missed.title))
+  await retry.click()
+  assert.equal(await loc('dialog h2').textContent(), missed.title)
+  assert.equal(await input.inputValue(), '')
+  // Revealing the answer alone qualifies this card again. A clean attempt clears it.
+  await text('Rechenweg anzeigen')
+  await text('Verstanden')
+  await summary(1)
+  await retry.click()
+  await input.fill(String(missed.answer))
+  await input.press('Enter')
+  await text('Weiter')
+  await summary(0)
   await text('Fertig')
   await loc('.filters').getByText('Alle', { exact: true }).click()
   await p.setViewportSize({ width: 1080, height: 800 })
@@ -189,18 +240,25 @@ try {
   await text('Ergebnis prüfen')
   assert.match(await loc('dialog .tip').textContent(), /Richtig!/)
   await text('Noch mal')
+  await loc('dialog h2:focus').waitFor()
   assert.equal(await input.inputValue(), '')
   await text('Rechenweg anzeigen')
   await text('Verstanden')
+  await summary(1)
   await text('Fertig')
   await search.fill('Meistausführungsprinzip')
   await loc('main .box:last-child .line').first().click()
   await text('Antwort zeigen')
+  await text('Noch mal')
+  await loc('dialog h2:focus').waitFor()
+  await text('Antwort zeigen')
   await text('Gewusst')
+  await summary(1)
   await text('Fertig')
+  assert.deepEqual(await state(), beforeCards)
   assert.deepEqual(errors, [])
   console.log(
-    '30 Rechenkarten in 13 Lernfeldern und WiSo BW nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Filter, Begriffskarten, 320 px und Desktop OK.',
+    (wk ? 'WebKit' : 'Chromium') + ' · 30 Rechenkarten in 13 Lernfeldern und WiSo BW nachgerechnet und gelöst. Beide GAP, Eingabe, Hinweise, Wiederholung, Suche, Filter, Begriffskarten, 320 px und Desktop OK.',
   )
 } finally {
   await browser.close()

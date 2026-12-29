@@ -51,10 +51,10 @@ import { CompanionSettings } from './fino'
 import { Backup } from './backup'
 import { guides } from './guides'
 import { cards } from './cards'
-import { AmountText } from './question'
+import { Cards } from './study-cards'
 import { challenges, fieldChallenges, guideChallenge } from './challenge'
 import { guideForLesson } from './study-links'
-import { Advanced, parseInput } from './advanced'
+import { Advanced } from './advanced'
 import { Coach } from './coach'
 import { makeCase } from './coach-cases'
 import { equipment, runTarget, canRun, setRunCode } from './season'
@@ -919,112 +919,6 @@ export function Help({ showLanding, setModal }) {
         </a>
       </article>
     </div>
-  )
-}
-function CalculationInput({ task, flip }) {
-  const [value, setValue] = useState('')
-  const [message, setMessage] = useState('')
-  const hint = React.useRef(null)
-  React.useLayoutEffect(() => {
-    if (message) hint.current.scrollIntoView({ block: 'center' })
-  }, [message])
-  function check(e) {
-    e.preventDefault()
-    const n = parseInput(value.trim().replace(/Euro$/i, '€'), '€')
-    if (n === null) return setMessage('Gib einen Eurobetrag ein, zum Beispiel 15,50.')
-    if (n === task.answer) return flip('correct')
-    setMessage((n < task.answer ? 'Zu niedrig. ' : 'Zu hoch. ') + task.hint)
-  }
-  return (
-    <form className="calculation" onSubmit={check}>
-      <label className="num-input">
-        Dein Ergebnis
-        <span>
-          <input
-            inputMode="decimal"
-            aria-label="Dein Ergebnis in Euro"
-            autoComplete="off"
-            placeholder="0,00"
-            aria-invalid={!!message}
-            aria-describedby="card-hint"
-            value={value}
-            onChange={(e) => {
-              setMessage('')
-              setValue(e.target.value)
-            }}
-          />
-          {!/€|Euro/i.test(value) && '€'}
-        </span>
-      </label>
-      <div id="card-hint" ref={hint} role="status">
-        {message && <p className="bad"><AmountText text={message} /></p>}
-      </div>
-      <button type="submit" className="primary wide">
-        Ergebnis prüfen
-      </button>
-      <button type="button" className="secondary wide" onClick={() => flip('solution')}>
-        Rechenweg anzeigen
-      </button>
-    </form>
-  )
-}
-
-function Cards({ deck, close }) {
-  const [queue, next] = useState(deck.cards)
-  const [back, flip] = useState(null)
-  const [title, answer, task] = queue[0] || []
-  const heading = React.useRef(null)
-  const result = React.useRef(null)
-  React.useLayoutEffect(() => {
-    if (!back) heading.current.closest('dialog').scrollTop = 0
-    else if (task) result.current.scrollIntoView({ block: 'center' })
-  }, [queue, back, task])
-  const proceed = (again) => {
-    next(again ? [...queue.slice(1), queue[0]] : queue.slice(1))
-    flip(null)
-  }
-  return (
-    <Dialog close={close}>
-      <small className="eyebrow">
-        {deck.title} · {queue.length} offen
-      </small>
-      <h2 id="dialogtitle" ref={heading} aria-live="polite">
-        {title || 'Alle Karten geschafft!'}
-      </h2>
-      {task && <p><AmountText text={task.prompt} /></p>}
-      {!queue.length ? (
-        <button className="primary wide" onClick={close}>
-          Fertig
-        </button>
-      ) : back ? (
-        <>
-          <div className="tip" ref={result} role="status">
-            {task && (
-              <strong>
-                {back === 'correct' ? 'Richtig!' : 'Rechenweg'} ·{' '}
-                {task.answer.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}
-              </strong>
-            )}
-            <p><AmountText text={answer} /></p>
-          </div>
-          <div className="actions">
-            <button className="secondary" onClick={() => proceed(true)}>
-              Noch mal
-            </button>
-            <button className="primary" onClick={() => proceed(false)}>
-              {back === 'solution' ? 'Verstanden' : back === 'correct' ? 'Weiter' : 'Gewusst'}
-              <Check size={18} />
-            </button>
-          </div>
-        </>
-      ) : task ? (
-        <CalculationInput task={task} flip={flip} />
-      ) : (
-        <button className="primary wide" onClick={() => flip('concept')}>
-          Antwort zeigen
-        </button>
-      )}
-    </Dialog>
   )
 }
 export function Modal(ctx) {
