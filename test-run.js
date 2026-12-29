@@ -1075,7 +1075,7 @@ async function code(browser) {
 
 // The choice in the settings of the app is the one the game starts with.
 async function choice(browser) {
-  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 })
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, serviceWorkers: 'block' })
   p.setDefaultTimeout(45000)
   p.errors = []
   p.on('pageerror', (e) => p.errors.push(e))
@@ -1107,9 +1107,30 @@ async function choice(browser) {
   await p.setViewportSize({ width: 390, height: 844 })
   await box.getByRole('button', { name: 'Mittel' }).click()
   await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  // Turn the phone between creating the renderer and finishing the first scene.
+  await p.setViewportSize({ width: 844, height: 390 })
+  const held = Promise.withResolvers()
+  await p.route('**/lauf/himmel-berge.webp*', async (route) => {
+    await held.promise
+    return route.continue()
+  })
+  const picture = p.waitForRequest('**/lauf/himmel-berge.webp*')
   await p.locator('.run-promo').click()
-  await p.waitForFunction(() => document.querySelector('.lauf canvas')?.stage?.level === 1)
-  const pixels = () => p.locator('.lauf canvas').evaluate((c) => [c.width, c.height, c.stage.renderer.getContext().getError()])
+  await picture
+  await p.waitForFunction(() => document.querySelector('.lauf.load canvas')?.stage?.level === 1)
+  assert.equal(await p.locator('.lauf canvas').evaluate((c) => c.width), 1899)
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.waitForFunction(() => document.querySelector('.lauf.load canvas')?.clientWidth === 390)
+  held.resolve()
+  await p.locator('.lauf.menu').waitFor()
+  const pixels = async () => {
+    const { width, height, viewport, error } = await p.locator('.lauf canvas').evaluate((c) => {
+      const gl = c.stage.renderer.getContext()
+      return { width: c.width, height: c.height, viewport: [...gl.getParameter(gl.VIEWPORT)], error: gl.getError() }
+    })
+    assert.deepEqual(viewport, [0, 0, width, height])
+    return [width, height, error]
+  }
   assert.deepEqual(await pixels(), [877, 1899, 0])
   await begin(p)
   await p.keyboard.press('Escape')

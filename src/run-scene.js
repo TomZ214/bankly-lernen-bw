@@ -152,6 +152,9 @@ export class Stage {
     const dpr = renderRatio(this.level, this.soft, this.painted ? 1 : devicePixelRatio || 1, w * h, this.auto)
     if (this.width !== w || this.height !== h || this.dpr !== dpr) {
       this.renderer.setDrawingBufferSize(w, h, dpr)
+      // Three floors the buffer size but rounds the viewport. Keep the final
+      // pass on texel centres even when the pixel ratio is fractional.
+      this.renderer.setViewport(0, 0, this.canvas.width / dpr, this.canvas.height / dpr)
       this.dpr = dpr
       this.width = w
       this.height = h

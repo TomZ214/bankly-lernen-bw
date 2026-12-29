@@ -257,6 +257,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       change('fail')
     }
     const onResize = () => {
+      if (stage.current !== owned) return
       stage.current?.resize()
       if (mode.current === 'pause') stage.current?.frame(0)
     }
@@ -299,6 +300,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       // The browser took the graphics away while loading: the next attempt is already on its way.
       if (gone) return
       if (s !== owned) return work
+      // A phone can turn while the first scene or a restored one is loading.
+      s.resize()
       if (old) s.view = old.view
       s.wear(saved.current.hat)
       stage.current = s
