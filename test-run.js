@@ -7,7 +7,7 @@ import { deal, factOf, maths, MATHS, recentQuestions, RUN, HISTORY } from './src
 import { hats } from './src/run-hats.js'
 import { Sight } from './src/run-sight.js'
 import { canRun, runTarget, claimBonus, unclaimedCoins } from './src/season.js'
-import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
+import { called, guess, measured, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
 const read = (name) => JSON.parse(fs.readFileSync('src/' + name + '.json'))
 const lessons = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr'].flatMap((n) =>
@@ -554,6 +554,33 @@ function tuning() {
   // Without any gain the good picture comes back.
   assert.deepEqual(watch(1, [5, 8, 15, 20], { cap: 33 }).steps, [[0, 0], [1, 0]])
   assert.deepEqual(watch(2, [10, 15, 55], { cap: 33 }).steps, [[1, 0], [0, 0], [1, 0]])
+  // The cap may end while Auto is still comparing two levels. Only retry
+  // a level that previously sustained 60 fps, and never retry it in a loop.
+  const interrupted = () => {
+    const steps = []
+    const tuner = new Tuner((level) => steps.push(level), 1)
+    for (let i = 0; i < 240; i++) tuner.frame(1000 / 60)
+    for (let i = 0; i < 45; i++) tuner.frame(1000 / 30)
+    assert.deepEqual(steps, [0])
+    return { tuner, steps }
+  }
+  const brief = interrupted()
+  for (let i = 0; i < 700; i++) brief.tuner.frame(1000 / 60, false)
+  assert.equal(measured(), 1, 'Do not persist the temporary comparison level')
+  for (let i = 0; i < 50; i++) brief.tuner.frame(90, true, true)
+  brief.tuner.frame(120000)
+  assert.deepEqual(brief.steps, [0], 'No retry during a question or shader work')
+  for (let i = 0; i < 900; i++) brief.tuner.frame(1000 / 60)
+  assert.deepEqual(brief.steps, [0, 1])
+  assert.equal(measured(), 1)
+  // Even a later slowdown after a successful recovery gets no second retry.
+  for (let i = 0; i < 3600; i++) brief.tuner.frame(1000 / (brief.tuner.level ? 30 : 60))
+  assert.deepEqual(brief.steps, [0, 1, 0])
+  const heavy = interrupted()
+  for (let i = 0; i < 7200; i++) heavy.tuner.frame(1000 / (heavy.tuner.level ? 30 : 60))
+  assert.deepEqual(heavy.steps, [0, 1, 0])
+  assert.equal(measured(), 0)
+  assert.deepEqual(watch(1, [10, 33]).steps, [[0, 0]], 'No retry without a fast window on the higher level')
   const lifted = new Tuner(() => {}, 2)
   for (let i = 0; i < 500; i++) lifted.frame(33)
   for (let i = 0; i < 250; i++) lifted.frame(lifted.level === 2 ? 25 : 16)

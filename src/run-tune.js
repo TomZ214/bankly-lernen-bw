@@ -90,6 +90,7 @@ export class Tuner {
     this.settled = fixed && level >= balanced.length
     this.capped = false
     this.probe = null
+    this.retried = false
     this.next = null
     this.rest = PAUSE
     this.rate = 0
@@ -132,12 +133,15 @@ export class Tuner {
     const { level, soft } = this
     const plan = (level, soft = 0) => (this.next = { level, soft })
     this.late = 0
-    // After three stable windows near 60 fps, try one sharper step between
-    // questions. No shader rebuild or change of lighting, even on manual levels.
-    this.fast = soft && avg <= 18 && !this.recoverAt ? this.fast + 1 : 0
-    if (this.fast >= 3) {
+    // A brief 30 fps cap can end during a comparison. Only retry a higher
+    // level that held 60 fps for three windows before that drop.
+    const previous = this.probe
+    const retry = previous?.retry && previous.level > level
+    const wasFast = this.fast >= 3
+    this.fast = avg <= 18 && !this.recoverAt ? this.fast + 1 : 0
+    if (this.fast >= 3 && (soft || retry)) {
       this.fast = 0
-      this.next = { level, soft: soft - 1, recover: true }
+      this.next = retry ? { level: previous.level, soft: 0, recover: true } : { level, soft: soft - 1, recover: true }
       return
     }
     if (this.fixed) {
@@ -150,6 +154,8 @@ export class Tuner {
     const nearCap = avg > 28 && avg <= 40
     if (avg <= 28) this.capped = false
     if (avg <= SLOW || (this.capped && nearCap)) {
+      // Do not remember a provisional downgrade as the next starting level.
+      if (retry && this.fast) return
       this.probe = null
       keep(level)
       kept = soft
@@ -157,13 +163,12 @@ export class Tuner {
     }
     // Compare adjacent settings. A phone may only reach its cap after the
     // first drop. Restore the sharpest setting that actually held that rate.
-    const previous = this.probe
     if (nearCap && previous && avg > previous.avg * 0.9) {
       this.capped = true
       this.probe = null
       return plan(previous.level, previous.soft)
     }
-    this.probe = nearCap ? { level, soft, avg } : null
+    this.probe = nearCap ? { level, soft, avg, retry: wasFast && !this.retried } : null
     if (level > 0) {
       const skipLevel = (level > 2 && avg > CRAWL) || (level === 2 && avg > 80)
       plan(level - (skipLevel ? 2 : 1))
@@ -176,6 +181,10 @@ export class Tuner {
   }
   change() {
     const { level, soft, recover } = this.next
+    if (recover && level > this.level) {
+      this.retried = true
+      this.probe = null
+    }
     // Allow time for the new budget to settle. If the device still struggles,
     // wait before attempting another increase instead of oscillating.
     if (!recover && this.recoverAt > 0) this.recoverAt = 45000
