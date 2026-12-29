@@ -5,8 +5,8 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 ## Inhalt
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
-- 167 Lektionen mit 835 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 428 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- 169 Lektionen mit 845 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- „Fino Run“, ein 3D-Laufspiel mit 434 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, passenden Lernzetteln und Rechenkarten, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 16 Profi-Fälle mit freier Zahleneingabe und Hinweisen zu typischen Rechenfehlern
 - Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
@@ -68,7 +68,7 @@ Für den Rentenbeginn in LF 12 unterscheiden wir die [Regelaltersrente nach § 3
 
 ## Lernvideos und Aufgaben
 
-Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 58 der 167 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
+Die violetten Stationen im Lernpfad führen direkt zu den Videos. Nach jeder gelösten Videoaufgabe kannst du mit der passenden Lektion weitermachen. Die Station bekommt einen Haken. Das Video ist freiwillig und lässt die Lektionswertung unverändert. Unter „Üben“ kannst du die Videos nach Thema oder Lernfeld durchsuchen und nach GAP 1, GAP 2, BW oder offenen Aufgaben filtern. Die Schule zeigt nur passende Videos zu den ausgewählten Themen. Aus einer verknüpften Lektion heraus kannst du das Video öffnen und anschließend in dieselbe Lektion zurückkehren. Die Zuordnungen in `src/films.json` decken 58 der 169 Lektionen ab, darunter die acht Praxisfälle in den Bereichen A und B sowie drei WiSo-Lektionen. Einzelne Videos passen zu mehreren Lektionen. Mit `node media/coverage.mjs` erhältst du die Liste der noch offenen Themen.
 
 Im Video zu „Baufortschritt und Abrufkosten“ (LF 9) zeigen fünf Bausteine, auf welchen Betrag nach einem zweiten Abruf noch Bereitstellungszinsen anfallen. Die Aufgabe zum Nachrechnen nutzt einen anderen Monatszins und andere Beträge.
 
@@ -206,6 +206,8 @@ Die Lernfelder stehen in `src/early.json` und `src/late.json`, die regionalen Er
 ## Quellen und Grenzen
 
 Grundlage sind der [Bildungsplan Baden-Württemberg](https://www.bildungsplaene-bw.de/site/bildungsplan-rebrush2024/get/documents_E-1823773991/lsbw/Bildungsplaene-BERS/MediaCenter/bs/bs_berufsbez/BS-Bankkaufleute-19-12-13.pdf) und die [Bankkaufleuteausbildungsverordnung](https://www.gesetze-im-internet.de/bankkflausbv/). „Hilfe & Quellen“ verweist auf weitere Quellen, darunter die [IHK Region Stuttgart](https://www.ihk.de/stuttgart/fuer-azubis/pruefungen/tipps-pruefungsvorbereitung2-1348454) und öffentliche Aktualisierungen des GRIPS-Verlags zu früheren Prüfungen. Die App enthält keine amtlichen Originalaufgaben. Sie deckt die Lernfelder auf Themenebene ab. Für den konkreten Prüfungsjahrgang sind aktuelle IHK- und Schulvorgaben maßgeblich. Eine fachliche Abnahme durch eine Prüfungskommission ist nicht erfolgt.
+
+Für die Vereinslastschriften in LF 3 gelten die Vorgaben zur Vorabinformation im [SEPA Core Direct Debit Rulebook, Abschnitt 4.3](https://www.europeanpaymentscouncil.eu/document-library/rulebooks/2025-sepa-direct-debit-core-rulebook-version-1-2). Für die Fälle in LF 2 und 4 sind die [Zusammenrechnung](https://www.gesetze-im-internet.de/einsig/__7.html), die [Deckungssumme](https://www.gesetze-im-internet.de/einsig/__8.html) und die [Entschädigungsfrist](https://www.gesetze-im-internet.de/einsig/__14.html) maßgeblich. Die 2.000-€-Grenze in [§ 21 Abs. 4 RechKredV](https://www.gesetze-im-internet.de/rechkredv/__21.html) betrifft den Bilanzausweis. Die jeweilige Sparvereinbarung regelt, wie viel sich ohne Kündigung abheben lässt.
 
 Lernzettel, Rechenfälle und das Zuordnungsspiel verwenden `src/guides.js`, `src/challenge.js` und `src/vault-data.js`. Die [Checkliste für die Store-Vorbereitung](RECHTE.md) beschreibt den Prüfstand zu Rechten und Namenswahl.
 

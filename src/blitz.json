@@ -305,11 +305,11 @@
   "lf": 2,
   "lesson": "2-6",
   "q": [
-   "Konto von zwei Personen: Einlagen­schutz insgesamt höchstens?",
-   "200.000 €",
-   "100.000 €",
-   "50.000 €",
-   "Der Schutz von 100.000 € gilt je Person und Bank. Zwei Inhaber kommen zusammen auf bis zu 200.000 €."
+   "Einziges Konto, zwei Inhaber je zur Hälfte. Regulärer Schutz zusammen?",
+   "Bis zu 200.000 €",
+   "Bis zu 100.000 €",
+   "Bis zu 50.000 €",
+   "Pro Person sind hier bis zu 100.000 € gesetzlich geschützt. Weitere Einlagen derselben Person bei dieser Bank würden mitzählen (§§ 7 und 8 EinSiG)."
   ]
  },
  {
@@ -704,11 +704,11 @@
   "lf": 4,
   "lesson": "4-10",
   "q": [
-   "Gesetzliche Einlagen­sicherung je Kunde und Bank?",
+   "Wie hoch ist der reguläre gesetzliche Einlagen­schutz je Person und Bank?",
    "100.000 €",
    "20.000 €",
    "50.000 €",
-   "100.000 € sind im Normalfall geschützt, egal auf wie vielen Konten bei dieser Bank."
+   "Die Regelgrenze liegt bei 100.000 €. Bestimmte Gutschriften, etwa aus dem Verkauf der selbst genutzten Wohnung, können sie zeitweise auf bis zu 500.000 € erhöhen (§ 8 EinSiG)."
   ]
  },
  {
@@ -716,11 +716,11 @@
   "lf": 4,
   "lesson": "4-10",
   "q": [
-   "Welche Frist gilt, bis die Einlagen­sicherung auszahlt?",
+   "In welcher Frist zahlt die gesetzliche Einlagen­sicherung im Regelfall?",
    "7 Arbeitstage",
    "20 Arbeitstage",
    "3 Monate",
-   "Die gesetzliche Entschä­digung kommt spätestens sieben Arbeits­tage nach Feststellung des Entschä­digungs­falls."
+   "Stellt die BaFin den Entschädigungsfall fest, zahlt die Einlagensicherung im Regelfall binnen sieben Arbeitstagen ohne Antrag (§ 14 Abs. 3 EinSiG)."
   ]
  },
  {
@@ -728,11 +728,11 @@
   "lf": 4,
   "lesson": "4-10",
   "q": [
-   "Zwei Konten, eine Person, eine Bank: gesetzlich geschützt bis?",
-   "100.000 €",
-   "200.000 €",
-   "50.000 €",
-   "Der Schutz gilt je Person und Bank, nicht je Konto. Beide Guthaben zählen zusammen."
+   "Zwei Konten bei einer Bank. Regulärer Einlagen­schutz für eine Person?",
+   "Bis zu 100.000 €",
+   "Bis zu 200.000 €",
+   "Bis zu 50.000 €",
+   "Beide Guthaben zählen zusammen. Die gesetzliche Grenze gilt für alle entschädigungsfähigen Einlagen einer Person bei derselben Bank (§ 7 Abs. 3 EinSiG)."
   ]
  },
  {
@@ -776,11 +776,11 @@
   "lf": 4,
   "lesson": "4-1",
   "q": [
-   "Sparkonto: 3.000 € ohne Kündigung abgehoben. Was fällt an?",
+   "Sparbuch vorzeitig ausgezahlt. Was kann die Bank dafür verlangen?",
    "Vorschuss­zinsen",
    "Stückzinsen",
    "Sollzinsen",
-   "Ohne Kündigung sind meist 2.000 € im Monat frei. Für den Rest berechnet die Bank in der Regel Vorschuss­zinsen."
+   "Für eine vorzeitige Auszahlung über die vereinbarte Grenze hinaus braucht es die Zustimmung der Bank. Je nach Vertrag kann sie auf den Mehrbetrag Vorschusszinsen berechnen."
   ]
  },
  {
@@ -836,11 +836,11 @@
   "lf": 4,
   "lesson": "4-1",
   "q": [
-   "Sparkonto, 3 Monate Frist: Wie viel ist je Monat sofort frei?",
+   "Sparbuch mit 3 Monaten Frist. Übliche Monatsgrenze ohne Kündigung?",
    "2.000 €",
    "1.000 €",
    "3.000 €",
-   "Bis 2.000 € im Kalendermonat gehen ohne Kündigung. Darüber fallen meist Vorschuss­zinsen an."
+   "Für die Bilanzierung als Spareinlage erlaubt § 21 Abs. 4 RechKredV bis zu 2.000 € je Sparkonto und Kalendermonat. Den tatsächlichen Anspruch regeln die Sparbedingungen."
   ]
  },
  {
@@ -5151,6 +5151,78 @@
    "Kompara­tiver Vorteil",
    "Weniger Lohn je Rad",
    "A ist beim Bau der Räder produktiver. Für einen komparativen Vorteil müsstest du auch den Verzicht auf andere Güter kennen."
+  ]
+ },
+ {
+  "id": "b3-45",
+  "lf": 3,
+  "lesson": "3-14",
+  "q": [
+   "Lea singt im Chor. Ihr Vater zahlt vom eigenen Konto. Wer gibt das Mandat?",
+   "Leas Vater",
+   "Lea selbst",
+   "Die Bank des Vaters",
+   "Der Vater ist der Zahler. Mit dem SEPA-Mandat erlaubt er dem Chor, den Beitrag von seinem Konto einzuziehen."
+  ]
+ },
+ {
+  "id": "b3-46",
+  "lf": 3,
+  "lesson": "3-14",
+  "q": [
+   "Was kündigt der Verein in der SEPA-Vorabinfo zum Beitrag an?",
+   "Betrag und Fälligkeit",
+   "Saldo und Kreditrahmen",
+   "Gebühr und Wertstellung",
+   "Mit Betrag und Fälligkeit kann das Mitglied planen, wann es wie viel Geld auf dem Konto braucht."
+  ]
+ },
+ {
+  "id": "b3-47",
+  "lf": 3,
+  "lesson": "3-14",
+  "q": [
+   "Zwei Einzüge, ein Mandat. Was unterscheidet die Zahlungen?",
+   "Je eine End-to-End-Referenz",
+   "Die Mandats­referenz",
+   "Die Gläubiger-ID",
+   "Der Verein kann jedem Einzug eine eigene End-to-End-Referenz geben. So lässt sich eine Rücklast­schrift dem passenden Beitrag zuordnen."
+  ]
+ },
+ {
+  "id": "b8-42",
+  "lf": 8,
+  "lesson": "8-11",
+  "q": [
+   "Der Fondspreis sinkt. Was kaufst du mit derselben Sparrate?",
+   "Mehr Anteile",
+   "Weniger Anteile",
+   "Gleich viele Anteile",
+   "Teilst du denselben Anlagebetrag durch einen niedrigeren Preis, erhältst du mehr Anteile. Das gilt auch für Bruchteile."
+  ]
+ },
+ {
+  "id": "b8-43",
+  "lf": 8,
+  "lesson": "8-11",
+  "q": [
+   "Wodurch teilst du die Kaufsumme für den mittleren Preis je Fondsanteil?",
+   "Durch die Stückzahl",
+   "Durch die Zahl der Käufe",
+   "Durch die Laufzeit",
+   "Teile die gesamten Kaufbeträge durch die Zahl der erworbenen Anteile. Durch die Zahl der Käufe geteilt ergibt sich dagegen der mittlere Betrag je Kauf."
+  ]
+ },
+ {
+  "id": "b8-44",
+  "lf": 8,
+  "lesson": "8-11",
+  "q": [
+   "Gleiche Summe, Kurs steigt stetig. Was bringt ohne Kosten mehr Anteile?",
+   "Die Einmalanlage zu Beginn",
+   "Der monatliche Sparplan",
+   "Beide gleich viele",
+   "Nur zu Beginn gilt der niedrigste Preis. Beim Sparplan fließt ein Teil des Geldes erst später in den Fonds, wenn die Anteile schon teurer sind."
   ]
  }
 ]

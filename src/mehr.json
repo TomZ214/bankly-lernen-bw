@@ -473,6 +473,48 @@
             "Auf dem Konto stehen 11.040 € Belastung und 10.980 € Gutschrift. Die Differenz von 60 € besteht aus 20 € für die Spanne zwischen den Kursen und zweimal 20 € Entgelt. Auch bei unverändertem Kurs kostet der Hin- und Rücktausch Geld."
           ]
         ]
+      },
+      {
+        "id": "3-14",
+        "title": "Lastschriften im Musikverein",
+        "note": "Ein SEPA-Mandat kann mehrere Einzüge abdecken. Gläubiger-ID und Mandatsreferenz kennzeichnen gemeinsam das Mandat. Für den Abgleich einzelner Beiträge hilft eine eigene End-to-End-Referenz je Zahlung. Prüfe bei einer Rücklastschrift, welche Gutschrift sie rückgängig macht.",
+        "q": [
+          [
+            "Greta schuldet dem Musikverein den Jahresbeitrag. Ihr Vater möchte ihn von seinem Girokonto abbuchen lassen. Nur er darf über das Konto verfügen. Wer erteilt dem Verein das SEPA-Basislastschriftmandat?",
+            "Ihr Vater als Kontoinhaber",
+            "Greta als Vereinsmitglied",
+            "Die Bank des Vaters als Zahlstelle",
+            "Der Vater übernimmt die Zahlung für Greta. Mit dem Mandat erlaubt er dem Verein den Einzug und weist seine Bank an, die Lastschriften einzulösen."
+          ],
+          [
+            "Ein Vater erteilt dem Musikverein für seine beiden Kinder zwei getrennte Mandate. Konto und Beitragshöhe sind gleich. Was vergibt der Verein, damit er die Mandate auch über mehrere Beitragsjahre unterscheiden kann?",
+            "Je Mandat eine eigene Mandatsreferenz",
+            "Je Kind eine eigene Gläubiger-ID",
+            "Je Jahr eine neue Rechnungsnummer",
+            "Die Gläubiger-ID kennzeichnet den Verein. Zusammen mit ihr macht die Mandatsreferenz jedes Mandat eindeutig. Eine Rechnungsnummer gehört dagegen zur einzelnen Abrechnung."
+          ],
+          [
+            "Ein Chor hat für Mai einen Einzug von 45 € angekündigt. Nach einem Kurswechsel sind zum selben Termin 50 € fällig. Das Mandat gilt für wiederkehrende Zahlungen in wechselnder Höhe. Die Vorankündigungsfrist lässt sich noch einhalten. Was muss der Chor tun?",
+            "Den neuen Betrag mit dem Fälligkeitstag fristgerecht ankündigen",
+            "Für den höheren Beitrag eine neue Mandatsreferenz vergeben",
+            "Nur die Einzugsdatei ändern, da der angekündigte Termin bleibt",
+            "Der Chor muss dem Zahler vor dem Einreichen der Lastschrift den neuen Betrag und den Fälligkeitstag mitteilen. Er muss die Vorabinformation spätestens 14 Kalendertage vor Fälligkeit versenden, sofern keine andere Frist vereinbart wurde. Das Mandat gilt weiter."
+          ],
+          [
+            "Die Bank schreibt einem Musikverein aus einem Sammeleinzug 1.120 € gut. Zwei abgewiesene Beiträge zu je 40 € sind in der Gutschrift nicht enthalten. Danach belastet die Bank einen weiteren Beitrag von 40 € zurück. Wie viel bleibt dem Verein aus diesem Einzug ohne Entgelte?",
+            "1.080 €",
+            "1.000 €",
+            "1.120 €",
+            "Die Bank hat nur die angenommenen Einzüge gutgeschrieben. Ziehst du die abgewiesenen Beiträge nochmals ab, zählst du sie doppelt. Nach der Rücklastschrift bleiben 1.120 € − 40 € = 1.080 €."
+          ],
+          [
+            "Ein Chor hat für Mai und Juni je 75 € unter demselben Mandat eingezogen. Die End-to-End-Referenzen lauten CHOR-MAI und CHOR-JUNI. Im Juni meldet die Bank eine Rücklastschrift zu CHOR-MAI. Das Mitglied überweist danach 30 € für Mai. Was ist noch offen?",
+            "Für Mai 45 €, für Juni 0 €",
+            "Für Mai 0 €, für Juni 45 €",
+            "Für Mai 75 €, für Juni 0 €",
+            "Die Zahlungsreferenz führt zum Maibeitrag, auch wenn die Rücklastschrift im Juni gebucht wurde. Von den wieder offenen 75 € sind 30 € überwiesen. Für Mai fehlen 45 €, der Juni ist bezahlt."
+          ]
+        ]
       }
     ]
   },
@@ -482,17 +524,17 @@
       {
         "id": "4-10",
         "title": "Einlagensicherung im Ernstfall",
-        "note": "Prüfe zuerst, was eine Einlage ist und was als Wertpapier nur verwahrt wird. Die gesetzliche Grenze gilt je Person und Institut, nicht je Konto. Für bestimmte Gutschriften, etwa aus dem Verkauf der eigenen Wohnung, gibt es sechs Monate lang einen höheren Schutz.",
+        "note": "Prüfe zuerst, was eine Einlage ist und was als Wertpapier nur verwahrt wird. Die reguläre Grenze gilt für alle Konten einer Person bei demselben Institut zusammen. Beim Verkauf der selbst genutzten Wohnung kann der Schutz sechs Monate lang höher sein. Die Frist beginnt mit der Gutschrift oder, falls das Geld erst später rechtlich übertragbar wird, mit diesem späteren Zeitpunkt.",
         "q": [
           [
             "Ein Kunde hat seine selbst bewohnte Wohnung in Ulm verkauft. Vor zwei Monaten wurden ihm 380.000 € auf sein Girokonto gutgeschrieben, weitere Einlagen hat er dort nicht. Jetzt tritt bei der Bank der Entschädigungsfall ein, alle Nachweise liegen vor. Wie viel ist gesetzlich geschützt?",
             "380.000 €",
             "100.000 €",
             "280.000 €",
-            "Nach dem Verkauf einer privat genutzten Wohnimmobilie schützt § 8 EinSiG sechs Monate lang bis zu 500.000 €. Die 380.000 € liegen darunter und sind voll gedeckt. 100.000 € ist die Grenze im Normalfall."
+            "Der nachgewiesene Verkauf einer selbst genutzten Wohnimmobilie kann die reguläre Grenze von 100.000 € vorübergehend auf bis zu 500.000 € anheben (§ 8 EinSiG). Nach erst zwei Monaten liegt der Kunde innerhalb der Sechsmonatsfrist. Die gesamten 380.000 € sind gedeckt."
           ],
           [
-            "Die Gutschrift von 380.000 € aus einem Wohnungsverkauf liegt sieben Monate zurück. Der Kunde will das Geld weiter täglich verfügbar halten und vollständig gesetzlich schützen lassen. Was empfiehlst du?",
+            "Vor sieben Monaten erhielt ein Kunde 380.000 € aus dem Verkauf seiner selbst genutzten Wohnung. Das Geld war sofort übertragbar. Weitere Einlagen hat er nicht. Wie kann er den gesamten Betrag auf Tagesgeldkonten gesetzlich absichern?",
             "Je höchstens 100.000 € bei vier Instituten anlegen",
             "Je höchstens 100.000 € auf vier Konten deiner Bank anlegen",
             "Je 190.000 € bei zwei verschiedenen Instituten anlegen",
@@ -510,7 +552,7 @@
             "Das System stützt ein gefährdetes Mitglied, damit es gar nicht erst ausfällt.",
             "Das System zahlt Sparern ihr Geld erst nach dem Ende der Insolvenz zurück.",
             "Das System ersetzt auch Kursverluste aus Fonds und Zertifikaten der Sparer.",
-            "Sparkassen und Genossenschaftsbanken haben solche Sicherungssysteme. Sie sollen die Mitglieder zahlungsfähig halten. Daneben besteht wie bei jeder Bank der gesetzliche Anspruch bis 100.000 €."
+            "Sparkassen und Genossenschaftsbanken haben solche Sicherungssysteme. Sie sollen die Mitglieder zahlungsfähig halten. Im Entschädigungsfall sind regulär bis zu 100.000 € je Einleger und Institut gesetzlich geschützt."
           ],
           [
             "Eine private Bank gehört dem freiwilligen Einlagensicherungsfonds an. Laut Statut sind je Privatkunde 8,75 % der maßgeblichen Eigenmittel der Bank gesichert, höchstens aber 3 Mio. €. Die Eigenmittel betragen 24 Mio. €. Welche Sicherungsgrenze gilt?",
@@ -1126,6 +1168,48 @@
             "13 €",
             "8 €",
             "Der Cap begrenzt die Rückzahlung auf 52 €. 52 − 45 = 7 €. Den Anstieg über 52 € hinaus bekommt der Anleger nicht. Dafür war der Einstieg 5 € günstiger als bei der Aktie."
+          ]
+        ]
+      },
+      {
+        "id": "8-11",
+        "title": "Fondssparplan und Durchschnittskosten",
+        "note": "Bei fester Sparrate kaufst du zu niedrigen Preisen mehr Fondsanteile. Das ist der Durchschnittskosteneffekt. Teile für die Kosten je Anteil alle Abbuchungen einschließlich Gebühren durch die erworbene Stückzahl. Ob der Sparplan besser abschneidet als eine Einmalanlage, hängt vom Kursverlauf ab.",
+        "q": [
+          [
+            "Elif investiert monatlich einen festen Betrag in einen Fonds. Ben kauft jeden Monat genau zwei Anteile desselben Fonds. Der Anteilspreis fällt. Auch Bruchteile sind möglich. Was ändert sich beim nächsten Kauf ohne Gebühren?",
+            "Elif erhält mehr Anteile, Ben zahlt weniger.",
+            "Elif zahlt weniger, Ben erhält mehr Anteile.",
+            "Beide erhalten mehr Anteile für dasselbe Geld.",
+            "Elifs Rate bleibt gleich. Geteilt durch den niedrigeren Preis ergibt sie mehr Anteile. Ben kauft weiter zwei Stück und braucht dafür weniger Geld als zuvor."
+          ],
+          [
+            "Ein Kunde kauft zweimal für je 120 € Fondsanteile, zuerst zu 40 €, dann zu 24 € je Anteil. Es fallen keine Gebühren an. Wie viel hat er im Durchschnitt für einen Anteil bezahlt?",
+            "30 €",
+            "32 €",
+            "24 €",
+            "Aus den beiden Käufen erhält er 120 € ÷ 40 € = 3 Anteile und 120 € ÷ 24 € = 5 Anteile. Er zahlt 240 € ÷ 8 = 30 € je Anteil. Der einfache Mittelwert von 32 € würde zu gleichen Stückzahlen passen."
+          ],
+          [
+            "Für zwei Fondskäufe bucht die Bank je 123 € ab. Davon behält sie jedes Mal 3 € Gebühr ein. Die Anteilspreise liegen bei 60 € und 30 €. Weitere Kosten, Steuern und Ausschüttungen entfallen. Bei welchem Verkaufspreis je Anteil deckt der Erlös genau beide Abbuchungen?",
+            "41,00 €",
+            "40,00 €",
+            "40,50 €",
+            "Je Kauf fließen 120 € in den Fonds. Das ergibt 2 + 4 = 6 Anteile. Um auch beide Gebühren zurückzubekommen, muss der Verkauf 2 × 123 € = 246 € einbringen. Je Anteil sind das 246 € ÷ 6 = 41 €."
+          ],
+          [
+            "„Der Kurs steht wieder wie am Anfang. Dann bin ich wohl bei null Gewinn?“ Jana hat bei 60 €, dann bei 30 € und zuletzt bei 60 € je 120 € in einen Fonds investiert. Kosten, Steuern und Ausschüttungen entfallen. Wie hoch ist ihr Buchgewinn direkt nach dem dritten Kauf?",
+            "120 € im Plus",
+            "Genau bei 0 €",
+            "60 € im Plus",
+            "Jana hat 2 + 4 + 2 = 8 Anteile gekauft. Bei 60 € je Anteil ist das Depot 480 € wert. Eingezahlt hat sie 360 €. Die vier günstig gekauften Anteile haben jeweils 30 € zugelegt. Verkauft sie zu diesem Kurs, erzielt sie auch tatsächlich 120 € Gewinn."
+          ],
+          [
+            "360 € sind sofort verfügbar. Der Fondssparplan investiert an drei Terminen je 120 €, die Einmalanlage am ersten Termin 360 €. Die Anteilspreise steigen im ersten Modell von 20 € über 30 € auf 40 €, im zweiten fallen sie von 40 € über 30 € auf 20 €. Kosten entfallen. Wie viele Anteile hat der Sparplan am Ende im Vergleich zur Einmalanlage?",
+            "Bei steigenden Kursen 5 weniger, bei fallenden 4 mehr",
+            "Bei steigenden Kursen 4 mehr, bei fallenden 5 weniger",
+            "Bei beiden Kursverläufen genau gleich viele",
+            "Der Sparplan kauft in beiden Fällen 6 + 4 + 3 = 13 Anteile, nur die Reihenfolge wechselt. Die Einmalanlage bringt beim Start zu 20 € genau 18 Anteile, beim Start zu 40 € nur 9. Der Sparplan hat also keinen sicheren Vorsprung."
           ]
         ]
       }

@@ -17,7 +17,7 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 428)
+  assert.equal(blitz.length, 434)
   const wiso = blitz.filter((q) => q.lf === 'W')
   assert.equal(wiso.length, 40)
   for (const id of ['W-5', 'W-6', 'W-7']) assert(wiso.filter(q => q.lesson === id).length >= 3)

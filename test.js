@@ -10,7 +10,7 @@ for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   }
 }
 const topics = fields.flatMap((f) => f.lessons)
-assert.equal(topics.length, 167)
+assert.equal(topics.length, 169)
 assert.equal(new Set(topics.map((lesson) => lesson.id)).size, topics.length)
 assert(topics.every((lesson) => !('region' in lesson)))
 for (const id of ['1-11', '2-14', '3-12', '5-13', '6-9', '7-9', '9-10', '10-9', '11-9', '13-10']) {
@@ -34,7 +34,17 @@ for (const field of fields) {
     }
   }
 }
-assert.equal(prompts.size, 835)
+assert.equal(prompts.size, 845)
+const fromLesson = (id, index) => topics.find((l) => l.id === id).q[index][1]
+assert.equal(fromLesson('3-14', 3), (1120 - 40).toLocaleString('de-DE') + ' €')
+assert.equal(fromLesson('3-14', 4), 'Für Mai ' + (75 - 30) + ' €, für Juni 0 €')
+const shares = (prices) => prices.reduce((n, price) => n + 120 / price, 0)
+assert.equal(fromLesson('8-11', 1), 240 / shares([40, 24]) + ' €')
+assert.equal(fromLesson('8-11', 2), 246 / shares([60, 30]) + ',00 €')
+assert.equal(fromLesson('8-11', 3), (shares([60, 30, 60]) * 60 - 360) + ' € im Plus')
+const rising = 360 / 20 - shares([20, 30, 40])
+const falling = shares([40, 30, 20]) - 360 / 40
+assert.equal(fromLesson('8-11', 4), 'Bei steigenden Kursen ' + rising + ' weniger, bei fallenden ' + falling + ' mehr')
 const wiso = fields.find(f => f.lf === 'W')
 const solution = (id, index) => wiso.lessons.find(l => l.id === id).q[index][1]
 const amount = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
