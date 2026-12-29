@@ -17,9 +17,32 @@ export function recentQuestions(previous, seen) {
 export const MATHS = 2
 export const maths = (q) => q.calc || q.options.some((o) => o.includes('%'))
 
-// Two wordings can test the same fact, e.g. the deposit guarantee limit.
+// Opposite perspectives can give away the very next answer. Keep them
+// apart during a run and across retries, even when changing Lernfelder.
+// This only groups draws. Each question keeps its own ID and mastery.
+const related = new Map([
+  ['b2-9', 'b4-6', 'b4-22'], // Einlagensicherung
+  ['b2-32', 'b2-39'], // Wertstellung
+  ['b3-7', 'b3-40'], // Geld- und Briefkurs
+  ['b3-8', 'b3-33'], // Warenimport in Dollar
+  ['b4-12', 'b4-19'], // Verfügung ohne Kündigung
+  ['b5-19', 'b5-39'], // Annuität
+  ['b6-7', 'b6-20'], // Preisgrenzen
+  ['b6-12', 'b6-38'], // Konsumentenrente
+  ['b6-15', 'b6-35'], // Kosten und Angebotskurve
+  ['b7-10', 'b7-34'], // Forderung und Guthaben
+  ['b7-12', 'b7-20'], // Rechnungsabgrenzung
+  ['b8-12', 'b8-39'], // Ausfall des Emittenten
+  ['b10-41', 'b10-43'], // Fremdwährungskredit
+  ['b11-12', 'bW-35'], // Zusatzauftrag
+  ['b11-23', 'b11-38'], // Deckungsbeitrag
+  ['b12-11', 'b12-34'], // Versorgungslücke
+  ['b7-15', 'b11-39'], // Zinsüberschuss
+].flatMap((ids) => ids.map((id) => [id, ids[0]])))
+
+// Other variants sometimes share the same answer within a lesson.
 // Before the lanes are shuffled options[0] holds the correct answer.
-export const factOf = (q) => q.lesson + ':' + q.options[0]
+export const factOf = (q) => related.get(q.id) ?? q.lesson + ':' + q.options[0]
 
 // Break ties in the original shuffled order, scoring each card only once.
 function lowest(cards, score) {
@@ -39,13 +62,17 @@ function lowest(cards, score) {
 export function deal(pool, flash, recent = []) {
   const rest = sample(pool)
   const facts = new Map(pool.map((q) => [q.id, factOf(q)]))
+  const availableFacts = new Set(facts.values())
+  // A related question can also have been shown in another field.
+  const factForId = (id) => facts.get(id) ?? related.get(id)
   // Rest three complete mixed runs, including their rescue questions. In a
   // single field leave half the pool playable, protecting at least one run.
-  const windowSize = Math.max(RUN + 1, Math.floor(new Set(facts.values()).size / 2))
-  const previous = recentQuestions(recent, []).filter((id) => facts.has(id)).slice(-windowSize)
-  const history = new Map(previous.map((id, index) => [facts.get(id), index]))
+  const windowSize = Math.max(RUN + 1, Math.floor(availableFacts.size / 2))
+  const previous = recentQuestions(recent, []).filter((id) => availableFacts.has(factForId(id))).slice(-windowSize)
+  const history = new Map(previous.map((id, index) => [factForId(id), index]))
   const usedFacts = new Set()
-  const lastSix = new Set(previous.slice(-6))
+  const lastSix = new Set(previous.slice(-6).map(factForId))
+  const justShown = (q) => lastSix.has(facts.get(q.id))
   const hand = []
   const fields = new Map()
   const lessons = new Map()
@@ -80,7 +107,7 @@ export function deal(pool, flash, recent = []) {
   // non-calculation from a well-represented field and keep errors on the track.
   if (hand.length > RUN) {
     const spare = lowest(hand.filter((q) => !maths(q)), (q) => Number(flash[q.id] === 0))
-    const fresh = lowest(spare, (q) => Number(lastSix.has(q.id)))
+    const fresh = lowest(spare, (q) => Number(justShown(q)))
     // Prefer a rescue on a topic of its own. Leave at least one unseen
     // question on the track if there is only one left in the entire pool.
     const known = lowest(fresh, (q) => Number(flash[q.id] === undefined))
@@ -95,7 +122,7 @@ export function deal(pool, flash, recent = []) {
   const sumsAt = new Map()
   hand.filter(maths).forEach((q, i) => {
     const slot = 2 + i * 6 + Math.floor(Math.random() * 3)
-    sumsAt.set(lastSix.has(q.id) ? Math.max(4, slot) : slot, q)
+    sumsAt.set(justShown(q) ? Math.max(4, slot) : slot, q)
   })
   const mixed = fields.size > 1
   const topic = mixed ? 'lf' : 'lesson'
@@ -107,7 +134,7 @@ export function deal(pool, flash, recent = []) {
     if (!card && easy.length) {
       const last = run.at(-1) || preceding
       const next = i === RUN - 1 ? rest[0] : sumsAt.get(i + 1)
-      const ready = i < 4 ? lowest(easy, (q) => Number(lastSix.has(q.id))) : easy
+      const ready = i < 4 ? lowest(easy, (q) => Number(justShown(q))) : easy
       const spaced = lowest(ready, (q) => Number(q[topic] === last?.[topic]) + Number(q[topic] === next?.[topic]))
       // Use the largest groups early, or the final gates tend to bunch up.
       card = lowest(spaced, (q) => -remaining.get(q[topic]))[0]

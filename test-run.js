@@ -3,7 +3,7 @@ import { BoxGeometry, Color, InstancedBufferAttribute, InstancedMesh, Matrix4, P
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
-import { deal, maths, MATHS, recentQuestions, RUN, HISTORY } from './src/run-deck.js'
+import { deal, factOf, maths, MATHS, recentQuestions, RUN, HISTORY } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
 import { Sight } from './src/run-sight.js'
 import { canRun, runTarget, claimBonus, unclaimedCoins } from './src/season.js'
@@ -54,7 +54,7 @@ function balance() {
     // Both runs get a spare question. Even if none of the last 13 was
     // arithmetic, the next hand must fit within the calculation limit.
     const pair = 2 * (RUN + 1)
-    const facts = new Map(pool.map((q) => [q.id, q.lesson + ':' + q.options[0]]))
+    const facts = new Map(pool.map((q) => [q.id, factOf(q)]))
     const distinct = (ids) => new Set(ids.map((id) => facts.get(id))).size
     assert(distinct(pool.map((q) => q.id)) >= pair)
     assert(distinct(pool.filter((q) => !maths(q)).map((q) => q.id)) >= pair - MATHS)
@@ -122,6 +122,24 @@ function balance() {
   assert(first.slice(0, RUN).some((q) => q.id in due), 'Review the missed fact at a gate, not as the spare')
   const second = deal(savings, due, first.map((q) => q.id)).slice(0, RUN + 1)
   assert(!second.some((q) => q.id in due))
+
+  // Opposite wordings also stay apart when both are due, the last prompt
+  // was a rescue or the player switches to a related field immediately.
+  for (const [a, b] of [
+    ['b11-23', 'b11-38'], ['b3-8', 'b3-33'], ['b8-12', 'b8-39'],
+    ['b2-9', 'b4-22'], ['b7-15', 'b11-39'], ['b11-12', 'bW-35'],
+  ]) {
+    const first = all.find((q) => q.id === a)
+    const second = all.find((q) => q.id === b)
+    assert.equal(factOf(first), factOf(second), a)
+    const field = all.filter((q) => q.lf === second.lf)
+    const due = { [a]: 0, [b]: 0 }
+    const hand = deal(field, due).slice(0, RUN + 1)
+    assert.equal(hand.filter((q) => q.id in due).length, 1)
+    for (const seen of [a, b]) {
+      assert(!deal(field, due, [seen]).slice(0, RUN + 1).some((q) => q.id in due))
+    }
+  }
 
   // A future smaller topic can still run by reusing the oldest cards first.
   const small = all.filter((q) => !maths(q)).slice(0, 16)
