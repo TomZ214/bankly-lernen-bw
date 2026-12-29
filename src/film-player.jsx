@@ -152,7 +152,9 @@ function Playback({ src, title, covered, local, video }) {
           onRateChange={(e) => speed(e.currentTarget.playbackRate)}
           onError={(e) => { if (e.target === e.currentTarget) fail(true) }}
         >
-          <track kind="captions" label="Deutsch" srcLang="de" src={local?.vtt ?? src + '.vtt'} default />
+          {/* Avoid a late native track selection overriding an explicit opt-out on source change. */}
+          <track kind="captions" label="Deutsch" srcLang="de" src={local?.vtt ?? src + '.vtt'}
+            default={resume?.captions !== false} />
         </video>
         {mode === 'hidden' && !problem && !noTrack && (
           <div className="clip-caption" aria-live="off">

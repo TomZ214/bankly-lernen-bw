@@ -149,6 +149,15 @@ try {
     return v.currentSrc.startsWith('blob:') && v.paused && !v.seeking && Math.abs(v.currentTime - 18) < .15 &&
       v.playbackRate === 1.5 && v.textTracks[0]?.mode === 'disabled'
   })
+  // Chromium may select a default track after React has restored "off".
+  // Preserve that choice, but allow re-enabling the local subtitles.
+  assert.equal(await find('video track').evaluate((track) => track.default), false)
+  await find('.clip-tools [aria-pressed=false]').tap()
+  await page.waitForFunction(() => {
+    const track = document.querySelector('video').textTracks[0]
+    return track.mode === 'hidden' && track.cues?.length === 14
+  })
+  await find('.clip-caption').waitFor()
   // Deliberately restarting the video after that must still work.
   await find('video').evaluate((v) => { v.currentTime = 0 })
   await page.waitForFunction(() => {
