@@ -32,6 +32,7 @@ import { questionsByGap, paths, findField, label, sample, day, streak, sum, defa
 import { Practice } from './practice'
 import { CatalogHeading, Pages, SettingsPage, Help, Exam, Stats, Modal } from './pages'
 import { Session } from './session'
+import { PastExams } from './exam'
 import { School } from './school'
 import './style.css'
 import './theme.css'
@@ -489,7 +490,7 @@ function MapPath({ f, data, go, show, lesson, setModal, update, justOpened, begi
     </>
   )
 }
-function App({ account }) {
+function App({ account, openPaper, paperOpen }) {
   React.useSyncExternalStore(watchRunCode, runCodeActive)
   const storageKey = account.user ? key + ':account:' + account.user.id : key
   const [{ data, prior, damaged }, setProfile] = useState(() => ({
@@ -498,7 +499,14 @@ function App({ account }) {
     damaged: null,
     ...readProfile(storageKey),
   }))
-  const [page, setPage] = useState(account.open ? 5 : HOME),
+  const [startInArchive] = useState(() => !account.open && !account.error &&
+    new URLSearchParams(location.search).get('pruefung') === 'bw')
+  // A shared excerpt opens part 2 without changing the learner's saved GAP.
+  // Keep the switch local to this visit, even when returning from practice.
+  const [archivePart, setArchivePart] = useState(() => startInArchive &&
+    new URLSearchParams(location.search).get('auszug') === 's2024' ? 2 : null)
+  const displayGap = archivePart ?? data.gap
+  const [page, setPage] = useState(account.open ? 5 : startInArchive ? 3 : HOME),
     [session, start] = useState(null),
     [passPanel, setPanel] = useState(0),
     [menu, setMenu] = useState(false),
@@ -511,7 +519,10 @@ function App({ account }) {
   }, [session])
   const pathReturn = React.useRef(null)
   const videoView = React.useRef(null)
-  const view = React.useRef({})
+  const view = React.useRef({
+    'exam-archive': startInArchive,
+    'exam-selection-2': archivePart ? { term: 's2024', subject: 'finanzierung' } : undefined,
+  })
   // Where the page was when a round began
   const place = React.useRef(0)
   const back = React.useRef(null)
@@ -522,7 +533,7 @@ function App({ account }) {
   }, [session])
   const [justOpened, setJustOpened] = useState(!account.open)
   const [launching, setLaunching] = useState(() => shouldLaunch(data, account))
-  const [landing, showLanding] = useState(() => damaged === null && shouldWelcome(data, account))
+  const [landing, showLanding] = useState(() => !startInArchive && damaged === null && shouldWelcome(data, account))
   const leaveLanding = () => {
     showLanding(false)
     // Fino has already said hello.
@@ -615,7 +626,7 @@ function App({ account }) {
   }, [])
   const sync = useProgressSync({
     account, data, profileKey: storageKey,
-    busy: !!modal || (!!session && !session.finished), damaged: damaged !== null || warning, setProfile,
+    busy: paperOpen || !!modal || (!!session && !session.finished), damaged: damaged !== null || warning, setProfile,
   })
   const update = (values) => {
     // The result screen is already safe to reconcile, even if the learner closes the phone here.
@@ -634,7 +645,10 @@ function App({ account }) {
   const go = (i, panel = 0) => {
     setJustOpened(false)
     if (i === 8) setPanel(panel)
-    if (i !== page) view.current = {}
+    if (i !== page) {
+      view.current = {}
+      setArchivePart(null)
+    }
     if (i === 2 && (panel === 'films' || panel === 'games')) view.current['practice-mode'] = panel
     setPage(i)
     setMenu(false)
@@ -683,6 +697,8 @@ function App({ account }) {
     videoView,
     view,
     pathReturn,
+    openPaper,
+    paperOpen,
     setLaunching,
     showLanding,
     passPanel,
@@ -754,10 +770,11 @@ function App({ account }) {
                 {page === 1 ? <CatalogHeading data={data} /> : <h1>{page === 0 ? 'Dein Lernpfad' : tabs[page][0]}</h1>}
                 {[0, 2, 3].includes(page) && (
                   <GapSwitch
-                    gap={data.gap}
+                    gap={displayGap}
                     change={(gap) => {
                       setJustOpened(false)
-                      update({ gap })
+                      if (archivePart) setArchivePart(gap)
+                      else update({ gap })
                     }}
                   />
                 )}
@@ -765,8 +782,9 @@ function App({ account }) {
             )}
             <RewardContext.Provider value={{ prior, update }}>
               <Page
-                key={Page === Pass ? 'pass-' + passPanel : onHome || Page === SettingsPage ? page : data.gap}
+                key={Page === Pass ? 'pass-' + passPanel : onHome || Page === SettingsPage ? page : displayGap}
                 {...ctx}
+                {...(Page === Exam && { gap: displayGap, onLeaveArchive: () => setArchivePart(null) })}
               />
             </RewardContext.Provider>
           </main>
@@ -783,6 +801,15 @@ function App({ account }) {
 }
 function Bankly() {
   const account = useAccount()
+  // Keep the private desk outside the keyed profile. An expired login must
+  // immediately hide the old profile, but needn't destroy an open local exam.
+  const [paper, setPaper] = useState(null)
+  const owner = account.user?.id ?? null
+  const detached = !!(paper?.owner && !owner && account.expired)
+  const changed = !!paper && paper.owner !== owner && !detached
+  useEffect(() => {
+    if (changed) setPaper(null)
+  }, [changed])
   if (!account.ready)
     return (
       <div className="account-loading" role="status">
@@ -790,7 +817,17 @@ function Bankly() {
         Bankly lädt …
       </div>
     )
-  return <App key={account.user?.id || 'guest'} account={account} />
+  return (
+    <>
+      {!detached && (
+        <App key={owner ?? 'guest'} account={account} paperOpen={!!paper}
+          openPaper={exam => setPaper({ owner, exam })} />
+      )}
+      {paper && !changed && (
+        <PastExams paper={paper.exam} detached={detached} close={() => setPaper(null)} />
+      )}
+    </>
+  )
 }
 prepareOffline()
 createRoot(document.getElementById('root')).render(

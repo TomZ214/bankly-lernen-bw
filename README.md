@@ -6,6 +6,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
 - 169 Lektionen mit 845 eigenen Auswahlfragen, Erklärungen und Rechenwegen
+- [Originalprüfungen BW](https://bankly-bw.netlify.app/?pruefung=bw) mit 10 Terminen für GAP 1 und 9 für GAP 2, öffentlichen Korrekturhinweisen und einem privaten Arbeitsbereich für eigene Bögen
 - „Fino Run“, ein 3D-Laufspiel mit 434 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, passenden Lernzetteln und Rechenkarten, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 16 Profi-Fälle mit freier Zahleneingabe und Hinweisen zu typischen Rechenfehlern
@@ -43,6 +44,19 @@ Beim Öffnen der App fliegt das Bankly-Logo an seinen Platz in der Kopfzeile ode
 Der Lautsprecher in Finos Sprechblase spielt die Begrüßung erst auf Wunsch ab. Fino berücksichtigt dabei deinen Lernstand, deine Serie und das Tagesziel. Die Auswahl erfolgt lokal. Die App sendet dafür keine Lerndaten an einen Sprachdienst.
 
 Markierte Prüfungsfragen bleiben bis zum Verlassen der Auswertung sichtbar. Über „Markierungen ansehen“ gelangst du zu den zugehörigen Lösungen und kannst auch richtig geratene Antworten mit Merksatz oder Rechencoach nacharbeiten. Die Wiederholung startet eine eigene Übungsrunde und lässt die Prüfungsnote unverändert.
+
+## Mit Originalprüfungen aus Baden-Württemberg lernen
+
+Unter **Prüfung → Originalprüfungen BW** kannst du mit deinem eigenen Aufgabenheft, einer PDF oder Fotos üben. Wähle GAP, Termin und Fach. Die App startet bei einem Termin mit einer belegten Korrektur und passenden Bankly-Übungen. Die vollständigen Originalhefte von GRIPS und ihre Lösungsvorschläge sind kostenpflichtig und werden nicht mitgeliefert.
+
+- Der [Katalog 2026, Seite 3](https://www.grips-pruefungsaufgaben.de/media/5b/a4/a8/1782378702/GRIPS_Prospekt_Fit_fuer_die_Pruefung_2026.pdf?ts=1782378702#page=3) belegt zehn Termine in Teil 1 ab Winter 2021/22 und neun in Teil 2 ab Sommer 2022, jeweils bis Sommer 2026. WiSo KB I–III, Deutsch und Gemeinschaftskunde sind in dieser Ausgabe ab Winter 2023/24 enthalten. Deutsch und Gemeinschaftskunde zählen zum Berufsschulabschluss. Die Zeitvorgaben für die schriftliche GAP folgen der [IHK Ulm](https://www.ihk.de/ulm/hauptnavigation/ausbildungsbetriebe-azubis/beratung-und-infos/infos-fuer-ausbildungsbetriebe/pruefungsinhalte-und-ansprechpartner-berufe-a-z-/bankkaufmann-6954638).
+- Für WiSo KB I–III, Deutsch und Gemeinschaftskunde verzeichnet der [Katalog 2025, Seite 3](https://www.grips-pruefungsaufgaben.de/media/f8/91/84/1769433678/Fit_fuer_die_Pruefung_2025.pdf?ts=1769433678#page=3) auch Winter 2022/23 und Sommer 2023. Sommer 2022 ist in der [Verlagsübersicht 2024 im Webarchiv](https://web.archive.org/web/20250120230546/https://www.grips-pruefungsaufgaben.de/shop-pr%C3%BCfungsaufgaben/berufsschule/bankkauffrau-bankkaufmann-teil-2/) belegt. Bei diesen älteren Bögen zeigt Bankly die passende Ausgabe an.
+- Unter [Sommer 2024 · Finanzierung](https://bankly-bw.netlify.app/?pruefung=bw&auszug=s2024) gelangst du zur archivierten GRIPS-Leseprobe. Wähle das Fach und dann **Originalauszug ansehen**. Das externe PDF enthält Deutsch auf Seite 1, Gemeinschaftskunde auf Seite 2, WiSo auf Seite 3, Finanzierung auf Seite 4 und Vermögensaufbau auf Seite 5. Die Leseprobe dient zur Ansicht. Wenn das Webarchiv nicht erreichbar ist, kannst du mit deinem eigenen Exemplar weiterlernen. Der Direktlink ändert deine gespeicherte GAP nicht.
+- Neun öffentlich belegte Korrekturen nennen Aufgabe oder Anlage und verlinken zum Verlag. Die sechs zugehörigen Bankly-Übungen verwenden zusammen 19 vorhandene eigene Fragen. Nur die Übungsrunden fließen in den Lernstand ein.
+- Für schriftliche GAP-2-Bereiche zeigt der Landesvergleich den Durchschnitt im Fach und in der gesamten Abschlussprüfung. Quelle ist die [IHK-Prüfungsstatistik](https://pes.ihk.de/) für Bankkaufleute nach der Verordnung von 2020, Land Baden-Württemberg. Der Teil-1-Wert gehört zur späteren Abschlussgruppe und wird daher keinem älteren Teil-1-Termin zugeschrieben.
+- Die Zeitmessung ist freiwillig. Vergleiche jede Antwort mit deiner Lösung und trage die erreichten und möglichen Punkte ein. Die Selbstkontrolle teilt die Summe erreichter Punkte durch die Summe möglicher Punkte der bewerteten Aufgaben. Sie vergibt keine offizielle Note und keine XP.
+- Dateien, Seitentext, Antworten und Punkte bleiben während der Bearbeitung im Browser. Sie landen weder im Profil noch in Backups. **Vor dem Schließen oder Neuladen die Antworten bei Bedarf als TXT sichern.** Die Datei enthält deine Antworten und Punkte, keine Kopie des Bogens. Fotos und Scans ohne Textebene bieten keine Texterkennung.
+- Die Archivansicht und PDF.js laden erst bei Benutzung. Der Offline-Cache enthält nur öffentliche Programmdateien. In einer neuen Version kann zum erstmaligen Öffnen erneut eine Verbindung nötig sein. Für `npm run test:archive` zuerst `npm run build` ausführen und die lokale Vorschau wie in den Testhinweisen starten. Der Offline-Test verwendet Chromium und `openssl` mit einem nur im Arbeitsspeicher erzeugten Testzertifikat.
 
 ## Berufsschule in Baden-Württemberg
 

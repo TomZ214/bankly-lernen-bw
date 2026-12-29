@@ -136,8 +136,11 @@ try {
     await loc('.sessionbar button').click()
     const timer = page.getByRole('timer')
     assert.match(await loc('.leave-round .eyebrow').innerText(), /29 von 30/i)
-    assert.equal(await timer.innerText(), (await loc('.sessionbar strong').innerText()).trim())
-    const before = await timer.innerText()
+    // Read both clocks in the same frame. Two browser round trips can
+    // straddle a second boundary even though both use the same countdown.
+    const [before, header] = await timer.evaluate(el =>
+      [el.innerText, document.querySelector('.sessionbar strong').innerText.trim()])
+    assert.equal(before, header)
     // Updating the two clocks cannot change a draft. Do not fetch and
     // validate all 30 questions for every second in the leave dialog.
     await page.evaluate((pending) => {

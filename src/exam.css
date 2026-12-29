@@ -6,17 +6,70 @@
 }
 .exam-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 .exam-toolbar p {
+  flex: 1 1 9em;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   text-wrap: balance;
 }
 .exam-toolbar b { color: var(--ink); }
+.exam .exam-archive {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  min-height: 99px;
+  padding: 10px 20px 10px 15px;
+  text-align: left;
+  border: 1px solid var(--pale-edge);
+  border-radius: 20px;
+  background: linear-gradient(110deg, var(--pale), var(--card) 90%);
+  box-shadow: var(--card-shadow);
+}
+.exam-archive img { display: block; width: clamp(72px, 16cqi, 94px); height: auto; }
+.exam-archive span { display: grid; gap: 5px; }
+.exam-archive strong {
+  font: 850 20px/1.16 var(--display);
+  text-wrap: balance;
+}
+.exam-archive small {
+  color: var(--copy);
+  font-size: 15px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.exam-archive svg, .exam-return { color: var(--teal); }
+.exam-return {
+  min-height: 44px;
+  justify-self: start;
+  margin-block: -10px -12px;
+  font-size: 15px;
+}
+.exam-return svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .exam-archive img { transition: transform .33s cubic-bezier(.15, .95, .4, 1.45); }
+  .exam-archive:is(:focus-visible, :active) img { transform: rotate(-7deg) translateY(-2px); }
+  @media (hover: hover) {
+    .exam-archive:hover img { transform: rotate(-7deg) translateY(-2px); }
+  }
+}
+@container (max-width: 430px) {
+  .exam .exam-archive { gap: 9px; padding: 12px; min-height: 88px; }
+  .exam-archive img { width: clamp(52px, 17cqi, 68px); }
+  .exam-archive strong { font-size: 18px; }
+  .exam-archive small { font-size: 14px; }
+}
+@container (max-width: 335px) {
+  .exam .exam-archive { grid-template-columns: auto minmax(0, 1fr); gap: 9px; padding-inline: 9px; }
+  .exam-archive svg { display: none; }
+  .exam-archive strong { font-size: 17px; }
+  .exam-archive small { font-size: 13px; }
+}
 .exam .score-link {
   flex: none;
   padding: 10px 14px;

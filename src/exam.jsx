@@ -1,9 +1,13 @@
-import React, { useState } from 'react'
+import React, { lazy, Suspense, useRef, useState } from 'react'
 import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen, Calculator, ChevronRight } from 'lucide-react'
 import { sample, questions } from './model'
 import { Dialog } from './session'
 import { Countdown } from './countdown'
 import { areas } from './exam-score'
+import { useKept } from './view'
+import { useBack } from './back'
+import { keepEarlyModules } from './offline'
+import archiveIcon from './past-folder.svg'
 import './exam.css'
 
 const menu = [
@@ -147,8 +151,35 @@ export function CaseDialog({ modal, close }) {
     </Dialog>
   )
 }
-export function Exam({ data, begin, setModal, go }) {
-  const gap = data.gap
+// The archive, the writing desk and the PDF decoder stay off the initial load.
+// Both the subject page and its native dialog use this same module.
+const Archive = lazy(() => keepEarlyModules(import('./past-archive')).catch(() => ({
+  default: () => (
+    <div className="exam-section" role="alert">
+      <h2>Archiv nicht verfügbar</h2>
+      <p>Prüfe deine Verbindung und lade die Termine erneut.</p>
+      <button className="secondary wide" onClick={() => location.replace('?pruefung=bw')}>Archiv neu laden</button>
+    </div>
+  ),
+})))
+
+export function PastExams(props) {
+  return (
+    <Suspense fallback={<p role="status">Prüfungstermine werden geladen …</p>}>
+      <Archive {...props} />
+    </Suspense>
+  )
+}
+
+export function Exam({ gap, begin, setModal, go, view, openPaper, paperOpen, onLeaveArchive }) {
+  const [past, showPast] = useKept(view, 'exam-archive', false)
+  const door = useRef(null)
+  const toggle = () => {
+    showPast(!past)
+    if (past) onLeaveArchive()
+    requestAnimationFrame(() => door.current?.focus({ preventScroll: true }))
+  }
+  useBack(past && !paperOpen, toggle)
   // Every field contributes the same number of questions as long as it has some.
   function test([{ title }, , numbers], size, minutes) {
     const groups = sample(numbers).map((n) =>
@@ -168,6 +199,26 @@ export function Exam({ data, begin, setModal, go }) {
           <Calculator size={19} /> GAP-Rechner
         </button>
       </div>
+      <button ref={door} className={past ? 'exam-return' : 'exam-archive'} onClick={toggle}>
+        {past ? <><ChevronRight size={19} /> Zurück zum Prüfungstraining</> : (
+          <>
+            <img src={archiveIcon} width="82" height="74" alt="" />
+            <span>
+              <strong>Originalprüfungen BW</strong>
+              <small>Mit eigenem Heft, PDF oder Fotos</small>
+            </span>
+            <ChevronRight size={22} />
+          </>
+        )}
+      </button>
+      {past ? <PastExams {...{ gap, view, openPaper, begin }} /> : <Training {...{ gap, test, setModal, go }} />}
+    </div>
+  )
+}
+
+function Training({ gap, test, setModal, go }) {
+  return (
+    <>
       <section className="exam-section">
         <h2><ClipboardCheck size={22} /> Schriftliche Prüfung</h2>
         <p>Bis zur Abgabe kannst du Fragen markieren und Antworten ändern.</p>
@@ -218,6 +269,6 @@ export function Exam({ data, begin, setModal, go }) {
       <button className="secondary" onClick={() => go(6)}>
         Prüfungsordnung & Quellen
       </button>
-    </div>
+    </>
   )
 }

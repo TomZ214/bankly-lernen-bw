@@ -17,6 +17,7 @@ import { useBack } from './back'
 export function Dialog({ children, close, unsaved }) {
   const ref = useRef(null),
     editor = useRef(null),
+    wasConfirming = useRef(false),
     pressed = useRef(false),
     mounted = useRef(false)
   const [asking, ask] = useState(false)
@@ -34,12 +35,17 @@ export function Dialog({ children, close, unsaved }) {
     }
   }, [])
   const leave = () => (unsaved ? ask(true) : close())
-  const resume = () => {
-    ask(false)
-    // Keep the tap and focus together so the phone can reopen its keyboard.
-    // A timed conversation can have a confirmation even without notes.
-    if (editor.current?.value.trim()) editor.current.focus()
-  }
+  const resume = () => ask(false)
+  React.useLayoutEffect(() => {
+    // Restore focus after React removes inert, still within the original tap.
+    // The last editor may be empty, gone, or on another page of the paper.
+    if (wasConfirming.current && !confirming) {
+      const field = editor.current
+      if (field?.getClientRects().length && !field.disabled) field.focus()
+      else ref.current.querySelector('.x')?.focus()
+    }
+    wasConfirming.current = confirming
+  }, [confirming])
   const back = () => (confirming ? resume() : leave())
   useBack(true, back)
   return (
@@ -61,8 +67,12 @@ export function Dialog({ children, close, unsaved }) {
         back()
       }}
       onClose={(e) => {
-        // Browsers may close a dialog on repeated Escape without asking.
-        if (e.target === ref.current && mounted.current) close()
+        // A non-cancelable platform close must not bypass the discard prompt.
+        const dialog = ref.current
+        if (e.target !== dialog || !mounted.current || dialog.open) return
+        if (!unsaved) return close()
+        dialog.showModal()
+        ask(true)
       }}
       onPointerDown={(e) => {
         pressed.current = e.target === ref.current
@@ -72,25 +82,25 @@ export function Dialog({ children, close, unsaved }) {
         if (e.target === ref.current && pressed.current && e.detail < 2) leave()
       }}
     >
-      <div className="dialogbody">
+      <div className="dialogbody" inert={confirming}>
         <button className="x iconbtn" aria-label="Schließen" onClick={leave}>
           <X size={21} />
         </button>
         {children}
-        {confirming && (
-          <div className="discard" role="alertdialog" aria-label={unsaved}>
-            <strong>{unsaved}</strong>
-            <div>
-              <button className="primary" autoFocus onClick={resume}>
-                Weitermachen
-              </button>
-              <button className="secondary" onClick={close}>
-                Verwerfen
-              </button>
-            </div>
-          </div>
-        )}
       </div>
+      {confirming && (
+        <div className="discard" role="alertdialog" aria-modal="true" aria-label={unsaved}>
+          <strong>{unsaved}</strong>
+          <div>
+            <button className="primary" autoFocus onClick={resume}>
+              Weitermachen
+            </button>
+            <button className="secondary" onClick={close}>
+              Verwerfen
+            </button>
+          </div>
+        </div>
+      )}
     </dialog>
   )
 }

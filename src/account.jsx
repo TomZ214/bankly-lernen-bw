@@ -61,7 +61,7 @@ export function useAccount() {
     async function renew() {
       if (document.hidden || !isKept()) return
       if ((await renewLogin().catch(() => undefined)) === null && active && !isKept())
-        set({ ready: true, user: null, error: 'Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.' })
+        set({ ready: true, user: null, expired: true, error: 'Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.' })
     }
     load().then(renew)
     addEventListener('online', renew)

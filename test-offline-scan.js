@@ -6,7 +6,8 @@ import { runInNewContext } from 'node:vm'
 // text(), separately from bytes that must still be stored for offline use.
 const html = readFileSync('dist/index.html', 'utf8')
 const scripts = html.match(/\/assets\/[\w-]+\.js/g)
-const game = readdirSync('dist/assets').filter((name) => name.startsWith('run-')).map((name) => '/assets/' + name)
+const assets = readdirSync('dist/assets', { recursive: true }).map((name) => '/assets/' + name)
+const game = assets.filter((path) => path.startsWith('/assets/run-'))
 const bank = game.find((path) => path.startsWith('/assets/run-questions-'))
 const files = new Map([['/', html]])
 const saved = new Map()
@@ -14,7 +15,7 @@ const reads = []
 function response(path, bytes) {
   const res = new Response(bytes)
   res.text = () => {
-    if (path.endsWith('.js')) reads.push(path)
+    if (/\.m?js$/.test(path)) reads.push(path)
     return Response.prototype.text.call(res)
   }
   return res
@@ -32,6 +33,7 @@ const worker = {
 runInNewContext(readFileSync('dist/sw.js', 'utf8'), worker)
 await worker.fill()
 assert(!game.some((path) => saved.has(path)))
+assert.deepEqual(reads, [])
 const independent = scripts.filter((path) => /^\/assets\/(lessons|react|rolldown-runtime)-[\w-]{8}\.js$/.test(path))
 assert(independent.length, 'Expected a separate runtime or lesson chunk')
 for (const path of independent)
@@ -108,3 +110,53 @@ await worker.fill()
 assert(!saved.has(replacement))
 navigation.reject(Error('offline'))
 assert.equal(await (await opening).text(), html)
+
+// Traverse actual nested Vite imports, retaining only visited assets.
+const archive = assets.find((path) => /\/past-archive-.*\.js$/.test(path))
+const style = assets.find((path) => /\/past-archive-.*\.css$/.test(path))
+const reader = assets.find((path) => /\/paper-pdf-.*\.js$/.test(path))
+const pdfWorker = assets.find((path) => /\/pdf\.worker\.min-.*\.mjs$/.test(path))
+const decoder = assets.find((path) => path.endsWith('/openjpeg_nowasm_fallback.js'))
+const visited = [archive, style, reader, pdfWorker, decoder]
+assert(visited.every((path) => path && !saved.has(path)))
+async function visit(path) {
+  let write
+  await worker.fixed({ request: path, waitUntil(promise) { write = promise } })
+  assert(write)
+  await write
+}
+async function checkModules(scripts, paths) {
+  const requests = []
+  worker.fetch = (path) => {
+    requests.push(path)
+    return original(path)
+  }
+  reads.length = 0
+  await worker.fill()
+  worker.fetch = original
+  assert.deepEqual(requests, ['/'])
+  assert.deepEqual(reads, scripts)
+  for (const path of paths) assert(saved.has(path), path)
+}
+await checkModules([], [main])
+await visit(archive)
+await visit(style)
+await checkModules([main], [archive, style])
+await visit(reader)
+await visit(pdfWorker)
+await visit(decoder)
+await visit(bank) // Shared entry must still be read just once.
+const old = '/assets/pdfjs-0.1.0/openjpeg_nowasm_fallback.js'
+await store.put(old, new Response(''))
+await checkModules([main, archive, reader], [...visited, bank])
+assert(!saved.has(old))
+assert(!saved.has(decoder.replace('openjpeg', 'jbig2')))
+
+// A changed archive is downloaded only on demand. A navigation leaves the
+// previous version usable until the next idle refresh.
+files.set('/', html.replaceAll(main, replacement))
+files.set(replacement, "import('./past-archive-NextVer3.js')")
+await worker.fill(false)
+assert(visited.every((path) => saved.has(path)))
+await checkModules([replacement], [replacement])
+assert(visited.every((path) => !saved.has(path)))

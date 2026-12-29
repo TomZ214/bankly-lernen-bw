@@ -1167,8 +1167,10 @@ body:has(dialog[open]) {
 }
 .discard {
   position: sticky;
+  z-index: 4;
   bottom: 12px;
-  margin-top: 16px;
+  margin: 0 auto 12px;
+  width: min(460px, 100% - 24px);
   padding: 16px;
   border: 2px solid var(--line);
   border-radius: 16px;
@@ -1617,8 +1619,12 @@ body:has(dialog[open]) {
   aside {
     visibility: hidden;
     transform: translateX(-100%);
-    width: 248px;
+    width: clamp(248px, 10lh, 100%);
+    container-type: inline-size;
     transition: transform 0.2s;
+  }
+  @container (width < 7lh) {
+    aside .brand img { display: none; }
   }
   aside.open {
     visibility: visible;
@@ -1626,6 +1632,12 @@ body:has(dialog[open]) {
   }
   aside.open nav {
     padding-top: 6px;
+  }
+  aside.open nav button {
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-align: left;
   }
   .backdrop {
     display: block;
@@ -1647,8 +1659,13 @@ body:has(dialog[open]) {
   .compact img {
     width: 30px;
   }
+  .shell > header,
+  .mobileNav {
+    container-type: inline-size;
+  }
   .mobileNav {
     display: flex;
+    flex-wrap: wrap;
     position: fixed;
     z-index: 5;
     bottom: 0;
@@ -1677,10 +1694,36 @@ body:has(dialog[open]) {
     height: 22px;
   }
   .layout {
-    padding-bottom: 116px;
+    padding-bottom: calc(clamp(116px, 4.8lh, 170px) + env(safe-area-inset-bottom));
   }
   .top {
-    height: 74px;
+    height: auto;
+    min-height: 74px;
+    flex-wrap: wrap;
+  }
+  .heading:has(.switch) {
+    flex-wrap: wrap;
+  }
+  .heading .switch button {
+    min-width: 5.5ch;
+    min-height: 1.2lh;
+    white-space: nowrap;
+  }
+  /* At large text sizes, give the counters a separate line and keep all six destinations visible. */
+  @container (width < 13lh) {
+    .top {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      row-gap: 4px;
+      padding-block: 10px;
+    }
+    .top .compact { justify-self: start; }
+    .top .metrics { grid-column: 1 / -1; margin-inline: auto; }
+    .top .profile { grid-column: 3; grid-row: 1; }
+    .mobileNav button { min-width: max-content; margin-inline: 4px; }
+    @media (max-width: 530px) {
+      .mobileNav button { flex-basis: 25%; }
+    }
   }
 }
 @media (max-width: 880px) {
@@ -1728,7 +1771,7 @@ body:has(dialog[open]) {
     display: none;
   }
   .top {
-    height: 65px;
+    min-height: 65px;
   }
   .profile {
     margin-left: 14px;

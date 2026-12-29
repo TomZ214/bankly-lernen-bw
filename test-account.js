@@ -292,9 +292,7 @@ try {
   assert.equal(new URL(page.url()).hash, '')
   assert.deepEqual((await read(accountKey)).days, result.days)
 
-  // A phone reconnects while the profile is open. Hold the renewal until after logout.
-  const other = { ...user, id: 'other-fixture', email: 'other@example.invalid' }
-  for (const switchAccount of [false, true]) {
+  const openOfflineProfile = async () => {
     await inHours(9)
     await forgetful()
     tokens = 'offline'
@@ -305,6 +303,54 @@ try {
     await page.getByText(/Die Sicherung ist gerade nicht verfügbar/).waitFor()
     assert.equal(await page.locator('.cloud-section .primary').count(), 0)
     assert.equal(await read('gotrue.user'), null)
+  }
+
+  // The server ends the session while the learner is writing a private paper.
+  await openOfflineProfile()
+  await text('Prüfung')
+  await hit('.exam-archive')
+  await hit('.past-open')
+  await hit('.paper-start')
+  const clock = page.locator('.paper-clock')
+  const initialTime = await clock.textContent()
+  const answer = page.locator('.paper-answers textarea')
+  const privateNote = 'Privater Lösungsweg 4711'
+  await answer.fill(privateNote)
+  await text('Antwort hinzufügen')
+  await answer.fill('Zweite Antwort')
+  const waitForTick = (time) => page.waitForFunction(
+    (previous) => document.querySelector('.paper-clock').textContent !== previous, time,
+  )
+  await waitForTick(initialTime)
+  assert.equal(await page.locator('.paper-detached').count(), 0)
+  tokens = 'refused'
+  const refused = page.waitForResponse('**/.netlify/identity/token')
+  await page.evaluate(() => dispatchEvent(new Event('online')))
+  assert.equal((await refused).status(), 400)
+  await wait('.paper-detached')
+  assert.equal(await read('bankly.sitzung'), null)
+  assert.equal(await page.locator('.profile').count(), 0)
+  assert.equal(await answer.inputValue(), 'Zweite Antwort')
+  await hit('[aria-label="Vorige Antwort"]')
+  assert.equal(await answer.inputValue(), privateNote)
+  const remainingTime = await clock.textContent()
+  assert.notEqual(remainingTime, initialTime)
+  await waitForTick(remainingTime)
+  await hit('dialog .x')
+  await page.getByRole('alertdialog', { name: /Antworten/ }).waitFor()
+  await text('Verwerfen')
+  await page.locator('.paper-work').waitFor({ state: 'detached' })
+  await open()
+  await wait('.login-tabs')
+  for (const key of [guestKey, accountKey]) assert(!JSON.stringify(await read(key)).includes(privateNote))
+  tokens = 'ok'
+  await text('Mit Google fortfahren')
+  await wait('.cloud-section .primary')
+
+  // A phone reconnects while the profile is open. Hold the renewal until after logout.
+  const other = { ...user, id: 'other-fixture', email: 'other@example.invalid' }
+  for (const switchAccount of [false, true]) {
+    await openOfflineProfile()
     const release = Promise.withResolvers()
     const tokenUrl = '**/.netlify/identity/token'
     await page.route(
@@ -356,7 +402,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'SDK mit Testantworten, Anmeldung, verspätete Erneuerung nach Abmeldung und Kontowechsel, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
+    'SDK mit Testantworten, Anmeldung, privater Bogen bei Sitzungsablauf, verspätete Erneuerung nach Abmeldung und Kontowechsel, Bestätigung, Passwort, Gastprofil, Missionen, Cloud-Kopie und Versionskonflikte OK, 204 Monatsfälle geprüft',
   )
 } finally {
   await browser.close()

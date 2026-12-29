@@ -693,6 +693,14 @@ const sources = [
     'https://www.grips-pruefungsaufgaben.de/sonstiges/inhaltsaktualisierungen/berufsschule/bankkauffrau-kaufmann-teil-2/',
   ],
   [
+    'GRIPS · Korrekturen zu WiSo KB I–III',
+    'https://www.grips-pruefungsaufgaben.de/sonstiges/inhaltsaktualisierungen/berufsschule/wiso-kb-i-iii/',
+  ],
+  [
+    'IHK · Prüfungsstatistik',
+    'https://pes.ihk.de/',
+  ],
+  [
     'U-Form · Leseprobe Prüfungstrainer Band 1',
     'https://www.u-form-shop.de/$WS/u-form/websale8_shop-u-form/produkte/medien/pdf/841NEU.pdf',
   ],
@@ -888,9 +896,15 @@ export function Help({ showLanding, setModal }) {
           offiziellen Prüfungen und bilden deren Dauer und Aufgabenmix nur ausschnittsweise ab.
         </p>
         <p>
-          Für die BW-Fälle dienten öffentliche Hinweise von GRIPS als Themenvorlage, etwa zu Einzelunternehmen
-          im Sommer 2023, US-Dollar im Sommer 2025 und Wertstellung im Winter 2024/25. Die vollständigen
-          Originale sind kostenpflichtig. Die U-Form-Leseproben dienen dem fachlichen Vergleich. Die dort
+          Unter „Prüfung“ findest du die Termine der BW-Originalhefte von GRIPS (Ausgaben 2024 bis 2026).
+          Bei GAP 2 im Sommer 2024 führt „Originalauszug ansehen“ zur passenden Seite der archivierten Leseprobe.
+          Die vollständigen Bögen sind kostenpflichtig. Mit einem eigenen Heft, einer PDF oder Fotos
+          kannst du die Aufgaben in Bankly bearbeiten. Dateien und Antworten bleiben bei dir und
+          werden beim Schließen verworfen. Sichere deine Antworten bei Bedarf vorher als Textdatei.
+        </p>
+        <p>
+          Die Übungen zu einzelnen Terminen stammen von Bankly. Sie greifen Themen aus öffentlichen
+          Korrekturen auf. Die U-Form-Leseproben dienen dem fachlichen Vergleich. Die dort
           angebotenen bundesweiten Originalprüfungen gelten nicht für BW.
         </p>
         <p>
@@ -914,7 +928,7 @@ export function Help({ showLanding, setModal }) {
           <ExternalLink />
         </a>
         <a className="line" href="/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">
-          React, Scheduler und Lucide
+          React, Scheduler, Lucide und PDF.js
           <ExternalLink />
         </a>
       </article>

@@ -12,9 +12,9 @@ const PICTURES = [
 ]
 const SLOW = 1500
 const linked = (text) => text.match(/\/assets\/[\w.-]+/g) || []
-// These Vite data and runtime chunks cannot import the game. Cache them
+// These Vite data and runtime chunks cannot import app features. Cache them
 // normally, and keep scanning unfamiliar chunk names or hash formats.
-const NON_GAME_CHUNK = /^\/assets\/(?:lessons|react|rolldown-runtime)-[\w-]{8}\.js$/
+const STATIC_CHUNK = /^\/assets\/(?:lessons|react|rolldown-runtime)-[\w-]{8}\.js$/
 
 // Filters in company networks and hotels like to answer everything with a page of their own.
 const good = (answer) => answer.status === 200 && !/html/.test(answer.headers.get('content-type'))
@@ -52,15 +52,34 @@ async function refresh(prune) {
   if (!entry.size) return
   const files = new Set(entry)
   // Reviewing a missed gate alone should never trigger a 3D download.
-  const cached = await store.keys()
-  const played = cached.some(({ url }) => /\/assets\/run-(?!questions-)/.test(url))
-  const reviewed = cached.some(({ url }) => url.includes('/assets/run-questions-'))
+  const cached = (await store.keys()).map(request => [new URL(request.url).pathname, request])
+  const played = cached.some(([path]) => /^\/assets\/run-(?!questions-)/.test(path))
+  const reviewed = cached.some(([path]) => path.startsWith('/assets/run-questions-'))
+  // Only follow optional imports already in this snapshot. Vite references
+  // chunks by filename and PDF.js decoders by their versioned directory.
+  const optional = new Map()
+  const used = new Set()
+  if (prune) for (const [path] of cached) {
+    if (entry.has(path) || STATIC_CHUNK.test(path)) continue
+    const name = path.match(/^\/assets\/(?!index-|run-)([\w.-]+(?:\/|\.(?:m?js|css)$))/)
+    if (name) optional.set(path, name[1])
+  }
+  function remember(source) {
+    for (const [path, name] of optional) {
+      if (!source.includes(name)) continue
+      used.add(path)
+      optional.delete(path)
+    }
+  }
   await Promise.all([...entry].map(async (path) => {
     const asset = await get(store, path, signal)
     if (path.endsWith('.css')) {
       for (const link of linked(await asset.text())) files.add(link)
-    } else if ((played || reviewed) && path.endsWith('.js') && !NON_GAME_CHUNK.test(path)) {
-      const game = (await asset.text()).match(/\brun-[\w-]+\.(js|css)/g) || []
+    } else if ((played || reviewed || optional.size) && path.endsWith('.js') && !STATIC_CHUNK.test(path)) {
+      const source = await asset.text()
+      remember(source)
+      if (!played && !reviewed) return
+      const game = source.match(/\brun-[\w-]+\.(js|css)/g) || []
       for (const name of game) {
         if (played || name.startsWith('run-questions-')) files.add('/assets/' + name)
       }
@@ -72,18 +91,18 @@ async function refresh(prune) {
   // A slow navigation may already be starting the previous version. Let the
   // idle refresh after startup remove its files, and leave newer requests alone.
   if (!prune) return
-  for (const request of cached) {
-    const { pathname } = new URL(request.url)
-    if (pathname.startsWith('/assets/') && !files.has(pathname) && !(await belongs(store, files, pathname)))
-      await store.delete(request)
+  // Iterating the Set also visits newly discovered imports, once each.
+  // Neither missing modules nor a new hash should cause a download here.
+  for (const path of used) {
+    files.add(path)
+    if (!optional.size || !/^\/assets\/[\w.-]+\.js$/.test(path)) continue
+    const script = await store.match(path, { ignoreVary: true })
+    if (!script) return // Cache changed under us. Defer cleanup until the next fill.
+    remember(await script.text())
   }
-}
-// The game is a file of its own that only the program mentions.
-async function belongs(store, files, pathname) {
-  const name = pathname.split('/').at(-1)
-  for (const path of files)
-    if (path.endsWith('.js') && (await (await store.match(path, { ignoreVary: true })).text()).includes(name)) return true
-  return false
+  for (const [path, request] of cached) {
+    if (path.startsWith('/assets/') && !files.has(path)) await store.delete(request)
+  }
 }
 
 self.addEventListener('install', (e) => {
@@ -126,12 +145,13 @@ async function open(e) {
 // Only for same-origin, content-hashed public assets. A worker fetch may omit
 // Origin while module and font requests include it. Vary: Origin must not turn
 // this exact local copy into a cache miss on an offline launch.
-async function fixed(request) {
+async function fixed(event) {
+  const { request } = event
   const store = await caches.open(STORE)
   const saved = await store.match(request, { ignoreVary: true })
   if (saved) return saved
   const answer = await load(request)
-  if (good(answer)) store.put(request, answer.clone()).catch(() => {})
+  if (good(answer)) event.waitUntil(store.put(request, answer.clone()).catch(() => {}))
   return answer
 }
 // Pictures are shown at once and renewed for the next time.
@@ -178,7 +198,7 @@ self.addEventListener('fetch', (e) => {
   if (pathname.startsWith('/filme/') && request.cache === 'no-cache') return
   if (request.mode === 'navigate') {
     if (pathname === PAGE || pathname === '/index.html') e.respondWith(open(e))
-  } else if (pathname.startsWith('/assets/')) e.respondWith(fixed(request))
+  } else if (pathname.startsWith('/assets/')) e.respondWith(fixed(e))
   else if (pathname.startsWith('/lauf/')) e.respondWith(gameAsset(e))
   else if (/\.(webp|png|svg|ico|webmanifest)$/.test(pathname)) e.respondWith(picture(e))
 })
