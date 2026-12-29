@@ -148,3 +148,15 @@ body > .worksheet-paper {
 .paper-key strong {
   color: #006456;
 }
+/* On longer sheets, trim the gaps between rows and keep the last pair together. */
+.worksheet-paper section:has(> :nth-child(10 of .paper-exercise)) {
+  .paper-exercise {
+    padding-block: 3mm;
+  }
+  &.paper-key .paper-exercise {
+    padding-block: 2mm;
+  }
+  .paper-exercise:last-child {
+    break-before: avoid;
+  }
+}

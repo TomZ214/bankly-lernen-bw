@@ -44,6 +44,18 @@
 .paper-browse button:focus-visible {
   outline-offset: -4px;
 }
+.paper-browse button[aria-disabled='true'] {
+  cursor: default;
+  transform: none;
+}
+.paper-position {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .paper-preview .paper-exercise {
   padding: 16px;
   font-size: 15px;

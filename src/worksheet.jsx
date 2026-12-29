@@ -18,8 +18,9 @@ function draw(selection, count, previous) {
 }
 const letters = 'ABC'
 
-function Exercise({ item, index, solution = false }) {
+function Exercise({ item, index, solution = false, previewLabel }) {
   const short = item.options.every((text) => text.length < 24)
+  const prompt = <strong><AmountText text={item.prompt} /></strong>
   return (
     <div className="paper-exercise">
       <b className="paper-nr">{index + 1}</b>
@@ -32,7 +33,12 @@ function Exercise({ item, index, solution = false }) {
           </>
         ) : (
           <>
-            <strong><AmountText text={item.prompt} /></strong>
+            {previewLabel ? (
+              <span aria-live="polite" aria-atomic="true">
+                <span className="paper-position">{previewLabel}. </span>
+                {prompt}
+              </span>
+            ) : prompt}
             <div className={'paper-options' + (short ? ' concise' : '')}>
               {item.options.map((option, i) => (
                 <div key={i}><b>{letters[i]}</b><span><AmountText text={option} /></span></div>
@@ -76,6 +82,16 @@ export function Worksheet({ selection, count, close }) {
   const [withAnswers, include] = useState(true)
   const [index, go] = useState(0)
   const [error, fail] = useState(false)
+  const position = `Aufgabe ${index + 1} von ${count}`
+  // Keep focus on the arrow at either end without adding a disabled tab stop.
+  const browse = (target) => {
+    const disabled = target < 0 || target >= count
+    return {
+      'aria-disabled': disabled,
+      tabIndex: disabled ? -1 : undefined,
+      onClick: disabled ? undefined : () => go(target),
+    }
+  }
   const shuffle = () => {
     go(0)
     const next = draw(selection, count, Number(sheet.number))
@@ -96,15 +112,15 @@ export function Worksheet({ selection, count, close }) {
         <h2 id="dialogtitle">Dein Arbeitsblatt</h2>
         <div className="paper-preview">
           <div className="paper-browse">
-            <button type="button" aria-label="Vorige Aufgabe" disabled={!index} onClick={() => go(index - 1)}>
+            <button type="button" aria-label="Vorige Aufgabe" {...browse(index - 1)}>
               <ChevronLeft size={20} />
             </button>
-            <span aria-live="polite" aria-atomic="true">Aufgabe {index + 1} von {count}</span>
-            <button type="button" aria-label="Nächste Aufgabe" disabled={index === count - 1} onClick={() => go(index + 1)}>
+            <span aria-hidden="true">{position}</span>
+            <button type="button" aria-label="Nächste Aufgabe" {...browse(index + 1)}>
               <ChevronRight size={20} />
             </button>
           </div>
-          <Exercise item={sheet.exercises[index]} index={index} />
+          <Exercise item={sheet.exercises[index]} index={index} previewLabel={position} />
         </div>
         <label>
           <input type="checkbox" checked={withAnswers} onChange={(e) => include(e.target.checked)} />
