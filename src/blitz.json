@@ -4816,5 +4816,341 @@
    "Höherer Wechsel­kurs",
    "Fällt das einzige Werk für das Vorprodukt aus, können beide Lieferketten gleichzeitig betroffen sein."
   ]
+ },
+ {
+  "id": "b1-40",
+  "lf": 1,
+  "lesson": "1-4",
+  "q": [
+   "„Sie möchten also jederzeit ans Geld?“ Was tut der Berater?",
+   "Bedarf spiegeln",
+   "Einwand entkräften",
+   "Abschluss suchen",
+   "Er fasst den Wunsch in eigenen Worten zusammen. Die Kundin kann ihn bestätigen oder korrigieren."
+  ]
+ },
+ {
+  "id": "b1-41",
+  "lf": 1,
+  "lesson": "1-5",
+  "q": [
+   "Die Filiale kauft Papier auf Ziel. Wie heißt dieser Kredit?",
+   "Lieferan­ten­kredit",
+   "Konto­korrent­kredit",
+   "Avalkredit",
+   "Der Händler liefert sofort und wartet auf sein Geld. Für diese Zeit räumt er der Filiale Kredit ein."
+  ]
+ },
+ {
+  "id": "b2-40",
+  "lf": 2,
+  "lesson": "2-9",
+  "q": [
+   "Kasse 50 € zu viel, Tresor 50 € zu wenig. Was fehlt im Kassenbuch?",
+   "Geld vom Tresor",
+   "Geld zum Tresor",
+   "Geld vom Kunden",
+   "Bei einer Zufuhr aus dem Tresor steigt der Kassenbestand und der Tresorbestand sinkt. Ohne Buchung weichen beide vom Soll ab."
+  ]
+ },
+ {
+  "id": "b2-41",
+  "lf": 2,
+  "lesson": "2-10",
+  "q": [
+   "Das Hotel reserviert die Kaution per Kreditkarte. Was sinkt sofort?",
+   "Freier Rahmen",
+   "Karten­limit",
+   "Konto­stand",
+   "Die Reservierung belegt einen Teil des Limits. Erst eine tatsächliche Belastung führt zur Abbuchung."
+  ]
+ },
+ {
+  "id": "b3-43",
+  "lf": 3,
+  "lesson": "3-2",
+  "q": [
+   "Zwei Vereine nutzen dieselbe Mandats­referenz. Was trennt die Mandate?",
+   "Gläubiger-ID",
+   "Einzugstag",
+   "Beitrags­höhe",
+   "Erst die Kombination aus Gläubiger-ID und Mandatsreferenz kennzeichnet ein SEPA-Mandat eindeutig."
+  ]
+ },
+ {
+  "id": "b3-44",
+  "lf": 3,
+  "lesson": "3-6",
+  "q": [
+   "Gleicher Kartenumsatz, mehr Käufe. Welcher Tarif wird teurer?",
+   "Festpreis je Kauf",
+   "Anteil am Umsatz",
+   "Monats­pauschale",
+   "Der feste Betrag fällt bei jedem Bezahlvorgang an. Mehr Einzelkäufe bedeuten deshalb höhere Gesamtkosten."
+  ]
+ },
+ {
+  "id": "b4-42",
+  "lf": 4,
+  "lesson": "4-8",
+  "q": [
+   "Festgeld läuft aus, neue Angebote bringen weniger Zinsen. Welches Risiko?",
+   "Wieder­anlage­risiko",
+   "Ausfall­risiko",
+   "Kursrisiko",
+   "Für die nächste Anlage gilt der neue Zins. So kann der Ertrag sinken, obwohl die Bank das Festgeld voll zurückzahlt."
+  ]
+ },
+ {
+  "id": "b4-43",
+  "lf": 4,
+  "lesson": "4-9",
+  "q": [
+   "Die Sparrate fließt jeweils am Monatsende. Wie heißt das?",
+   "Nach­schüssig",
+   "Vor­schüssig",
+   "Endfällig",
+   "Nachschüssig bedeutet am Ende jeder Periode. Beim vorschüssigen Sparen fließt die Rate zu Beginn."
+  ]
+ },
+ {
+  "id": "b5-40",
+  "lf": 5,
+  "lesson": "5-1",
+  "q": [
+   "Kfz-Prämie einmal im Jahr. Was planst du im Schnitt pro Monat ein?",
+   "Ein Zwölftel",
+   "Volle Prämie",
+   "Kein Betrag",
+   "Wer jeden Monat ein Zwölftel zurücklegt, hat nach einem Jahr genug für die nächste Prämie."
+  ]
+ },
+ {
+  "id": "b5-41",
+  "lf": 5,
+  "lesson": "5-9",
+  "q": [
+   "Zwei Kredite heute umschulden. Welche Beträge braucht die neue Bank?",
+   "Ablöse­beträge",
+   "Summe aller Raten",
+   "Anfangs­beträge",
+   "Für jeden Kredit zählt der Ablösebetrag zum Stichtag. Er umfasst etwa die Restschuld und bereits aufgelaufene Zinsen."
+  ]
+ },
+ {
+  "id": "b6-40",
+  "lf": 6,
+  "lesson": "6-3",
+  "q": [
+   "Bei jedem Preis sind mehr Karten gefragt. Die Nachfrage­kurve …",
+   "rückt nach rechts",
+   "rückt nach links",
+   "bleibt, wo sie ist",
+   "Zu jedem Preis wird eine größere Menge nachgefragt. Deshalb verschiebt sich die gesamte Kurve nach rechts."
+  ]
+ },
+ {
+  "id": "b6-41",
+  "lf": 6,
+  "lesson": "6-4",
+  "q": [
+   "Im freien Wettbewerb bleibt Ware übrig. Wie reagiert der Preis eher?",
+   "Er sinkt",
+   "Er steigt",
+   "Er bleibt gleich",
+   "Beim Angebotsüberhang finden Anbieter zu wenige Käufer. Mit Preisnachlässen können sie mehr Ware absetzen."
+  ]
+ },
+ {
+  "id": "b7-40",
+  "lf": 7,
+  "lesson": "7-4",
+  "q": [
+   "PC mit Buchwert null für 80 € netto verkauft. Ergebnis ohne Kosten?",
+   "Gewinn",
+   "Verlust",
+   "Erfolgs­neutral",
+   "Der PC ist voll abgeschrieben. Beim Verkauf erhöhen die vollen 80 € den Gewinn."
+  ]
+ },
+ {
+  "id": "b7-41",
+  "lf": 7,
+  "lesson": "7-5",
+  "q": [
+   "Die Bank erhöht die EWB für einen Kredit. Was sinkt dadurch?",
+   "Buchwert des Kredits",
+   "Schuld des Kunden",
+   "Sollzins",
+   "Die Einzelwertberichtigung mindert den Wert der Forderung in der Bilanz. Der Kunde schuldet weiterhin den vollen Betrag."
+  ]
+ },
+ {
+  "id": "b8-40",
+  "lf": 8,
+  "lesson": "8-4",
+  "q": [
+   "Letzter Handelstag. Wie nutzt du Bezugsrechte ohne Aktienkauf?",
+   "Verkaufen",
+   "Ausüben",
+   "Verfallen lassen",
+   "Ein Verkauf bringt den Erlös für die Rechte. Wer sie ausübt, kauft dagegen junge Aktien zum Bezugspreis."
+  ]
+ },
+ {
+  "id": "b8-41",
+  "lf": 8,
+  "lesson": "8-7",
+  "q": [
+   "Die AG macht aus Rücklagen Grundkapital. Wie viel Geld fließt ihr zu?",
+   "Kein neues Geld",
+   "Der Nennwert",
+   "Der Kurswert",
+   "Die AG schichtet vorhandenes Eigenkapital um. Die Aktionäre müssen für die zusätzlichen Aktien nichts einzahlen."
+  ]
+ },
+ {
+  "id": "b9-40",
+  "lf": 9,
+  "lesson": "9-0",
+  "q": [
+   "Die Bank rechnet eigene Bauarbeit an. Wie heißt das umgangs­sprachlich?",
+   "Muskel­hypothek",
+   "Brief­hypothek",
+   "Grund­schuld",
+   "Als „Muskelhypothek“ zählt der Wert der Eigenleistung beim Bau. Wer selbst mit anpackt, spart Arbeitskosten."
+  ]
+ },
+ {
+  "id": "b9-41",
+  "lf": 9,
+  "lesson": "9-7",
+  "q": [
+   "Nach dem Zinswechsel deckt die Rate nur die Zinsen. Die Restschuld …",
+   "bleibt gleich",
+   "sinkt",
+   "steigt",
+   "Für die Tilgung bleibt nichts übrig. Um die Schuld abzubauen, muss die Rate die Zinsen übersteigen."
+  ]
+ },
+ {
+  "id": "b10-44",
+  "lf": 10,
+  "lesson": "10-4",
+  "q": [
+   "Gleicher Preis, weniger Mehl in der Packung. Was macht der Kilopreis?",
+   "Er steigt",
+   "Er sinkt",
+   "Er bleibt gleich",
+   "Für dasselbe Geld bekommst du weniger Mehl. Der Preis je Kilo macht die versteckte Verteuerung sichtbar."
+  ]
+ },
+ {
+  "id": "b10-45",
+  "lf": 10,
+  "lesson": "10-6",
+  "q": [
+   "Ein US-Konzern fertigt in Ulm. Wo zählt die Wertschöpfung zum BIP?",
+   "In Deutsch­land",
+   "In den USA",
+   "In beiden Ländern",
+   "Beim Bruttoinlandsprodukt zählt der Produktionsort. Das Werk in Ulm trägt zum deutschen BIP bei."
+  ]
+ },
+ {
+  "id": "b11-40",
+  "lf": 11,
+  "lesson": "11-6",
+  "q": [
+   "Mehr Eigenkapital, gleicher Gewinn. Die Eigenkapital­rendite …",
+   "sinkt",
+   "steigt",
+   "bleibt gleich",
+   "Die Eigenkapitalrendite setzt den Gewinn ins Verhältnis zum Eigenkapital. Je Euro Eigenkapital bleibt weniger Gewinn."
+  ]
+ },
+ {
+  "id": "b11-41",
+  "lf": 11,
+  "lesson": "11-9",
+  "q": [
+   "Extern steigt der Preis je Scan. Ab wann lohnt die feste Scanner­miete?",
+   "Bei weniger Scans",
+   "Bei mehr Scans",
+   "Wie bisher",
+   "Der externe Preis pro Scan steigt, die Miete bleibt fest. Schon bei weniger Scans deckt die Ersparnis die Miete."
+  ]
+ },
+ {
+  "id": "b12-42",
+  "lf": 12,
+  "lesson": "12-4",
+  "q": [
+   "Todesfall­schutz nur für die Restschuld. Woran orientiert sich die Summe?",
+   "Am Tilgungs­plan",
+   "Am Hauswert",
+   "Am Kaufpreis",
+   "Der Tilgungsplan zeigt, wie viel die Familie noch zurückzahlen müsste. Die Absicherung kann mit der Restschuld sinken."
+  ]
+ },
+ {
+  "id": "b12-43",
+  "lf": 12,
+  "lesson": "12-6",
+  "q": [
+   "Jährlich mehr entnehmen als Zinsen zufließen. Was macht das Guthaben?",
+   "Es schrumpft",
+   "Es wächst",
+   "Es bleibt gleich",
+   "Die Zinsen decken nur einen Teil der Auszahlung. Für den Rest verbraucht die Kundin eigenes Kapital."
+  ]
+ },
+ {
+  "id": "b13-40",
+  "lf": 13,
+  "lesson": "13-4",
+  "q": [
+   "Zahlbar in 30 Tagen, Skonto bis Tag 10. Was kostet Warten bis Tag 30?",
+   "Verlust des Skontos",
+   "Verzugs­zinsen",
+   "Mahn­gebühren",
+   "Am 30. Tag zahlt der Betrieb noch pünktlich. Für die zusätzliche Zeit verzichtet er auf den Preisnachlass."
+  ]
+ },
+ {
+  "id": "b13-41",
+  "lf": 13,
+  "lesson": "13-5",
+  "q": [
+   "Gleiche Bonität, bessere Kredit­sicherheit. Was sinkt direkt?",
+   "Verlust bei Ausfall",
+   "Insolvenz­risiko",
+   "Restschuld",
+   "Die Bank kann im Ausfall mehr erlösen. Die Sicherheit allein verbessert die Zahlungsfähigkeit des Betriebs nicht."
+  ]
+ },
+ {
+  "id": "bW-63",
+  "lf": "W",
+  "lesson": "W-3",
+  "q": [
+   "Wie heißt der Steuersatz auf den nächsten Euro Einkommen?",
+   "Grenz­steuersatz",
+   "Durch­schnitts­satz",
+   "Spitzen­steuersatz",
+   "Der Grenzsteuersatz gilt für zusätzliches Einkommen. Der Durchschnitt bezieht sich auf das gesamte zu versteuernde Einkommen."
+  ]
+ },
+ {
+  "id": "bW-64",
+  "lf": "W",
+  "lesson": "W-7",
+  "q": [
+   "A baut je Arbeitsstunde mehr Räder als B. Was folgt daraus sicher?",
+   "Absoluter Vorteil",
+   "Kompara­tiver Vorteil",
+   "Weniger Lohn je Rad",
+   "A ist beim Bau der Räder produktiver. Für einen komparativen Vorteil müsstest du auch den Verzicht auf andere Güter kennen."
+  ]
  }
 ]

@@ -6,7 +6,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
 - 167 Lektionen mit 835 eigenen Auswahlfragen, Erklärungen und Rechenwegen
-- „Fino Run“, ein 3D-Laufspiel mit 400 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
+- „Fino Run“, ein 3D-Laufspiel mit 428 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
