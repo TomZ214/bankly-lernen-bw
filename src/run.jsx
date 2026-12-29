@@ -244,10 +244,12 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     }
     const fail = (why) => {
       if (gone || mode.current === 'fail') return
-      // What was reached so far still counts.
+      // The first prompt may be visible before any gate counts. A later
+      // failure can also preempt the frame that saves an 'over' event.
       const c = course.current
-      if (c?.answers.length && !['done', 'over'].includes(c.phase)) {
-        c.phase = 'over'
+      if (!c?.answers.length) live.current.remember()
+      else if (!c.saved) {
+        if (c.phase !== 'done') c.phase = 'over'
         live.current.finish()
       }
       close()
@@ -449,8 +451,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
   }
   live.current.pause = pause
   live.current.remember = () => {
-    // When the phone backgrounds the app it may discard the tab. Remember
-    // displayed prompts only, without scoring an unfinished run.
+    // Keep displayed prompts if the tab or renderer is lost, without
+    // scoring an unfinished run.
     const c = course.current
     if (c && !c.saved && c.seen.length && c.seen.at(-1) !== settings.recent?.at(-1)) {
       setting({ recent: recentQuestions(settings.recent, c.seen) })

@@ -414,11 +414,11 @@
   "lf": 2,
   "lesson": "2-7",
   "q": [
-   "Lastschrift ganz ohne Mandat: Wie lange kannst du sie zurückholen?",
+   "Lastschrift ohne Mandat. Welche Ausschlussfrist gilt in der Regel?",
    "13 Monate",
    "8 Wochen",
    "14 Tage",
-   "Ohne Mandat ist die Zahlung nicht autorisiert, dann gelten 13 Monate. Die 8 Wochen gelten mit Mandat."
+   "Informiere die Bank unverzüglich, sobald du den Einzug bemerkst. Hat die Bank dich ordnungsgemäß informiert, gilt grundsätzlich eine Ausschlussfrist von 13 Monaten ab Belastung (§ 676b BGB)."
   ]
  },
  {
@@ -2299,7 +2299,7 @@
   "lf": 11,
   "lesson": "11-0",
   "q": [
-   "Zinsen für Spareinlagen: Was sind sie für die Bank?",
+   "Zu welcher Kostenart zählen gezahlte Sparzinsen bei der Bank?",
    "Wertkosten",
    "Betriebs­kosten",
    "Neutraler Aufwand",
@@ -4029,7 +4029,7 @@
   "lf": 7,
   "lesson": "7-8",
   "q": [
-   "Die Bank zahlt Zinsen auf Spareinlagen. Was ist das für die Bank?",
+   "Wie erfasst die Bank gezahlte Sparzinsen in ihrer GuV?",
    "Zinsaufwand",
    "Zinsertrag",
    "Provisions­aufwand",

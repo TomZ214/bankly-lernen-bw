@@ -128,6 +128,10 @@ function balance() {
   for (const [a, b] of [
     ['b11-23', 'b11-38'], ['b3-8', 'b3-33'], ['b8-12', 'b8-39'],
     ['b2-9', 'b4-22'], ['b7-15', 'b11-39'], ['b11-12', 'bW-35'],
+    ['b2-16', 'b2-37'], ['b2-19', 'b2-38'],
+    ['b5-4', 'b5-3'], ['bW-36', 'b6-37'],
+    ['b7-1', 'b7-37'], ['b7-39', 'b11-19'],
+    ['bW-39', 'b10-10'], ['b12-21', 'b12-36'],
   ]) {
     const first = all.find((q) => q.id === a)
     const second = all.find((q) => q.id === b)
@@ -789,6 +793,21 @@ async function lose(browser) {
   return p
 }
 
+async function firstPrompt(p, chance) {
+  const shown = await p.locator('.lauf canvas').evaluate(({ course: c }, chance) => {
+    if (!chance) c.safeUntil = 100
+    for (let i = 0; i < 1800 && !c.asked && c.phase === 'run'; i++) c.step(1 / 60)
+    return c.seen[0]
+  }, chance)
+  const prompt = await p.locator(chance ? '#run-chance' : '.run-ask h2').innerText()
+  assert.equal(prompt.replaceAll('\u00a0', ' '), blitz.find((q) => q.id === shown).q[0])
+  return shown
+}
+
+const handIds = (p) => p.locator('.lauf canvas').evaluate(
+  ({ course: c }, size) => Array.from({ length: size }, (_, i) => c.next(i).id), LEGS + 1,
+)
+
 // An interrupted question rests too, but looking at it is not a scored run.
 async function restart(browser) {
   const p = await open(browser, { gap: 2, runner: { coins: 135, level: 0, mute: true } })
@@ -797,13 +816,7 @@ async function restart(browser) {
   const seen = []
   for (const chance of [true, false]) {
     await begin(p)
-    const shown = await p.locator('.lauf canvas').evaluate(({ course: c }, chance) => {
-      if (!chance) c.safeUntil = 100
-      for (let i = 0; i < 1800 && !c.asked && c.phase === 'run'; i++) c.step(1 / 60)
-      return c.seen[0]
-    }, chance)
-    const prompt = await p.locator(chance ? '#run-chance' : '.run-ask h2').innerText()
-    assert.equal(prompt.replaceAll('\u00a0', ' '), blitz.find((q) => q.id === shown).q[0])
+    const shown = await firstPrompt(p, chance)
     assert(!seen.includes(shown))
     seen.push(shown)
     if (chance) {
@@ -821,9 +834,7 @@ async function restart(browser) {
     for (const key of ['arcade', 'days', 'flash']) assert.deepEqual(after[key], initial[key])
   }
   await begin(p)
-  const hand = await p.locator('.lauf canvas').evaluate(
-    ({ course: c }, size) => Array.from({ length: size }, (_, i) => c.next(i).id), LEGS + 1,
-  )
+  const hand = await handIds(p)
   assert(hand.every((id) => !seen.includes(id)))
   return p
 }
@@ -882,22 +893,51 @@ async function leave(browser) {
   return p
 }
 
-// The browser takes the graphics away and gives them back: the run waits and goes on.
 async function lost(browser) {
   const p = await open(browser)
-  await begin(p)
-  await p.gates(2)
-  await p.evaluate(() => {
+  const lose = () => p.evaluate(() => {
     window.lose = document.querySelector('.lauf canvas').stage.renderer.getContext().getExtension('WEBGL_lose_context')
     window.lose.loseContext()
   })
+  // Stay in the foreground. A blur would save the prompt before the graphics timeout.
+  await begin(p)
+  const shown = await firstPrompt(p, true)
+  const before = await p.state()
+  assert(!before.runner.recent?.includes(shown))
+  await lose()
+  await p.locator('.lauf.fail').waitFor()
+  await p.waitForFunction((id) => JSON.parse(localStorage.getItem('bankly.de.v1')).runner.recent?.includes(id), shown)
+  const after = await p.state()
+  assert.deepEqual(after.runner, { ...before.runner, recent: [shown] })
+  for (const key of ['arcade', 'days', 'flash']) assert.deepEqual(after[key], before[key])
+  await p.text('Zurück')
+  await p.locator('.run-promo').click()
+  await begin(p)
+  assert(!(await handIds(p)).includes(shown))
+
+  // A restored context keeps the same run alive.
+  await p.gates(2)
+  await lose()
   await p.locator('.lauf.pause').waitFor()
   await p.evaluate(() => window.lose.restoreContext())
   await p.waitForFunction(() => !document.querySelector('.lauf canvas').stage.stopped)
+  assert.deepEqual((await p.state()).arcade, after.arcade)
   await p.setViewportSize({ width: 844, height: 390 })
   await p.getByRole('button', { name: 'Weiterlaufen' }).click()
   await p.locator('.lauf.run').waitFor()
   assert.equal(await p.evaluate(() => document.querySelector('.lauf canvas').course.passed), 2)
+  // A permanent loss after answering counts both gates exactly once.
+  await lose()
+  await p.locator('.lauf.pause').waitFor()
+  const { seen, coins } = await p.locator('.lauf canvas').evaluate(({ course: c }) => ({ seen: c.seen, coins: c.coins }))
+  await p.locator('.lauf.fail').waitFor()
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('bankly.de.v1')).arcade['run-1'])
+  const saved = await p.state()
+  assert.deepEqual(saved.arcade, { 'run-1': { count: 1, best: 2 } })
+  assert.deepEqual(saved.runner.recent, [shown, ...seen])
+  assert.deepEqual(saved.flash, Object.fromEntries(seen.map((id) => [id, 1])))
+  assert.equal(saved.runner.coins, coins)
+  assert.equal(Object.values(saved.days).reduce((a, b) => a + b, 0), runTarget + 2)
   p.errors = p.errors.filter((e) => !/context lost/i.test(e))
   return p
 }

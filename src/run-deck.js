@@ -22,20 +22,28 @@ export const maths = (q) => q.calc || q.options.some((o) => o.includes('%'))
 // This only groups draws. Each question keeps its own ID and mastery.
 const related = new Map([
   ['b2-9', 'b4-6', 'b4-22'], // Einlagensicherung
+  ['b2-16', 'b2-37'], // Kontovollmachten im Todesfall
+  ['b2-19', 'b2-38'], // Fristen für SEPA-Basislastschriften
   ['b2-32', 'b2-39'], // Wertstellung
   ['b3-7', 'b3-40'], // Geld- und Briefkurs
   ['b3-8', 'b3-33'], // Warenimport in Dollar
   ['b4-12', 'b4-19'], // Verfügung ohne Kündigung
+  ['b5-4', 'b5-3'], // Fristen beim Darlehenswiderruf
   ['b5-19', 'b5-39'], // Annuität
+  ['bW-36', 'b6-37'], // Angebots- und Nachfragemonopol
   ['b6-7', 'b6-20'], // Preisgrenzen
   ['b6-12', 'b6-38'], // Konsumentenrente
   ['b6-15', 'b6-35'], // Kosten und Angebotskurve
+  ['b7-1', 'b7-37'], // Inventur und Inventar
+  ['b7-39', 'b11-19'], // Sparzinsen aus Banksicht
   ['b7-10', 'b7-34'], // Forderung und Guthaben
   ['b7-12', 'b7-20'], // Rechnungsabgrenzung
   ['b8-12', 'b8-39'], // Ausfall des Emittenten
+  ['bW-39', 'b10-10'], // Disinflation und Deflation
   ['b10-41', 'b10-43'], // Fremdwährungskredit
   ['b11-12', 'bW-35'], // Zusatzauftrag
   ['b11-23', 'b11-38'], // Deckungsbeitrag
+  ['b12-21', 'b12-36'], // Todesfallschutz auf Zeit
   ['b12-11', 'b12-34'], // Versorgungslücke
   ['b7-15', 'b11-39'], // Zinsüberschuss
 ].flatMap((ids) => ids.map((id) => [id, ids[0]])))
