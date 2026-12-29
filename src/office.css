@@ -198,7 +198,7 @@
   font-weight: 850;
 }
 .client-name span,
-.reply span {
+.reply-key {
   display: grid;
   place-items: center;
   width: 36px;
@@ -243,7 +243,7 @@
   line-height: 1.45;
   box-shadow: 0 3px var(--line);
 }
-.reply span {
+.reply-key {
   background: var(--violet-wash);
   color: var(--violet);
   border-radius: 11px;

@@ -1,6 +1,7 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { OfficeRound } from './office'
+import { AmountText } from './question'
 import { arrive } from './motion'
 import { customerRound, exchange } from './counter.js'
 
@@ -37,17 +38,19 @@ export function CounterCard({ begin, data }) {
 
 function Talk({ round, history, idx, result, mark, quit }) {
   const [message, best, wrong, why] = exchange(round, history)
+  const prompt = <AmountText text={message} />
+  const reply = (choice) => <AmountText text={choice === 1 ? best : wrong} />
   function answer(choice) {
     if (result || quit) return
     const correct = choice === 1
     mark({
       points: correct ? 5 : 0,
       correction: 'So geht es besser',
-      why: correct ? why : '„' + best + '“ ' + why,
+      why: <AmountText text={correct ? why : '„' + best + '“ ' + why} />,
       title: 'Gesprächsschritt ' + (idx + 1),
-      note: '„' + message + '“ – „' + best + '“ ' + why,
-      message,
-      reply: correct ? best : wrong,
+      note: <AmountText text={'„' + message + '“ – „' + best + '“ ' + why} />,
+      message: prompt,
+      reply: reply(choice),
     })
   }
   return (
@@ -71,7 +74,7 @@ function Talk({ round, history, idx, result, mark, quit }) {
         <span aria-hidden="true">{round.name[0]}</span>
         {round.name} · {round.place}
       </div>
-      <p className="client-line">{message}</p>
+      <p className="client-line">{prompt}</p>
       {result ? (
         <>
           <p className="my-line">{result.reply}</p>
@@ -84,8 +87,8 @@ function Talk({ round, history, idx, result, mark, quit }) {
           <strong>Wie antwortest du?</strong>
           {round.orders[idx].map((choice, i) => (
             <button type="button" className="reply" key={choice} onClick={() => answer(choice)}>
-              <span>{i === 0 ? 'A' : 'B'}</span>
-              {choice === 1 ? best : wrong}
+              <span className="reply-key">{i === 0 ? 'A' : 'B'}</span>
+              <span>{reply(choice)}</span>
             </button>
           ))}
         </div>

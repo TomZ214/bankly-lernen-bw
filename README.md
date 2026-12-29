@@ -13,7 +13,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen
 - Finos Postfach mit 36 Nachrichten aus sechs Themengebieten zum Einordnen per Antippen oder Ziehen
-- Am Schalter mit vier verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Immobilienfinanzierung und Anleihen
+- „Am Schalter“ mit acht verzweigten Kundengesprächen zu Kontokosten, Lastschriften, Festgeld, Autokredit, Immobilienfinanzierung, Anleihen, Skonto und Versicherungsbeiträgen
 - Buchungswerkstatt mit 20 Bankbelegen für Lernfeld 7. Wähle die Konten für Soll und Haben. Pro Beleg gibt es 3 XP im ersten Versuch oder 1 XP nach einem Tipp. Gespeichert wird nach fünf Belegen. Das Spiel ist auch in den passenden Lektionen verlinkt.
 - 25 animierte Lernvideos mit deutscher KI-Stimme, Untertiteln, Kurztext und Transferaufgabe für alle 13 Lernfelder, WiSo BW und beide BW-Praxisbereiche
 - Fino mit optionaler Einführung, fünf gesprochenen Begrüßungen und abschaltbaren Lerntipps

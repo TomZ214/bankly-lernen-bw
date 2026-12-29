@@ -1,9 +1,29 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { cases } from './src/counter.js'
+import { cases, customerRound, exchange } from './src/counter.js'
 import { mailboxes, mailRound } from './src/inbox.js'
 
 const url = process.env.APP_URL || 'http://127.0.0.1:3000/?lernen'
+for (const gap of [1, 2]) {
+  // The only cursor in old profiles is a count, including multiple passes through the original two stories.
+  const titles = cases[gap].map((story) => story.title)
+  assert.equal(new Set(titles).size, 4)
+  for (const count of [0, 1, 2, 3, 37]) {
+    const cycle = titles.map((_, i) => customerRound(gap, count + i).title)
+    assert.deepEqual(new Set(cycle), new Set(titles))
+    assert.equal(customerRound(gap, count + titles.length).title, cycle[0])
+  }
+  for (const story of cases[gap]) {
+    assert.deepEqual(story.items.map((choices) => choices.length), [1, 2, 2])
+    assert.equal(new Set(story.endings).size, 2)
+    // Both earlier answers can lead to either third exchange. Only the last one decides.
+    for (const first of [0, 5]) for (const second of [0, 5]) {
+      const history = [{ points: first }, { points: second }]
+      const turn = exchange(story, history)
+      assert.equal(turn, story.items[2][second ? 0 : 1])
+    }
+  }
+}
 for (const gap of [1, 2])
   for (const [i, [name, folders, items]] of mailboxes[gap].entries()) {
     assert.equal(new Set(items.map((item) => item[1])).size, items.length)
@@ -74,13 +94,15 @@ try {
     await p.setViewportSize({ width: gap === 1 ? 375 : 1080, height: 790 })
     await p.emulateMedia({ colorScheme: gap === 1 ? 'dark' : 'light' })
     await loc('.game-card.counter').click()
-    const plans = [
+    const firstPass = [
       [true, true, true],
       [false, true, false],
-      [false, false, false],
+      [false, false, true],
       [true, false, true],
     ]
+    const plans = [...firstPass, ...firstPass.map((plan) => plan.map((ok) => !ok))]
     for (const [n, plan] of plans.entries()) {
+      if (n === firstPass.length) await p.setViewportSize({ width: 320, height: 568 })
       const story = cases[gap][n % cases[gap].length]
       await loc('.office h1').waitFor()
       assert.equal(await loc('.office h1').innerText(), story.title)
@@ -88,15 +110,16 @@ try {
         const [message, best, wrong, why] = story.items[i][i > 0 && !plan[i - 1] ? 1 : 0]
         assert.equal(await loc('.client-line').textContent(), message)
         await fit()
-        if (n === 0 && i === 0) await shot('counter' + gap)
+        if (i === 0) await shot('counter' + gap + (n ? '-' + n : ''))
+        const amounts = loc('.talk > .client-line .question-amount, .reply .question-amount')
+        assert.equal(await amounts.count(), [message, best, wrong].join(' ').match(/\d [€%]/g)?.length || 0)
+        assert(await amounts.evaluateAll((els) => els.every((el) => el.getClientRects().length === 1)))
         if (i > 0) {
           await text('Gesprächsverlauf')
           assert.equal(await loc('.talk-log div').count(), i)
           await text('Gesprächsverlauf')
         }
-        await loc('.reply')
-          .filter({ hasText: ok ? best : wrong })
-          .click()
+        await p.getByRole('button', { name: ok ? best : wrong }).click()
         await loc('.judgement').waitFor()
         assert.equal(await loc('.my-line').textContent(), ok ? best : wrong)
         assert.equal(await loc('.judgement .good').count(), ok ? 1 : 0)
@@ -111,13 +134,17 @@ try {
       assert.equal(await loc('.office-review details').count(), 3)
       assert.deepEqual((await state()).arcade['counter-' + gap], { best: 15, count: n + 1 })
       assert.equal(await loc('.office .xp').innerText(), '+' + 5 * plan.filter(Boolean).length + ' XP')
-      await text(n === plans.length - 1 ? 'Fertig' : 'Neue Runde')
+      if (n === 1) {
+        // Reopening after the original pair must pick up the first new story.
+        await text('Fertig')
+        await loc('.game-card.counter').click()
+      } else await text(n === plans.length - 1 ? 'Fertig' : 'Neue Runde')
     }
   }
   const data = await state()
   assert.equal(
     Object.values(data.days).reduce((a, b) => a + b, 0),
-    144,
+    204,
   )
   await loc('.profile').first().click()
   await loc('input[type=file]').setInputFiles({
@@ -130,7 +157,7 @@ try {
   assert.deepEqual((await state()).arcade, data.arcade)
   assert.deepEqual(errors, [])
   console.log(
-    'Finos Postfach und Am Schalter: beide GAP, sechs Themen, vier Dialoge, Verzweigungen, Ziehen, Tippen, Abbruch, XP und Import OK',
+    'Finos Postfach und Am Schalter: beide GAP, sechs Themen, acht Dialoge, Verzweigungen, Ziehen, Tippen, Abbruch, XP und Import OK',
   )
 } finally {
   await b.close()
