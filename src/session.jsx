@@ -162,13 +162,16 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       0,
       40,
     )
+    // Skips count against the exam score and stay in the error book. Only
+    // actual answers create or change an appointment, even with gaps in a test.
+    const attempted = unanswered ? qs.filter((_, i) => answers[i] != null) : qs
     if (first)
       update({
         days: { ...data.days, [now]: (data.days[now] || 0) + xp },
         correct: data.correct + correct,
         total: data.total + qs.length,
         mistakes: [...wrong],
-        memo: remember(data.memo, qs, (question, i) => question.answer === answers[i]),
+        memo: remember(data.memo, attempted, (question) => !wrong.has(question.id)),
         done,
         results,
       })

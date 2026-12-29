@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react'
 import { fields, label, lessons, plural, sample } from './model'
+import { isNote } from './memory'
 import { catalogHits, parseSearch } from './search'
 import { FilmList } from './films'
 import { useKept } from './view'
@@ -102,8 +103,9 @@ function Study({ data, selection, setModal, begin, edit, view }) {
   const [expanded, toggle] = useKept(view, 'study-topics', false)
   const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)
   const minutes = Math.ceil(count * 1.5)
-  const seen = new Set([...Object.keys(data.memo), ...missed])
-  const answered = pool.filter((q) => seen.has(q.id)).length
+  // The error book also contains questions left blank in a timed test.
+  const seen = new Set(pool.filter((q) => isNote(data.memo[q.id])).map((q) => q.id))
+  const answered = seen.size
   const coaches = [...new Set(pool.map((q) => coachFor[q.id]).filter(Boolean))]
   const { guides: sheets, cards } = studyLinks(selection)
   function run(timed = false) {
@@ -171,7 +173,7 @@ function Study({ data, selection, setModal, begin, edit, view }) {
           onClick={() => setModal({ worksheet: { selection, count } })}>
           <Printer size={18} /> Arbeitsblatt erstellen
         </button>
-        {pool.some((q) => data.memo[q.id]) && <ScheduleLink school {...{ data, setModal }} />}
+        {answered > 0 && <ScheduleLink school {...{ data, setModal }} />}
         {errors.length > 0 && <ErrorBookLink school {...{ data, setModal }} />}
         {errors.length > 0 && (
           <button

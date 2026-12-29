@@ -195,6 +195,51 @@ try {
     await loc('.school-plan').waitFor()
     await page.close()
   }
+  // Only actual answers count as practice. Leave both a gap before an answer
+  // and a blank tail, then correct just the marked mistake in a new round.
+  {
+    const subjects = ['2-12', '4-2']
+    const { page, loc, text, profile, round, overview, mark, next, pick } = await start(375, { subjects, study: true })
+    await text('Schule')
+    await text('Probearbeit starten')
+    await next()
+    await mark()
+    await pick(false)
+    await next()
+    await pick()
+    const { ids } = await round()
+    await overview()
+    await text('Vorzeitig abgeben')
+    await text('Trotzdem abgeben')
+    await loc('.results').waitFor()
+    const scored = await profile()
+    assert.match(await loc('.review-jump').innerText(), /8 unbeantwortet/)
+    assert.equal(scored.correct, 1)
+    assert.equal(scored.total, 10)
+    assert.deepEqual(scored.mistakes, ids.filter((id) => id !== ids[2]))
+    assert.deepEqual(Object.keys(scored.memo), ids.slice(1, 3))
+    await text('1 Markierung ansehen')
+    await text('1 Frage wiederholen')
+    await pick()
+    await next()
+    await next()
+    await text('Zu meinen Themen')
+    await page.reload()
+    await text('Schule')
+    assert.equal(await loc('.study-progress strong').innerText(), '2 von 10 geübt')
+    const corrected = await profile()
+    assert.deepEqual(corrected.results[1], scored.results[0])
+    assert.deepEqual(corrected.days, { '2026-10-12': 10 })
+    assert.deepEqual(corrected.memo, scored.memo)
+    assert.deepEqual(corrected.mistakes, ids.filter((id) => !scored.memo[id]))
+    await loc('.school-count').getByText('5', { exact: true }).click()
+    await text('Jetzt üben')
+    await pick()
+    const fresh = (await round()).ids
+    assert.equal(fresh.length, 5)
+    assert(fresh.every((id) => corrected.mistakes.includes(id)))
+    await page.close()
+  }
   // A legacy save without flags still resumes. A deadline reached in the overview must score exactly once.
   {
     const { page, text, loc, mark, overview, go, pick, profile, round } = await start(390)
