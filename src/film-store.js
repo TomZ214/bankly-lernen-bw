@@ -65,29 +65,47 @@ export const removeFilm = (id) => database(true, (films, images) => {
   images.delete(id)
 })
 
+export class OfflineStartError extends Error {}
+
+// The entry imports other hashed modules. A cached index alone cannot start
+// the app if storage pressure evicted e.g. the shared lessons chunk.
+async function launchReady() {
+  const store = await caches.open('bankly-1')
+  const page = await store.match('/')
+  const entry = document.querySelector('script[type="module"][src^="/assets/"]')?.getAttribute('src')
+  if (!entry || !page?.ok) return false
+  const files = new Set((await page.text()).match(/\/assets\/[\w.-]+/g))
+  if (!files.has(entry)) return false
+  const results = await Promise.all([...files].map((path) => store.match(path, { ignoreVary: true })))
+  return results.every((res) => res?.status === 200 && !/html/.test(res.headers.get('content-type')))
+}
+
 async function prepareApp() {
-  let timer
+  let timer, channel
   const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(Error('App noch nicht bereit')), 10000)
+    timer = setTimeout(() => reject(new OfflineStartError()), 10000)
   })
+  async function checkCache() {
+    // A download can start before the idle callback that normally installs the worker.
+    const sw = navigator.serviceWorker
+    if (!sw.controller) await sw.register('/sw.js', { updateViaCache: 'none' })
+    const registration = await sw.ready
+    if (await launchReady()) return
+    // Ask the worker to repair missing assets once. It may still have the
+    // previous version if a refresh failed, so verify again before saving.
+    channel = new MessageChannel()
+    await new Promise((done) => {
+      channel.port1.onmessage = done
+      registration.active.postMessage('fill', [channel.port2])
+    })
+    if (!await launchReady()) throw new OfflineStartError()
+  }
   try {
     await Promise.race([checkCache(), timeout])
   } finally {
     clearTimeout(timer)
+    channel?.port1.close()
   }
-}
-
-async function checkCache() {
-  // A download can start before the idle callback that normally installs the worker.
-  if (!navigator.serviceWorker.controller) {
-    await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
-    await navigator.serviceWorker.ready
-  }
-  // A previous page may still be cached if the new worker couldn't finish.
-  const page = await caches.match('/')
-  const entry = document.querySelector('script[type="module"][src^="/assets/"]')?.getAttribute('src')
-  if (!entry || !page || !(await page.text()).includes(entry) ||
-      !await caches.match(entry, { ignoreVary: true })) throw Error('App noch nicht bereit')
 }
 
 export async function saveFilm(id, signal) {

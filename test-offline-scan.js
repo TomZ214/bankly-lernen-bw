@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { runInNewContext } from 'node:vm'
+
+// Exercise the built worker against local files. Count JS bodies consumed by
+// text(), separately from bytes that must still be stored for offline use.
+const html = readFileSync('dist/index.html', 'utf8')
+const scripts = html.match(/\/assets\/[\w-]+\.js/g)
+const game = readdirSync('dist/assets').filter((name) => name.startsWith('run-')).map((name) => '/assets/' + name)
+const bank = game.find((path) => path.startsWith('/assets/run-questions-'))
+const files = new Map([['/', html]])
+const saved = new Map()
+const reads = []
+function response(path, bytes) {
+  const res = new Response(bytes)
+  res.text = () => {
+    if (path.endsWith('.js')) reads.push(path)
+    return Response.prototype.text.call(res)
+  }
+  return res
+}
+const store = {
+  keys: () => [...saved.keys()].map((path) => ({ url: 'https://bankly.test' + path })),
+  match: (path) => saved.has(path) ? response(path, saved.get(path)) : undefined,
+  put: async (path, res) => saved.set(path, await res.arrayBuffer()),
+  delete: (request) => saved.delete(new URL(request.url).pathname),
+}
+const worker = {
+  URL, self: { addEventListener() {} }, caches: { open: () => store },
+  fetch: async (path) => response(path, files.get(path) ?? readFileSync('dist' + path)),
+}
+runInNewContext(readFileSync('dist/sw.js', 'utf8'), worker)
+await worker.fill()
+assert(!game.some((path) => saved.has(path)))
+const independent = scripts.filter((path) => /^\/assets\/(lessons|react|rolldown-runtime)-[\w-]{8}\.js$/.test(path))
+assert(independent.length, 'Expected a separate runtime or lesson chunk')
+for (const path of independent)
+  assert.doesNotMatch(readFileSync('dist' + path, 'utf8'), /\brun-[\w-]+\.(js|css)/)
+const bytes = (paths) => paths.reduce((sum, path) => sum + saved.get(path).byteLength, 0)
+for (const used of [bank, game.find((path) => path.endsWith('.css'))]) {
+  await store.put(used, await worker.fetch(used))
+  reads.length = 0
+  await worker.fill()
+  assert(scripts.every((path) => saved.has(path)))
+  assert.deepEqual(game.filter((path) => saved.has(path)), used === bank ? [bank] : game)
+  console.log(used, bytes(reads), 'von', bytes(scripts), 'JS-Bytes als Text gelesen')
+  assert.deepEqual(reads.sort(), scripts.filter((path) => !independent.includes(path)).sort())
+}
+
+// Evicted chunks still need to be restored, even on an unchanged launch.
+for (const path of independent) assert(saved.delete(path))
+await worker.fill()
+assert(independent.every((path) => saved.has(path)))
+
+// A new, unfamiliar chunk can introduce game files. Keep those, and remove
+// them again with the chunk when the following version drops the reference.
+const extra = '/assets/react-tools-NextVer1.js'
+const dependency = '/assets/run-extra-NextVer1.js'
+files.set('/', html + '<script src="' + extra + '"></script>')
+files.set(extra, "import('" + dependency + "')")
+await assert.rejects(worker.fill(), { code: 'ENOENT' })
+assert.equal(await store.match('/').text(), html)
+files.set(dependency, 'export default 1')
+await worker.fill()
+assert(saved.has(extra) && saved.has(dependency))
+files.set('/', html)
+await worker.fill()
+assert(!saved.has(extra) && !saved.has(dependency))

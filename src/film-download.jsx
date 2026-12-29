@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { CircleCheck, Download, LoaderCircle, Trash2 } from 'lucide-react'
 import { FilmPlayer } from './film-player'
-import { canDownload, currentFilm, filmSize, getFilm, removeFilm, saveFilm, savedCovers } from './film-store'
+import { canDownload, currentFilm, filmSize, getFilm, OfflineStartError, removeFilm, saveFilm, savedCovers } from './film-store'
 
 export function useOnline() {
   const [online, setOnline] = useState(() => navigator.onLine !== false)
@@ -106,6 +106,7 @@ export function FilmMedia({ id, film, covered }) {
     } catch (reason) {
       controller.abort()
       notify(remove ? 'Die lokale Kopie ließ sich nicht entfernen.'
+        : reason instanceof OfflineStartError ? 'Die App ist noch nicht offline verfügbar. Lade sie mit Internet neu und versuche es noch einmal.'
         : reason.name === 'QuotaExceededError' ? 'Zu wenig Speicher. Entferne zuerst ein anderes Offline-Video.'
         : 'Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.')
     } finally {

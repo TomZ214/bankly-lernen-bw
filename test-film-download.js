@@ -129,6 +129,31 @@ try {
   await find('.clip-info small').filter({ hasText: 'Zu wenig Speicher' }).waitFor()
   assert.deepEqual(await count(), [0, 0])
 
+  // Simulate eviction of a required module while the page is already open.
+  // An unrelated CacheStorage entry must not make Bankly appear offline-ready.
+  const lesson = await page.evaluate(async () => {
+    const name = document.querySelector('link[rel=modulepreload][href*="lessons-"]').href
+    const store = await caches.open('bankly-1')
+    const cached = await store.match(name, { ignoreVary: true })
+    await (await caches.open('unrelated')).put(name, cached)
+    if (!await store.delete(name, { ignoreVary: true })) throw Error('Expected cached lessons')
+    return name
+  })
+  // Even when a worker replies, it may not have been able to refill the cache.
+  await page.evaluate(() => {
+    const post = ServiceWorker.prototype.postMessage
+    ServiceWorker.prototype.postMessage = function (data, ports) {
+      if (data === 'fill' && ports?.length) {
+        ServiceWorker.prototype.postMessage = post
+        return ports[0].postMessage('done')
+      }
+      return post.apply(this, arguments)
+    }
+  })
+  await save.tap()
+  await find('.clip-info small').filter({ hasText: 'App ist noch nicht offline verfügbar' }).waitFor()
+  assert.deepEqual(await count(), [0, 0])
+
   await find('.clip-tools select').selectOption('1.5')
   await find('.clip-tools [aria-pressed=true]').tap()
   // Some decoders report a successful initial seek on a new blob but
@@ -165,6 +190,9 @@ try {
     return !v.seeking && v.currentTime < .1 && v.paused
   })
   assert.deepEqual(await count(), [1, 1])
+  assert(await page.evaluate(async (name) =>
+    !!await (await caches.open('bankly-1')).match(name, { ignoreVary: true }), lesson))
+  await page.evaluate(() => caches.delete('unrelated'))
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.context().setOffline(true)
   await page.reload({ waitUntil: 'domcontentloaded' })

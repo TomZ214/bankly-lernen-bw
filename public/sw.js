@@ -12,6 +12,9 @@ const PICTURES = [
 ]
 const SLOW = 1500
 const linked = (text) => text.match(/\/assets\/[\w.-]+/g) || []
+// These Vite data and runtime chunks cannot import the game. Cache them
+// normally, and keep scanning unfamiliar chunk names or hash formats.
+const NON_GAME_CHUNK = /^\/assets\/(?:lessons|react|rolldown-runtime)-[\w-]{8}\.js$/
 
 // Filters in company networks and hotels like to answer everything with a page of their own.
 const good = (answer) => answer.status === 200 && !/html/.test(answer.headers.get('content-type'))
@@ -45,7 +48,7 @@ async function fill() {
     const asset = await get(store, path)
     if (path.endsWith('.css')) {
       for (const link of linked(await asset.text())) files.add(link)
-    } else if ((played || reviewed) && path.endsWith('.js')) {
+    } else if ((played || reviewed) && path.endsWith('.js') && !NON_GAME_CHUNK.test(path)) {
       const game = (await asset.text()).match(/\brun-[\w-]+\.(js|css)/g) || []
       for (const name of game) {
         if (played || name.startsWith('run-questions-')) files.add('/assets/' + name)
@@ -85,7 +88,10 @@ self.addEventListener('activate', (e) =>
   ),
 )
 self.addEventListener('message', (e) => {
-  if (e.data === 'fill') e.waitUntil(fill().catch(() => {}))
+  if (e.data === 'fill') {
+    // A pending video download needs to know when it can recheck the cache.
+    e.waitUntil(fill().catch(() => {}).then(() => e.ports[0]?.postMessage('done')))
+  }
 })
 
 async function open(e) {
