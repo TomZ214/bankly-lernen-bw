@@ -256,7 +256,7 @@ const syncText = {
   invalid: 'Der Lernstand konnte nicht geprüft werden. Deine Daten bleiben auf diesem Gerät erhalten.',
   storage: 'Der Speicher ist nicht verfügbar. Sichere deinen Stand als Datei.',
   removing: 'Synchronisierter Stand wird entfernt …',
-  deleted: 'Online-Stand entfernt. Der Abgleich ist aus.',
+  deleted: 'Der bisherige Online-Stand wurde gelöscht. Auf diesem Gerät ist der Abgleich aus.',
   changed: 'Es gibt einen neueren Stand. Gleiche die Geräte vor dem Löschen erneut ab.',
   removeFailed: 'Der Online-Stand konnte nicht gelöscht werden. Bitte versuche es erneut.',
   paused: 'Auf diesem Gerät pausiert',
@@ -284,7 +284,7 @@ function SyncPanel({ sync, confirm, close }) {
   const erase = () => confirm(
     () => {
       close()
-      sync.erase()
+      sync.erase(sync.revision)
     },
     'Synchronisierten Lernstand löschen?',
     'Bankly entfernt den automatischen Online-Stand und stoppt den Abgleich auch auf den anderen Geräten, sobald sie wieder online sind. Lokale Lernstände und manuelle Sicherungen bleiben erhalten.',
@@ -318,7 +318,7 @@ function SyncPanel({ sync, confirm, close }) {
       <details>
         <summary>Welche Daten werden abgeglichen?</summary>
         <p>Mit demselben Google-Konto teilst du Lektionen, XP, Fehlerheft, Prüfungsergebnisse, Prüfungsdatum, Lernziele, Fino Run und Belohnungen. Bankly speichert sie bei Netlify. Laufende Runden, Darstellung, Ton und Grafikstufe bleiben auf deinem Gerät.</p>
-        {on && sync.removable && (
+        {on && sync.revision && (
           <button type="button" className="account-link" disabled={working} onClick={erase}>
             <Trash2 size={16} /> Synchronisierten Lernstand löschen
           </button>

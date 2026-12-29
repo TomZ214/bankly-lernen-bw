@@ -40,6 +40,7 @@ async function device(phone, seed) {
     reducedMotion: phone ? 'no-preference' : 'reduce', serviceWorkers: 'block',
   })
   const requests = []
+  let hold
   const page = await context.newPage()
   page.on('pageerror', (e) => errors.push(e.message))
   page.setDefaultTimeout(11000)
@@ -73,6 +74,7 @@ async function device(phone, seed) {
     if (!loggedIn) errors.push('Missing login cookie')
     const auto = req.url().endsWith('/abgleich')
     if (auto) requests.push(req.method())
+    if (auto && req.method() === 'GET') await hold
     const request = new Request(req.url(), { method: req.method(), headers: req.headers(), body: req.postData() || undefined })
     const response = await handle(request, async () => loggedIn ? user : null, () => auto ? cloud : manual, auto)
     await route.fulfill({ status: response.status, json: await response.json() })
@@ -105,7 +107,7 @@ async function device(phone, seed) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
   assert.equal((await read()).theme, theme)
   for (const [k, v] of Object.entries(hardware)) assert.equal((await read()).runner[k], v)
-  return { context, page, text, read, edit, status, focus, wait, requests }
+  return { context, page, text, read, edit, status, focus, wait, requests, delayChecks: (promise) => { hold = promise } }
 }
 try {
   const phone = await device(true, { days: { [day]: 45 }, runner: { coins: 230, best: 13, recent: ['b1-1'] } })
@@ -175,8 +177,38 @@ try {
   await phone.wait(['base', 'goal'], 15)
   assert.equal((await phone.read()).total, 5)
   await desk.page.locator('.sync-panel summary').click()
+
+  // The dialog applies to the revision visible when it opened, even if a background
+  // check picks up the other device's work before confirmation.
+  await desk.text('Synchronisierten Lernstand löschen')
+  await phone.edit({ goal: 100 })
+  await phone.wait(['base', 'goal'], 100)
+  await desk.focus()
+  await desk.wait(['base', 'goal'], 100)
+  await desk.page.locator('dialog .primary').click()
+  await desk.status('changed')
+  assert.equal(snapshot().profile.goal, 100)
+  await desk.text('Jetzt abgleichen')
+  await desk.status('current')
+
+  // An offline deletion fails visibly and cannot be replayed automatically on reconnect.
+  await desk.context.setOffline(true)
   await desk.text('Synchronisierten Lernstand löschen')
   await desk.page.locator('dialog .primary').click()
+  await desk.status('removeFailed')
+  await desk.context.setOffline(false)
+  await desk.status('current')
+  assert.equal(snapshot().profile.goal, 100)
+
+  // A quiet background check may already be on the wire when deletion is confirmed.
+  await desk.text('Synchronisierten Lernstand löschen')
+  const release = Promise.withResolvers()
+  desk.delayChecks(release.promise)
+  const pending = desk.page.waitForRequest('**/.netlify/functions/abgleich')
+  await desk.focus()
+  assert.equal((await pending).method(), 'GET')
+  await desk.page.locator('dialog .primary').click()
+  release.resolve()
   await desk.status('deleted')
   await phone.focus()
   await phone.wait(['mode'], 'off')

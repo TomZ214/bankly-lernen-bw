@@ -28,7 +28,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
   const report = (status) => {
     if (stopped) return
     const saved = get()
-    const next = { status, mode: saved?.mode || 'ask', time: saved?.savedAt, removable: !!saved?.revision }
+    const next = { status, mode: saved?.mode || 'ask', time: saved?.savedAt, revision: saved?.revision }
     set((previous) => same(previous, next) ? previous : next)
   }
   const getProfile = () => {
@@ -54,11 +54,15 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
     queued = wantsRead = false
     active?.controller.abort()
   }
-  async function run(read, remove = false, manual = false) {
+  async function run(read, removeRevision, manual = false) {
     if (stopped || get()?.mode !== 'on') return
+    // A background read can be in flight while the confirmation dialog is open.
+    // Deletion must not be coalesced with ordinary reads or uploads.
+    const remove = !!removeRevision
+    if (remove && active) cancel()
     if (active?.controller.signal.aborted) {
       await active.promise
-      return run(read, remove, manual)
+      return run(read, removeRevision, manual)
     }
     if (active) {
       queued = true
@@ -67,7 +71,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
     }
     clearTimeout(timer)
     clearTimeout(retry)
-    if (navigator.onLine === false) return report('offline')
+    if (navigator.onLine === false) return report(remove ? 'removeFailed' : 'offline')
     const controller = new AbortController()
     const { signal } = controller
     const timeout = setTimeout(() => controller.abort('timeout'), 18000)
@@ -86,7 +90,8 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
         return accountRequest(user, method, tag, body, { auto: true, signal })
       }
       if (remove) {
-        await request('DELETE', state.revision)
+        // Only delete the revision that was shown when the user opened the dialog.
+        await request('DELETE', removeRevision)
         valid()
         save({ mode: 'off', device: state.device })
         return 'deleted'
@@ -224,7 +229,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
       schedule(true, 100)
     }),
     now: guard(() => run(true, false, true)),
-    erase: guard(() => run(false, true)),
+    erase: guard((revision) => run(false, revision)),
     disconnect() {
       stopped = true
       cancel()

@@ -99,12 +99,46 @@ await exchange(b)
 assert.equal(b.local().goal, 100)
 
 // A stale, offline tab may not silently restore a deleted cloud snapshot.
+const offline = device()
+await exchange(offline)
+offline.adopt({ ...offline.local(), days: { [day]: 150 } })
 await api('DELETE', a.state().revision)
 b.adopt({ ...b.local(), days: { [day]: 135 } })
 assert.equal(await record(b), 'deleted')
 assert.equal(b.state().mode, 'off')
 assert.equal(b.local().days[day], 135)
 assert.equal((await api('GET')).backup, null)
+
+// Even if the owner restarts sync with fresh progress before the offline device reconnects,
+// the deleted profile must stay local. Further updates to the new profile must still work.
+const fresh = device(profile(10, '1-0'))
+fresh.save({ ...fresh.state(), restart: true })
+await exchange(fresh)
+const another = device()
+await exchange(another)
+assert.deepEqual(another.local(), fresh.local())
+another.adopt({ ...another.local(), goal: 50 })
+await record(another)
+await exchange(fresh)
+assert.equal(fresh.local().goal, 50)
+assert.equal((await api('GET', fresh.state().revision)).unchanged, true)
+assert.equal(await record(offline), 'deleted')
+assert.equal(offline.state().mode, 'off')
+assert.equal(offline.local().days[day], 150)
+assert.deepEqual((await api('GET')).backup.profile, fresh.local())
+
+// A pre-upgrade deletion marker has no generation. Carry it across reactivation,
+// and keep it distinct from the next deletion even if the same data is re-uploaded.
+const legacy = endpoint(cloud, 'legacy')
+const copy = (await api('GET')).backup
+const original = await legacy('PUT', null, copy)
+await cloud.setJSON('legacy', { backup: null }, { onlyIfMatch: original.revision })
+const resumed = await legacy('PUT', (await legacy('GET')).revision, copy)
+assert.equal((await legacy('GET', original.revision)).backup, null)
+await legacy('DELETE', resumed.revision)
+await legacy('PUT', (await legacy('GET')).revision, copy)
+assert.equal((await legacy('GET', resumed.revision)).backup, null)
+assert.deepEqual((await legacy('GET')).backup, copy)
 
 // An offline replay moves an older ID to the back, even if the other
 // device was active at the same time. Neither history should disappear.
