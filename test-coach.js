@@ -114,6 +114,14 @@ const fit = async () => {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   assert(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth + 1))
 }
+async function expectVisibleHint() {
+  const tip = loc('.coach-tip')
+  await tip.waitFor()
+  assert(await tip.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    return [r.top + 1, r.bottom - 1].every((y) => el.contains(document.elementFromPoint(r.x + r.width / 2, y)))
+  }), 'The full hint must be visible without scrolling the dialog')
+}
 async function match(kind) {
   await input.waitFor()
   const details = await loc('.coach-receipt dd').allTextContents()
@@ -153,13 +161,25 @@ try {
     if (kind === 'karte') {
       assert.equal(first.number, mia.number)
       assert.deepEqual(await loc('.coach-receipt dt').allTextContents(), mia.facts.map(([name]) => name))
+      await text('Tipp')
+      await expectVisibleHint()
+      assert((await loc('.coach-tip').innerText()).includes(mia.steps[0].hint))
       await input.fill('130')
       await input.press('Enter')
-      await loc('.coach-tip').waitFor()
+      await expectVisibleHint()
       assert.match(await loc('.coach-tip').innerText(), /zwei Abhebungen\. Addiere die Beträge/)
+      // Scroll back toward the amounts before entering a correction.
+      await dialog.evaluate((d) => { d.scrollTop -= 32 })
+      const before = await input.boundingBox()
+      await input.fill('4')
+      assert.equal(await input.getAttribute('aria-invalid'), 'false')
+      assert.equal(await loc('.coach-tip.bad-input').count(), 0)
+      assert.match(await loc('.coach-tip').innerText(), /Zum letzten Versuch[\s\S]+zwei Abhebungen\. Addiere die Beträge/)
+      assert(Math.abs((await input.boundingBox()).y - before.y) < 2, 'The input moved while correcting an answer')
+      assert.equal(await loc('.coach-end .secondary').innerText(), 'Schritt zeigen')
       await input.fill('80,40,4')
       await input.press('Enter')
-      await loc('.coach-tip').waitFor()
+      assert.match(await loc('.coach-tip').innerText(), /Eingabe prüfen/)
       assert.equal(await input.getAttribute('aria-invalid'), 'true')
       await page.goBack()
       await loc('.discard').waitFor()
@@ -167,12 +187,17 @@ try {
       assert.equal(await input.inputValue(), '80,40,4')
     }
     for (const [idx, step] of first.steps.entries()) {
+      if (idx > 0) assert.equal(await loc('.coach-tip').count(), 0)
       if (idx === 1 && kind === 'rate') {
         const [value, message] = step.errors[0]
         await input.fill(String(value))
         await input.press('Enter')
         await loc('.coach-tip').waitFor()
         assert((await loc('.coach-tip').innerText()).includes(message))
+        await input.fill('1')
+        assert((await loc('.coach-tip').innerText()).includes(message))
+        assert.equal(await input.getAttribute('aria-invalid'), 'false')
+        assert.equal(await loc('.coach-end .secondary').innerText(), 'Schritt zeigen')
         await fit()
       }
       const exact = amount(step.answer, step.unit)

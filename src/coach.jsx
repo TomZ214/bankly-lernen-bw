@@ -129,7 +129,8 @@ export function Coach({ exercise, close }) {
   const assisted = shown.length > 0
   const [value, edit] = useState('')
   const [state, mark] = useState(null)
-  const [tip, showTip] = useState(false)
+  // A hint stays useful while typing a correction. Only the submitted value is invalid.
+  const [tip, showTip] = useState(null)
   const field = useRef(null)
   const feedback = useRef(null)
   const heading = useRef(null)
@@ -139,6 +140,8 @@ export function Coach({ exercise, close }) {
   const complete = state?.key === 'correct' || state?.key === 'revealed'
   const finished = complete && index === last
   const incorrect = state?.key === 'wrong' || state?.key === 'invalid'
+  const message = state?.message ?? tip?.message
+  const title = state?.key === 'invalid' ? 'Eingabe prüfen' : incorrect ? 'Noch nicht ganz' : tip?.title
   const active = solo ? 1 : index + 1
   const progress = solo ? 1 : item.steps.length
   useEffect(() => {
@@ -151,6 +154,7 @@ export function Coach({ exercise, close }) {
     heading.current.focus({ preventScroll: true })
   }, [round, index])
   useEffect(() => {
+    // Keep the learner's scroll position when they start editing after a check.
     if (!state) return
     if (complete) {
       const area = feedback.current
@@ -159,11 +163,15 @@ export function Coach({ exercise, close }) {
       if (finished) area.closest('dialog').scrollTop = 0
       else area.scrollIntoView({ block: 'nearest' })
     } else {
-      field.current.focus({ preventScroll: true })
-      field.current.select()
+      if (incorrect) {
+        field.current.focus({ preventScroll: true })
+        field.current.select()
+      }
       field.current.form.scrollIntoView({ block: 'nearest' })
+      // Above a phone keyboard there may not be room for the entire form.
+      feedback.current.scrollIntoView({ block: 'nearest' })
     }
-  }, [state, complete, finished])
+  }, [state, complete, finished, incorrect])
 
   function submit(e) {
     e.preventDefault()
@@ -174,8 +182,10 @@ export function Coach({ exercise, close }) {
       return mark({ key: 'invalid', message: 'Fast. Runde auf Cent. Ab einer 5 an der dritten Nachkommastelle rundest du auf.' })
     if (answer === null || !Number.isFinite(answer))
       return mark({ key: 'invalid', message: 'Gib einen Betrag mit höchstens zwei Nachkommastellen ein, zum Beispiel 125,50.' })
-    if (answer !== task.answer)
-      return mark({ key: 'wrong', message: guidance(task, answer) })
+    if (answer !== task.answer) {
+      showTip({ title: 'Zum letzten Versuch', message: guidance(task, answer) })
+      return mark({ key: 'wrong' })
+    }
     mark({ key: 'correct' })
   }
 
@@ -183,7 +193,7 @@ export function Coach({ exercise, close }) {
     advance(n)
     edit('')
     mark(null)
-    showTip(false)
+    showTip(null)
   }
   function another(solve) {
     setRound({ item: drawCase(item.kind), solo: solve })
@@ -257,11 +267,11 @@ export function Coach({ exercise, close }) {
               />
               <b id="coach-unit" className={/€|eur|usd/i.test(value) ? 'coach-hide-unit' : ''}>{task.unit}</b>
             </div>
-            <div id="coach-feedback" role="status" aria-atomic="true">
-              {(incorrect || tip) && (
+            <div ref={feedback} id="coach-feedback" role="status" aria-atomic="true">
+              {message && (
                 <div className={'coach-tip' + (incorrect ? ' bad-input' : '')}>
-                  <strong><Lightbulb size={17} /> {incorrect ? state.key === 'invalid' ? 'Eingabe prüfen' : 'Noch nicht ganz' : 'Tipp'}</strong>
-                  {glue(incorrect ? state.message : task.hint)}
+                  <strong><Lightbulb size={17} /> {title}</strong>
+                  {glue(message)}
                 </div>
               )}
             </div>
@@ -275,13 +285,16 @@ export function Coach({ exercise, close }) {
                   }}>
                   Schritt für Schritt
                 </button>
-              ) : tip || state?.key === 'wrong' ? (
+              ) : tip ? (
                 <button type="button" className="secondary" onClick={() => {
                   help([...shown, index])
                   mark({ key: 'revealed' })
                 }}>Schritt zeigen</button>
               ) : (
-                <button type="button" className="secondary" onClick={() => showTip(true)}>
+                <button type="button" className="secondary" onClick={() => {
+                  mark({ key: 'tip' })
+                  showTip({ title: 'Tipp', message: task.hint })
+                }}>
                   <Lightbulb size={17} /> Tipp
                 </button>
               )}
