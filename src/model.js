@@ -1,3 +1,4 @@
+import { validAwardDays } from './awards.js'
 import early from './early.json'
 import late from './late.json'
 import bw from './bw.json'
@@ -62,6 +63,7 @@ export const defaults = {
   flash: {},
   runner: {},
   solved: {},
+  awardDays: {},
   subjects: [],
   study: false,
   view: { 1: 2, 2: 8 },
@@ -88,6 +90,7 @@ function repair(saved) {
   if (![1, 2].includes(data.gap)) data.gap = defaults.gap
   if (![1, 2].every((n) => paths[n].includes(data.view[n]))) data.view = defaults.view
   if (data.date && !isDay(data.date)) data.date = ''
+  data.awardDays = validAwardDays(data)
   return data
 }
 // An unreadable profile must be kept separate from an empty browser.

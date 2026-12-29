@@ -7,6 +7,7 @@ import { hats } from './run-hats'
 import { HISTORY, isBlitzId } from './run-deck'
 import { isNote } from './memory'
 import { canClaimBonus } from './season'
+import { validAwardDays } from './awards'
 import { Dialog } from './session'
 
 const count = (n) => Number.isSafeInteger(n) && n >= 0
@@ -108,6 +109,7 @@ export function decode(raw) {
     )
   )
     throw new Error('Ungültiger Lernstand')
+  p.awardDays = validAwardDays(p)
   return Object.fromEntries(Object.keys(defaults).map((k) => [k, p[k]]))
 }
 

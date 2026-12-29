@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { day, findField, label, lessons } from './model'
 import { Earned } from './pass'
+import { awardXP, firstAward } from './awards'
 import { arrive } from './motion'
 import { parseInput } from './advanced'
 import { normal, parseSearch, searchKeys } from './search'
@@ -357,13 +358,8 @@ export function Film({ session, data, update, exit, go, setModal, modal }) {
         detail: hint(n),
       })
     setValue(n.toLocaleString('de-DE', { minimumFractionDigits: 2 }))
-    const xp = practice ? 0 : 10
-    const today = day()
-    if (xp)
-      update({
-        clips: { ...data.clips, [key]: true },
-        days: { ...data.days, [today]: (data.days[today] || 0) + xp },
-      })
+    const xp = practice ? 0 : awardXP.clips
+    if (xp) update(firstAward(data, 'clips', key, day()))
     setResult({ kind: 'correct', title: 'Richtig!', detail: f.why, xp })
   }
   function retry() {

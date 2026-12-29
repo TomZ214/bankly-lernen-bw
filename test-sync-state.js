@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { progressOf, withProgress, mergeProgress } from './src/progress.js'
 import { exchange } from './src/sync.js'
+import { firstAward, validAwardDays } from './src/awards.js'
+import { canClaimBonus, bonusAmount } from './src/season.js'
 import { endpoint, mockStore } from './test-cloud-store.js'
 
 const empty = progressOf({
@@ -15,6 +17,58 @@ const fromDesk = { ...empty, days: { [day]: 30 }, solved: { 7: true, '7-buchung'
 const combinedCases = mergeProgress(empty, fromPhone, fromDesk, empty)
 assert.deepEqual(combinedCases.solved, fromDesk.solved)
 assert.deepEqual(combinedCases.days, { [day]: 30 })
+
+// A duplicate on one day must not consume the XP from a lesson on the next.
+const award = (profile, group, id, d) => ({ ...profile, ...firstAward(profile, group, id, d) })
+const old = '2026-03-30', yesterday = '2026-03-31', today = '2026-04-01'
+const mergeBoth = (start, a, b, days, dates) => {
+  const snapshot = structuredClone([start, a, b])
+  for (const [left, right] of [[a, b], [b, a]]) {
+    const merged = mergeProgress(start, left, right, empty)
+    assert.deepEqual(merged.days, days)
+    if (dates) assert.deepEqual(merged.awardDays, dates)
+    assert.deepEqual(validAwardDays(merged), merged.awardDays || {})
+    const claims = new Set([...(a.runner.bonuses || []), ...(b.runner.bonuses || [])])
+    for (const id of claims) assert(canClaimBonus(merged.days, id))
+    assert.deepEqual(mergeProgress(merged, merged, merged, empty), merged)
+  }
+  assert.deepEqual([start, a, b], snapshot)
+}
+const once = award(empty, 'solved', '7-buchung', yesterday)
+const acrossDays = { ...once, days: { [yesterday]: 15, [today]: 25 } }
+assert.deepEqual(award(acrossDays, 'solved', '7-buchung', today), acrossDays)
+mergeBoth(empty, acrossDays, once, acrossDays.days, once.awardDays)
+mergeBoth(empty, acrossDays, award(empty, 'solved', '7-buchung', today), acrossDays.days, once.awardDays)
+mergeBoth(empty, { ...acrossDays, awardDays: undefined }, { ...once, awardDays: undefined }, acrossDays.days)
+assert(!Object.hasOwn(progressOf(empty), 'awardDays'))
+assert.deepEqual(withProgress(once, empty).awardDays, {})
+assert.deepEqual(validAwardDays({
+  ...once, clips: { rate: true }, awardDays: { ...once.awardDays, 'clips:rate': yesterday },
+}), {})
+
+// A claimed bonus can depend on the very last day of the previous month.
+const earned = (profile, ...ids) => ({
+  ...profile, runner: { bonuses: ids, coins: ids.reduce((n, id) => n + bonusAmount(id), 0) },
+})
+const march = '2026-03-3', april = '2026-04-3'
+const earlier = award(empty, 'cases', '2026-03', old)
+const later = award({ ...empty, days: { [today]: 195 } }, 'cases', '2026-03', yesterday)
+mergeBoth(empty, earlier, earned(later, april), later.days, later.awardDays)
+// Do not consume a later, unrelated case when the video on the other device has no timestamp.
+const start = { ...empty, days: { [old]: 190 } }
+const film = earned(award(start, 'clips', 'zins', yesterday), march)
+const separate = award(film, 'solved', '7-buchung', '2026-04-15')
+const legacyFilm = { ...start, clips: { zins: true }, days: { ...start.days, [today]: 10 } }
+mergeBoth(start, separate, legacyFilm, separate.days, separate.awardDays)
+// Two independent credits must not both be subtracted from the same limited month.
+const two = (a, b) => award(award(empty, 'clips', 'rate', a), 'clips', 'zins', b)
+const may = '2026-05-15'
+const leftFilm = earned({ ...two(old, may), days: { [old]: 10, [may]: 200 } }, '2026-05-3')
+const rightFilm = earned({ ...two(today, today), days: { [today]: 210 } }, april)
+mergeBoth(empty, leftFilm, rightFilm, { [may]: 200, [today]: 200 }, { 'clips:rate': today, 'clips:zins': may })
+// If neither side has room for a deduction, preserve both spent bonuses and a valid backup.
+const paid = (d, bonus) => earned({ ...award(empty, 'solved', '7-buchung', d), days: { [d]: 200 } }, bonus)
+mergeBoth(empty, paid(old, march), paid('2026-04-15', april), { [old]: 200, '2026-04-15': 200 })
 
 const cloud = mockStore()
 const api = endpoint(cloud, 'anna')

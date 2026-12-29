@@ -4,6 +4,7 @@ import { day, label, paths } from './model'
 import { challenges, challengeField, fieldChallenges } from './challenge'
 import { AmountText, QuestionText } from './question'
 import { amount } from './coach-cases'
+import { firstAward } from './awards'
 import { Earned } from './pass'
 import { Dialog } from './session'
 import { useKept } from './view'
@@ -86,11 +87,7 @@ export function Advanced({ id, data, update, close, go }) {
       status: 'wrong', attempt: value, message: task.hints[raw] ?? task.tip,
     })
     if (data.solved[id]) return mark({ status: 'repeat' })
-    const today = day()
-    update({
-      solved: { ...data.solved, [id]: true },
-      days: { ...data.days, [today]: (data.days[today] || 0) + 15 },
-    })
+    update(firstAward(data, 'solved', id, day()))
     mark({ status: 'success' })
   }
   return (

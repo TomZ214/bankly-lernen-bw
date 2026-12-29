@@ -1,6 +1,7 @@
 import { hats } from './run-hats.js'
 import { recentQuestions } from './run-deck.js'
 import { bonusAmount } from './season.js'
+import { reconcileAwards } from './awards.js'
 
 // A shared snapshot contains learning data, never a login, device preferences or a guest profile.
 const fields = [
@@ -10,6 +11,8 @@ const fields = [
 const hardware = ['level', 'calm', 'mute']
 export function progressOf(data) {
   const part = Object.fromEntries(fields.map((key) => [key, data[key]]))
+  // A v2 snapshot from an older client has no award dates.
+  if (data.awardDays && Object.keys(data.awardDays).length) part.awardDays = data.awardDays
   const runner = {}
   for (const key of ['best', 'coins', 'bonuses', 'hats', 'hat', 'recent'])
     if (Object.hasOwn(data.runner, key)) runner[key] = data.runner[key]
@@ -19,7 +22,7 @@ export function progressOf(data) {
 export function withProgress(data, shared) {
   const progress = progressOf(shared)
   for (const key of hardware) if (key in data.runner) progress.runner[key] = data.runner[key]
-  return { ...data, ...progress }
+  return { ...data, awardDays: {}, ...progress }
 }
 
 export const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b)
@@ -67,17 +70,8 @@ export function mergeProgress(base, local, remote, empty) {
     if (a === undefined || b === undefined || same(start[key][id], b)) return a ?? b
     return conflict(a, b)
   })
-  const overlap = (key) => Object.keys(local[key]).filter((id) => !start[key][id] && remote[key][id]).length
-  // A transfer question, a monthly case and a specialist case each award XP just once.
-  let repeated = base ? 10 * overlap('clips') + 15 * (overlap('cases') + overlap('solved')) : 0
   const days = mapBoth(local.days, remote.days, (a, b, d) => earned(start.days[d], a, b))
-  for (const d of Object.keys(local.days).sort().reverse()) {
-    if (!repeated) break
-    const remove = Math.min(repeated, Math.max(0, days[d] - (remote.days[d] || 0)))
-    days[d] -= remove
-    repeated -= remove
-    if (!days[d] && !(d in remote.days)) delete days[d]
-  }
+  const awardDays = reconcileAwards(base, local, remote, days)
   const earlier = start.runner, left = local.runner, right = remote.runner
   const runner = { ...right }
   for (const [k, v] of Object.entries(left)) if (!(k in runner)) runner[k] = v
@@ -123,6 +117,8 @@ export function mergeProgress(base, local, remote, empty) {
   out.flash = chooseEntry('flash', (a, b) => a && b ? high(a, b) : 0)
   out.memo = chooseEntry('memo', (a, b) => a[1] < b[1] ? a : b)
   out.days = days
+  if (Object.keys(awardDays).length) out.awardDays = awardDays
+  else delete out.awardDays
   out.correct = earned(start.correct, local.correct, remote.correct)
   out.total = earned(start.total, local.total, remote.total)
   out.results = combineResults(base?.results, local.results, remote.results)

@@ -118,6 +118,7 @@ try {
     await find('.case-worked .case-prompt').waitFor()
     assert.deepEqual((await state()).solved, { ...previous.solved, [id]: true })
     assert.equal(xp(await state()), xp(previous) + 15)
+    assert.match((await state()).awardDays['solved:' + id], /^\d{4}-\d\d-\d\d$/)
     assert(await find('dialog').evaluate((d) => d.scrollWidth <= d.clientWidth))
     await finish()
   }
@@ -126,9 +127,15 @@ try {
   await offer({ ...done, solved: { '1-fremd': true } })
   await page.getByText(/keine gültige Bankly-Sicherung/).waitFor()
   assert.deepEqual((await state()).solved, done.solved)
-  await load(legacy)
+  const older = { ...legacy }
+  delete older.awardDays
+  await load(older)
   assert.deepEqual((await state()).solved, legacy.solved)
-  await load(done)
+  assert.deepEqual((await state()).awardDays, {})
+  await load({ ...done, awardDays: {
+    ...done.awardDays, 'solved:1-fremd': Object.keys(done.days)[0], 'solved:1': '2019-01-30', 'false:1': 'bad',
+  } })
+  assert.deepEqual((await state()).awardDays, done.awardDays)
   await school()
   await open(7)
   await input.fill('480')
@@ -136,6 +143,7 @@ try {
   await find('#case-feedback').getByText('Richtig!', { exact: true }).waitFor()
   await finish()
   assert.deepEqual((await state()).days, done.days)
+  assert.deepEqual((await state()).awardDays, done.awardDays)
   assert.deepEqual((await state()).solved, done.solved)
   assert.deepEqual(errors, [])
   console.log((wk ? 'WebKit' : 'Chromium') + ' · Schule bei 320 px · passender Rechencoach, Rechenkarte und 2 × 5 Fragen ohne Dopplung, 3 Profi-Fälle mit Korrektur, Sicherung und XP')

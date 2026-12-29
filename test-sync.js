@@ -177,6 +177,23 @@ try {
   assert.equal((await phone.read()).runner.level, 1)
   assert.deepEqual(manual.files.get(id), backup)
 
+  // A legacy checkpoint has no awardDays field. Both devices now solve
+  // the same case offline and one also practises on a later day.
+  const before = (await phone.read()).days
+  const d1 = '2026-03-30', d2 = '2026-04-04'
+  const solved = { solved: { '7-buchung': true }, awardDays: { 'solved:7-buchung': d1 } }
+  await phone.context.setOffline(true)
+  await phone.edit({ ...solved, days: { ...before, [d1]: 15, [d2]: 25 } })
+  await desk.edit({ ...solved, days: { ...before, [d1]: 15 } })
+  await desk.wait(['base', 'awardDays', 'solved:7-buchung'], d1)
+  await phone.context.setOffline(false)
+  await phone.wait(['base', 'days', d2], 25)
+  await desk.focus()
+  await desk.wait(['base', 'days', d2], 25)
+  assert.deepEqual(snapshot().profile.days, { ...before, [d1]: 15, [d2]: 25 })
+  assert.deepEqual((await desk.read()).awardDays, solved.awardDays)
+  assert.deepEqual(progressOf(await desk.read()), progressOf(await phone.read()))
+
   await desk.text('Pausieren')
   await desk.status('paused')
   await desk.edit({ goal: 15 })

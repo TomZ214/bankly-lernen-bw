@@ -231,6 +231,7 @@ try {
   }
   const result = await read(accountKey)
   assert.equal(result.cases['2024-02'], true)
+  assert.match(result.awardDays['cases:2024-02'], /^\d{4}-\d\d-\d\d$/)
   assert.equal(
     Object.values(result.days).reduce((a, b) => a + b),
     160,

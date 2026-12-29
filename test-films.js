@@ -286,6 +286,7 @@ try {
     await fit()
     await text('Fertig')
     assert.equal((await state()).clips[key], true)
+    assert.match((await state()).awardDays['clips:' + key], /^\d{4}-\d\d-\d\d$/)
   }
   await filter.selectOption('open')
   await page.getByText('Alle Videoaufgaben gelöst!').waitFor()
@@ -304,6 +305,7 @@ try {
   await text('Lernstand übernehmen')
   await page.getByText('Lernstand übernommen.').waitFor()
   assert.deepEqual((await state()).clips, data.clips)
+  assert.deepEqual((await state()).awardDays, data.awardDays)
   await text('Lernfelder')
   await text('Privatkonten & Zahlungsverkehr')
   await loc('.drawer .line').filter({ hasText: 'Bedarf & Kontomodelle' }).click()

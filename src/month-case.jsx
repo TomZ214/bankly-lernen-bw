@@ -3,6 +3,7 @@ import { CheckCircle, FolderOpen, LockKeyhole, ChevronRight } from 'lucide-react
 import { Dialog } from './session'
 import { parseInput } from './advanced'
 import { day } from './model'
+import { firstAward } from './awards'
 import { Earned } from './pass'
 import { monthlyCase } from './month-case.js'
 
@@ -46,11 +47,7 @@ function CaseFile({ month, file, data, update, go, close }) {
     if (value === null) return show('Bitte gib einen Betrag in Euro mit höchstens zwei Nachkommastellen ein.')
     if (value !== question[1]) return show(question[2])
     if (step === file.steps.length - 1 && !data.cases[month]) {
-      const today = day()
-      update({
-        cases: { ...data.cases, [month]: true },
-        days: { ...data.days, [today]: (data.days[today] || 0) + 15 },
-      })
+      update(firstAward(data, 'cases', month, day()))
       award(true)
     }
     show('')
