@@ -90,9 +90,26 @@ try {
     assert.match(await loc('.leave-round .eyebrow').innerText(), /29 von 30/i)
     assert.equal(await timer.innerText(), (await loc('.sessionbar strong').innerText()).trim())
     const before = await timer.innerText()
+    // Updating the two clocks cannot change a draft. Do not fetch and
+    // validate all 30 questions for every second in the leave dialog.
+    await page.evaluate((pending) => {
+      const get = Storage.prototype.getItem
+      let reads = 0
+      Storage.prototype.getItem = function (key) {
+        if (key === pending) reads++
+        return get.call(this, key)
+      }
+      window.draftReads = () => {
+        Storage.prototype.getItem = get
+        return reads
+      }
+    }, pending)
     await page.clock.fastForward(2000)
-    assert.notEqual(await timer.innerText(), before)
-    assert.equal(await timer.innerText(), (await loc('.sessionbar strong').innerText()).trim())
+    await page.waitForFunction((before) => {
+      const current = document.querySelector('.leave-time b').textContent
+      return current !== before && current === document.querySelector('.sessionbar strong').textContent.trim()
+    }, before)
+    assert.equal(await page.evaluate(() => window.draftReads()), 0)
     await text('Später fortsetzen')
     await loc('.activity-pick.resume').waitFor()
     const saved = await round()
@@ -195,7 +212,25 @@ try {
     await mark()
     await overview()
     await text('Vorzeitig abgeben')
-    await page.clock.fastForward(730000)
+    // Standby suspends display ticks, never the deadline. The overview
+    // may still be open when the phone wakes up.
+    await page.clock.pauseAt(new Date(old.end - 10000))
+    const remaining = (time) => loc('.exam-overview .eyebrow').filter({ hasText: time }).waitFor()
+    await remaining('0:10')
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    await page.clock.runFor(4500)
+    await remaining('0:10')
+    await page.evaluate(() => {
+      delete document.hidden
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    await remaining('0:06')
+    await page.clock.runFor(5499)
+    await remaining('0:01')
+    await page.clock.runFor(1)
     await loc('.results').waitFor()
     assert.equal(await loc('dialog').count(), 0)
     assert.match(await loc('.results h1').innerText(), /Zeit abgelaufen/)
@@ -205,8 +240,27 @@ try {
     assert.equal(await round(), null)
     await page.close()
   }
+  // A new oral phase starts a fresh clock without resetting notes.
+  {
+    const { page, text, loc } = await start(375, { gap: 2 })
+    await text('Prüfung')
+    await text('Vermögen aufbauen')
+    await page.clock.pauseAt(new Date('2026-10-12T10:01:00+02:00'))
+    await text('Vorbereitung starten')
+    const timer = (text) => loc('dialog .timer').filter({ hasText: text }).waitFor()
+    await timer('Vorbereitung · 15:00')
+    await loc('dialog textarea').fill('Meine Rückfrage')
+    await page.clock.fastForward(900000)
+    await timer('Vorbereitung · 0:00')
+    await text('Gespräch starten')
+    await timer('Gespräch · 30:00')
+    await page.clock.runFor(1000)
+    await timer('Gespräch · 29:59')
+    assert.equal(await loc('dialog textarea').inputValue(), 'Meine Rückfrage')
+    await page.close()
+  }
   assert.deepEqual(errors, [])
-  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · 30/10/5 Fragen, Sprünge, Markierungen, Korrektur, Abgabe, alte Spielstände und Frist')
+  console.log((wk ? 'WebKit' : 'Chromium') + ' OK · 30/10/5 Fragen, Sprünge, Markierungen, Korrektur, Abgabe, alte Spielstände, Frist und Gesprächsphasen')
 } finally {
   await browser.close()
 }

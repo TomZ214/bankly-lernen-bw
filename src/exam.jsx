@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Clock3, ArrowRight, MessagesSquare, ClipboardCheck, BookOpen, Calculator, ChevronRight } from 'lucide-react'
 import { sample, questions } from './model'
-import { Dialog, clock } from './session'
+import { Dialog } from './session'
+import { Countdown } from './countdown'
 import { areas } from './exam-score'
 import './exam.css'
 
@@ -86,17 +87,9 @@ export function CaseDialog({ modal, close }) {
   const [reveal, setReveal] = useState(false),
     [phase, setPhase] = useState(0),
     [until, setUntil] = useState(0),
-    [remaining, setTime] = useState(0),
     [notes, write] = useState('')
-  useEffect(() => {
-    if (!until) return
-    const tick = () => setTime((left) => Math.min(left, Math.max(0, Math.ceil((until - Date.now()) / 1000))))
-    const handle = setInterval(tick, 250)
-    return () => clearInterval(handle)
-  }, [until])
   function start() {
     const seconds = phase ? 1800 : 900
-    setTime(seconds)
     setUntil(Date.now() + seconds * 1000)
     setPhase(phase + 1)
   }
@@ -119,7 +112,7 @@ export function CaseDialog({ modal, close }) {
           {phase > 0 && (
             <b className="timer">
               <Clock3 />
-              {phase === 1 ? 'Vorbereitung' : 'Gespräch'} · {clock(remaining)}
+              {phase === 1 ? 'Vorbereitung' : 'Gespräch'} · <Countdown key={phase} end={until} />
             </b>
           )}
           {phase < 2 && (

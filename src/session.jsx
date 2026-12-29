@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Check, X, Clock3, ArrowRight, ArrowLeft, Lightbulb, RotateCcw, BookOpenCheck, Bookmark, ChevronDown, Trash2 } from 'lucide-react'
 import { sample, day, label, findField, glue, paths, plural } from './model'
 import { Solutions } from './solutions'
+import { Countdown, Remaining } from './countdown'
 import { AmountText, QuestionText } from './question'
 import { remember } from './memory'
 import { bookRound, dropRound, keepRound, keptRound } from './round'
@@ -78,7 +79,6 @@ export function Dialog({ children, close, unsaved }) {
   )
 }
 export { mark }
-export const clock = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0')
 // The next open lesson of the field, then of the exam part.
 function following(lesson, data) {
   const field = findField(lesson.lf)
@@ -94,8 +94,9 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     [answers, save] = useState(resume?.answers || []),
     [checked, check] = useState(resume?.checked || false),
     [quit, ask] = useState(false)
-  const [end] = useState(() => resume?.end || Date.now() + minutes * 60000),
-    [time, tick] = useState(() => (resume?.end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : minutes * 60))
+  const [end] = useState(() => minutes ? (resume?.end ?? Date.now() + minutes * 60000) : null)
+  const [expired, setExpired] = useState(false)
+  const expire = React.useCallback(() => setExpired(true), [])
   const [result, display] = useState(null)
   const [filter, setFilter] = useState(null)
   const [flags, markForLater] = useState(resume?.flags || [])
@@ -140,7 +141,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     review = minutes && (last ? unanswered > 0 || flags.length > 0 : unanswered === 0)
   const finish = () => {
     if (sent.current) return
-    if (minutes && time > 0 && Date.now() >= end) return tick(0)
+    if (minutes && !expired && Date.now() >= end) return expire()
     sent.current = true
     const wrong = new Set(data.mistakes)
     let correct = 0
@@ -179,33 +180,24 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     window.scrollTo(0, 0)
   }
   useEffect(() => {
-    if (!minutes || result) return
-    const timer = setInterval(
-      // Never add time back if the device clock is set back.
-      () => tick((left) => Math.min(left, Math.max(0, Math.ceil((end - Date.now()) / 1000)))),
-      250,
-    )
-    return () => clearInterval(timer)
-  }, [minutes, result, end])
-  useEffect(() => {
-    if (minutes && time === 0 && !result) finish()
-  }, [time])
+    if (expired && !result) finish()
+  }, [expired])
   // The buttons follow each other in the same place. A double tap must neither skip the explanation nor the result.
   const tap = useRef({ touch: false, at: -Infinity })
   const hasty = () => tap.current.touch && performance.now() - tap.current.at < 400
   function move(index) {
-    if (minutes && Date.now() >= end) return tick(0)
+    if (minutes && Date.now() >= end) return expire()
     list(false)
     check(false)
     at(index)
     window.scrollTo(0, 0)
   }
   function flag() {
-    if (Date.now() >= end) return tick(0)
+    if (Date.now() >= end) return expire()
     markForLater((current) => current.includes(idx) ? current.filter((i) => i !== idx) : [...current, idx])
   }
   function advance() {
-    if (minutes && Date.now() >= end) return tick(0)
+    if (minutes && Date.now() >= end) return expire()
     if ((!answer && !minutes) || result) return
     if ((checked || (minutes && !answer)) && hasty()) return
     if (!minutes && !checked) {
@@ -219,7 +211,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
     move(idx + 1)
   }
   const select = (opt) => {
-    if (minutes && Date.now() >= end) return tick(0)
+    if (minutes && Date.now() >= end) return expire()
     if (checked) return
     // Editing an earlier question must preserve every later choice.
     const changed = answers.slice()
@@ -256,7 +248,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
           <h1 ref={resultTitle} tabIndex={-1}>
             {!first
               ? 'Runde schon gewertet'
-              : time === 0
+              : expired
                 ? 'Zeit abgelaufen'
                 : lesson && pass
                   ? 'Lektion geschafft!'
@@ -375,7 +367,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       </main>
     )
   }
-  return (
+  const quiz = (
     <main className={minutes ? 'session quiz timed' : 'session quiz'}>
       <div className="sessionbar">
         <button aria-label="Runde verlassen" className="iconbtn" onClick={() => ask(true)}>
@@ -388,7 +380,7 @@ export function Session({ account, data, update, session, exit, go, show, begin,
         </b>
         {minutes && (
           <strong>
-            <Clock3 size={18} /> {clock(time)}
+            <Clock3 size={18} /> <Remaining />
           </strong>
         )}
       </div>
@@ -466,20 +458,21 @@ export function Session({ account, data, update, session, exit, go, show, begin,
       {overview && (
         <Dialog close={() => list(false)}>
           <Overview {...{ answers, flags, unanswered, move, finish }}
-            total={qs.length} index={idx} remaining={clock(time)} />
+            total={qs.length} index={idx} remaining={<Remaining />} />
         </Dialog>
       )}
       {quit && (
         <LeaveRound user={account.user} total={qs.length} close={() => ask(false)}
-          draft={{ id, idx, checked, answers, flags }} started={started} time={minutes ? time : null}
+          draft={{ id, idx, checked, answers, flags }} started={started} timed={!!minutes}
           leave={(action) => {
-            if (minutes && Date.now() >= end) return tick(0)
+            if (minutes && Date.now() >= end) return expire()
             if (action === 'discard') dropRound(account.user, id)
             exit(action === 'resume-later' ? action : undefined)
           }} />
       )}
     </main>
   )
+  return minutes ? <Countdown end={end} expire={expire}>{quiz}</Countdown> : quiz
 }
 
 function watchDraft(refresh) {
@@ -491,7 +484,7 @@ function watchDraft(refresh) {
   }
 }
 
-function LeaveRound({ user, total, close, draft, started, time, leave }) {
+function LeaveRound({ user, total, close, draft, started, timed, leave }) {
   function status() {
     if (!started) return 'empty'
     const saved = keptRound(user)?.resume
@@ -508,10 +501,10 @@ function LeaveRound({ user, total, close, draft, started, time, leave }) {
       <div className="leave-round">
         <small className="eyebrow">Frage {draft.idx + 1} von {total}</small>
         <h2 id="dialogtitle">Runde verlassen?</h2>
-        {time != null && (
+        {timed && (
           <div className="leave-time">
             <Clock3 size={17} aria-hidden="true" /> Die Zeit läuft weiter
-            <b role="timer">{clock(time)}</b>
+            <b role="timer"><Remaining /></b>
           </div>
         )}
         {!current && <p role="status">
