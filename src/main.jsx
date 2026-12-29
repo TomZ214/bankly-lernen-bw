@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useLayoutEffect } from 'react'
+import React, { useEffect, useState, useLayoutEffect, useInsertionEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { preload } from 'react-dom'
 import { modelUrl, runModels } from './run-assets'
@@ -541,8 +541,15 @@ function App({ account, openPaper, paperOpen }) {
   }
   const closeLaunch = React.useCallback(() => setLaunching(false), [])
   const [, setDate] = useState(currentHour)
+  // Install the launch styles before the dialog's layout effect measures
+  // the header. Otherwise the entire moving scene starts and is then stopped.
+  useInsertionEffect(() => {
+    const root = document.documentElement
+    root.classList.remove('starting')
+    root.classList.toggle('launching', launching)
+    return () => root.classList.remove('launching')
+  }, [launching])
   useLayoutEffect(() => {
-    document.documentElement.classList.remove('starting')
     const device = window.matchMedia('(prefers-color-scheme: dark)')
     const sync = () => {
       const current = data.theme === 'system' ? (device.matches ? 'dark' : 'light') : data.theme
@@ -553,11 +560,6 @@ function App({ account, openPaper, paperOpen }) {
     device.addEventListener('change', sync)
     return () => device.removeEventListener('change', sync)
   }, [data.theme, launching])
-  // Before the first picture, so that the banner does not even begin to move behind the launch (see lively.css)
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle('launching', launching)
-    return () => document.documentElement.classList.remove('launching')
-  }, [launching])
   const failed = React.useRef(false)
   useEffect(() => {
     if (damaged !== null) return

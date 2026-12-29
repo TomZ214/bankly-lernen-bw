@@ -84,9 +84,14 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       const rect = (selector) => document.querySelector(selector).getBoundingClientRect()
       const center = (r) => [r.x + r.width / 2, r.y + r.height / 2, r.width]
       const logo = document.querySelector('.brand-flight img')
+      const face = rect('.brand-face')
       return {
         coverTop: rect('.brand-crest').top,
         skyTop: rect('.brand-sky').top,
+        coin: center(face),
+        rim: rect('.brand-edge').right - face.right,
+        gap: rect('.brand-glyph span').left - logo.getBoundingClientRect().right,
+        trail: rect('.brand-trail').top,
         logo: center(logo.getBoundingClientRect()),
         target: center(rect(target)),
         dock: document.querySelector('.bankly-launch').dataset.dock,
@@ -95,9 +100,20 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
         grid: getComputedStyle(document.querySelector('.home-grid, .landing-grid')).opacity,
       }
     }, { ms, target })
+  assert((await frame(55)).rim > 1, 'The tilted coin must have a visible edge, including in WebKit')
+  const handoff = await frame(420)
+  // The bank relief occupies 110 of the 200 units in launch-coin.svg.
+  const [x, y, diameter] = handoff.coin
+  assert(diameter > 0 && [x, y, diameter * 0.55].every((v, i) => Math.abs(v - handoff.logo[i]) < 1),
+    'The bank must leave the coin without a second outline')
+  for (const ms of [620, 1200, 1740]) {
+    assert((await frame(ms)).gap >= 0, 'The moving logo must keep clear of the B at ' + ms + 'ms')
+  }
   const start = await frame(1890)
   assert.equal(start.skyTop, 0)
   assert(Math.abs(start.logo[0] - width / 2) < 1 && Math.abs(start.logo[1] - height / 2) < 1)
+  const flight = await frame(2110)
+  assert(Math.abs(flight.trail - flight.logo[1]) < 1, 'The light trail must follow the emblem')
   const reveal = await frame(2290)
   assert(reveal.coverTop > 0 && reveal.skyTop < height, 'The wave must expose part of the page during the flight')
   assert(reveal.logo[1] < start.logo[1] && reveal.logo[1] > reveal.target[1])
@@ -227,6 +243,15 @@ try {
     await page.locator('main.page-enter').evaluate((node) => getComputedStyle(node).animationName),
     'none',
   )
+  await profile.click()
+  await replay.click()
+  await dialog.waitFor()
+  assert.equal(await dialog.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+  assert.equal(await dialog.locator('.brand-mint, .brand-trail, .brand-streak').evaluateAll(nodes =>
+    nodes.every(el => getComputedStyle(el).display === 'none')), true, 'Reduced motion replay shows only the wordmark')
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'detached' })
+  assert(await replay.evaluate(button => button === document.activeElement))
   await page.setViewportSize({ width: 1366, height: 840 })
   await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'dark' })
   await page.reload({ waitUntil: 'domcontentloaded' })

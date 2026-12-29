@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-150 -150 300 300" fill="none">
+  <!-- A pair of interlocking loops repeated on a 7.5-degree pitch. -->
+  <defs>
+    <path id="loop" d="M-39 -53C-17 -88 28 -112 16 -123C-3 -141 -59 -44 0 -49S54 -126 24 -106Q2 -92 -39 -53Z"/>
+    <g id="pair">
+      <use xlink:href="#loop"/>
+      <use xlink:href="#loop" transform="rotate(7.5)"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#pair"/>
+      <use xlink:href="#pair" transform="rotate(15)"/>
+      <use xlink:href="#pair" transform="rotate(30)"/>
+      <use xlink:href="#pair" transform="rotate(45)"/>
+      <use xlink:href="#pair" transform="rotate(60)"/>
+      <use xlink:href="#pair" transform="rotate(75)"/>
+    </g>
+    <linearGradient id="foil" x1="0" x2="1" y1=".9" y2=".1">
+      <stop stop-color="#75fdf1"/>
+      <stop offset=".37" stop-color="#13c8af"/>
+      <stop offset=".53" stop-color="#fcdd8c"/>
+      <stop offset=".68" stop-color="#3ff5c1"/>
+      <stop offset="1" stop-color="#18b4e6"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#foil)" stroke-width=".58">
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+  </g>
+  <circle r="135" stroke="#52f9d5" stroke-dasharray="1 7.835" stroke-width="2.5"/>
+  <circle r="100" stroke="#ffe5aa" stroke-dasharray="30 48.54" stroke-opacity=".7"/>
+</svg>
