@@ -242,7 +242,11 @@ export function Session({ account, data, update, session, exit, go, show, begin,
   useEffect(() => {
     const keydown = (e) => {
       if (quit || result || overview || e.altKey || e.ctrlKey || e.metaKey) return
-      if (['1', '2', '3'].includes(e.key)) select(shuffled[idx][Number(e.key) - 1])
+      if (['1', '2', '3'].includes(e.key)) {
+        select(shuffled[idx][Number(e.key) - 1])
+        // Return to the question so Enter cannot click the previously focused answer.
+        if (e.target.matches?.('.choice')) heading.current?.focus({ preventScroll: true })
+      }
       if (e.key === 'Escape') {
         e.preventDefault()
         ask(true)

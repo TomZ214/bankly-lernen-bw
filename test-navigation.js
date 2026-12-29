@@ -49,6 +49,30 @@ async function start(width, extra = {}) {
 }
 
 try {
+  // Switching from a focused answer button to a number must keep the new answer on Enter.
+  for (const timed of [false, true]) {
+    const { page, loc, text, round } = await start(375, { subjects: ['2-12'], study: true })
+    await text('Schule')
+    await text(timed ? 'Probearbeit starten' : 'Jetzt üben')
+    const choices = loc('.choice')
+    await choices.first().press('Space')
+    assert.equal(await choices.first().getAttribute('aria-pressed'), 'true')
+    await choices.last().press('Enter')
+    assert.equal(await choices.last().getAttribute('aria-pressed'), 'true')
+    assert(await choices.last().evaluate((el) => el === document.activeElement))
+    const second = choices.nth(1)
+    const expected = await second.locator('.choice-text').textContent()
+    await page.keyboard.press('2')
+    assert.equal(await second.getAttribute('aria-pressed'), 'true')
+    await page.keyboard.press('Enter')
+    if (timed) await loc('.sessionbar b').filter({ hasText: '2 / 5' }).waitFor()
+    else await loc('.feedback').waitFor()
+    const saved = await round()
+    assert.deepEqual(saved.answers, [expected])
+    assert.equal(saved.checked, !timed)
+    assert.equal(saved.idx, timed ? 1 : 0)
+    await page.close()
+  }
   // A test with gaps. Changing the first answer must not erase the last.
   {
     const { page, loc, text, profile, round, overview, mark, grid, go, next, pick } = await start(320)
