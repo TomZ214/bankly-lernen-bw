@@ -7,6 +7,30 @@ export const sample = (pool, n = pool.length) => {
   return items.slice(0, n)
 }
 
+// Keep school selections balanced even when one topic is more familiar.
+// For practice, deal fresh questions first within each topic. Topics with
+// more unseen material get the extra slots in incomplete passes. A mock
+// exam uses the same rotation, without looking at the learner's history.
+export function schoolRound(selection, limit, seen) {
+  const groups = sample(selection).map(({ qs }) => {
+    const fresh = [], used = []
+    for (const q of sample(qs)) (seen?.has(q.id) ? used : fresh).push(q)
+    return { fresh, used }
+  })
+  if (seen) groups.sort((a, b) => b.fresh.length - a.fresh.length)
+  const drawn = []
+  while (drawn.length < limit) {
+    const before = drawn.length
+    for (const { fresh, used } of groups) {
+      const q = fresh.pop() || used.pop()
+      if (q) drawn.push(q)
+      if (drawn.length === limit) break
+    }
+    if (drawn.length === before) break
+  }
+  return drawn
+}
+
 // In a mixed round alternate fields. Within a single field alternate lessons.
 // Prefer unseen questions when requested, then fill any remaining slots once.
 export function drawPractice(pool, n, seen) {

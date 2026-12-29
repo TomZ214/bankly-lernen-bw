@@ -3,7 +3,9 @@ import { ErrorBookLink } from './error-book'
 import { ScheduleLink } from './schedule'
 import {
   ArrowRight,
-  ArrowLeft,
+  Calculator,
+  Pencil,
+  SquarePen,
   BookOpen,
   ChevronDown,
   ClipboardCheck,
@@ -19,15 +21,11 @@ import { guides } from './guides'
 import { CatalogSearch } from './pages'
 import { arrive } from './motion'
 
-// Mix one question per selected topic before drawing the next one from the same topic.
-export function schoolRound(selection, limit) {
-  const groups = sample(selection).map((l) => sample(l.qs))
-  const qs = []
-  while (qs.length < limit && groups.some((g) => g.length)) {
-    for (const g of groups) if (g.length && qs.length < limit) qs.push(g.pop())
-  }
-  return qs
-}
+import { schoolRound } from './random'
+import { cases, coachFor, drawCase } from './coach-cases'
+import { studyLinks } from './study-links'
+import { StudyArt } from './study-art'
+import './study.css'
 
 // Only the exam paths split the BW cases into A and B. Keep the original
 // lessons so saved selections, videos and results still use their own IDs.
@@ -103,43 +101,46 @@ function Study({ data, selection, setModal, begin, edit, view }) {
   const [expanded, toggle] = useKept(view, 'study-topics', false)
   const count = choices.includes(wanted) ? wanted : Math.min(10, pool.length)
   const minutes = Math.ceil(count * 1.5)
-  const byField = [...new Set(selection.map((l) => l.lf))]
+  const seen = new Set([...Object.keys(data.memo), ...missed])
+  const answered = pool.filter((q) => seen.has(q.id)).length
+  const coaches = [...new Set(pool.map((q) => coachFor[q.id]).filter(Boolean))]
+  const { guides: sheets, cards } = studyLinks(selection)
   function run(timed = false) {
     begin({
       title: timed ? 'Klassenarbeit auf Probe' : 'Meine Schulthemen',
       school: true,
-      qs: schoolRound(selection, count),
+      qs: schoolRound(selection, count, timed ? null : seen),
       minutes: timed ? minutes : undefined,
     })
   }
   return (
     <div className="stack school-plan">
-      <button className="backlink" onClick={edit}>
-        <ArrowLeft size={17} />
-        Themen ändern
-      </button>
-      <div className="study-summary">
-        <h3>
-          {selection.length === 1 ? 'Ein Thema' : selection.length + ' Themen'} · {pool.length} Fragen
-        </h3>
-        {selection.length <= 2 ? (
-          <p>{selection.map((l) => l.title).join(' · ')}</p>
-        ) : (
-          <>
+      <section className="study-summary" aria-label="Meine Schulthemen">
+        <StudyArt />
+        <div className="study-description">
+          <h3>{selection.length === 1 ? 'Ein Thema' : selection.length + ' Themen'}&nbsp;· {pool.length} Fragen</h3>
+          {selection.length <= 2 ? (
+            <p>{selection.map((l) => l.title).join(' · ')}</p>
+          ) : (
             <button aria-expanded={expanded} onClick={() => toggle(!expanded)}>
               {expanded ? 'Themen ausblenden' : 'Gewählte Themen anzeigen'}
-              <ChevronDown size={17} className={expanded ? 'rotate' : ''} />
+              <ChevronDown className={expanded ? 'rotate' : ''} size={16} />
             </button>
-            {expanded && (
-              <ul>
-                {selection.map((l) => (
-                  <li key={l.id}>{l.title}</li>
-                ))}
-              </ul>
-            )}
-          </>
+          )}
+        </div>
+        {selection.length > 2 && expanded && (
+          <ul>{selection.map((l) => <li key={l.id}>{l.title}</li>)}</ul>
         )}
-      </div>
+        <div className="study-progress">
+          <div>
+            <strong>{answered === pool.length ? 'Alle Fragen geübt' : answered + ' von ' + pool.length + ' geübt'}</strong>
+            <div className="study-meter" aria-hidden="true">
+              <div style={{ width: (100 * answered) / pool.length + '%' }} />
+            </div>
+          </div>
+          <button onClick={edit}><Pencil size={15} /> Themen ändern</button>
+        </div>
+      </section>
       <article className="study-round">
         <h3>Wissen testen</h3>
         <div className="goals school-count" role="group" aria-label="Anzahl der Fragen">
@@ -150,9 +151,11 @@ function Study({ data, selection, setModal, begin, edit, view }) {
           ))}
         </div>
         <p>
-          {count < selection.length && 'Du übst ' + count + ' zufällig gewählte Themen. '}
-          Beim Üben siehst du jede Lösung sofort. Die Probearbeit dauert {minutes} Minuten und wird am Ende
-          ausgewertet.
+          {count < selection.length && 'Du übst ' + count + ' deiner ' + selection.length + ' Themen. '}
+          {answered > 0 && answered < pool.length
+            ? 'Beim Üben kommen je Thema neue Fragen zuerst. '
+            : 'Beim Üben siehst du die Lösung sofort. '}
+          Die Probearbeit dauert {minutes} Minuten. Dein Ergebnis siehst du am Ende.
         </p>
         <div className="study-actions">
           <button className="primary" onClick={() => run()}>
@@ -187,15 +190,29 @@ function Study({ data, selection, setModal, begin, edit, view }) {
         >
           Merksätze lernen <ArrowRight size={17} />
         </button>
-        {byField
-          .filter((lf) => guides[lf])
-          .map((lf) => (
-            <button key={lf} className="line study-sheet" onClick={() => setModal({ guide: lf })}>
-              <BookOpen />
-              {label(lf)} · {guides[lf].title}
-              <ArrowRight />
-            </button>
-          ))}
+        {coaches.map((kind) => (
+          <button key={kind} className="line study-sheet" aria-haspopup="dialog"
+            onClick={() => setModal({ coach: drawCase(kind) })}>
+            <Calculator />
+            Rechencoach · {cases[kind].title}
+            <ArrowRight />
+          </button>
+        ))}
+        {cards.length > 0 && (
+          <button className="line study-sheet" aria-haspopup="dialog"
+            onClick={() => setModal({ cards: sample(cards), title: 'Rechnen für die Klassenarbeit' })}>
+            <SquarePen />
+            {cards.length === 1 ? 'Rechenkarte · ' + cards[0][0] : cards.length + ' Rechenkarten zu deinen Themen'}
+            <ArrowRight />
+          </button>
+        )}
+        {sheets.map((lf) => (
+          <button key={lf} className="line study-sheet" onClick={() => setModal({ guide: lf })}>
+            <BookOpen />
+            {label(lf)} · {guides[lf].title}
+            <ArrowRight />
+          </button>
+        ))}
       </article>
       <FilmList {...{ data, begin }} topics={selection.map((l) => l.id)} />
     </div>

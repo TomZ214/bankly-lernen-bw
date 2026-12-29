@@ -7,7 +7,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - Lernpfade für GAP 1 und GAP 2 mit allen 13 Lernfeldern, ergänzenden WiSo-Kompetenzbereichen und BW-Fällen
 - 167 Lektionen mit 835 eigenen Auswahlfragen, Erklärungen und Rechenwegen
 - „Fino Run“, ein 3D-Laufspiel mit 428 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
-- Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, Übungen, Probearbeiten und Ergebnissen je Thema
+- Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, passenden Lernzetteln und Rechenkarten, Probearbeiten und Ergebnissen je Thema
 - 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
 - Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
@@ -51,6 +51,8 @@ Unter „Prüfung“ simuliert der GAP-Rechner die fünf IHK-Prüfungsbereiche f
 Für WiSo BW gibt es acht Lektionen mit 40 Aufgaben. Der Fall zum Tarifabschluss übt die Gehaltsberechnung in zwei Stufen. Die weiteren Fälle behandeln unter anderem die Verteilung von Einkommen, den Unterschied zwischen realem BIP und Wohlstand sowie die Kosten und Risiken internationaler Arbeitsteilung. Grundlage sind die Kompetenzbereiche I bis III des Bildungsplans und für die betriebliche Mitbestimmung [§ 77 BetrVG](https://www.gesetze-im-internet.de/betrvg/__77.html) und [§ 87 BetrVG](https://www.gesetze-im-internet.de/betrvg/__87.html).
 
 Unter „Schule“ auf dem Handy und „Klassenarbeit“ am Desktop gibt es eine gemeinsame Themenauswahl für ganz Baden-Württemberg. Die Suche findet Fachbegriffe und Lernfelder wie „LF 2“. Übergreifende Aufgaben aus beiden Prüfungsteilen stehen unter „Praxisfälle aus dem Bankalltag“. Im Lernpfad behalten sie ihre Zuordnung zu GAP 1 und GAP 2. Die Auswahl wird über die bestehenden Lektions-IDs gespeichert.
+
+Bei „Jetzt üben“ haben noch ungesehene Fragen pro Thema Vorrang. Mit jeder abgeschlossenen Runde aktualisiert sich der Stand über den gewählten Themen. Er zählt auch geübte Fragen aus anderen Bereichen. Die Probearbeit mischt unabhängig davon. Die Lernzettel, Rechenkarten und der Rechencoach unter „Stoff wiederholen“ richten sich nach den einzelnen gewählten Lektionen.
 
 Die zehn Fälle für LF 1, 2, 3, 5, 6, 7, 9, 10, 11 und 13 sind eigene, fiktive Übungen zum Bildungsplan BW. Anregungen für Blockunterricht und englischsprachige Geschäftsdokumente geben die [Willy-Hellpach-Schule Heidelberg](https://willy-hellpach-schule.de/bildungsangebot/kaufmaennische-berufsschule-wirtschaft-verwaltung) und die [Kaufmännische Schule 1 Stuttgart](https://www.ks1-stuttgart.de/index.php/bildungsgaenge/berufsschule/finanzdienstleistungen/bank/bankkaufmann). Die Aufgaben stammen von Bankly und treffen keine Aussage über lokale Prüfungsschwerpunkte.
 

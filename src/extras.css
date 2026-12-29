@@ -418,12 +418,6 @@
 .school-plan.stack {
   gap: 22px;
 }
-.school-plan .study-summary {
-  padding: 15px 18px;
-  background: var(--pale);
-  color: var(--success);
-  border-radius: 15px;
-}
 .study-summary ul {
   margin: 0;
   padding: 3px 4px 3px 20px;
@@ -505,9 +499,6 @@
   }
   .school-plan.stack {
     gap: 14px;
-  }
-  .school-plan .study-summary {
-    padding-block: 12px;
   }
 }
 .fieldtools {
