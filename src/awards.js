@@ -27,6 +27,25 @@ export function validAwardDays(data) {
   return valid
 }
 
+// Another device can correct a previously shared award to a different
+// day while this device is offline. Reconcile only the moved awards as
+// independent credits again, so their old date is no longer an XP floor.
+export function awardCheckpoint(base, local, remote) {
+  let shared = base
+  for (const [key, date] of Object.entries(base?.awardDays || {})) {
+    const left = local.awardDays?.[key], right = remote.awardDays?.[key]
+    if (!left || !right || (left === date && right === date)) continue
+    const [group, id] = key.split(':')
+    if (!Object.hasOwn(awardXP, group) || !base[group]?.[id] || !(shared.days[date] >= awardXP[group])) continue
+    if (shared === base) shared = { ...base, days: { ...base.days } }
+    if (shared[group] === base[group]) shared[group] = { ...base[group] }
+    delete shared[group][id]
+    shared.days[date] -= awardXP[group]
+    if (!shared.days[date]) delete shared.days[date]
+  }
+  return shared
+}
+
 // 'days' is the new ledger, never a device's saved copy. Try the later credit
 // first. At a month boundary the other day may be the only safe choice, even
 // for a bonus earned the following day through the streak.

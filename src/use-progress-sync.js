@@ -118,6 +118,7 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
     const work = navigator.locks
       ? navigator.locks.request(key, { signal }, perform)
       : perform()
+    let retryUnsent = false
     const promise = work.then((result) => {
       if (signal.aborted || stopped) return
       backoff = 0
@@ -131,6 +132,8 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
       if (error === 401 || error === 403) return report('expired')
       report(navigator.onLine === false ? 'offline' : 'waiting')
       backoff = Math.min(120000, backoff ? backoff * 2 : 4000)
+      retryUnsent = navigator.onLine !== false &&
+        (typeof error !== 'number' || error >= 500 || error === 408 || error === 409 || error === 429)
     }).finally(() => {
       clearTimeout(timeout)
       active = null
@@ -141,6 +144,10 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
         schedule(pull, 150)
       } else if (get()?.mode === 'on' && !document.hidden) {
         retry = setTimeout(wake, backoff || periodic())
+      } else if (retryUnsent && backoff <= 16000 && hasChanges()) {
+        // A network can come back before the server is reachable. Try only
+        // unsent edits at 4, 8 and 16 seconds. Never poll a clean hidden tab.
+        retry = setTimeout(reconnect, backoff)
       }
     })
     active = { controller, promise }
@@ -169,13 +176,17 @@ function connect({ user, oauth, key, profileKey, current, set, adopt }) {
   const flush = guard(() => {
     if (hasChanges()) return run(false)
   })
-  const online = guard(async () => {
+  const reconnect = guard(async () => {
     if (!document.hidden) return wake()
     // The in-flight request may still confirm the upload. Only unsent work
     // needs a revision check when the learner is already on another device.
     if (active) await active.promise
     if (!active && hasChanges()) return run(true)
   })
+  const online = () => {
+    backoff = 0
+    return reconnect()
+  }
   const visible = () => {
     if (document.hidden) {
       clearTimeout(retry)

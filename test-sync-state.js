@@ -46,6 +46,18 @@ assert.deepEqual(validAwardDays({
   ...once, clips: { rate: true }, awardDays: { ...once.awardDays, 'clips:rate': yesterday },
 }), {})
 
+// A second device learns that a one-time award moved to an earlier day while
+// it was offline. A local edit must not bring the stale credit back.
+const first = award(empty, 'clips', 'zins', old)
+const stale = award(empty, 'clips', 'zins', yesterday)
+mergeBoth(stale, { ...stale, goal: 50 }, first, first.days, first.awardDays)
+const distinct = award(stale, 'clips', 'rate', yesterday)
+mergeBoth(stale, distinct, first, { [old]: 10, [yesterday]: 10 }, { ...distinct.awardDays, ...first.awardDays })
+mergeBoth(stale, { ...first, goal: 15 }, { ...first, study: true }, first.days, first.awardDays)
+const extra = { ...stale, days: { [yesterday]: 35 } }
+mergeBoth(stale, extra, { ...first, days: { [old]: 10, [yesterday]: 25 } },
+  { [old]: 10, [yesterday]: 50 }, first.awardDays)
+
 // A claimed bonus can depend on the very last day of the previous month.
 const earned = (profile, ...ids) => ({
   ...profile, runner: { bonuses: ids, coins: ids.reduce((n, id) => n + bonusAmount(id), 0) },
@@ -54,6 +66,8 @@ const march = '2026-03-3', april = '2026-04-3'
 const earlier = award(empty, 'cases', '2026-03', old)
 const later = award({ ...empty, days: { [today]: 195 } }, 'cases', '2026-03', yesterday)
 mergeBoth(empty, earlier, earned(later, april), later.days, later.awardDays)
+// A move may need to keep the later day to preserve a claimed streak bonus.
+mergeBoth(earlier, { ...earlier, goal: 15 }, earned(later, april), later.days, later.awardDays)
 // Do not consume a later, unrelated case when the video on the other device has no timestamp.
 const start = { ...empty, days: { [old]: 190 } }
 const film = earned(award(start, 'clips', 'zins', yesterday), march)

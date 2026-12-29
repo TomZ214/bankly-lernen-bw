@@ -40,6 +40,7 @@ async function device(phone, seed) {
     reducedMotion: phone ? 'no-preference' : 'reduce', serviceWorkers: 'block',
   })
   const requests = []
+  let interrupt
   let hold
   const page = await context.newPage()
   page.on('pageerror', (e) => errors.push(e.message))
@@ -74,6 +75,10 @@ async function device(phone, seed) {
     if (!loggedIn) errors.push('Missing login cookie')
     const auto = req.url().endsWith('/abgleich')
     if (auto) requests.push(req.method())
+    if (auto && interrupt === req.method()) {
+      interrupt = null
+      return route.fulfill({ status: 503, json: {} })
+    }
     if (auto && req.method() === 'GET') await hold
     const request = new Request(req.url(), { method: req.method(), headers: req.headers(), body: req.postData() || undefined })
     const response = await handle(request, async () => loggedIn ? user : null, () => auto ? cloud : manual, auto)
@@ -113,7 +118,7 @@ async function device(phone, seed) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
   assert.equal((await read()).theme, theme)
   for (const [k, v] of Object.entries(hardware)) assert.equal((await read()).runner[k], v)
-  return { context, page, text, read, edit, status, focus, hidden, wait, requests, delayChecks: (promise) => { hold = promise } }
+  return { context, page, text, read, edit, status, focus, hidden, wait, requests, interruptOnce: (method) => { interrupt = method }, delayChecks: (promise) => { hold = promise } }
 }
 try {
   const phone = await device(true, { days: { [day]: 45 }, runner: { coins: 230, best: 13, recent: ['b1-1'] } })
@@ -192,6 +197,39 @@ try {
   await desk.wait(['base', 'days', d2], 25)
   assert.deepEqual(snapshot().profile.days, { ...before, [d1]: 15, [d2]: 25 })
   assert.deepEqual((await desk.read()).awardDays, solved.awardDays)
+  assert.deepEqual(progressOf(await desk.read()), progressOf(await phone.read()))
+
+  // A stale device edits its goal after the other device has moved a shared
+  // award to the earlier day. Lose the first response as it comes back online.
+  const credit = 'clips:zins', d3 = '2026-03-31'
+  const video = (d) => ({
+    clips: { zins: true }, days: { ...before, [d1]: 15, [d2]: 25, [d]: (d === d1 ? 15 : 0) + 10 },
+    awardDays: { ...solved.awardDays, [credit]: d },
+  })
+  await phone.context.setOffline(true)
+  await phone.edit(video(d1))
+  await desk.edit(video(d3))
+  await desk.wait(['base', 'awardDays', credit], d3)
+  await desk.context.setOffline(true)
+  await desk.edit({ goal: 30 })
+  await desk.hidden(true)
+  await phone.context.setOffline(false)
+  await phone.wait(['base', 'awardDays', credit], d1)
+  assert.deepEqual(snapshot().profile.days, video(d1).days)
+  const hiddenStart = desk.requests.length
+  desk.interruptOnce('GET')
+  await desk.context.setOffline(false)
+  await desk.wait(['base', 'awardDays', credit], d1)
+  await desk.wait(['base', 'goal'], 30)
+  assert.deepEqual(desk.requests.slice(hiddenStart), ['GET', 'GET', 'PUT'])
+  assert.deepEqual(snapshot().profile.days, video(d1).days)
+  assert.equal(snapshot().profile.goal, 30)
+  assert.deepEqual((await desk.read()).awardDays, video(d1).awardDays)
+  await desk.hidden(false)
+  await desk.edit({ goal: 50 })
+  await desk.wait(['base', 'goal'], 50)
+  await phone.focus()
+  await phone.wait(['base', 'awardDays', credit], d1)
   assert.deepEqual(progressOf(await desk.read()), progressOf(await phone.read()))
 
   await desk.text('Pausieren')

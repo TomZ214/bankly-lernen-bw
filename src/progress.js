@@ -1,7 +1,7 @@
 import { hats } from './run-hats.js'
 import { recentQuestions } from './run-deck.js'
 import { bonusAmount } from './season.js'
-import { reconcileAwards } from './awards.js'
+import { awardCheckpoint, reconcileAwards } from './awards.js'
 
 // A shared snapshot contains learning data, never a login, device preferences or a guest profile.
 const fields = [
@@ -70,8 +70,9 @@ export function mergeProgress(base, local, remote, empty) {
     if (a === undefined || b === undefined || same(start[key][id], b)) return a ?? b
     return conflict(a, b)
   })
-  const days = mapBoth(local.days, remote.days, (a, b, d) => earned(start.days[d], a, b))
-  const awardDays = reconcileAwards(base, local, remote, days)
+  const checkpoint = awardCheckpoint(base, local, remote)
+  const days = mapBoth(local.days, remote.days, (a, b, d) => earned(checkpoint?.days[d], a, b))
+  const awardDays = reconcileAwards(checkpoint, local, remote, days)
   const earlier = start.runner, left = local.runner, right = remote.runner
   const runner = { ...right }
   for (const [k, v] of Object.entries(left)) if (!(k in runner)) runner[k] = v
