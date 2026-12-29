@@ -362,6 +362,9 @@ export class Stage {
   arrange(dt) {
     const { view, clock, resting } = this
     const still = view === 'menu' || view === 'shop'
+    // Keep the full layout while the menu camera moves. Sight checks the
+    // actual camera after shoot(), even when the running view's shortcut is off.
+    this.ctx.trimRows = this.level < 2 && (still || !this.ctx.loose)
     this.nature.frame(dt, clock)
     this.town.frame(dt, clock, still)
     this.track.frame(dt, clock, resting, still)
@@ -395,7 +398,7 @@ export class Stage {
     this.ground.frame(dt, clock)
     this.arrange(dt)
     this.shoot(dt)
-    if (this.level < 2 && !this.ctx.loose) {
+    if (this.ctx.trimRows) {
       this.camera.updateMatrixWorld()
       this.town.trim()
       this.nature.trim()

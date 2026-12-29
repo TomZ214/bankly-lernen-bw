@@ -110,10 +110,12 @@ export class Row {
   frame() {
     const { z } = this.course
     const first = Math.floor((z - 16) / SLOT)
-    const { loose, camera } = this.ctx
-    if (first === this.slot && loose === this.loose && camera.aspect === this.aspect) return
+    const { loose, camera, trimRows } = this.ctx
+    // The countdown needs the full row again even at the same starting position.
+    if (first === this.slot && loose === this.loose && camera.aspect === this.aspect && trimRows === this.trimRows) return
     this.slot = first
     this.loose = loose
+    this.trimRows = trimRows
     this.aspect = camera.aspect
     this.used = {}
     for (const mesh of Object.values(this.props)) {
@@ -131,7 +133,7 @@ export class Row {
       mesh.visible = mesh.count > 0
       if (!mesh.visible) continue
       this.send(mesh)
-      if (!loose && this.level < 2 && !mesh.castShadow) {
+      if (trimRows && !mesh.castShadow) {
         const sight = (mesh.sight ??= new Sight(mesh))
         sight.layout()
         this.sights.push(sight)
