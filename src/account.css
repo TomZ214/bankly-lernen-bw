@@ -2,7 +2,8 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: 20vh 0;
+  padding: 20vh max(24px, env(safe-area-inset-right), env(safe-area-inset-left));
+  text-align: center;
 }
 .account,
 .cloud-section,

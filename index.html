@@ -53,7 +53,37 @@
     <title>Bankly – Berufsschule und GAP für Bankkaufleute</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="bankly-start" class="account-loading">
+        <img src="/mark.svg" width="48" height="48" alt="" />
+        <span role="status"></span>
+        <div hidden><button type="button" class="primary">Neu laden</button></div>
+        <noscript>Bitte aktiviere JavaScript, um Bankly zu öffnen.</noscript>
+      </div>
+    </div>
+    <script>
+      // On a first visit there may not be a cached version to fall back to.
+      // React replaces this screen as soon as its modules are ready.
+      {
+        document.querySelector('#bankly-start [role=status]').textContent = 'Bankly lädt …'
+        const recover = (message) => {
+          const start = document.getElementById('bankly-start')
+          if (!start) return
+          start.querySelector('[role=status]').textContent = message
+          const button = start.querySelector('button')
+          button.parentElement.hidden = false
+          button.onclick = () => location.reload()
+        }
+        const slow = setTimeout(() => recover('Der Start dauert länger als üblich.'), 10000)
+        const failed = (event) => {
+          if (!event.target.matches?.('script[type=module]')) return
+          clearTimeout(slow)
+          recover('Bankly konnte nicht starten. Prüfe deine Verbindung.')
+        }
+        window.addEventListener('error', failed, true)
+        document.addEventListener('DOMContentLoaded', () => window.removeEventListener('error', failed, true), { once: true })
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

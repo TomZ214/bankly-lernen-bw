@@ -10,6 +10,51 @@ const browser = process.argv.includes('--webkit')
     })
 const errors = []
 
+// Before there is a worker or a cached release, the entry or one of its
+// imported modules can fail. The HTML must still offer a usable way back.
+async function firstVisit(offline) {
+  const page = await browser.newPage({
+    viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true,
+    serviceWorkers: 'block', reducedMotion: 'reduce', colorScheme: offline ? 'dark' : 'light',
+  })
+  page.setDefaultTimeout(9500)
+  await page.addInitScript(() => {
+    const key = 'bankly.de.v1'
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+      started: true, introduced: true, startAnimation: false, days: { '2026-03-07': 65 },
+    }))
+  })
+  const held = Promise.withResolvers()
+  await page.clock.install()
+  const asset = offline ? '**/assets/lessons-*.js' : '**/assets/index-*.js'
+  await page.route(asset, async (route) => {
+    if (offline) return route.abort('failed')
+    await held.promise
+    return route.continue()
+  })
+  await page.goto(url, { waitUntil: 'commit' })
+  const start = page.locator('#bankly-start')
+  const retry = start.getByRole('button', { name: 'Neu laden' })
+  if (offline) {
+    await start.getByText('Bankly konnte nicht starten.', { exact: false }).waitFor()
+    assert.equal((await retry.boundingBox()).height >= 44, true)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    await page.unroute(asset)
+    await retry.focus()
+    await page.keyboard.press('Enter')
+  } else {
+    await start.getByText('Bankly lädt …').waitFor()
+    assert.equal(await retry.count(), 0)
+    await page.clock.fastForward(11000)
+    await retry.waitFor()
+    held.resolve()
+  }
+  await page.locator('.home').waitFor()
+  assert.equal(await start.count(), 0)
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bankly.de.v1')).days['2026-03-07']), 65)
+  await page.close()
+}
+
 // Inspect the actual CSS motion at fixed times, independent of the test
 // machine's frame rate. The uninterrupted playback is checked separately.
 async function checkDock(width, height, target, colorScheme, guest = false) {
@@ -77,6 +122,8 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
   await page.close()
 }
 try {
+  await firstVisit(true)
+  await firstVisit(false)
   const page = await browser.newPage({
     viewport: { width: 375, height: 812 },
     reducedMotion: 'no-preference',
@@ -194,7 +241,7 @@ try {
   await checkDock(412, 915, '.landing-top .brand img', 'light', true)
   assert.deepEqual(errors, [])
   console.log(
-    'Startanimation, Logoübergang auf Handy, Desktop und Willkommensseite, Abbruch, Finos Stimme und reduzierte Bewegung OK',
+    'Erststart mit Netzausfall, erneuter Versuch, langsamer Start, Startanimation, Logoübergang auf Handy, Desktop und Willkommensseite, Abbruch, Finos Stimme und reduzierte Bewegung OK',
   )
 } finally {
   await browser.close()
