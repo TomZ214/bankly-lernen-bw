@@ -1,5 +1,5 @@
 // Lets Bankly start without a connection. Online the page always comes from the server, so a new version shows up at once.
-// Videos and everything that belongs to the account never pass through here.
+// Saved movies live in IndexedDB. Never cache video streams or account requests.
 const STORE = 'bankly-1'
 const PAGE = '/'
 const PICTURES = [
@@ -21,7 +21,7 @@ async function load(what) {
   return good(answer) ? answer : fetch(what, { cache: 'reload' })
 }
 async function get(store, path) {
-  const saved = await store.match(path)
+  const saved = await store.match(path, { ignoreVary: path.startsWith('/assets/') })
   if (saved) return saved
   const answer = await load(path)
   if (!good(answer)) throw new Error(path)
@@ -68,7 +68,7 @@ async function fill() {
 async function belongs(store, files, pathname) {
   const name = pathname.split('/').at(-1)
   for (const path of files)
-    if (path.endsWith('.js') && (await (await store.match(path)).text()).includes(name)) return true
+    if (path.endsWith('.js') && (await (await store.match(path, { ignoreVary: true })).text()).includes(name)) return true
   return false
 }
 
@@ -106,10 +106,12 @@ async function open(e) {
     return (await saved) || Response.error()
   }
 }
-// Names of these files change with their contents.
+// Only for same-origin, content-hashed public assets. A worker fetch may omit
+// Origin while module and font requests include it. Vary: Origin must not turn
+// this exact local copy into a cache miss on an offline launch.
 async function fixed(request) {
   const store = await caches.open(STORE)
-  const saved = await store.match(request)
+  const saved = await store.match(request, { ignoreVary: true })
   if (saved) return saved
   const answer = await load(request)
   if (good(answer)) store.put(request, answer.clone()).catch(() => {})
@@ -155,6 +157,8 @@ self.addEventListener('fetch', (e) => {
   const { origin, pathname } = new URL(request.url)
   if (request.method !== 'GET' || origin !== location.origin || request.headers.has('range')) return
   if (pathname.startsWith('/.netlify') || pathname === '/sw.js') return
+  // A saved movie needs today's cover, not the older one from the gallery cache.
+  if (pathname.startsWith('/filme/') && request.cache === 'no-cache') return
   if (request.mode === 'navigate') {
     if (pathname === PAGE || pathname === '/index.html') e.respondWith(open(e))
   } else if (pathname.startsWith('/assets/')) e.respondWith(fixed(request))

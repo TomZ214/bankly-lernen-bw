@@ -2,6 +2,110 @@
   container-type: inline-size;
   margin: 16px 0 8px;
 }
+.clip-loading {
+  margin: 16px 0 8px;
+  aspect-ratio: 4/3;
+  max-height: 62svh;
+  border-radius: 18px;
+  background: #101f36;
+}
+.clip-info {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 18px;
+}
+.clip-info .film-notes {
+  grid-area: 1 / 1 / 2 / -1;
+  min-width: 0;
+  margin: 0;
+}
+.clip-info .film-notes summary {
+  width: fit-content;
+  max-width: 45%;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.clip-info small {
+  grid-column: 1 / -1;
+  color: var(--copy);
+  font-size: 13px;
+}
+.clip-actions {
+  grid-area: 1 / 2;
+  position: relative;
+  align-self: start;
+  justify-self: end;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  max-width: 54cqw;
+}
+.clip-save, .clip-available, .clip-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--teal);
+}
+.clip-delete {
+  color: var(--copy);
+  width: 44px;
+  flex: none;
+  margin-right: -6px;
+  border-radius: 12px;
+}
+.clip-delete:hover, .clip-delete:focus-visible {
+  background: var(--pale);
+}
+.clip-actions button[aria-disabled='true'] {
+  cursor: progress;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clip-actions .lucide-loader-circle {
+    animation: clip-spin 1s linear infinite;
+  }
+  .clip-available .lucide-circle-check {
+    animation: clip-tick .34s cubic-bezier(.15,.83,.3,1.3);
+  }
+  @keyframes clip-spin { to { transform: rotate(360deg); } }
+  @keyframes clip-tick { from { transform: scale(.65); } }
+}
+.clip-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  background: var(--pale);
+  color: var(--teal);
+  text-align: center;
+  font-size: 13px;
+}
+.clip-saved {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  color: #0e2942;
+  background: #87efd3;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 2px 6px;
+}
+@container (max-width: 314px) {
+  .clip-info .film-notes summary, .clip-save, .clip-available {
+    font-size: 13px;
+  }
+  .clip-save, .clip-available {
+    gap: 3px;
+  }
+}
 .clip-frame {
   overflow: hidden;
   border-radius: 18px;

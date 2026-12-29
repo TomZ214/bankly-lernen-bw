@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node test.js && node test-play.js && node test-bugs.js && node test-account.js && node test-sync-state.js && node test-sync.js && node test-launch.js && node test-films.js && node test-player.js && node test-office.js && node test-ledger.js && node test-path.js && node test-home.js && node test-motion.js && node test-cards.js && node test-landing.js && node test-robust.js && node test-details.js && node test-catalog.js && node test-memory.js && node test-schedule.js && node test-navigation.js && node test-exam-score.js && node test-return.js && node test-practice.js && node test-coach.js && node test-error-book.js && node test-gate-review.js && node test-offline.js && node test-run.js",
+    "test": "node test.js && node test-play.js && node test-bugs.js && node test-account.js && node test-sync-state.js && node test-sync.js && node test-launch.js && node test-films.js && node test-player.js && node test-film-download.js && node test-office.js && node test-ledger.js && node test-path.js && node test-home.js && node test-motion.js && node test-cards.js && node test-landing.js && node test-robust.js && node test-details.js && node test-catalog.js && node test-memory.js && node test-schedule.js && node test-navigation.js && node test-exam-score.js && node test-return.js && node test-practice.js && node test-coach.js && node test-error-book.js && node test-gate-review.js && node test-offline.js && node test-run.js",
     "test:load": "node test-load.js",
     "preview": "vite preview"
   },

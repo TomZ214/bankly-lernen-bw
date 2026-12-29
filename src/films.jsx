@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   CirclePlay,
+  BookOpen,
   ArrowRight,
   Search,
   ChevronDown,
@@ -17,7 +18,8 @@ import { askedField, normal, searchKeys } from './search'
 import films from './films.json'
 import { useBack } from './back'
 import { useKept } from './view'
-import { FilmPlayer } from './film-player'
+import { FilmMedia, useOnline, useSavedCovers } from './film-download'
+import { canDownload } from './film-store'
 import { CoachLink } from './coach'
 
 const entries = Object.entries(films)
@@ -51,6 +53,12 @@ export function LessonFilms({ lesson, begin }) {
     ))
 }
 
+function Cover({ src }) {
+  const [failed, setFailed] = useState(null)
+  if (!src || src === failed) return <b className="clip-reading"><BookOpen size={24} /> Text &amp; Aufgabe</b>
+  return <img src={src} alt="" loading="lazy" onError={() => setFailed(src)} />
+}
+
 export function FilmList({ data, begin, topics, videoView, store }) {
   const section = useRef(null)
   const [view, setView] = useKept(store, 'film-list', videoView?.current || {
@@ -59,27 +67,32 @@ export function FilmList({ data, begin, topics, videoView, store }) {
     expanded: false,
   })
   const { query, mode, expanded } = view
+  const covers = useSavedCovers()
+  const online = useOnline()
   const asked = askedField(query)
   const words = query.trim() ? normal(query.trim()).split(/\s+/) : []
   const matching = entries.filter(([, f]) => !topics || f.lessons.some((id) => topics.includes(id)))
   const filtered = matching.filter(([key, f]) => {
     if (mode === 'open' && data.clips[key]) return false
+    if (mode === 'saved' && !covers?.[key]) return false
     if (mode === 'bw' && typeof f.lf === 'number') return false
     if ((mode === '1' || mode === '2') && findField(f.lf).gap !== Number(mode)) return false
     if (asked) return f.lf === asked
     return words.every((word) => searchText[key].includes(word))
   })
+  // Surface saved lessons first on a train while keeping all texts and exercises accessible.
+  if (!online && covers) filtered.sort(([a], [b]) => Number(!!covers[b]) - Number(!!covers[a]))
   const limited = !topics && !query.trim() && mode === 'all' && !expanded
   const shown = limited ? filtered.slice(0, 4) : filtered
   const completed = matching.filter(([key]) => data.clips[key]).length
   useEffect(() => {
-    if (!videoView?.current) return
+    if (!videoView?.current || (!covers && (!online || mode === 'saved'))) return
     const target =
       section.current?.querySelector('[data-film="' + videoView.current.key + '"]') || section.current
     videoView.current = null
     target?.focus({ preventScroll: true })
     target?.scrollIntoView({ block: 'center' })
-  }, [videoView])
+  }, [videoView, covers, mode, online])
   if (!matching.length) return null
   return (
     <section className="videos" ref={section} tabIndex={-1} aria-label="Lernvideos">
@@ -115,6 +128,7 @@ export function FilmList({ data, begin, topics, videoView, store }) {
             <option value="2">GAP 2</option>
             <option value="bw">BW</option>
             <option value="open">Offen</option>
+            {canDownload() && <option value="saved">Offline</option>}
           </select>
         </div>
       )}
@@ -130,11 +144,12 @@ export function FilmList({ data, begin, topics, videoView, store }) {
             }}
           >
             <span className="poster">
-              <img src={'/filme/' + key + '-klein.webp'} alt="" loading="lazy" />
-              <span>
+              <Cover key={String(online)} src={covers?.[key] || (online && '/filme/' + key + '-klein.webp')} />
+              {covers?.[key] && <b className="clip-saved">Offline</b>}
+              {(online || covers?.[key]) && <span>
                 <CirclePlay size={18} />
                 {f.duration}
-              </span>
+              </span>}
             </span>
             <strong>
               {f.title}
@@ -148,7 +163,9 @@ export function FilmList({ data, begin, topics, videoView, store }) {
       </div>
       {!shown.length && (
         <p role="status">
-          {mode === 'open' && !query.trim() ? 'Alle Videoaufgaben gelöst!' : 'Kein passendes Video gefunden.'}
+          {mode === 'saved' && !query.trim()
+            ? covers ? 'Öffne ein Video und tippe auf „Offline speichern“. Dann findest du es hier.' : 'Offline-Videos werden gesucht …'
+            : mode === 'open' && !query.trim() ? 'Alle Videoaufgaben gelöst!' : 'Kein passendes Video gefunden.'}
         </p>
       )}
       {!topics &&
@@ -175,8 +192,7 @@ export function FilmList({ data, begin, topics, videoView, store }) {
 
 export function Film({ session, data, update, exit, go, setModal, modal }) {
   const key = session.film,
-    f = films[key],
-    src = '/filme/' + key
+    f = films[key]
   const [value, setValue] = useState(''),
     [result, setResult] = useState(null),
     [revealed, setRevealed] = useState(false)
@@ -372,11 +388,7 @@ export function Film({ session, data, update, exit, go, setModal, modal }) {
         </small>
       </div>
       <h1>{f.title}</h1>
-      <FilmPlayer key={src} src={src} title={f.title} covered={!!modal?.coach} />
-      <details className="film-notes">
-        <summary>Zum Nachlesen · KI-Stimme</summary>
-        <p>{f.transcript}</p>
-      </details>
+      <FilmMedia key={key} id={key} film={f} covered={!!modal?.coach} />
       <form onSubmit={check} className="box">
         <h3>Jetzt bist du dran</h3>
         <p>{f.question}</p>

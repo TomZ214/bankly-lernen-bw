@@ -6,12 +6,41 @@ const speeds = [0.75, 1, 1.25, 1.5, 2]
 
 // A separate caption area keeps the calculation legible above the native controls.
 // The browser still renders the same WebVTT track in fullscreen or picture-in-picture.
-export function FilmPlayer({ src, title, covered }) {
+export function FilmPlayer({ local, ...props }) {
   const video = useRef(null)
-  const [mode, change] = useState('hidden')
+  const [copy, setCopy] = useState(local)
+  useEffect(() => {
+    if (!local || copy) return
+    const player = video.current
+    // Saving during a lesson must not interrupt playback. Switch on pause or
+    // disconnection and keep the speed, caption preference and exact position.
+    const switchToCopy = () => setCopy({
+      ...local,
+      resume: {
+        time: player.currentTime, play: !player.paused, muted: player.muted, rate: player.playbackRate,
+        volume: player.volume, captions: player.textTracks[0]?.mode !== 'disabled',
+      },
+    })
+    if (player.paused || player.error || !navigator.onLine) return switchToCopy()
+    player.addEventListener('pause', switchToCopy)
+    player.addEventListener('error', switchToCopy)
+    window.addEventListener('offline', switchToCopy)
+    return () => {
+      player.removeEventListener('pause', switchToCopy)
+      player.removeEventListener('error', switchToCopy)
+      window.removeEventListener('offline', switchToCopy)
+    }
+  }, [local, copy])
+
+  return <Playback {...props} video={video} local={copy} key={copy?.mp4 ?? props.src} />
+}
+
+function Playback({ src, title, covered, local, video }) {
+  const resume = local?.resume
+  const [mode, change] = useState(resume?.captions === false ? 'disabled' : 'hidden')
   const [line, speak] = useState('')
   const [lines, prepare] = useState([])
-  const [rate, speed] = useState(1)
+  const [rate, speed] = useState(resume?.rate ?? 1)
   const [problem, fail] = useState(false)
   const [noTrack, missing] = useState(false)
   useEffect(() => {
@@ -56,7 +85,7 @@ export function FilmPlayer({ src, title, covered }) {
     ]
     for (const [node, event, fn] of listeners) node.addEventListener(event, fn)
     // WebKit can leave even a default track disabled until a language is selected.
-    track.mode = 'hidden'
+    track.mode = resume?.captions === false ? 'disabled' : 'hidden'
     if (file.readyState === 2) ready()
     if (file.readyState === 3) missing(true)
     return () => {
@@ -78,12 +107,20 @@ export function FilmPlayer({ src, title, covered }) {
           controls
           playsInline
           preload="metadata"
-          poster={src + '.jpg'}
-          src={src + '.mp4'}
+          poster={local?.jpg ?? src + '.jpg'}
+          src={local?.mp4 ?? src + '.mp4'}
+          onLoadedMetadata={({ currentTarget: player }) => {
+            if (!resume) return
+            player.muted = resume.muted
+            player.volume = resume.volume
+            player.playbackRate = resume.rate
+            if (resume.time) player.currentTime = resume.time
+            if (resume.play && !covered) player.play().catch(() => {})
+          }}
           onRateChange={(e) => speed(e.currentTarget.playbackRate)}
           onError={(e) => { if (e.target === e.currentTarget) fail(true) }}
         >
-          <track kind="captions" label="Deutsch" srcLang="de" src={src + '.vtt'} default />
+          <track kind="captions" label="Deutsch" srcLang="de" src={local?.vtt ?? src + '.vtt'} default />
         </video>
         {mode === 'hidden' && !problem && !noTrack && (
           <div className="clip-caption" aria-live="off">

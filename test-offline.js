@@ -34,6 +34,8 @@ const server = http.createServer(async (req, res) => {
   if (!fs.existsSync(path.join('dist', file))) return res.writeHead(404).end()
   let body = fs.readFileSync(path.join('dist', file))
   if (file === 'index.html' && version === 2) body = body.toString().replaceAll(main, second)
+  // Vite includes Vary: Origin even on the immutable module and font files.
+  if (file.startsWith('assets/')) res.setHeader('Vary', 'Origin')
   res.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body)
 })
 await new Promise((done) => server.listen(0, '127.0.0.1', done))
