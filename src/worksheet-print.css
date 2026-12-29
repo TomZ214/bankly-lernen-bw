@@ -1,0 +1,150 @@
+/* Mounted only while the print dialog is open. Keep navigation, names,
+   account details, previous answers and overlays off the printed page. */
+@page {
+  size: A4;
+  margin: 14mm 16mm 17mm;
+  @bottom-left {
+    content: 'Bankly   /   BogenNr   /   Übungsmaterial';
+    color: #536378;
+    font: 9pt 'DM Sans', sans-serif;
+  }
+  @bottom-right {
+    content: counter(page) '   /   ' counter(pages);
+    color: #263d54;
+    font: 700 9pt 'DM Sans', sans-serif;
+  }
+}
+html, body {
+  display: block !important;
+  background: white !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color-scheme: light;
+}
+body > :not(.worksheet-paper), dialog::backdrop {
+  display: none !important;
+}
+body > .worksheet-paper {
+  display: block;
+  font: 460 10.5pt/1.35 'DM Sans', sans-serif;
+  color: #142941;
+  overflow-wrap: anywhere;
+}
+.worksheet-paper header {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  color: #37576c;
+  border-bottom: 1.5pt solid #058776;
+  padding-bottom: 3mm;
+  margin-bottom: 5mm;
+  font-size: 10pt;
+}
+.worksheet-paper header div {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  font: 950 16pt Nunito, sans-serif;
+  letter-spacing: -.03em;
+  color: #17314b;
+}
+.worksheet-paper header b {
+  margin-left: auto;
+  color: #006f5e;
+}
+.worksheet-paper h1 {
+  font: 900 20pt/1.2 Nunito, sans-serif;
+  color: #142941;
+  letter-spacing: -.025em;
+  margin: 0 0 3mm;
+}
+.paper-student {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-end;
+  margin: 6mm 0 4mm;
+  font-size: 10pt;
+}
+.paper-student i {
+  flex: 1;
+  border-bottom: .7pt solid #567283;
+}
+.paper-student i:first-of-type { flex: 2; }
+.paper-student i:last-of-type { flex: 0 0 12mm; }
+.paper-student i:not(:last-of-type) { margin-right: 3mm; }
+.paper-hint {
+  padding: 1mm 0 3mm;
+  font-weight: 620;
+  color: #036656;
+  font-size: 10.5pt;
+  break-after: avoid;
+}
+.worksheet-paper .paper-exercise {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 9mm 1fr;
+  gap: 2mm;
+  padding: 4mm 0;
+  border-top: .7pt solid #aebeca;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.paper-nr {
+  font: 850 12pt Nunito, sans-serif;
+  color: #007165;
+}
+.worksheet-paper .paper-options {
+  margin-top: 2.5mm;
+  gap: 1.6mm;
+}
+.worksheet-paper .paper-options > div {
+  gap: 2.5mm;
+  padding-left: 6mm;
+  position: relative;
+}
+.worksheet-paper .paper-options > div::before {
+  content: '';
+  position: absolute;
+  top: .7mm;
+  left: 0;
+  width: 3.2mm;
+  height: 3.2mm;
+  border: .8pt solid #41576a;
+  border-radius: .55mm;
+}
+.worksheet-paper .paper-options b {
+  border: none;
+  width: auto;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.worksheet-paper .concise {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3mm;
+}
+.paper-steps {
+  height: 8mm;
+  border-bottom: .8pt dotted #8297b0;
+}
+.paper-key {
+  break-before: page;
+  page-break-before: always;
+}
+.worksheet-paper .paper-key .paper-exercise {
+  padding: 2.5mm 0;
+}
+.paper-key .paper-why {
+  margin-top: .8mm;
+  font-size: 10pt;
+}
+.paper-key .paper-topic {
+  color: #536378;
+  font-size: 9pt;
+  margin-left: 2mm;
+}
+.paper-key strong {
+  color: #006456;
+}

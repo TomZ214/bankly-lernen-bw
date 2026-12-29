@@ -6,6 +6,7 @@ import {
   Calculator,
   Pencil,
   SquarePen,
+  Printer,
   BookOpen,
   ChevronDown,
   ClipboardCheck,
@@ -166,6 +167,10 @@ function Study({ data, selection, setModal, begin, edit, view }) {
             Probearbeit starten
           </button>
         </div>
+        <button className="worksheet-link" type="button" aria-haspopup="dialog"
+          onClick={() => setModal({ worksheet: { selection, count } })}>
+          <Printer size={18} /> Arbeitsblatt erstellen
+        </button>
         {pool.some((q) => data.memo[q.id]) && <ScheduleLink school {...{ data, setModal }} />}
         {errors.length > 0 && <ErrorBookLink school {...{ data, setModal }} />}
         {errors.length > 0 && (

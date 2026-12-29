@@ -61,6 +61,7 @@ import { LibraryArt, SubjectArt } from './library-art'
 import { Dialog } from './session'
 import { CaseDialog } from './exam'
 import { ExamCalculator } from './exam-calculator'
+import { Worksheet } from './worksheet'
 import { GateReview } from './gate-review'
 import { grades } from './run-grades'
 import { measured } from './run-tune'
@@ -1030,6 +1031,7 @@ export function Modal(ctx) {
   const close = () => setModal(m.returnTo ?? null)
   if (m.gateReview) return <GateReview {...ctx} close={close} />
   if (m.calculator) return <ExamCalculator close={close} />
+  if (m.worksheet) return <Worksheet {...m.worksheet} close={close} />
   if (m.schedule) return <Schedule {...ctx} close={close} />
   if (m.book) return <ErrorBook {...ctx} close={close} />
   if (m.coach) return <Coach exercise={m.coach} close={close} />
