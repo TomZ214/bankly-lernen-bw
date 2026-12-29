@@ -856,6 +856,54 @@ async function lost(browser) {
   p.errors = p.errors.filter((e) => !/context lost/i.test(e))
   return p
 }
+// Leaving with one picture still decoding and the others in flight releases the unfinished scene.
+async function abandoned(browser) {
+  const p = await browser.newPage({ viewport: { width: 320, height: 680 }, reducedMotion: 'reduce' })
+  p.errors = []
+  p.on('pageerror', (e) => p.errors.push(e.message))
+  await p.addInitScript((data) => {
+    localStorage.setItem('bankly.de.v1', JSON.stringify(data))
+    const fetch = window.fetch
+    const decode = window.createImageBitmap
+    window.pending = []
+    let first = true
+    window.fetch = (url, options) => {
+      if (!/\/lauf\/.*\.webp/.test(url)) return fetch(url, options)
+      if (first) {
+        first = false
+        return fetch(url, options)
+      }
+      const { signal } = options
+      window.pending.push(signal)
+      return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true }))
+    }
+    window.createImageBitmap = async (...args) => {
+      const image = (window.decoded = await decode(...args))
+      await new Promise((resolve) => (window.release = resolve))
+      return image
+    }
+  }, { ...start, runner: { level: 0 } })
+  await p.goto(url)
+  await p.getByText('Üben', { exact: true }).filter({ visible: true }).first().click()
+  await p.locator('.run-promo').click()
+  await p.waitForFunction(() => window.release && window.pending.length)
+  await p.evaluate(() => {
+    const renderer = document.querySelector('.lauf.load canvas').stage.renderer
+    const dispose = renderer.dispose.bind(renderer)
+    window.disposals = 0
+    renderer.dispose = () => {
+      window.disposals++
+      dispose()
+    }
+  })
+  await p.keyboard.press('Escape')
+  await p.locator('.run-promo').waitFor()
+  await p.evaluate(() => window.release())
+  await p.waitForFunction(() => window.decoded.width === 0)
+  assert.equal(await p.evaluate(() => window.disposals), 1)
+  assert(await p.evaluate(() => window.pending.every((signal) => signal.aborted)))
+  return p
+}
 // The menu is there before the 3D picture. Who is quick starts as soon as everything is ready.
 async function early(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
@@ -1135,7 +1183,7 @@ const launch = () =>
 // one browser share the drawing process, and a test that draws without a break would hold up the other one.
 const browsers = await Promise.all([launch(), launch()])
 try {
-  const all = { ticket, code, win, lose, leave, restart, lost, early, steady, offline, shaders, choice, rewards }
+  const all = { ticket, code, win, lose, leave, restart, lost, abandoned, early, steady, offline, shaders, choice, rewards }
   // node test-run.js lose offline: only these
   const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(all)
   const done = []

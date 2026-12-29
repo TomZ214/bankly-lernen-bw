@@ -227,6 +227,21 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     let dark = 0
     let shape = null
     let slow = 0
+    // The renderer belongs to this attempt even while open() is still waiting for pictures.
+    let owned = null
+    function close() {
+      if (gone) return
+      gone = true
+      cancelAnimationFrame(frame)
+      clearTimeout(slow)
+      box.removeEventListener('webglcontextrestored', restored)
+      later.current.forEach(clearTimeout)
+      removeEventListener('resize', onResize)
+      owned?.dispose()
+      owned = stage.current = null
+      live.current.info = live.current.tune = null
+      quiet()
+    }
     const fail = (why) => {
       if (gone || mode.current === 'fail') return
       // What was reached so far still counts.
@@ -235,6 +250,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
         c.phase = 'over'
         live.current.finish()
       }
+      close()
       setReason(why)
       change('fail')
     }
@@ -244,12 +260,12 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     }
     const setLevel = (...how) => stage.current?.setLevel(...how)
     // Builds the picture. This happens again if the browser took the graphics away in the meantime.
-    let making = null
     let work = null
     async function build() {
       const old = stage.current
       if (!old) fresh()
       const s = new Stage(canvas.current, shape, { calm: calm.matches, level: saved.current.level })
+      owned = s
       const auto = saved.current.level === undefined
       tuner = new Tuner(setLevel, s.level, !auto)
       s.setLevel(s.level, tuner.soft)
@@ -265,7 +281,6 @@ export default function Run({ data, update, exit, go, setModal, session }) {
           device,
         ].filter(Boolean).join(' · ')
       }
-      making = s
       live.current.tune = (level) => {
         tuner = new Tuner(setLevel, level ?? guess(s.renderer.getContext()), level !== undefined)
         setLevel(tuner.level, tuner.soft, level === undefined)
@@ -274,14 +289,14 @@ export default function Run({ data, update, exit, go, setModal, session }) {
       try {
         await s.open(course.current)
       } catch (error) {
-        if (gone || s !== making) return work
-        s.dispose()
+        if (gone) return
+        if (s !== owned) return work
         console.error(error)
         throw Object.assign(new Error('Bilder fehlen'), { why: 'net' })
       }
       // The browser took the graphics away while loading: the next attempt is already on its way.
-      if (s !== making) return work
-      if (gone) return s.dispose()
+      if (gone) return
+      if (s !== owned) return work
       if (old) s.view = old.view
       s.wear(saved.current.hat)
       stage.current = s
@@ -289,10 +304,11 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     function restored() {
       // The graphics are back, so the limit of five seconds in tick() ends. Building may take longer on a busy device.
       dark = Infinity
-      if (making !== stage.current) making?.dispose()
-      stage.current?.dispose()
+      owned?.dispose()
+      owned = null
       work = build()
       work.then(() => {
+        if (gone) return
         dark = 0
         if (mode.current === 'pause') stage.current?.frame(0)
       }, (error) => fail(error.why || '3d'))
@@ -340,8 +356,9 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     const box = canvas.current
     box.addEventListener('webglcontextrestored', restored)
     slow = setTimeout(() => mode.current === 'load' && fail('net'), 25000)
+    const request = (models ??= loadModels())
     Promise.all([
-      (models ??= loadModels()),
+      request,
       document.fonts.load('900 40px "Nunito"', 'Äß€').catch(() => null),
     ])
       .then(
@@ -350,7 +367,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
           return gone || build()
         },
         (error) => {
-          models = null
+          if (models === request) models = null
+          if (gone) return
           console.error(error)
           fail('net')
         },
@@ -373,17 +391,7 @@ export default function Run({ data, update, exit, go, setModal, session }) {
         console.error(error)
         fail(error.why || '3d')
       })
-    return () => {
-      gone = true
-      cancelAnimationFrame(frame)
-      clearTimeout(slow)
-      box.removeEventListener('webglcontextrestored', restored)
-      later.current.forEach(clearTimeout)
-      removeEventListener('resize', onResize)
-      stage.current?.dispose()
-      stage.current = null
-      quiet()
-    }
+    return close
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt])
 

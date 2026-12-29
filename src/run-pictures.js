@@ -9,20 +9,24 @@ const bitmaps = typeof createImageBitmap === 'function' && !(/^((?!chrome|androi
 
 // Pictures from public/lauf. "ready" resolves when all of them have arrived.
 export function pictures() {
-  const all = []
+  const all = new Set()
   const loading = []
+  // One controller per scene, so leaving it cannot cancel the next attempt.
+  const loader = bitmaps ? new ImageBitmapLoader() : null
+  loader?.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
   const load = (name, { colour = false, repeat = true, mips = true } = {}) => {
     const url = runAsset(name)
     let texture
     const job = new Promise((resolve, reject) => {
-      if (!bitmaps) return (texture = new TextureLoader().load(url, resolve, undefined, reject))
+      if (!loader) return (texture = new TextureLoader().load(url, resolve, undefined, reject))
       texture = new Texture()
       texture.flipY = false
-      const loader = new ImageBitmapLoader()
-      loader.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
       loader.load(url, (image) => {
-        texture.image = image
-        texture.needsUpdate = true
+        // Aborting a fetch cannot stop a decode that has already started.
+        if (all.has(texture)) {
+          texture.image = image
+          texture.needsUpdate = true
+        } else image.close()
         resolve()
       }, undefined, reject)
     })
@@ -34,26 +38,22 @@ export function pictures() {
     texture.anisotropy = 8
     // Without smaller copies: only good for pictures that are never drawn smaller than they are
     if (!mips) (texture.generateMipmaps = false), (texture.minFilter = LinearFilter)
-    all.push(texture)
+    all.add(texture)
     return texture
+  }
+  const drop = (texture) => {
+    if (!all.delete(texture)) return
+    texture.dispose()
+    texture.image?.close?.()
+    texture.image = null
   }
   return {
     load,
     ready: () => Promise.all(loading),
-    // Gives back the memory of a picture that is not needed any more
-    drop(texture) {
-      const i = all.indexOf(texture)
-      if (i < 0) return
-      all.splice(i, 1)
-      texture.dispose()
-      texture.image?.close?.()
-      texture.image = null
-    },
+    drop,
     dispose() {
-      for (const t of all) {
-        t.dispose()
-        t.image?.close?.()
-      }
+      loader?.abort()
+      for (const texture of all) drop(texture)
     },
   }
 }

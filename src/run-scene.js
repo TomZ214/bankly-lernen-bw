@@ -429,6 +429,7 @@ export class Stage {
   }
   dispose() {
     this.stopped = true
+    if (this.canvas.stage === this) this.canvas.stage = null
     this.canvas.removeEventListener('webglcontextlost', this.lost)
     this.parts.forEach((p) => p.dispose())
     this.pictures.dispose()
