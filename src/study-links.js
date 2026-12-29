@@ -18,6 +18,11 @@ const guideLessons = {
   13: ['13-1', '13-4'],
 }
 
+export function guideForLesson(id) {
+  const key = Object.keys(guideLessons).find((lf) => guideLessons[lf].includes(id))
+  return key && Number(key)
+}
+
 // Calculation cards have unique titles, but their position in a deck may change.
 // No current lesson works through a deductible followed by partial reimbursement.
 const cardLessons = {

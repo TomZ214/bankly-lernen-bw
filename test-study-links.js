@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { cards } from './src/cards.js'
 import { guides } from './src/guides.js'
-import { studyLinks } from './src/study-links.js'
+import { guideForLesson, studyLinks } from './src/study-links.js'
+import { challenges, challengeField, fieldChallenges, guideChallenge } from './src/challenge.js'
 import { schoolRound } from './src/random.js'
 
 const lessons = ['early', 'late', 'bw', 'extra1', 'extra2', 'extraBW', 'praxis', 'mehr']
@@ -23,6 +24,26 @@ assert.deepEqual(titles('2-10'), ['Geldautomat in Prag'])
 assert.deepEqual(titles('B-2', '8-2'), ['Restbetrag nach der Wiederanlage'])
 assert.deepEqual(titles('W-6'), ['Reales BIP je Einwohner'])
 assert.deepEqual(links('4-5', '1-0', '2-10'), links('2-10', '1-0', '4-5'))
+
+// The link in a lesson and the one in school must teach the same skill.
+for (const { id } of lessons) assert.equal(guideForLesson(id), links(id).guides[0])
+const guideCases = { '1-0': '1-vertrag', '7-7': '7-buchung', '12-0': '12-rente', 'B-1': '9', '3-2': '2' }
+for (const [lesson, id] of Object.entries(guideCases)) {
+  const lf = guideForLesson(lesson)
+  assert.equal(guideChallenge(lf), id)
+  assert.equal(challengeField(id), lf)
+  assert(fieldChallenges(lf).includes(id))
+}
+for (const [id, task] of Object.entries(challenges)) {
+  assert(guides[challengeField(id)])
+  assert(task.tip && Object.keys(task.hints).length >= 2)
+  assert(!Object.hasOwn(task.hints, task.answer))
+  assert.equal(task.steps.length, 3)
+  assert(task.steps.every(([label, explanation]) => label && explanation))
+}
+assert.equal(challenges['1-vertrag'].answer, 140 * .85 + 16 - 86.5)
+assert.equal(challenges['7-buchung'].answer, 1480 - 620 - 380)
+assert.equal(challenges['12-rente'].answer, +(2400 * 1.03 * 1.02 - 1560 - 5160 / 12).toFixed(2))
 
 const all = studyLinks(lessons)
 assert.deepEqual(all.guides, Object.keys(guides).map(Number))

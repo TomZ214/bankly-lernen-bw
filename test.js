@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { decks } from './src/vault-data.js'
-import { challenges } from './src/challenge.js'
+import { challengeField, challenges } from './src/challenge.js'
 const fields = ['early', 'late', 'bw'].flatMap((n) => JSON.parse(fs.readFileSync('src/' + n + '.json')))
 for (const name of ['extra1', 'extra2', 'extraBW', 'praxis', 'mehr']) {
   for (const { lf, lessons } of JSON.parse(fs.readFileSync('src/' + name + '.json'))) {
@@ -184,7 +184,7 @@ try {
   const before = await xp()
   for (const gap of [1, 2]) {
     await text('GAP ' + gap)
-    const cases = Object.keys(challenges).filter((key) => (gap === 1 ? Number(key) <= 5 : Number(key) > 5))
+    const cases = Object.keys(challenges).filter((key) => (gap === 1 ? challengeField(key) <= 5 : challengeField(key) > 5))
     for (const id of cases) {
       await p.getByLabel('Profi-Fall auswählen').selectOption(id)
       await text('Profi-Fall starten')
@@ -225,7 +225,7 @@ try {
     await text('Fertig')
     await p.setViewportSize({ width: 1280, height: 800 })
   }
-  assert.equal(await xp(), before + 13 * 15 + 2 * 24)
+  assert.equal(await xp(), before + Object.keys(challenges).length * 15 + 2 * 24)
   await text('GAP 1')
   await text('Klassenarbeit')
   for (const subject of ['Zinsen berechnen', 'Anleihen und Rendite']) {
@@ -263,7 +263,7 @@ try {
   assert.equal((await state()).mistakes.length, 0)
   assert.deepEqual((await state()).done, { '2-0': 4 })
   console.log(
-    'Gerätedesign, Icons, gespeicherter Lernstand, 13 Profi-Fälle, beide Tresore und Probearbeit OK',
+    'Gerätedesign, Icons, gespeicherter Lernstand, 16 Profi-Fälle, beide Tresore und Probearbeit OK',
   )
   await text('Prüfung')
   await text('Kurztest starten')

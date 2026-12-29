@@ -64,8 +64,81 @@ try {
     assert.deepEqual(saved.subjects, subjects)
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
+  // Old saves keep their original field cases. Each new guided case earns XP once, independently.
+  const offer = (profile) => find('input[type=file]').setInputFiles({
+    name: 'schule.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ version: 2, profile })),
+  })
+  const load = async (profile) => {
+    await offer(profile)
+    await page.getByText('Lernstand übernehmen', { exact: true }).tap()
+    await page.getByText('Lernstand übernommen.').waitFor()
+  }
+  const school = async () => {
+    await find('.mobileNav').getByText('Schule', { exact: true }).tap()
+    await resources.waitFor()
+  }
+  const legacy = { ...await state(), subjects: ['1-0', '7-7', '12-0'], solved: { 1: true, 7: true, 12: true } }
+  await find('.profile').first().tap()
+  await load(legacy)
+  await school()
+  const xp = (data) => Object.values(data.days).reduce((a, b) => a + b, 0)
+  const open = async (lf) => {
+    await resources.getByRole('button', { name: new RegExp('^Lernfeld ' + lf + ' ·') }).tap()
+    await page.getByText('Profi-Fall ausprobieren', { exact: true }).tap()
+    await find('dialog .profi').waitFor()
+    assert.equal(await find('dialog .eyebrow').innerText().then((s) => s.toLowerCase()), 'lernfeld ' + lf + ' · profi-fall')
+  }
+  const input = find('dialog .profi input')
+  const check = () => page.getByText('Ergebnis prüfen', { exact: true }).tap()
+  const finish = () => page.getByText('Fertig', { exact: true }).tap()
+  for (const [lf, id, question, wrong, clue, answer] of [
+    [1, '1-vertrag', /Taschengeld/, '18,50', /anderen Zweck/, '48,50 €'],
+    [7, '7-buchung', /Girokonten/, '1.100', /Forderung/, '480'],
+    [12, '12-rente', /Rentenbeginn/, '530', /zweiten Jahr/, '531,44'],
+  ]) {
+    await open(lf)
+    assert.match(await find('dialog h2').innerText(), question)
+    const previous = await state()
+    await input.fill(wrong)
+    await check()
+    await find('.case-hint.bad').filter({ hasText: clue }).waitFor()
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.profi input'))
+    assert.equal(await input.getAttribute('aria-invalid'), 'true')
+    assert.deepEqual((await state()).days, previous.days)
+    const y = (await input.boundingBox()).y
+    await input.fill(answer)
+    assert.equal(await input.getAttribute('aria-invalid'), 'false')
+    assert.match(await find('.case-hint').textContent(), clue)
+    assert(Math.abs((await input.boundingBox()).y - y) < 3, 'Hinweis darf das Eingabefeld nicht verschieben')
+    await check()
+    await find('#case-feedback').getByText(/15 XP/).waitFor()
+    assert.equal(await find('.case-worked li').count(), 3)
+    await find('.case-worked summary').tap()
+    await find('.case-worked .case-prompt').waitFor()
+    assert.deepEqual((await state()).solved, { ...previous.solved, [id]: true })
+    assert.equal(xp(await state()), xp(previous) + 15)
+    assert(await find('dialog').evaluate((d) => d.scrollWidth <= d.clientWidth))
+    await finish()
+  }
+  const done = await state()
+  await find('.profile').first().tap()
+  await offer({ ...done, solved: { '1-fremd': true } })
+  await page.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  assert.deepEqual((await state()).solved, done.solved)
+  await load(legacy)
+  assert.deepEqual((await state()).solved, legacy.solved)
+  await load(done)
+  await school()
+  await open(7)
+  await input.fill('480')
+  await check()
+  await find('#case-feedback').getByText('Richtig!', { exact: true }).waitFor()
+  await finish()
+  assert.deepEqual((await state()).days, done.days)
+  assert.deepEqual((await state()).solved, done.solved)
   assert.deepEqual(errors, [])
-  console.log((wk ? 'WebKit' : 'Chromium') + ' · Schule bei 320 px · passender Rechencoach, Rechenkarte und 2 × 5 Fragen ohne Dopplung')
+  console.log((wk ? 'WebKit' : 'Chromium') + ' · Schule bei 320 px · passender Rechencoach, Rechenkarte und 2 × 5 Fragen ohne Dopplung, 3 Profi-Fälle mit Korrektur, Sicherung und XP')
 } finally {
   await browser.close()
 }

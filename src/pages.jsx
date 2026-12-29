@@ -52,7 +52,8 @@ import { Backup } from './backup'
 import { guides } from './guides'
 import { cards } from './cards'
 import { AmountText } from './question'
-import { challenges } from './challenge'
+import { challenges, fieldChallenges, guideChallenge } from './challenge'
+import { guideForLesson } from './study-links'
 import { Advanced, parseInput } from './advanced'
 import { Coach } from './coach'
 import { makeCase } from './coach-cases'
@@ -230,13 +231,13 @@ function Field({ f, data, show, details = false, lesson, setModal, view, found, 
               <ChevronRight />
             </button>
           ))}
-          {!found && challenges[f.lf] && (
-            <button className="line" onClick={() => setModal({ challenge: f.lf })}>
-              <Calculator />
-              {data.solved[f.lf] ? 'Profi-Fall wiederholen' : 'Profi-Fall lösen'}
+          {!found && fieldChallenges(f.lf).map((id) => (
+            <button key={id} className="line" onClick={() => setModal({ challenge: id })}>
+              {data.solved[id] ? <Check aria-label="Gelöst" /> : <Calculator />}
+              Profi-Fall · {challenges[id].title}
               <ChevronRight />
             </button>
-          )}
+          ))}
           {!found && cards[f.lf] && (
             <button className="line" onClick={() => setModal({ cards: cards[f.lf], title: label(f.lf) })}>
               <Layers />
@@ -472,7 +473,7 @@ export function Stats({ data, show, go, setModal }) {
       <Memory {...{ data, setModal }} />
       <article className="box">
         <h3>Profi-Fälle & Tresore</h3>
-        <p>{Object.keys(data.solved).length} von 13 Profi-Fällen gelöst</p>
+        <p>{Object.keys(data.solved).length} von {Object.keys(challenges).length} Profi-Fällen gelöst</p>
         {[1, 2].map((n) => (
           <div key={n} className="log between">
             <span>
@@ -1066,7 +1067,7 @@ export function Modal(ctx) {
         )}
         <button
           className={m.returnTo ? 'secondary wide' : 'primary wide'}
-          onClick={() => setModal({ challenge: m.guide, returnTo: m.returnTo })}
+          onClick={() => setModal({ challenge: guideChallenge(m.guide), returnTo: m.returnTo })}
         >
           Profi-Fall ausprobieren <ArrowRight size={17} />
         </button>
@@ -1074,7 +1075,7 @@ export function Modal(ctx) {
     )
   }
   if (m.cards) return <Cards deck={m} close={close} />
-  if (m.challenge) return <Advanced go={go} lf={m.challenge} data={data} update={update} close={close} />
+  if (m.challenge) return <Advanced go={go} id={m.challenge} data={data} update={update} close={close} />
   if (m.item) return <CaseDialog modal={m} close={close} />
   let content
   if (m === 'fields')
@@ -1137,6 +1138,9 @@ export function Modal(ctx) {
       </>
     )
   else {
+    const guide = guideForLesson(m.id)
+    const material = guide ?? m.lf
+    const exercise = guide ? guideChallenge(guide) : m.lf
     const field = findField(m.lf),
       first = field.lessons.find((l) => !data.done[l.id]),
       preview = first && first !== m && !data.done[m.id]
@@ -1170,16 +1174,16 @@ export function Modal(ctx) {
             Spiel · Buchungswerkstatt
           </button>
         )}
-        {guides[m.lf] && (
-          <button className="secondary wide" onClick={() => setModal({ guide: m.lf, returnTo: m })}>
+        {guides[material] && (
+          <button className="secondary wide" onClick={() => setModal({ guide: material, returnTo: m })}>
             <BookOpen size={18} />
             Lernzettel lesen
           </button>
         )}
-        {challenges[m.lf] && (
-          <button className="secondary wide" onClick={() => setModal({ challenge: m.lf, returnTo: m })}>
+        {challenges[exercise] && (
+          <button className="secondary wide" onClick={() => setModal({ challenge: exercise, returnTo: m })}>
             <Calculator size={19} />
-            Profi-Fall zum Lernfeld
+            Profi-Fall · {challenges[exercise].title}
           </button>
         )}
         {preview && (

@@ -9,6 +9,13 @@ const empty = progressOf({
   cases: {}, worn: {}, vault: {}, arcade: {}, flash: {}, runner: {},
 })
 const day = '2026-04-04'
+// A guide and the original case have different IDs. One guided case on two devices still earns 15 XP.
+const fromPhone = { ...empty, days: { [day]: 15 }, solved: { '7-buchung': true } }
+const fromDesk = { ...empty, days: { [day]: 30 }, solved: { 7: true, '7-buchung': true } }
+const combinedCases = mergeProgress(empty, fromPhone, fromDesk, empty)
+assert.deepEqual(combinedCases.solved, fromDesk.solved)
+assert.deepEqual(combinedCases.days, { [day]: 30 })
+
 const cloud = mockStore()
 const api = endpoint(cloud, 'anna')
 const profile = (xp, id, fields) => ({

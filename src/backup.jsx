@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Download, Upload } from 'lucide-react'
 import { day, defaults, isDay, lessons, paths, questions, sum } from './model'
 import films from './films.json'
+import { challenges } from './challenge'
 import { hats } from './run-hats'
 import { HISTORY, isBlitzId } from './run-deck'
 import { isNote } from './memory'
@@ -92,7 +93,7 @@ export function decode(raw) {
     !record(p.done, (id, n) => lessonIds.has(id) && [4, 5].includes(n)) ||
     !record(p.days, (d, n) => isDay(d) && count(n)) ||
     p.runner.bonuses?.some((id) => !canClaimBonus(p.days, id)) ||
-    !record(p.solved, (lf, v) => /^([1-9]|1[0-3])$/.test(lf) && v === true) ||
+    !record(p.solved, (id, v) => Object.hasOwn(challenges, id) && v === true) ||
     !record(p.vault, (gap, v) => ['1', '2'].includes(gap) && count(v.count) && count(v.best)) ||
     !Array.isArray(p.results) ||
     p.results.length > 40 ||

@@ -8,7 +8,7 @@ Deutschsprachige Web-App für die Berufsschule und die gestreckte Abschlussprüf
 - 167 Lektionen mit 835 eigenen Auswahlfragen, Erklärungen und Rechenwegen
 - „Fino Run“, ein 3D-Laufspiel mit 428 Blitzfragen, eigener WiSo-Auswahl für BW, vier Etappen vom Schwarzwald bis zum Bodensee, Kleiderschrank und Wiederholung falscher Antworten
 - Klassenarbeiten aus frei kombinierbaren Schulthemen, mit Merksätzen, passenden Lernzetteln und Rechenkarten, Probearbeiten und Ergebnissen je Thema
-- 13 Lernzettel mit Lösungsbeispielen und 13 Profi-Fälle mit freier Zahleneingabe
+- 13 Lernzettel mit Lösungsbeispielen und 16 Profi-Fälle mit freier Zahleneingabe und Hinweisen zu typischen Rechenfehlern
 - Rechencoach mit sieben Aufgabentypen und je 48 Zahlenvarianten
 - Tresor-Challenge für beide Prüfungsteile mit 48 Begriffspaaren und Rechenaufgaben
 - Beleg-Detektiv mit variablen Abrechnungen und Ablauf-Puzzle mit zwölf fachlichen Abläufen

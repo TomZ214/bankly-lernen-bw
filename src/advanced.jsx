@@ -1,14 +1,16 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle, Lightbulb, Brain } from 'lucide-react'
 import { day, label, paths } from './model'
-import { challenges } from './challenge'
+import { challenges, challengeField, fieldChallenges } from './challenge'
+import { AmountText, QuestionText } from './question'
+import { amount } from './coach-cases'
 import { Earned } from './pass'
 import { Dialog } from './session'
 import { useKept } from './view'
 
 export function AdvancedPicker({ data, setModal, view }) {
-  const available = paths[data.gap].filter((n) => challenges[n])
-  const active = data.view[data.gap]
+  const available = paths[data.gap].flatMap(fieldChallenges)
+  const active = String(data.view[data.gap])
   const [picked, pick] = useKept(view, 'case-' + data.gap, available.includes(active) ? active : available[0])
   return (
     <article className="box">
@@ -20,10 +22,10 @@ export function AdvancedPicker({ data, setModal, view }) {
         Rechne in mehreren Schritten und gib dein Ergebnis selbst ein. Für jeden erstmals gelösten Fall
         bekommst du 15 XP.
       </p>
-      <select aria-label="Profi-Fall auswählen" value={picked} onChange={(e) => pick(Number(e.target.value))}>
+      <select aria-label="Profi-Fall auswählen" value={picked} onChange={(e) => pick(e.target.value)}>
         {available.map((n) => (
           <option key={n} value={n}>
-            {data.solved[n] ? '✓ ' : ''}LF {n} · {challenges[n].title}
+            {data.solved[n] ? '✓ ' : ''}LF {challengeField(n)} · {challenges[n].title}
           </option>
         ))}
       </select>
@@ -48,84 +50,119 @@ export function parseInput(value, unit) {
   if (!/^(?:\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)$/.test(t)) return null
   return Number(t.replace(/\.(?=\d{3}(?:\.|,|$))/g, '').replace(',', '.'))
 }
-export function Advanced({ lf, data, update, close, go }) {
-  const [value, setValue] = useState(''),
-    [status, setStatus] = useState(null)
-  const task = challenges[lf],
-    solved = status === 'success' || status === 'repeat',
-    finished = solved || status === 'solution'
+export function Advanced({ id, data, update, close, go }) {
+  const [value, setValue] = useState('')
+  const [result, mark] = useState(null)
+  const field = useRef(null)
+  const feedback = useRef(null)
+  const task = challenges[id]
+  const status = result?.status
+  const solved = status === 'success' || status === 'repeat'
+  const finished = solved || status === 'solution'
+  const editing = result && result.attempt !== value
+
+  useEffect(() => {
+    if (!result) return
+    if (finished) {
+      feedback.current.closest('dialog').scrollTop = 0
+      feedback.current.focus({ preventScroll: true })
+      return
+    }
+    field.current.focus({ preventScroll: true })
+    field.current.select()
+    field.current.form.scrollIntoView({ block: 'nearest' })
+    feedback.current.scrollIntoView({ block: 'nearest' })
+  }, [result, finished])
+
   function check(e) {
     e.preventDefault()
     if (finished) return
     const raw = parseInput(value, task.unit)
-    if (raw === null) return setStatus('invalid')
-    if (raw !== task.answer) return setStatus('wrong')
-    if (data.solved[lf]) return setStatus('repeat')
+    if (raw === null) return mark({
+      status: 'invalid', attempt: value,
+      message: 'Gib eine Zahl mit höchstens zwei Nachkommastellen ein.',
+    })
+    if (raw !== task.answer) return mark({
+      status: 'wrong', attempt: value, message: task.hints[raw] ?? task.tip,
+    })
+    if (data.solved[id]) return mark({ status: 'repeat' })
     const today = day()
     update({
-      solved: { ...data.solved, [lf]: true },
+      solved: { ...data.solved, [id]: true },
       days: { ...data.days, [today]: (data.days[today] || 0) + 15 },
     })
-    setStatus('success')
+    mark({ status: 'success' })
   }
   return (
     <Dialog close={close}>
-      <small className="eyebrow">{label(lf)} · Profi-Fall</small>
+      <small className="eyebrow">{label(challengeField(id))} · Profi-Fall</small>
       <h2 id="dialogtitle">{task.title}</h2>
-      <p>{task.prompt}</p>
-      <form onSubmit={check}>
-        <label className="num-input">
-          Dein Ergebnis
-          <span>
-            <input
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              disabled={finished}
-              placeholder="0,00"
-              value={value}
-              onChange={(e) => {
-                setStatus(null)
-                setValue(e.target.value)
-              }}
-            />
-            {task.unit}
-          </span>
-        </label>
-        <div aria-live="polite">
-          {status === 'invalid' && (
-            <p className="bad">Gib eine Zahl mit höchstens zwei Nachkommastellen ein.</p>
-          )}
-          {status === 'wrong' && (
-            <p className="bad">
-              Das Ergebnis stimmt noch nicht. Prüfe deinen Rechenweg oder vergleiche ihn mit der Lösung.
-            </p>
-          )}
-          {finished && (
-            <div className="tip">
-              <h3 className="withicon">
+      {finished ? (
+        <>
+          <div className="case-worked" ref={feedback} tabIndex={-1} aria-labelledby="case-feedback">
+            <div className={'case-answer' + (solved ? ' correct' : '')} role="status" id="case-feedback">
+              <strong className="withicon">
                 {solved ? <CheckCircle size={20} /> : <Lightbulb size={20} />}
                 {solved ? 'Richtig!' + (status === 'success' ? ' +15 XP' : '') : 'Lösungsweg'}
-              </h3>
-              <p>{task.solution}</p>
+              </strong>
+              <b>{amount(task.answer, task.unit)}</b>
             </div>
-          )}
-        </div>
-        {!finished && (
-          <button className="primary wide" disabled={!value.trim()} type="submit">
-            Ergebnis prüfen
-          </button>
-        )}
-      </form>
-      {status === 'success' && <Earned {...{ data, xp: 15, go }} />}
-      {finished ? (
-        <button className="primary wide" onClick={close}>
-          Fertig
-        </button>
+            <ol>
+              {task.steps.map(([title, detail]) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <AmountText text={detail} />
+                </li>
+              ))}
+            </ol>
+            <details>
+              <summary>Aufgabe nachlesen</summary>
+              <p className="case-prompt"><QuestionText prompt={task.prompt} /></p>
+            </details>
+          </div>
+          {status === 'success' && <Earned {...{ data, xp: 15, go }} />}
+          <button className="primary wide" onClick={close}>Fertig</button>
+        </>
       ) : (
-        <button className="secondary wide" onClick={() => setStatus('solution')}>
-          Lösung anzeigen
-        </button>
+        <>
+          <p className="case-prompt"><QuestionText prompt={task.prompt} /></p>
+          <form className="profi" onSubmit={check}>
+            <label className="num-input">
+              Dein Ergebnis
+              <span>
+                <input
+                  ref={field}
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  placeholder="0,00"
+                  value={value}
+                  aria-invalid={!!result && !editing}
+                  aria-describedby="case-feedback"
+                  onChange={(e) => setValue(e.target.value)}
+                />
+                {task.unit}
+              </span>
+            </label>
+            <div id="case-feedback" ref={feedback} role="status" aria-atomic="true">
+              {result && (
+                <div className={'case-hint' + (editing ? '' : ' bad')}>
+                  <strong>
+                    <Lightbulb size={17} aria-hidden="true" />
+                    {editing ? 'Zum letzten Versuch' : status === 'invalid' ? 'Eingabe prüfen' : 'Noch nicht ganz'}
+                  </strong>
+                  <AmountText text={result.message} />
+                </div>
+              )}
+            </div>
+            <button className="primary wide" disabled={!value.trim()} type="submit">
+              Ergebnis prüfen
+            </button>
+          </form>
+          <button className="secondary wide" onClick={() => mark({ status: 'solution' })}>
+            Lösung anzeigen
+          </button>
+        </>
       )}
     </Dialog>
   )
