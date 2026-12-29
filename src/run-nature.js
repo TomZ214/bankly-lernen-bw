@@ -64,6 +64,7 @@ export class Nature extends Row {
       if (far) this.props[name + '_'] = this.pool(this.keep(far), 160, this.far, 3)
       for (const n of [name, name + '_']) if (this.props[n]) {
         this.props[n].name = 'natur-' + n
+        this.props[n].fade = this.props[n].material.uniforms
         this.props[n].setColorAt(0, tint.set('#fff'))
         this.props[n].userData.mirror = true
       }

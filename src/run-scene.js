@@ -395,6 +395,11 @@ export class Stage {
     this.ground.frame(dt, clock)
     this.arrange(dt)
     this.shoot(dt)
+    if (this.level < 2 && !this.ctx.loose) {
+      this.camera.updateMatrixWorld()
+      this.town.trim()
+      this.nature.trim()
+    }
     this.light(dt)
     this.passage.frame(dt, clock, this.camera, this.flying)
     if (view === 'done') this.show = Math.max(0, (this.show || 0) - dt)

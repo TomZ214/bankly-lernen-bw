@@ -1,6 +1,7 @@
 import { Color, Object3D, Vector3 } from 'three'
 import { BEAM, Glow, HALO, NIGHT, POOL } from './run-glow'
 import { AHEAD, hash, MELT, melt, Row, SLOT } from './run-row'
+import { bounds } from './run-sight'
 import { dressed, townPaint } from './run-window'
 
 // Beyond this distance houses are drawn in their simple version, one number per quality level. Over the last metres
@@ -33,7 +34,8 @@ export class Town extends Row {
     // Only the few houses that are just changing use the material that can melt. Until its shader is ready, see
     // run-warm.js, they change at once.
     this.swap = { value: new Vector3(NEAR[2], MELT, 0) }
-    this.melting = [1, -1].map((way) => this.keep(townPaint(this.look, { calm, name: 'wechsel', swap: { uSwap: this.swap, uWay: { value: way } } })))
+    this.fades = [1, -1].map((way) => ({ uSwap: this.swap, uWay: { value: way } }))
+    this.melting = this.fades.map((swap) => this.keep(townPaint(this.look, { calm, name: 'wechsel', swap })))
     this.soft = false
     this.hidden = this.ctx.hidden
     this.homes = homes
@@ -59,7 +61,11 @@ export class Town extends Row {
     for (const side of ['>', '<']) {
       this.props[name + side] = this.stock(shape[name], 24, side === '<', 3)
       this.props[name + '_fern' + side] = this.stock(shape[name + '_fern'], 32, side === '<', 3)
-      for (const [i, kind] of ['', '_fern'].entries()) this.props[name + kind + '_mix' + side] = this.stock(shape[name + kind], 12, side === '<', 3, this.melting[i])
+      for (const [i, kind] of ['', '_fern'].entries()) {
+        const mesh = this.stock(shape[name + kind], 12, side === '<', 3, this.melting[i])
+        mesh.fade = this.fades[i]
+        this.props[name + kind + '_mix' + side] = mesh
+      }
       // The shadow always comes from the simple version, so it stays the same when Fino comes closer.
       const shade = (this.props[name + '_shade' + side] = this.pool(shape[name + '_fern'], 32, this.hidden, 1))
       if (side === '<') shade.scale.x = -1
@@ -77,13 +83,7 @@ export class Town extends Row {
     this.wide = {}
     this.tall = {}
     for (const [name, mesh] of Object.entries(this.props)) {
-      const { position } = mesh.geometry.attributes
-      let wide = 0
-      let tall = 0
-      for (let i = 0; i < position.count; i++) {
-        wide = Math.max(wide, Math.hypot(position.getX(i), position.getZ(i)))
-        tall = Math.max(tall, position.getY(i))
-      }
+      const { wide, tall } = bounds(mesh.geometry)
       this.wide[name] = wide
       this.tall[name] = tall
     }
@@ -219,7 +219,12 @@ export class Town extends Row {
     for (const mesh of Object.values(this.props)) {
       if (!mesh.dressed) continue
       mesh.dressed = false
-      for (const key of ['_wall', '_accent', '_seed']) mesh.geometry.attributes[key].needsUpdate = true
+      for (const key of ['_wall', '_accent', '_seed']) {
+        const attr = mesh.geometry.attributes[key]
+        attr.clearUpdateRanges()
+        attr.addUpdateRange(0, mesh.count * attr.itemSize)
+        attr.needsUpdate = true
+      }
     }
   }
   frame(dt, clock, menu) {

@@ -1,4 +1,5 @@
 import { InstancedMesh, Object3D } from 'three'
+import { Sight } from './run-sight'
 
 export const SLOT = 5.4
 export const TILE = 12
@@ -46,6 +47,7 @@ export class Row {
     Object.assign(this, { ctx, shape: ctx.shape, look: ctx.look })
     this.trash = []
     this.props = {}
+    this.sights = []
     this.build()
   }
   keep(thing) {
@@ -123,18 +125,32 @@ export class Row {
     for (let k = first; k < first + (ahead + 16) / SLOT; k++)
       if (!this.ctx.passage.covers(k * SLOT)) for (const side of [-1, 1]) this.place(k, k * SLOT, side, this.stageAt(k * SLOT), hash(k, side), hash(k * 1.7, side + 4), k * SLOT > end)
     this.extra?.(z)
+    this.sights.length = 0
     for (const [name, mesh] of Object.entries(this.props)) {
       mesh.count = Math.min(this.used[name] || 0, mesh.instanceMatrix.count)
       mesh.visible = mesh.count > 0
-      if (mesh.visible) this.send(mesh)
+      if (!mesh.visible) continue
+      this.send(mesh)
+      if (!loose && this.level < 2 && !mesh.castShadow) {
+        const sight = (mesh.sight ??= new Sight(mesh))
+        sight.layout()
+        this.sights.push(sight)
+      }
     }
+  }
+  trim() {
+    for (const sight of this.sights) sight.frame(this.ctx.camera, this.look.u.uBend.value.x)
   }
   send(mesh) {
     const { instanceMatrix } = mesh
     instanceMatrix.clearUpdateRanges()
     instanceMatrix.addUpdateRange(0, mesh.count * 16)
     instanceMatrix.needsUpdate = true
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+    if (mesh.instanceColor) {
+      mesh.instanceColor.clearUpdateRanges()
+      mesh.instanceColor.addUpdateRange(0, mesh.count * 3)
+      mesh.instanceColor.needsUpdate = true
+    }
   }
   quality() {}
   dispose() {

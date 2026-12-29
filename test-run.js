@@ -1,9 +1,11 @@
 import { chromium } from 'playwright-core'
+import { BoxGeometry, Color, InstancedBufferAttribute, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
 import { deal, maths, MATHS, recentQuestions, RUN, HISTORY } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
+import { Sight } from './src/run-sight.js'
 import { canRun, runTarget, claimBonus, unclaimedCoins } from './src/season.js'
 import { called, guess, renderRatio, SHARP, Tuner } from './src/run-tune.js'
 
@@ -574,6 +576,62 @@ function tuning() {
   assert(slow.first > 14000)
 }
 
+// A lane change or wider lens may uncover a copy before the next layout.
+// Its colour, seed and matrix must stay together, even on the mirrored side.
+function sight() {
+  const shape = new BoxGeometry(1, 2, 1)
+  const seed = new InstancedBufferAttribute(new Float32Array([1, 2, 3]), 1)
+  shape.setAttribute('_seed', seed)
+  const row = new InstancedMesh(shape, undefined, 3)
+  row.scale.x = -1
+  const camera = new PerspectiveCamera(60, 0.5, 0.3, 420)
+  const xs = [-7, 0, 7]
+  xs.forEach((x, i) => {
+    row.setMatrixAt(i, new Matrix4().makeTranslation(x, 0, -12))
+    row.setColorAt(i, new Color(i + 1, 0, 0))
+  })
+  const batch = new Sight(row)
+  batch.layout()
+  const check = (x, expected, bend = 0) => {
+    camera.position.x = x
+    camera.updateMatrixWorld()
+    batch.frame(camera, bend)
+    assert.equal(row.count, expected.length)
+    assert.equal(row.visible, !!expected.length)
+    assert.deepEqual([...seed.array.slice(0, row.count)], expected)
+    expected.forEach((value, i) => {
+      assert.equal(row.instanceColor.getX(i), value)
+      assert.equal(row.instanceMatrix.array[i * 16 + 12], xs[value - 1])
+    })
+  }
+  check(0, [2])
+  const sent = row.instanceMatrix.version
+  check(0.1, [2])
+  assert.equal(row.instanceMatrix.version, sent)
+  check(3.5, [1, 2])
+  check(-3.5, [2, 3])
+  check(18, [])
+  // At a bend a distant building can enter the picture beyond a straight frustum.
+  camera.position.z = 85
+  check(37, [])
+  check(37, [1], 0.00055)
+  camera.position.z = 0
+  camera.aspect = 2
+  camera.updateProjectionMatrix()
+  check(0, [1, 2, 3])
+  const fade = (row.fade = { uSwap: { value: new Vector3(12, 8, 0) }, uWay: { value: 1 } })
+  check(0, [1, 2, 3])
+  fade.uSwap.value.x = 11
+  check(0, [])
+  fade.uWay.value = -1
+  check(0, [1, 2, 3])
+  fade.uSwap.value.x = 21
+  check(0, [])
+  row.dispose()
+  shape.dispose()
+  row.material.dispose()
+}
+
 // Every shader has to work at every quality level.
 async function shaders(browser) {
   const p = await open(browser, { runner: { level: 0 } })
@@ -930,6 +988,7 @@ async function steady(browser) {
     const canvas = document.querySelector('.lauf canvas')
     const { stage, course } = canvas
     stage.setLevel(1)
+    await stage.building
     stage.town.soft = true
     const draw = stage.post.render
     const set = (z, seen) => {
@@ -963,9 +1022,40 @@ async function steady(browser) {
       }
       list.push(Math.round(most * 10) / 10)
     }
-    return list
+    // Replay the very same frame with and without camera clipping. Keep
+    // lighting, animation, the road and the shadow pass identical.
+    const { renderer, town, nature } = stage
+    const gl = renderer.getContext()
+    const rows = [town, nature]
+    const trim = town.trim
+    renderer.info.autoReset = false
+    const capture = () => {
+      renderer.info.reset()
+      stage.town.hidden.visible = false
+      stage.post.render(stage.scene, stage.camera)
+      const rgba = new Uint8Array(canvas.width * canvas.height * 4)
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, rgba)
+      return { rgba, triangles: renderer.info.render.triangles }
+    }
+    for (const row of rows) {
+      row.trim = () => {}
+      row.slot = null
+    }
+    set(75, true)
+    const full = capture()
+    for (const row of rows) trim.call(row)
+    const clipped = capture()
+    return {
+      list,
+      saved: full.triangles - clipped.triangles,
+      same: full.rgba.every((c, i) => c === clipped.rgba[i]),
+      error: gl.getError(),
+    }
   })
-  assert(jumps.every((v) => v < 9), 'Springt beim Laufen: ' + jumps)
+  assert(jumps.list.every((v) => v < 9), 'Springt beim Laufen: ' + jumps.list)
+  assert(jumps.saved > 0, 'Unsichtbare Pflanzen und Gebäude bleiben auf der CPU')
+  assert(jumps.same, 'Das Bild bleibt gleich')
+  assert.equal(jumps.error, 0)
   const budget = await p.evaluate(() => {
     const { stage, course } = document.querySelector('.lauf canvas')
     const { track, effects: { bits } } = stage
@@ -1035,6 +1125,7 @@ content()
 balance()
 rules()
 tuning()
+sight()
 const launch = () =>
   chromium.launch({
     executablePath: process.env.CHROMIUM || '/usr/bin/chromium',

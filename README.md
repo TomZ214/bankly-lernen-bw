@@ -122,6 +122,7 @@ Die Regeln stehen ohne Grafik in `src/run-course.js`, die Oberfläche in `src/ru
 - `run-ground.js`, `run-water.js` Pflaster mit Tiefe, Pfützen, Spiegelbild und Bodensee, `run-fish.js` springende Fische
 - `run-nature.js`, `run-plants.js`, `run-grass.js` Bäume, Büsche und Wiesen im Wind
 - `run-town.js`, `run-window.js`, `run-glow.js` Häuser, Zimmer hinter den Fenstern, Lampen
+- `run-row.js`, `run-sight.js` Auf „Einfach“ und „Mittel“ überspringt die Kamera ganz ausgeblendete Häuser und Pflanzen sowie solche außerhalb des Blickfelds. Ihre Schatten bleiben erhalten.
 - `run-track.js`, `run-gates.js` Hindernisse, Münzen, Bank und Antworttore, `run-portal.js` die Orte in den Toren, `run-coin.js` das Gold der Münzen
 - `run-break.js` Hindernisse zerbrechen in Teile mit Schwerkraft
 - `run-life.js` lädt die Straßenmöbel nach, ab Stufe 2. Bewohner und Tiere gibt es bewusst nicht mehr, sie kosteten nur Leistung
