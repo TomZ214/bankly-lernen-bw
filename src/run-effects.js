@@ -1,6 +1,7 @@
 import { BufferGeometry, Color, DoubleSide, DynamicDrawUsage, Float32BufferAttribute, InstancedMesh, Mesh, Object3D } from 'three'
 import { laneColors } from './run-gates'
 import { LANE } from './run-course'
+import { route } from './run-route'
 import { Fish } from './run-fish'
 import { Jewels, powerColors } from './run-jewel'
 import { KIND, mixed, Particles } from './run-particles'
@@ -222,7 +223,7 @@ export class Effects {
     }
     if (e.type === 'jump') this.puff(5, x, z)
     if (e.type === 'land') {
-      this.whirl(6, x, z, c.stage, push)
+      this.whirl(6, x, z, route[c.stage].terrain, push)
       this.puff(9, x, z, 0.36)
       this.ring(KIND.floorRing, this.wet ? water : earth, 1.3, 0.35)
     }
@@ -371,7 +372,7 @@ export class Effects {
     this.blown = (this.blown || 0) + c.speed * dt * (c.y > 0.3 ? 0 : c.fast ? 1.8 : 1)
     if (this.blown > 2.4) {
       this.blown = 0
-      this.whirl(1, x, z, c.stage, -c.speed)
+      this.whirl(1, x, z, route[c.stage].terrain, -c.speed)
     }
     const { magnet, double } = c.active
     if (magnet > c.time) {
@@ -430,9 +431,9 @@ export class Effects {
     if (view === 'done') this.finale(dt)
     this.coins.count = this.loot.length
     this.fireworks(dt)
-    if (this.level) this.smoke(dt), this.fish.frame(dt, c.z, view === 'run' ? c.stage : 0)
+    if (this.level) this.smoke(dt), this.fish.frame(dt, c.z, view === 'run' ? route[stage].terrain : 0)
     this.rush += ((moving && c.fast ? 1 : 0) - this.rush) * (1 - Math.exp(-5 * dt))
-    this.weather.frame(dt, stage, inside, this.rush)
+    this.weather.frame(dt, route[stage].sky, inside, this.rush)
     this.bits.frame(dt)
   }
   quality(level) {

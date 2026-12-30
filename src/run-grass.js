@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, Box3, Color, Frustum, Matrix4, Vector3 } from 'three'
 import { foliage, Plant, random } from './run-plants'
 import { lookAt } from './run-look'
+import { route } from './run-route'
 import { Row } from './run-row'
 import { traced } from './run-trace'
 
@@ -138,11 +139,12 @@ export class Grass extends Row {
       let n = 0
       if (u.uReach.value) for (let i = 0; i < Math.min(13, Math.ceil((u.uReach.value + 4) / LONG)); i++) {
         const at = (from + i + 0.5) * LONG
-        const s = this.stageAt(at)
+        const stop = this.stageAt(at)
+        const s = route[stop].terrain
         for (const side of [0, 1]) {
           if (n >= mesh.instanceMatrix.count || at > end || this.ctx.passage.covers(at) || (s === 0 || (s === 3 && side) ? name === 'rand' : name !== 'rand' || s === 3) || !(Math.floor(seen / 2 ** (i * 2 + side)) % 2)) continue
           mesh.setMatrixAt(n, m4.makeRotationY(side ? Math.PI : 0).setPosition(0, 0, -at))
-          mesh.setColorAt(n++, lookAt(s).ground)
+          mesh.setColorAt(n++, lookAt(stop).ground)
         }
       }
       mesh.count = n

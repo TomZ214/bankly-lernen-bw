@@ -149,6 +149,13 @@ export class Nature extends Row {
     mesh.setMatrixAt(i, m4)
     mesh.setColorAt(i, tint)
   }
+  garden(k, at, side, offset) {
+    // Keep the central sight lines to the pyramid and tower open.
+    if (k % 3 === 0) this.put('laub', side * (side < 0 ? 21 : 29), at, k, 1.28)
+    if (side < 0 && Math.abs(offset - 67) < 9) return
+    if (k % 2 === 0) this.put('busch2', side * 7.6, at, k, 1.55)
+    if (this.level && at - this.course.z < EDGE + SLOT) this.put('blumen', 0, at, side < 0 ? Math.PI : 0, 1, 0)
+  }
   place(k, at, side, stage, r, q, over) {
     const x = (d) => side * d
     const full = this.level > 0

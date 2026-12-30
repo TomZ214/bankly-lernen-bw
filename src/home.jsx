@@ -1,4 +1,5 @@
 import React from 'react'
+import { RUN, RUN_XP } from './run-route'
 import {
   ArrowRight,
   BookOpen,
@@ -31,7 +32,7 @@ import './home.css'
 const dateLabel = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
 const shortDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long' })
 const rotation = [
-  ['run', 'Fino Run', '12 Tore'],
+  ['run', 'Fino Run', RUN + ' Tore'],
   ['inbox', 'Finos Postfach', '5 Briefe'],
   ['order', 'Ablauf-Puzzle', '3 Runden'],
   ['counter', 'Am Schalter', '3 Antworten'],
@@ -370,7 +371,7 @@ function Today({ data, f, update, begin, lesson, kept, resume }) {
             Icon={Gamepad2}
             type="Lernspiel"
             title={title}
-            info={meta + (game === 'vault' ? ' · bis 24 XP' : ' · bis 15 XP')}
+            info={meta + ' · bis ' + (game === 'vault' ? 24 : game === 'run' ? RUN_XP : 15) + ' XP'}
             onClick={() => begin(game === 'vault' ? { vault: true } : { game })}
           >
             <PadArt />

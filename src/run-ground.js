@@ -2,6 +2,7 @@ import { BufferAttribute, BufferGeometry, Color, HalfFloatType, LinearFilter, Li
 import { bake, baker } from './run-bake'
 import { LANE } from './run-course'
 import { lookAt } from './run-look'
+import { route } from './run-route'
 import { meadow } from './run-grass'
 import { hill } from './run-nature'
 import { wind } from './run-plants'
@@ -588,10 +589,14 @@ export class Ground extends Row {
   // Prepares the pictures of the stones: what is in sight at once, the others one by one while nobody notices.
   bake() {
     const here = this.stageAt(this.course.z - TILE)
-    const far = this.stageAt(this.course.z + AHEAD)
+    const far = route[this.stageAt(this.course.z + AHEAD)].terrain
+    // Two towns can share a surface. Keep at most the current and upcoming
+    // 4K road in memory even when the route returns to an earlier surface.
+    const surface = route[here].terrain
+    const upcoming = route[here + 1]?.terrain
     const [large, small] = this.sizes
     const huge = large > 2048
-    const size = (r) => (!r.road ? small : huge && (r.n < here || r.n > here + 1) ? 0 : large)
+    const size = (r) => (!r.road ? small : huge && r.n !== surface && r.n !== upcoming ? 0 : large)
     for (const r of this.raw)
       if (r.done && !size(r)) {
         r.done.dispose()
@@ -599,10 +604,10 @@ export class Ground extends Row {
       }
     const less = (r) => r.size > size(r)
     const next = this.raw.filter((r) => size(r) && r.size !== size(r) && (less(r) || r.map?.image)).sort((a, b) => a.n - b.n)
-    const now = next.filter((r) => r.n <= far && r.n >= here && !r.done)
+    const now = next.filter((r) => (r.n === surface || r.n === far) && !r.done)
     let strips = 1
     if (!now.length && next.length && ++this.wait > 24) {
-      now.push(next.find((r) => r.n > far) || next[0])
+      now.push(next.find((r) => r.n === upcoming) || next[0])
       strips = size(now[0]) > 1024 ? 8 : 1
     }
     if (now[0] !== this.begun || strips === 1) this.strip = 0
@@ -651,15 +656,16 @@ export class Ground extends Row {
     }
     for (let i = 0; i < 16; i++) {
       const at = (from + i) * TILE
-      const s = this.stageAt(at)
-      const p = lookAt(s)
+      const stop = this.stageAt(at)
+      const s = route[stop].terrain
+      const p = lookAt(stop)
       // Tunnels and bridges bring their own ground, see run-passage.js.
       const way = this.ctx.passage.tile(at)
       if (way === 'gate') {
         for (const side of [-80.8, 80.8]) lay('water', side, -0.62, at)
         continue
       }
-      lay('road' + s, 0, 0, at, s && this.stageAt(at - TILE) !== s ? first : other)
+      lay('road' + s, 0, 0, at, stop && this.stageAt(at - TILE) !== stop ? first : other)
       if (way === 'bridge') continue
       lay('walk' + s, LANE * 1.5 + 0.25, 0, at)
       lay('walk' + s, -LANE * 1.5 - 0.25, 0, at, null, Math.PI)

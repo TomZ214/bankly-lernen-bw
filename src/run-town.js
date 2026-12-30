@@ -1,5 +1,7 @@
 import { Color, Object3D, Vector3 } from 'three'
 import { BEAM, Glow, HALO, NIGHT, POOL } from './run-glow'
+import { landmarks } from './run-landmarks'
+import { route } from './run-route'
 import { AHEAD, hash, MELT, melt, Row, SLOT } from './run-row'
 import { bounds } from './run-sight'
 import { dressed, townPaint } from './run-window'
@@ -7,13 +9,16 @@ import { dressed, townPaint } from './run-window'
 // Beyond this distance houses are drawn in their simple version, one number per quality level. Over the last metres
 // before it one version melts into the other.
 const NEAR = [20, 32, 42, 60]
+const index = Object.fromEntries(route.map(({ name }, i) => [name, i]))
 const walls = {
   stuttgart: ['#f6d2a8', '#f2b8a2', '#cfe0dc', '#f7e7c4', '#e9a88f', '#b9d2dd', '#f3d98e', '#d9c3d6', '#fbf1df'],
   ulm: ['#fff1d8', '#fbdc9c', '#f3c9a4', '#e6efe0', '#f6b99b', '#d5e3e8', '#f9e9c0'],
+  heidelberg: ['#f4af83', '#fbe8c2', '#f9ce87', '#e5886c', '#efd0ba'],
+  karlsruhe: ['#ffe198', '#fff1cb', '#eeb87e', '#e4ebcf', '#f6d2a4'],
 }
 const accents = ['#0f9d7c', '#d8453b', '#3a63c4', '#e8952a', '#7a4fc0', '#1f7f8f', '#c2386a', '#4f7d2f']
 const parsed = (list) => list.map((c) => new Color(c))
-export const colours = { stuttgart: parsed(walls.stuttgart), ulm: parsed(walls.ulm), accents: parsed(accents) }
+export const colours = Object.fromEntries(Object.entries({ ...walls, accents }).map(([name, list]) => [name, parsed(list)]))
 const homes = ['haus1', 'haus2', 'haus3']
 const white = new Color('#fff')
 const dummy = new Object3D()
@@ -50,6 +55,10 @@ export class Town extends Row {
     this.chimneys = []
     for (const name of ['laterne', 'segelboot']) this.props[name] = this.stock(shape[name], 48, false, 1)
     for (const name of ['fernsehturm', 'muenster', 'leuchtturm', 'loewe']) this.props[name] = this.stock(shape[name], 2, false, 1)
+    for (const [name, geometry] of Object.entries(landmarks())) {
+      const shade = name === 'brueckentor' || name === 'pyramide'
+      this.props[name] = this.stock(geometry, name === 'neckarufer' ? 6 : 1, false, shade ? 1 : 0)
+    }
     this.measure()
     this.zeppelin = this.stock(shape.zeppelin, 1, false, 0)
     this.zeppelin.geometry.attributes._accent.setXYZ(0, colours.accents[0].r, colours.accents[0].g, colours.accents[0].b)
@@ -140,7 +149,7 @@ export class Town extends Row {
     if (!far && top) this.chimneys.push([side * (x + top[2] * size), top[1] * size * tall, -at + top[0] * size])
     if (name === 'muehle') this.wheels.push({ side: side < 0 ? '<' : '>', x: x + 0.2 * size, y: 1.75 * size, z: -at + 3.05 * size, size })
   }
-  place(k, at, side, stage, r, q, over) {
+  place(k, at, side, stage, r, q, over, stop) {
     if (!this.fresh) {
       this.fresh = true
       this.glow.begin()
@@ -167,6 +176,12 @@ export class Town extends Row {
     } else if (stage === 1) {
       if (r <= 0.9) this.house(['altbau2', 'altbau1', 'altbau3'][(((k + side) % 3) + 3) % 3], side, 9.1, at, k, { size: 1.06, set: 'stuttgart', tall: 0.94 + q * 0.12 })
       lamp(4.55)
+    } else if (stop.name === 'Karlsruhe') {
+      this.house(['altbau1', 'altbau3', 'altbau2'][(k + side) % 3], side, 10.1, at, k, { set: 'karlsruhe', size: 1.06, tall: 0.82 + q * 0.07 })
+      lamp(4.55)
+    } else if (stop.name === 'Heidelberg') {
+      if (side < 0 && r < 0.55) this.house(['haus2', 'altbau1', 'haus1', 'haus3'][k % 4], side, 9.4, at, k, { set: 'heidelberg', size: 1.06 })
+      lamp(side < 0 ? 4.55 : 5.6)
     } else if (stage === 2) {
       const n = this.homes.length
       this.house(this.homes[(((k + Math.floor(k / 4) + side + 1) % n) + n) % n], side, 9.1, at, k, { size: 1.08, tall: 0.95 + q * 0.1 })
@@ -191,17 +206,28 @@ export class Town extends Row {
       const from = starts[stage]
       if (from !== undefined && from + off > z - 30 && from + off < z + AHEAD + 40) this.put(name, x, from + off, turn, size, y)
     }
-    landmark('fernsehturm', 1, -22, 190, 0, 1.25)
-    landmark('muenster', 2, 21.5, 165, -0.3, 1.05)
-    landmark('leuchtturm', 3, 19, 120, -0.5, 1.15, -0.3)
-    landmark('loewe', 3, 17, 88, -0.5, 1, -0.3)
-    landmark('leuchtturm', 3, 30, 420, -0.5, 1.2, -0.3)
-    landmark('loewe', 3, 24, 380, -0.5, 1.1, -0.3)
+    landmark('fernsehturm', index.Stuttgart, -22, 190, 0, 1.25)
+    landmark('brueckentor', index.Heidelberg, 0, 14)
+    landmark('heidelbergerSchloss', index.Heidelberg, 25.5, 150, -0.15)
+    const river = starts[index.Heidelberg]
+    if (river !== undefined && z + AHEAD + 40 > river) {
+      const end = Math.min(this.course.passages[index.Heidelberg]?.from ?? Infinity, z + AHEAD + 40)
+      for (let at = river + 24; at < end; at += 48) {
+        if (at >= z - 40) this.put('neckarufer', Math.abs(at - river - 150) < 48 ? 41 : 32, at, -Math.PI / 2)
+      }
+    }
+    landmark('pyramide', index.Karlsruhe, -11.2, 67, 0.25)
+    landmark('karlsruherSchloss', index.Karlsruhe, 30, 138, -0.48)
+    landmark('muenster', index.Ulm, 21.5, 165, -0.3, 1.05)
+    landmark('leuchtturm', index.Bodensee, 19, 120, -0.5, 1.15, -0.3)
+    landmark('loewe', index.Bodensee, 17, 88, -0.5, 1, -0.3)
+    landmark('leuchtturm', index.Bodensee, 30, 420, -0.5, 1.2, -0.3)
+    landmark('loewe', index.Bodensee, 24, 380, -0.5, 1.1, -0.3)
   }
   // Two light beams turn over the harbour.
   shine(clock) {
     const { beam } = this
-    const from = this.course.starts[3]
+    const from = this.course.starts[index.Bodensee]
     beam.begin()
     if (from !== undefined)
       for (const [x, off, size] of [[19, 120, 1.15], [30, 420, 1.2]]) {
@@ -249,7 +275,7 @@ export class Town extends Row {
     zep.position.set(-110 + ((clock * 4 + 70) % 220), 33, -this.course.z - 96)
     zep.rotation.y = Math.PI / 2
     zep.scale.setScalar(1.5)
-    zep.count = menu || this.stageAt(this.course.z) === 3 ? 1 : 0
+    zep.count = menu || this.stageAt(this.course.z) === index.Bodensee ? 1 : 0
   }
   quality(level) {
     this.level = level

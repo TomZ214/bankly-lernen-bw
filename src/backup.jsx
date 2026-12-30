@@ -5,6 +5,7 @@ import films from './films.json'
 import { challenges } from './challenge'
 import { hats } from './run-hats'
 import { HISTORY, isBlitzId } from './run-deck'
+import { RUN_XP } from './run-route'
 import { isNote } from './memory'
 import { canClaimBonus } from './season'
 import { validAwardDays } from './awards'
@@ -75,7 +76,7 @@ export function decode(raw) {
       p.arcade,
       (k, v) =>
         (k === 'ledger-7' || /^(check|order|inbox|counter|run)-[12]$/.test(k)) &&
-        count(v.count) && count(v.best) && v.best <= 15,
+        count(v.count) && count(v.best) && v.best <= (k.startsWith('run-') ? RUN_XP : 15),
     ) ||
     !record(p.flash, (id, n) => isBlitzId(id) && count(n) && n <= 3) ||
     !record(p.runner, validRunner) ||

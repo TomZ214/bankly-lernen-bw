@@ -1,6 +1,7 @@
 import { sample } from './random.js'
+import { RUN } from './run-route.js'
 
-export const RUN = 12
+export { RUN }
 export const HISTORY = 3 * (RUN + 1)
 export const isBlitzId = (id) => typeof id === 'string' && /^b([1-9]|1[0-3]|W)-\d+$/.test(id)
 // Oldest first, across short runs too. Nothing is recorded while the scene
@@ -129,7 +130,7 @@ export function deal(pool, flash, recent = []) {
   const easy = sample(hand.filter((q) => !maths(q)))
   const sumsAt = new Map()
   hand.filter(maths).forEach((q, i) => {
-    const slot = 2 + i * 6 + Math.floor(Math.random() * 3)
+    const slot = 2 + i * (RUN / MATHS) + Math.floor(Math.random() * 3)
     sumsAt.set(justShown(q) ? Math.max(4, slot) : slot, q)
   })
   const mixed = fields.size > 1

@@ -23,7 +23,8 @@ import {
 import { deck, learned, pool, recall, runFields } from './blitz'
 import { recentQuestions } from './run-deck'
 import { runAsset } from './run-assets'
-import { Course, hint, LANE, LEGS, powers } from './run-course'
+import { COIN_STAR, Course, hint, LANE, LEGS, powers, VAULT } from './run-course'
+import { route, RUN_XP } from './run-route'
 import { loadModels, Stage } from './run-scene'
 import { hats } from './run-hats'
 import { inside, play, quiet } from './run-sound'
@@ -40,7 +41,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const number = new Intl.NumberFormat('de-DE')
 const soft = (text) => text.replaceAll('\u00ad', '')
 let models = null
-const places = ['im Schwarzwald', 'in Stuttgart', 'in Ulm', 'am Bodensee']
+const places = route.map(({ at, name }) => at + ' ' + name)
 const powerIcons = { shield: ShieldCheck, magnet: Magnet }
 
 const hints = {
@@ -184,8 +185,8 @@ export default function Run({ data, update, exit, go, setModal, session }) {
     const c = course.current
     const { sound } = live.current
     stage.current?.react(e)
-    // The stone bridge between the second and third town has no roof.
-    inside(c.passages.some((p) => p.stage !== 2 && c.z > p.from && c.z < p.to))
+    // Both stone bridges are open to the sky.
+    inside(c.passages.some((p) => p.kind !== 'bridge' && c.z > p.from && c.z < p.to))
     if (e.type === 'hurt' || e.type === 'block') play({ van: 'horn', tram: 'bell' }[e.item.type] || 'crash', sound)
     if (e.type === 'ask') setToast(null)
     if (e.type === 'right') {
@@ -887,7 +888,7 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
       </div>
       <section className="run-start">
         <h1>Fino Run</h1>
-        <p>Lauf durch das Tor mit der richtigen Antwort. Nach zwölf Toren bist du am Tresor.</p>
+        <p>Lauf durch das Tor mit der richtigen Antwort. Nach {LEGS} Toren bist du am Tresor.</p>
         <div className="run-set">
           <GapSwitch gap={gap} change={(n) => update({ gap: n })} />
           <div className="switch" role="group" aria-label="Tempo">
@@ -922,7 +923,7 @@ function Menu({ data, update, gap, fields, chosen, setLf, start, exit, setting, 
           <Keys />
         </div>
         <p className="run-stand">
-          {record ? 'Rekord ' + number.format(data.runner.best || 0) + ' Münzen · ' : 'Bis 15 XP · '}
+          {record ? 'Rekord ' + number.format(data.runner.best || 0) + ' Münzen · ' : 'Bis ' + RUN_XP + ' XP · '}
           {safe} von {all} Fragen sicher
         </p>
       </section>
@@ -1007,7 +1008,7 @@ function Shop({ settings, setting, sound, tryOn, close }) {
 }
 
 function Result({ data, go, result: r, start, exit, menu, setModal }) {
-  const title = r.done ? (r.right >= 10 ? 'Tresor geknackt!' : 'Im Ziel!') : 'Schluss ' + r.stage
+  const title = r.done ? (r.right >= VAULT ? 'Tresor geknackt!' : 'Im Ziel!') : 'Schluss ' + r.stage
   return (
     <div className="run-menu run-end">
       <section className="run-start">
@@ -1045,9 +1046,9 @@ function Result({ data, go, result: r, start, exit, menu, setModal }) {
               : 'Alle Tore geschafft. Nur das letzte Stück bis zum Tresor hat gefehlt.'
             : r.stars === 3
               ? 'Drei Sterne. Mehr geht nicht.'
-              : r.right < 10
-                ? 'Für den nächsten Stern brauchst du 10 richtige Tore.'
-                : 'Für den nächsten Stern: 1.500 Münzen sammeln. Eine Serie zählt jede Münze mehrfach.'}
+              : r.right < VAULT
+                ? 'Für den nächsten Stern brauchst du ' + VAULT + ' richtige Tore.'
+                : 'Sammle für den nächsten Stern ' + number.format(COIN_STAR) + ' Münzen. In einer Serie zählt jede Münze mehrfach.'}
         </p>
         <button className="primary wide" autoFocus onClick={start}>
           <RotateCcw size={19} /> Nochmal laufen

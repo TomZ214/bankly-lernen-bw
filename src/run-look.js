@@ -1,4 +1,5 @@
 import { Color, DataTexture, RGBAFormat, Vector2, Vector3, Vector4 } from 'three'
+import { route } from './run-route'
 
 // One look per stage: the run is a journey through a day. "deep" and "lofty" tint shadows and lights like a film. "az" and "el" give the sun in degrees, 0 is straight ahead.
 // "cool" is the light from behind the camera: the shadows have to be colder than the sun, otherwise everything drowns in one tone.
@@ -23,6 +24,26 @@ const looks = [
     ground: '#7fb765', road: '#77838f', walk: '#c3cacf', hill: '#5f9a6a', lamps: 0,
     deep: '#e2f0ff', lofty: '#fffaf0',
     cool: '#eceaf2', lift: 0.6, front: '#d9cbb8', front2: '#a88fb0', roof: '#33507c', place: [1, 1, 0, 0],
+  },
+  {
+    // Heidelberg: clear light on the sandstone above the Neckar
+    az: 16, el: 39, sun: '#fff1cf', power: 5.9, fill: 1.45,
+    top: '#1e70cc', mid: '#65c9f8', low: '#fff3d4', glow: '#e9b282',
+    haze: 0.0026, mist: 0.08, cover: 0.32, dark: 0.11,
+    night: 0, wet: 0.08, stars: 0, exposure: 1.07, tint: '#fffdf8', contrast: 1.04, colour: 1.15,
+    ground: '#77b55d', road: '#b7a89d', walk: '#cda78e', hill: '#498668', lamps: 0,
+    deep: '#dfedff', lofty: '#fff7ea',
+    cool: '#cce4ff', lift: 0.52, front: '#dda888', front2: '#ffe9ca', roof: '#9e533d', place: [0.85, 0, 0.28, 1],
+  },
+  {
+    // Karlsruhe: warm afternoon in the palace gardens
+    az: -28, el: 26, sun: '#ffce8b', power: 5.7, fill: 1.4,
+    top: '#2667c2', mid: '#8ec3ed', low: '#fff1cd', glow: '#eaa66f',
+    haze: 0.0032, mist: 0.13, cover: 0.38, dark: 0.12,
+    night: 0, wet: 0.04, stars: 0, exposure: 1.08, tint: '#fff9f3', contrast: 1.06, colour: 1.14,
+    ground: '#89b24c', road: '#c3a380', walk: '#ebcfa7', hill: '#89a579', lamps: 0.1,
+    deep: '#e0edff', lofty: '#fff5e0',
+    cool: '#d3ddff', lift: 0.52, front: '#eac887', front2: '#f6e2b9', roof: '#505871', place: [0.7, 0.7, 0.55, 0],
   },
   {
     // Ulm: sunset
@@ -140,7 +161,7 @@ export class Look {
     const from = lookAt(stage)
     const to = lookAt(next)
     // The clouds need to know where the journey goes and whether it jumped there.
-    this.stage = Math.min(part > 0.08 ? next : stage, looks.length - 1)
+    this.stage = route[part > 0.08 ? next : stage].sky
     this.goal = part > 0.08 ? to : from
     if (this.fresh) this.jumped = true
     const k = this.fresh ? 1 : 1 - Math.exp(-(next === stage ? 0.75 : 4) * dt)

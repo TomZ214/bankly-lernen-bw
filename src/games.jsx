@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { canRun, runTarget, season } from './season'
+import { RUN, RUN_XP } from './run-route'
 import { Check, ArrowRight, ChevronRight, RotateCcw, ReceiptText, X, Undo2 } from 'lucide-react'
 import { Counter, CounterCard } from './counter.jsx'
 import { Inbox, InboxCard } from './office'
@@ -101,7 +102,7 @@ export function Games({ begin, data }) {
       <button className="run-promo" onClick={() => begin({ game: 'run' })}>
         <img src="/fino-run.svg" alt="" width="640" height="440" />
         <span className="run-copy">
-          <small>{unlocked ? '12 Tore · bis 15 XP' : 'Saisonpass · Stufe 2'}</small>
+          <small>{unlocked ? RUN + ' Tore · bis ' + RUN_XP + ' XP' : 'Saisonpass · Stufe 2'}</small>
           <strong>Fino Run</strong>
           <span>
             {unlocked

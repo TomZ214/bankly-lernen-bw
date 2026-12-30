@@ -1,12 +1,15 @@
 // Rules of "Fino Run" without graphics. The scene only draws this state, so tests can play whole runs in Node.
-import { RUN } from './run-deck.js'
+import { FINISH_XP, PER_STOP, route, RUN } from './run-route.js'
 
 export const LANE = 2.3
 export const LEGS = RUN
-export const stages = ['Schwarzwald', 'Stuttgart', 'Ulm', 'Bodensee']
+export const stages = route.map((stop) => stop.name)
 // Free road between two stages: length of the way through a tunnel, over a bridge and through a gate, see run-passage.js.
 // It begins and ends where two pieces of the road meet, 12 m apart.
-export const WAYS = [0, 60, 72, 60]
+const distance = { tunnel: 60, bridge: 72, gate: 60 }
+export const WAYS = route.map(({ via }) => distance[via] ?? 0)
+export const VAULT = (LEGS * 5) / 6
+export const COIN_STAR = LEGS * 125
 const PIECE = 12
 const GRAVITY = 34
 const JUMP = 11.4
@@ -25,7 +28,10 @@ export const powers = {
   magnet: ['Dauerauftrag', 'Münzen kommen von allein'],
   double: ['Zinseszins', 'Doppelte Münzen'],
 }
-const pace = (leg, calm) => (calm ? 8.6 + leg * 0.2 : 10.4 + leg * 0.42)
+// Keep the familiar first six gates and the former top speed. Stretch the
+// remaining ramp across the longer route instead of shortening reaction times.
+const difficulty = (leg) => leg <= 5 ? leg : 5 + (leg - 5) * 6 / (LEGS - 6)
+const pace = (leg, calm) => (calm ? 8.6 + difficulty(leg) * 0.2 : 10.4 + difficulty(leg) * 0.42)
 const readingTime = (q, calm) => {
   const chars = [q.prompt, ...q.options].join('').replaceAll('\u00ad', '').length
   // Questions that need a calculation get more time.
@@ -115,12 +121,13 @@ export class Course {
   leg() {
     const n = this.legs++
     const speed = pace(n, this.calm)
-    if (n % (LEGS / stages.length) === 0) {
-      if (n) this.passage(n / (LEGS / stages.length))
+    if (n % PER_STOP === 0) {
+      if (n) this.passage(n / PER_STOP)
       this.starts.push(n ? this.end - 2 : 0)
     }
-    const beat = speed * (this.calm ? 0.98 : Math.max(0.7, 0.92 - n * 0.02)) * (n ? 1 : 1.2)
-    const rows = n === 0 ? 7 : Math.round(8 + n * 0.25)
+    const rank = difficulty(n)
+    const beat = speed * (this.calm ? 0.98 : Math.max(0.7, 0.92 - rank * 0.02)) * (n ? 1 : 1.2)
+    const rows = n === 0 ? 7 : Math.round(8 + rank * 0.25)
     let z = this.end + beat * (n ? 1.7 : 1)
     let blocked = null
     const bonus = n && this.random() < 0.75 ? 2 + Math.floor(this.random() * (rows - 3)) : -1
@@ -141,7 +148,7 @@ export class Course {
       for (const lane of [-1, 0, 1]) {
         if (lane === this.path || lane === wasBlocked) continue
         if (wall || lesson) add(action, lane)
-        else if (this.random() < 0.5 + n * 0.035) {
+        else if (this.random() < 0.5 + rank * 0.035) {
           const long = row < rows - 1 && row > 0 && n > 0 && blocked === null && this.random() < 0.3
           if (long) {
             add('tram', lane)
@@ -186,7 +193,7 @@ export class Course {
   passage(stage) {
     const from = (Math.ceil((this.end + 2) / PIECE) + 0.5) * PIECE
     const to = from + WAYS[stage]
-    this.passages.push({ stage, from, to })
+    this.passages.push({ stage, from, to, kind: route[stage].via })
     let way = this.path || 1
     for (let z = from + 9; z < to - 6; z += 12) {
       for (let i = 0; i < 5; i++) this.money.push({ lane: this.path, z: z + i * 1.35, y: 0.75 })
@@ -392,9 +399,9 @@ export class Course {
   }
   get stars() {
     if (this.phase !== 'done') return 0
-    return 1 + (this.right >= 10 ? 1 : 0) + (this.coins >= 1500 ? 1 : 0)
+    return 1 + (this.right >= VAULT ? 1 : 0) + (this.coins >= COIN_STAR ? 1 : 0)
   }
   get xp() {
-    return this.right + (this.phase === 'done' ? 3 : 0)
+    return this.right + (this.phase === 'done' ? FINISH_XP : 0)
   }
 }

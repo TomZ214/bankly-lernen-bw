@@ -127,6 +127,7 @@ html.running body {
 .run-money {
   gap: 7px;
   position: relative;
+  white-space: nowrap;
 }
 .run-money b {
   position: absolute;
@@ -172,13 +173,14 @@ html.running body {
 .run-way b {
   display: none;
 }
-@media (max-width: 420px) {
+@media (max-width: 479px) {
   .run-way i {
     display: none;
   }
   .run-way b {
     display: grid;
     place-items: center;
+    white-space: nowrap;
     height: 44px;
     padding: 0 12px;
     border-radius: 15px;
@@ -187,6 +189,25 @@ html.running body {
     font-size: 17px;
     font-weight: 900;
     font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 379px) {
+  .run-bar {
+    gap: 6px;
+  }
+  .run-bar .run-money,
+  .run-hearts,
+  .run-way b {
+    padding-inline: 6px;
+    font-size: 16px;
+  }
+  .run-bar .run-money {
+    gap: 4px;
+  }
+  .run-bar .run-coin,
+  .run-hearts svg {
+    width: 19px;
+    height: 19px;
   }
 }
 .run-powers {
@@ -269,6 +290,18 @@ html.running body {
   color: var(--lane);
   background: var(--wash);
   border: 2px solid var(--edge);
+}
+@media (max-width: 359px) {
+  .run-ask {
+    padding-inline: 6px;
+  }
+  .run-ask div {
+    gap: 4px;
+  }
+  .run-ask div button {
+    padding-inline: 1px;
+    letter-spacing: -0.02em;
+  }
 }
 .lane0 {
   --lane: #00725e;
@@ -870,6 +903,17 @@ html.running body {
   font-size: 20px;
   font-weight: 900;
   color: var(--ink);
+  white-space: nowrap;
+}
+@media (max-width: 379px) {
+  .run-sums b {
+    gap: 2px;
+    font-size: 16px;
+  }
+  .run-sums svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 .lauf .run-goal {
   text-align: center;

@@ -1,5 +1,6 @@
 import { InstancedMesh, Object3D } from 'three'
 import { Sight } from './run-sight'
+import { route } from './run-route'
 
 export const SLOT = 5.4
 export const TILE = 12
@@ -124,8 +125,23 @@ export class Row {
     }
     const end = this.course.finish ? this.course.finish + 4 : Infinity
     const ahead = SCENERY[this.level] ?? AHEAD
-    for (let k = first; k < first + (ahead + 16) / SLOT; k++)
-      if (!this.ctx.passage.covers(k * SLOT)) for (const side of [-1, 1]) this.place(k, k * SLOT, side, this.stageAt(k * SLOT), hash(k, side), hash(k * 1.7, side + 4), k * SLOT > end)
+    for (let k = first; k < first + (ahead + 16) / SLOT; k++) {
+      const at = k * SLOT
+      if (this.ctx.passage.covers(at)) continue
+      const i = this.stageAt(at)
+      const stop = route[i]
+      const offset = at - this.course.starts[i]
+      // Keep street furniture, trees and houses clear of the bridge towers
+      // and the two open squares in front of the pyramid and palace.
+      if (stop.name === 'Heidelberg' && Math.abs(offset - 14) < 5) continue
+      for (const side of [-1, 1]) {
+        if (stop.name === 'Karlsruhe' && offset < (side < 0 ? 80 : 164)) {
+          this.garden?.(k, at, side, offset)
+          continue
+        }
+        this.place(k, at, side, stop.terrain, hash(k, side), hash(k * 1.7, side + 4), at > end, stop)
+      }
+    }
     this.extra?.(z)
     this.sights.length = 0
     for (const [name, mesh] of Object.entries(this.props)) {

@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import { BoxGeometry, Color, InstancedBufferAttribute, InstancedMesh, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { Course, hint, LANE, LEGS, shapes } from './src/run-course.js'
+import { Course, hint, LANE, LEGS, shapes, stages } from './src/run-course.js'
 import { deal, factOf, maths, MATHS, recentQuestions, RUN, HISTORY } from './src/run-deck.js'
 import { hats } from './src/run-hats.js'
 import { Sight } from './src/run-sight.js'
@@ -17,7 +17,7 @@ const known = new Set(lessons.flatMap((l) => l.q.map(([prompt]) => prompt)))
 const blitz = read('blitz')
 
 function content() {
-  assert.equal(blitz.length, 434)
+  assert.equal(blitz.length, 559)
   const wiso = blitz.filter((q) => q.lf === 'W')
   assert.equal(wiso.length, 40)
   for (const id of ['W-5', 'W-6', 'W-7']) assert(wiso.filter(q => q.lesson === id).length >= 3)
@@ -51,7 +51,7 @@ function balance() {
   assert(all.filter(maths).length <= all.length * 0.12)
   const pools = [...gaps.map((g) => all.filter((q) => g.includes(q.lf))), ...gaps.flat().map((lf) => all.filter((q) => q.lf === lf))]
   for (const pool of pools) {
-    // Both runs get a spare question. Even if none of the last 13 was
+    // Both runs get a spare question. Even if none of the last hand was
     // arithmetic, the next hand must fit within the calculation limit.
     const pair = 2 * (RUN + 1)
     const facts = new Map(pool.map((q) => [q.id, factOf(q)]))
@@ -74,7 +74,7 @@ function balance() {
     // short run the spare can be the very first prompt the player sees.
     let log = []
     const allMissed = Object.fromEntries(pool.map((q) => [q.id, 0]))
-    for (const length of [13, 13, 13, 1, 3, 10, 12, 13]) {
+    for (const length of [RUN + 1, RUN + 1, RUN + 1, 1, 3, 10, RUN, RUN + 1]) {
       const hand = deal(pool, allMissed, log).slice(0, RUN + 1)
       const protectedIds = fields.size > 1 ? log : log.slice(-(RUN + 1))
       const distinctBefore = distinct(protectedIds)
@@ -146,7 +146,7 @@ function balance() {
   }
 
   // A future smaller topic can still run by reusing the oldest cards first.
-  const small = all.filter((q) => !maths(q)).slice(0, 16)
+  const small = all.filter((q) => !maths(q)).slice(0, RUN + 4)
   const past = small.slice(0, RUN + 1).map((q) => q.id)
   const retry = deal(small, {}, past).slice(0, RUN + 1)
   assert(retry.every((q) => !past.slice(-3).includes(q.id)))
@@ -211,13 +211,22 @@ function follow(seed, delay) {
   return c.hearts
 }
 function rules() {
+  assert.equal(LEGS, 18)
+  assert.equal(LEGS, RUN)
+  assert.deepEqual(stages, ['Schwarzwald', 'Stuttgart', 'Heidelberg', 'Karlsruhe', 'Ulm', 'Bodensee'])
   let bumps = 0
   for (let seed = 1; seed <= 30; seed++) {
     const { c, reading } = play(seed * 7919, seed % 2 === 0)
     assert.equal(c.phase, 'done', 'seed ' + seed)
     assert.equal(c.right, LEGS)
-    assert.equal(c.xp, 15)
+    assert.equal(c.xp, 21)
+    assert.equal(c.stage, stages.length - 1)
+    assert.equal(c.gates.length, LEGS)
+    assert.deepEqual(c.passages.map((p) => p.kind), ['tunnel', 'bridge', 'gate', 'bridge', 'gate'])
     for (const [i, gate] of c.gates.entries()) {
+      const stage = Math.floor(i / 3)
+      assert(gate.show > c.starts[stage])
+      assert(gate.z < (c.passages[stage]?.from ?? c.finish))
       assert.equal(gate.options[gate.right], gate.q.options[0])
       assert(i < 2 || gate.right !== c.gates[i - 1].right || gate.right !== c.gates[i - 2].right)
     }
@@ -230,7 +239,7 @@ function rules() {
     for (let seed = 1; seed <= 12; seed++) assert(follow(seed * 104729, delay) >= 2, 'Hints come at the wrong time: ' + delay)
   // Two failed gates, then the third costs the last heart. The extra life
   // cannot repeat either a previous gate or one of the prepared future ones.
-  for (const wrong of [[0, 1, 2], [4, 5, 6], [9, 10, 11]]) {
+  for (const wrong of [[0, 1, 2], [4, 5, 6], [9, 10, 11], [15, 16, 17]]) {
     const { c } = play(5, false, wrong)
     assert.equal(c.phase, 'done')
     assert.equal(c.right, LEGS - 3)
@@ -369,10 +378,20 @@ async function rewards(browser) {
   await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
   await restore({ ...after, runner: { ...after.runner, bonuses: ['2025-12-3', '2025-12-3'] } })
   await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
-  await restore(after)
+  const runs = {
+    ...after,
+    arcade: { 'run-1': { count: 2, best: 15 }, 'run-2': { count: 1, best: 21 } },
+    runner: { ...after.runner, recent: blitz.slice(-HISTORY).map((q) => q.id) },
+  }
+  await restore({ ...runs, arcade: { 'run-1': { count: 1, best: 22 } } })
+  await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  await restore({ ...runs, arcade: { 'inbox-1': { count: 1, best: 16 } } })
+  await p.getByText(/keine gültige Bankly-Sicherung/).waitFor()
+  await restore(runs)
   await p.getByText('Lernstand übernehmen', { exact: true }).click()
   await p.getByText('Lernstand übernommen.').waitFor()
-  assert.deepEqual((await state()).runner, after.runner)
+  assert.deepEqual((await state()).runner, runs.runner)
+  assert.deepEqual((await state()).arcade, runs.arcade)
   return p
 }
 
@@ -432,7 +451,7 @@ async function darkCard(p, selector) {
 }
 
 async function win(browser) {
-  const p = await open(browser)
+  const p = await open(browser, {}, { width: 320, height: 680 })
   await p.getByRole('heading', { name: 'Fino Run' }).waitFor()
   await p.emulateMedia({ colorScheme: 'dark' })
   await darkCard(p, '.run-start')
@@ -459,7 +478,40 @@ async function win(browser) {
   assert.equal(await lane(), 0)
   await p.locator('.run-ask .lane1[aria-pressed=true]').waitFor()
   assert.equal(await p.locator('.run-ask [aria-pressed=true]').count(), 1)
-  await p.gates(9)
+  // Follow the same run through both added towns and on to the old finale.
+  for (const [stop, models] of [
+    [2, ['brueckentor', 'heidelbergerSchloss']],
+    [3, ['pyramide', 'karlsruherSchloss']],
+    [4, ['muenster']],
+    [5, ['leuchtturm', 'loewe']],
+  ]) {
+    await p.gates(3)
+    await p.evaluate((stop) => {
+      const { course: c } = document.querySelector('.lauf canvas')
+      if (c.passed !== stop * 3 || !c.starts[stop]) throw Error('Missing gate before stage ' + stop)
+      while (c.z < c.starts[stop] - 6 && c.phase === 'run') c.step(1 / 60)
+    }, stop)
+    await p.waitForFunction((names) => {
+      const { stage } = document.querySelector('.lauf canvas')
+      return names.every((key) => stage.town.props[key]?.visible)
+    }, models)
+    await p.locator('.run-way[aria-label="Tor ' + stop * 3 + ' von 18"]').waitFor({ state: 'attached' })
+  }
+  await p.gates(2)
+  await p.locator('.run-way[aria-label="Tor 17 von 18"]').waitFor()
+  // Two-digit gate counts must fit next to the coin balance on narrow phones.
+  assert(await p.locator('.run-bar').evaluate((bar) => {
+    const text = bar.querySelector('.run-way b')
+    const coins = bar.querySelector('.run-money')
+    const range = document.createRange()
+    range.selectNodeContents(text)
+    if (text.textContent !== '17/18' || range.getBoundingClientRect().height > 30) return false
+    range.selectNodeContents([...coins.childNodes].find((n) => n.nodeType === Node.TEXT_NODE))
+    return range.getBoundingClientRect().height < 30 &&
+      text.getBoundingClientRect().right < coins.getBoundingClientRect().left &&
+      coins.getBoundingClientRect().right <= innerWidth
+  }))
+  await p.gates(1)
   await p.evaluate(() => {
     const { course: c } = document.querySelector('.lauf canvas')
     while (c.phase === 'run') {
@@ -470,8 +522,8 @@ async function win(browser) {
   await p.locator('.lauf.end').waitFor()
   await darkCard(p, '.run-end .run-start')
   const data = await p.state()
-  assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 15 } })
-  assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), runTarget + 15)
+  assert.deepEqual(data.arcade, { 'run-1': { count: 1, best: 21 } })
+  assert.equal(Object.values(data.days).reduce((a, b) => a + b, 0), runTarget + 21)
   assert.equal(Object.keys(data.flash).length, LEGS)
   assert.equal(new Set(data.runner.recent).size, LEGS)
   assert(Object.values(data.flash).every((n) => n === 1))

@@ -7,9 +7,8 @@ import { hash, shorten } from './run-row'
 import { plainly, solid } from './run-surface'
 import { dressed, townPaint } from './run-window'
 
-// The ways between the stages: a tunnel into Stuttgart, a bridge to Ulm, a town gate with a covered bridge to the lake.
+// The same three passages can appear at several different points on the route.
 // Light, weather and houses change while they are out of sight. The rules only know the free road, see course.passages.
-const kinds = [null, 'tunnel', 'bridge', 'gate']
 const dummy = new Object3D()
 const tone = new Color()
 const dusk = new Color()
@@ -183,7 +182,7 @@ export class Passage {
     this.rock.defines.ROCK = 2
     this.glow = this.keep(new Glow(ctx, 90))
     this.mist = this.keep(new Mist(ctx, noise3))
-    for (const kind of kinds.slice(1)) {
+    for (const kind of Object.keys(roofs)) {
       const g = (this.groups[kind] = new Group())
       g.visible = false
       ctx.scene.add(g)
@@ -409,7 +408,7 @@ export class Passage {
   }
   // Which way a piece of the road belongs to
   tile(at) {
-    for (const { stage, from, to } of this.course.passages) if (at > from && at < to) return kinds[stage]
+    for (const { kind, from, to } of this.course.passages) if (at > from && at < to) return kind
     return null
   }
   // From which stage to which the light goes at z and how far: written into "tune".
@@ -417,12 +416,12 @@ export class Passage {
     const t = (this.time ??= { from: 0, to: 0, part: 0 })
     t.from = t.to = this.course.stage
     t.part = 0
-    for (const { stage, from, to } of this.course.passages) {
+    for (const { stage, kind, from, to } of this.course.passages) {
       if (z < from || z > to + 1) continue
       const k = (z - from) / (to - from)
       t.from = stage - 1
       t.to = stage
-      t.part = [0, smooth(0.16, 0.5, k), smooth(0.02, 0.85, k), smooth(0.1, 0.8, k)][stage]
+      t.part = kind === 'tunnel' ? smooth(0.16, 0.5, k) : kind === 'bridge' ? smooth(0.02, 0.85, k) : smooth(0.1, 0.8, k)
     }
     return t
   }
@@ -430,7 +429,7 @@ export class Passage {
     const { course, look } = this
     const { z } = course
     const p = this.find(z)
-    const kind = p && kinds[p.stage]
+    const kind = p && p.kind
     this.now = p
     this.kind = kind
     for (const k in this.groups) this.groups[k].visible = k === kind
