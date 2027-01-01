@@ -107,6 +107,9 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
         coinOpacity: opacity('.brand-mint'),
         rim: rect('.brand-edge').right - coin.right,
         signature: opacity('.brand-streak'),
+        letters: Array.from(document.querySelectorAll('.brand-glyph span'), (el) => Number(getComputedStyle(el).opacity)),
+        trailTop: rect('.brand-trail').top,
+        trailOpacity: opacity('.brand-trail'),
         home: getComputedStyle(document.querySelector('.home')).visibility,
         columns: Array.from(document.querySelectorAll('.brand-column'), (node) => node.getBoundingClientRect().height),
         gap: rect('.brand-glyph span').left - logo.right,
@@ -132,19 +135,36 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
   assert([coin[0], coin[1], coin[2] * 0.55].every((v, i) => Math.abs(v - logo[i]) < 1),
     'The mint bank precisely covers its gold relief')
   assert.equal((await frame(558)).coinOpacity, 0)
-  for (const ms of [710, 790, 1150, 1660]) {
+  for (const ms of [710, 790, 1150, 1450, 1510]) {
     assert((await frame(ms)).gap >= 0, 'The moving logo must keep clear of the B at ' + ms + 'ms')
   }
   const start = await frame(1270)
   assert(start.coverTop < 0)
   assert.equal(start.home, 'visible', 'The page is ready before the wave starts')
   assert.equal(start.signature, 1)
-  const flight = await frame(1720)
-  assert.equal(flight.signature, 0)
-  assert(flight.word[1] < start.word[1] && flight.word[1] > flight.wordTarget[1], 'The name moves to the header')
+  assert(start.letters.every((value) => value === 1), 'The complete name is readable before the exit')
+  const { letters } = await frame(1480)
+  assert(letters[0] > 0.95 && letters[5] < 0.1, 'The y disappears before the B')
+  assert(letters.every((value, i) => !i || value <= letters[i - 1]), 'The exit runs from right to left')
+  const solo = await frame(1690)
+  assert.equal(solo.signature, 0)
+  assert(solo.letters.every((value) => value === 0))
+  assert(Math.abs(solo.logo[0] - width / 2) < 1 && Math.abs(solo.logo[1] - height / 2) < 1, 'Mark returns to center')
+  for (const ms of [1800, 1850, 1900]) {
+    const flight = await frame(ms)
+    assert(flight.letters.every((value) => value === 0), 'Only the symbol flies to the header')
+    assert(flight.logo[1] < solo.logo[1] && flight.logo[1] > flight.wordTarget[1])
+    assert(flight.trailOpacity > 0 && Math.abs(flight.trailTop - flight.logo[1]) < 1, 'Trail follows at ' + ms + 'ms')
+  }
+  if (solo.dock === 'word') {
+    const swap = await frame(2020)
+    assert(swap.letters[0] > 0.4 && swap.markOpacity < 0.1, 'On narrow phones the B takes over without a gap')
+  }
   // During the reveal the curtain must move without dragging the lettering off its destination.
-  for (const ms of [1970, 2160]) {
+  for (const ms of [2110, 2260]) {
     const end = await frame(ms)
+    assert(end.letters.every((value) => value === 1), 'The name returns at its destination')
+    assert.equal(end.trailOpacity, 0, 'The trail fades out before the wave')
     assert(end.word.every((value, i) => Math.abs(value - end.wordTarget[i]) < 1), 'Word aligns at ' + ms + 'ms')
     if (target.endsWith('img')) {
       assert.equal(end.dock, 'mark')
@@ -153,7 +173,7 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       assert.equal(end.dock, 'word')
       assert.equal(end.markOpacity, 0, 'No icon over the B on narrow phones')
     }
-    if (ms === 1970) {
+    if (ms === 2110) {
       assert.equal(end.ribbon, 0, 'The ribbon stays clear of the arriving logo')
     } else {
       assert.equal(end.ribbon, 1)
@@ -161,7 +181,7 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       assert.notEqual(end.fox, 'none')
     }
   }
-  const settled = await frame(2458)
+  const settled = await frame(2528)
   assert(settled.coverTop >= height - 1)
   assert.equal(settled.grid, '1')
   assert.equal(settled.fox, 'none')
@@ -210,7 +230,7 @@ try {
   assert.equal(timing.length, 6)
   for (let i = 1; i < timing.length; i++) {
     assert(timing[i][0] > timing[i - 1][0], 'Letters must enter left to right')
-    assert(timing[i][1] < timing[i - 1][1], 'Letters lift right to left before docking')
+    assert(timing[i][1] < timing[i - 1][1], 'Letters fold right to left before docking')
   }
   // iPhones show only the last of several animations on one element. The word stood there from the start because of that.
   const doubled = await dialog.evaluate((node) => {
@@ -230,7 +250,8 @@ try {
   assert.equal(await page.evaluate(() => window.revealColor), '#ffffff', 'The status bar follows the wave')
   for (const animation of [
     'brand-turn', 'brand-polish', 'brand-draw', 'brand-swell',
-    'brand-arrive', 'brand-column', 'brand-roof', 'letter-rise', 'letter-lift',
+    'brand-arrive', 'brand-column', 'brand-roof', 'letter-rise', 'letter-fold',
+    'brand-place', 'brand-across', 'brand-track', 'brand-ink',
     'brand-up', 'brand-uncover', 'brand-hold', 'home-fox', 'home-hello', 'home-bar',
   ]) {
     assert(played.includes(animation), animation + ' missing')
@@ -286,7 +307,7 @@ try {
   await replay.click()
   await dialog.waitFor()
   assert.equal(await dialog.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
-  assert.equal(await dialog.locator('.brand-mint:visible, .brand-glint:visible, .brand-streak:visible').count(), 0)
+  assert.equal(await dialog.locator('.brand-mint:visible, .brand-trail:visible, .brand-streak:visible').count(), 0)
   assert(await dialog.locator('.brand-emblem').isVisible())
   assert.equal(await dialog.locator('.brand-glyph:visible').count(), 6, 'The static replay shows the full name')
   await page.keyboard.press('Escape')

@@ -96,27 +96,45 @@ function Coin() {
 
 function Signature() {
   return (
-    <>
-      <span className="brand-streak">
-        <svg viewBox="0 0 300 40" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="bankly-ink">
-              <stop stopColor="#0dc7b6" />
-              <stop offset=".38" stopColor="#70ffdb" />
-              <stop offset=".82" stopColor="#fff4b6" />
-              <stop offset="1" stopColor="#ffba45" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#bankly-ink)" d="M0 31Q150 -7 300 16Q150 4 0 35Z" />
-        </svg>
-        <span className="brand-nib" />
-      </span>
-      {['left', 'right'].map((side) => (
-        <svg key={side} className={'brand-glint ' + side} viewBox="-8 -8 16 16" fill="#ffe89b">
-          <path d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8Z" />
-        </svg>
-      ))}
-    </>
+    <span className="brand-streak">
+      <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bankly-ink">
+            <stop stopColor="#0dc7b6" />
+            <stop offset=".38" stopColor="#70ffdb" />
+            <stop offset=".82" stopColor="#fff4b6" />
+            <stop offset="1" stopColor="#ffba45" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#bankly-ink)" d="M0 31Q150 -7 300 16Q150 4 0 35Z" />
+      </svg>
+      <span className="brand-nib" />
+    </span>
+  )
+}
+
+// The two control points correspond to the horizontal and vertical
+// easing curves in launch.css. The line ends at the center of the mark.
+function FlightLine() {
+  return (
+    <span className="brand-trail">
+      <svg viewBox="0 0 112 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bankly-trace" x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor="#ffe397" />
+            <stop offset=".56" stopColor="#56f8d1" />
+            <stop offset="1" stopColor="#15dbba" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M100 100C139 96 0 2 0 0"
+          fill="none"
+          stroke="url(#bankly-trace)"
+          strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </span>
   )
 }
 
@@ -134,8 +152,11 @@ function aimAtBrand(dialog) {
       box.right <= frame.width && getComputedStyle(node).visibility === 'visible'
   })
   if (!target) {
-    // When replayed from scrolled settings the header can be off screen.
+    // Let the mark leave through the top without scrolling the settings page.
     dialog.dataset.dock = 'away'
+    mark.style.setProperty('--fly-x', frame.width * 0.22 - slot.left - slot.width / 2 + 'px')
+    mark.style.setProperty('--fly-y', -slot.top - slot.height + 'px')
+    mark.style.setProperty('--dock-size', 0.42)
     return
   }
   const box = target.getBoundingClientRect()
@@ -149,7 +170,8 @@ function aimAtBrand(dialog) {
     node.style.setProperty('--fly-y', box.top - origin.top + (box.height - origin.height) / 2 + 'px')
     node.style.setProperty('--dock-size', width / origin.width)
   }
-  place(mark, box.left, hasMark ? icon.width : 0)
+  // Narrow headers only have a B. Fade into it at a readable size.
+  place(mark, box.left, hasMark ? icon.width : box.height * 0.6)
   place(name, start, box.right - start)
 }
 
@@ -200,8 +222,11 @@ export function BrandLaunch({ close }) {
             <span className="brand-lockup">
               <Coin />
               <span className="brand-mark">
-                <span className="brand-flight">
-                  <Bank />
+                <FlightLine />
+                <span className="brand-course">
+                  <span className="brand-flight">
+                    <Bank />
+                  </span>
                 </span>
               </span>
               <span className="brand-name">

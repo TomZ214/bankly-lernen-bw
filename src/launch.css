@@ -90,6 +90,10 @@ dialog.bankly-launch::backdrop {
   line-height: 1.22;
   color: #f8feff;
 }
+.brand-mark {
+  position: relative;
+}
+.brand-course,
 .brand-flight {
   display: flex;
 }
@@ -104,7 +108,7 @@ dialog.bankly-launch::backdrop {
 }
 .brand-mint,
 .brand-seal,
-.brand-glint,
+.brand-trail,
 .brand-streak {
   display: none;
   position: absolute;
@@ -152,12 +156,21 @@ dialog.bankly-launch::backdrop {
   background: linear-gradient(113deg, transparent 25%, #fff8cc91 43%, transparent 44% 48%, #fffacd69 49%, transparent 66%);
 }
 .brand-streak {
-  --write: 490ms 718ms linear both;
+  --write: 420ms 692ms linear both;
   width: 96%;
   left: 2%;
   top: 98%;
-  height: 0.49em;
+  height: 0.42em;
 }
+.brand-trail {
+  overflow: hidden;
+  mask-image: linear-gradient(transparent min(0.32em, 4%), black min(0.52em, 7%));
+  left: calc(50% + var(--fly-x));
+  top: calc(50% + var(--fly-y));
+  width: calc(1.12 * (var(--center-x) - var(--fly-x)));
+  height: calc(-1 * var(--fly-y));
+}
+.brand-trail svg,
 .brand-streak svg {
   display: block;
   width: 100%;
@@ -177,16 +190,6 @@ dialog.bankly-launch::backdrop {
   border-radius: 50%;
   background: #fffce7;
   box-shadow: 0 0 0.07em 0.03em #ffd376, 0 0 0.23em 0.1em #ffac3a8c;
-}
-.brand-glint.left {
-  width: 0.26em;
-  top: 0;
-  left: -0.12em;
-}
-.brand-glint.right {
-  width: 0.21em;
-  top: 11%;
-  right: -0.12em;
 }
 .brand-skip {
   position: absolute;
@@ -243,9 +246,14 @@ dialog.bankly-launch::backdrop {
 }
 @media (prefers-reduced-motion: no-preference) {
   .bankly-launch {
-    --takeoff: 1520ms;
-    --flight: 450ms;
-    --reveal: 530ms 1930ms cubic-bezier(0.44, 0, 0.28, 1) both;
+    --gather: 1540ms;
+    --travel: 500ms;
+    --land: calc(var(--gather) + var(--travel));
+    --flight: calc(var(--travel) * 0.7);
+    --takeoff: calc(var(--land) - var(--flight));
+    --rise: cubic-bezier(0.47, 0.04, 0.27, 0.98);
+    --trace: var(--flight) var(--takeoff) var(--rise) both;
+    --reveal: 480ms 2050ms cubic-bezier(0.44, 0, 0.28, 1) both;
   }
   /* Avoid a flash of the small loading logo before the first pop. */
   .starting .account-loading {
@@ -274,7 +282,7 @@ dialog.bankly-launch::backdrop {
     animation: brand-swell var(--reveal);
   }
   .brand-engraving {
-    animation: brand-print 1590ms 330ms ease-out both;
+    animation: brand-print 1340ms 270ms ease-out both;
   }
   .brand-mint,
   .brand-seal,
@@ -295,20 +303,13 @@ dialog.bankly-launch::backdrop {
     animation: brand-seal 805ms both;
   }
   .brand-streak {
-    animation: brand-sign 800ms 710ms both;
+    animation: brand-sign 900ms 692ms ease-in-out both;
   }
   .brand-streak svg {
     animation: brand-draw var(--write);
   }
   .brand-nib {
     animation: brand-thread var(--write);
-  }
-  .brand-glint {
-    display: block;
-    animation: brand-glint 480ms 720ms ease-in-out both;
-  }
-  .brand-glint.right {
-    animation-delay: 1050ms;
   }
   .brand-emblem {
     animation: brand-arrive 820ms both;
@@ -335,25 +336,41 @@ dialog.bankly-launch::backdrop {
   }
   /* Separate elements keep the two letter movements independent in WebKit. */
   .brand-glyph {
-    animation: letter-rise 310ms calc(705ms + var(--i) * 45ms) both;
+    animation: letter-rise 292ms calc(690ms + var(--i) * 38ms) both;
   }
   .brand-glyph span {
-    animation: letter-lift 280ms calc(1330ms + (5 - var(--i)) * 25ms) both;
+    --fold: calc(1310ms + (5 - var(--i)) * 25ms);
+    animation: letter-fold calc(var(--land) + var(--name-delay, 50ms) - var(--fold)) var(--fold) both;
   }
-  .brand-flight {
-    animation: brand-up var(--flight) var(--takeoff) cubic-bezier(0.57, 0, 0.22, 1) both;
+  /* Reposition the word while all six letters are invisible. */
+  .brand-name .brand-flight {
+    animation: brand-place 1ms var(--takeoff) step-end forwards;
   }
-  .bankly-launch[data-dock='word'] .brand-mark {
+  .bankly-launch[data-dock='away'] .brand-name {
+    --return: 0;
+  }
+  /* When the header has no icon, cross-fade directly into the B. */
+  .bankly-launch[data-dock='word'] {
+    --name-delay: 20ms;
     --handoff: 0;
   }
-  .bankly-launch[data-dock='away'] .brand-lockup {
-    animation: brand-away var(--flight) var(--takeoff) ease-in both;
+  /* The first 30% recenters the mark. The remaining 70% follows the
+     SVG curve, with the trail clipped at the same vertical position. */
+  .brand-course {
+    animation: brand-across var(--travel) var(--gather) both;
   }
-  .bankly-launch[data-dock='away'] .brand-flight {
-    animation: none;
+  .brand-mark .brand-flight {
+    animation: brand-up var(--travel) var(--gather) var(--rise) both;
+  }
+  .brand-trail {
+    display: block;
+    animation: brand-track var(--trace);
+  }
+  .brand-trail svg {
+    animation: brand-ink var(--trace);
   }
   .brand-skip {
-    animation: skip-in 1420ms 420ms both;
+    animation: skip-in 1290ms 420ms both;
   }
   .launching aside,
   .launching :is(.shell, aside) button {
@@ -365,21 +382,21 @@ dialog.bankly-launch::backdrop {
     animation: prepare-home 1ms 1210ms backwards;
   }
   .launching .welcome-land {
-    animation: home-open 400ms 1970ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+    animation: home-open 370ms 2090ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .welcome-land .welcome-fox {
     transform-origin: 50% 100%;
-    animation: home-fox 360ms 2020ms backwards;
+    animation: home-fox 348ms 2120ms backwards;
   }
   .launching .welcome-land .home-voice {
     transform-origin: 85% 100%;
-    animation: home-hello 276ms 2150ms backwards;
+    animation: home-hello 252ms 2250ms backwards;
   }
   .launching :is(.home-grid, .landing-grid) {
-    animation: home-open 350ms 2080ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+    animation: home-open 322ms 2180ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .mobileNav {
-    animation: home-bar 225ms 2200ms ease-out backwards;
+    animation: home-bar 195ms 2310ms ease-out backwards;
   }
   @keyframes brand-turn {
     0% {
@@ -411,25 +428,20 @@ dialog.bankly-launch::backdrop {
   }
   @keyframes brand-seal {
     0% { opacity: 0; transform: rotate(-23deg) scale(0.52); }
-    35% { opacity: 0.52; transform: rotate(-4deg) scale(0.98); }
-    62% { opacity: 0.36; transform: rotate(0deg) scale(1.02); }
+    35% { opacity: 0.39; transform: rotate(-4deg) scale(0.98); }
+    62% { opacity: 0.24; transform: rotate(0deg) scale(1.02); }
     100% { opacity: 0; transform: rotate(9deg) scale(1.21); }
-  }
-  @keyframes brand-glint {
-    0%, 100% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
-    42% { opacity: 1; transform: scale(1) rotate(9deg); }
-    67% { opacity: 0.88; transform: scale(0.72) rotate(17deg); }
   }
   @keyframes brand-print {
     0% { opacity: 0; transform: translate(3%, -7%); }
-    32% { opacity: 0.3; transform: translate(-2%, 3%); }
-    80% { opacity: 0.3; transform: translateX(1%); }
+    32% { opacity: 0.175; transform: translate(-2%, 3%); }
+    80% { opacity: 0.175; transform: translateX(1%); }
     100% { opacity: 0; transform: translate(-1%, -5%); }
   }
   @keyframes brand-sign {
     0% { opacity: 0; }
-    7%, 77% { opacity: 1; }
-    100% { opacity: 0; }
+    7%, 73% { opacity: 1; clip-path: inset(-0.5em -0.25em); }
+    100% { opacity: 0; clip-path: inset(-0.5em 100% -0.5em -0.25em); }
   }
   @keyframes brand-draw {
     from { clip-path: inset(0 100% 0 0); }
@@ -485,21 +497,40 @@ dialog.bankly-launch::backdrop {
     64% { transform: translateY(-0.075em) scale(1.045) rotate(-1.5deg); }
     100% { visibility: visible; transform: none; }
   }
-  @keyframes letter-lift {
-    0%, 100% { transform: none; }
-    44% { transform: translateY(-0.067em); }
+  @keyframes letter-fold {
+    0% { opacity: 1; transform: none; }
+    7% { opacity: 1; transform: translateY(-0.075em) scale(1.02); }
+    22% { opacity: 0; transform: translateY(0.32em) scale(0.55) rotate(-4deg); }
+    90% { opacity: 0; transform: none; }
+    100% { opacity: var(--return, 1); transform: none; }
+  }
+  @keyframes brand-place {
+    to { transform: translate(var(--fly-x, 0px), var(--fly-y, 0px)) scale(var(--dock-size, 0)); }
+  }
+  @keyframes brand-across {
+    from { transform: none; animation-timing-function: cubic-bezier(0.55, 0, 0.29, 1); }
+    30% {
+      transform: translateX(var(--center-x));
+      animation-timing-function: cubic-bezier(0.47, -0.39, 0.27, 1);
+    }
+    to { transform: translateX(var(--fly-x)); }
   }
   @keyframes brand-up {
-    from { transform: none; }
-    54% { opacity: 1; }
-    to {
-      transform: translate(var(--fly-x), var(--fly-y)) scale(var(--dock-size));
-      opacity: var(--handoff, 1);
-    }
+    from { transform: none; animation-timing-function: ease; }
+    30% { transform: translateY(0) scale(1.12) rotate(-4deg); }
+    88% { opacity: 1; }
+    98%, to { opacity: var(--handoff, 1); }
+    to { transform: translateY(var(--fly-y)) scale(var(--dock-size)) rotate(0deg); }
   }
-  @keyframes brand-away {
-    from { opacity: 1; transform: none; }
-    to { opacity: 0; transform: translateY(-16px) scale(0.92); }
+  @keyframes brand-track {
+    from { transform: translateY(100%); opacity: 0; }
+    56% { opacity: 0.82; }
+    96%, to { opacity: 0; }
+    to { transform: none; }
+  }
+  @keyframes brand-ink {
+    from { transform: translateY(-100%); }
+    to { transform: none; }
   }
   @keyframes brand-uncover {
     from { transform: none; }
