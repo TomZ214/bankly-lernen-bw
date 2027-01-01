@@ -30,228 +30,73 @@ dialog.bankly-launch::backdrop {
   -webkit-tap-highlight-color: transparent;
 }
 .skip-launch:focus-visible .brand-skip {
-  border-color: #9ce4e5;
-}
-.brand-curtain,
-.brand-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  border-color: #728b9f;
 }
 .brand-curtain {
-  --crest: min(45vw, 32vh, 360px);
-  z-index: -1;
-}
-.brand-crest {
+  --arc: min(14vh, 132px);
   position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: 100%;
-  height: var(--crest);
-}
-.brand-sky {
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, #0c2741, #081424 72%);
+  inset: calc(-1 * var(--arc)) 0 0;
   overflow: hidden;
+  border-top-left-radius: 100% calc(var(--arc) - 2px);
+  background:
+    radial-gradient(ellipse 66% 45% at 35% 45%, #0363554a, transparent),
+    radial-gradient(ellipse at 68% 58%, #0c2640, #081424 72%);
+  box-shadow: 0 -2px 0 #46dbbd, 0 -8px 0 #1abf9e38;
+  pointer-events: none;
 }
-.brand-engraving {
-  position: absolute;
-  width: max(98vw, 73vh);
-  height: 43%;
-  top: -2%;
-  right: -12%;
-  color: #27dbba;
-  opacity: 0.46;
-  mask-image: radial-gradient(ellipse 68% 71% at 65% 23%, #000 3%, transparent 95%);
+/* Keep the engraving clear of the letters and the skip control. */
+@media (min-height: 510px) {
+  .brand-curtain::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(max(19px, env(safe-area-inset-bottom)) + 48px);
+    height: min(34vw, 23vh);
+    background: url('./launch-bridge.svg?inline') center bottom / cover no-repeat;
+    opacity: 0.37;
+  }
 }
-.brand-engraving.lower {
-  inset: auto auto -2% -12%;
-  rotate: 180deg;
-  color: #64c6fa;
-}
-.brand-glow {
+.brand-stage {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 63% 39% at 31% 50%, #00836572, transparent),
-    radial-gradient(ellipse 53% 42% at 76% 45%, #105ba14a, transparent);
-}
-.brand-skip {
-  position: absolute;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  border-radius: 30px;
-  padding: 8px 12px 8px 15px;
-  background: #0a1a2eeb;
-  border: 1px solid #ffffff2b;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-  font-weight: 700;
-  color: #cdddea;
+  padding-top: var(--arc);
+  display: grid;
+  place-items: center;
 }
 .brand-lockup {
   display: flex;
   align-items: center;
-  padding-left: 1.06em;
-  position: relative;
-  font-size: clamp(34px, min(18.5vw, 23vh), 116px);
+  gap: 0.24em;
+  font-size: clamp(30px, min(15.8vw, 21vh), 108px);
   font-weight: 1000;
-  letter-spacing: -0.025em;
-  line-height: 1;
+  letter-spacing: -0.032em;
+  line-height: 1.22;
   color: #f8feff;
-  text-shadow: 0 0.038em 0.14em #02111d66;
 }
-.brand-seal,
-.brand-mint,
-.brand-trail,
-.brand-streak {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-}
-.brand-seal {
-  width: 5.32em;
-  height: 5.32em;
-  left: calc(50% - 2.66em);
-  background: url('./launch-seal.svg?inline') center / contain no-repeat;
-}
-/* Give the two surfaces the same turn at different depths. Project each
-   separately so a translucent ancestor can't flatten the rim in WebKit. */
-.brand-mint {
-  width: 2.36em;
-  height: 2.36em;
-}
-.brand-edge,
-.brand-face,
-.brand-sheen {
-  position: absolute;
-  inset: 0;
-}
-.brand-edge {
-  --mint-depth: -0.16em;
-  border-radius: 50%;
-  background:
-    repeating-linear-gradient(#78421552 0 1px, transparent 1px 3px),
-    linear-gradient(#ac641c, #ffe394 35%, #b87015 61%, #ffd783 84%, #925220);
-}
-.brand-edge.middle {
-  --mint-depth: -0.08em;
-}
-.brand-face {
-  overflow: hidden;
-  border-radius: 50%;
-  background: url('./launch-coin.svg?inline') center / contain no-repeat;
-  box-shadow: 0 0 0.45em #ffcd5226, 0 0 0.67em #17ffc966;
-}
-.brand-sheen {
-  background: linear-gradient(113deg, transparent 25%, #fff8cc91 43%, transparent 44% 48%, #fffacd69 49%, transparent 66%);
-}
-.brand-streak {
-  width: 94%;
-  left: 3%;
-  top: 97%;
-  height: 0.53em;
-}
-.brand-streak svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-}
-.brand-nib {
-  position: absolute;
-  inset: 0;
-}
-.brand-nib::before {
-  content: '';
-  position: absolute;
-  top: -0.052em;
-  left: -0.052em;
-  width: 0.104em;
-  height: 0.104em;
-  border-radius: 50%;
-  background: #fffce7;
-  box-shadow: 0 0 0.07em 0.03em #ffd376, 0 0 0.23em 0.1em #ffac3a8c;
-}
-.brand-carriage {
-  position: absolute;
-  inset: 0;
+.brand-flight {
   display: flex;
-  align-items: center;
 }
 .brand-emblem {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 0.89em;
-  height: 0.89em;
-}
-.brand-flight,
-.brand-flight > span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.brand-spark {
-  width: 0.18em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #43ffce;
-  box-shadow: 0 0 0.15em #00e9ae99;
-  opacity: 0;
-}
-.brand-flight:nth-last-child(3) .brand-spark {
-  background: #ffda7a;
-  width: 0.13em;
-  box-shadow: 0 0 0.15em #ffda7a80;
-}
-/* When the header has room for only the word, dissolve into its B. */
-.bankly-launch[data-dock='word'] {
-  --handoff: 0;
-}
-.brand-emblem img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  filter: brightness(1.34) drop-shadow(0 0.04em 0.18em #00e9ae42);
-}
-.brand-wave,
-.brand-emblem > i,
-.brand-glint {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.brand-wave {
-  inset: -25%;
-  border: 1.5px solid #6effda;
-  border-radius: 50%;
-}
-.brand-emblem > i {
-  height: 0.24em;
-  width: 0.065em;
-  min-width: 2px;
-  border-radius: 20px;
-  background: #51fad2;
-  rotate: var(--angle);
-}
-.brand-emblem > i:nth-of-type(even) {
-  background: #fbcd68;
-  width: 0.11em;
-  height: 0.11em;
-}
-.brand-glint {
-  fill: #fff6c1;
-  filter: drop-shadow(0 0 0.06em #ffd6716b);
+  width: 1.08em;
+  height: 1.08em;
 }
 .brand-glyph,
 .brand-glyph span {
   display: block;
-  transform-origin: 50% 75%;
+  transform-origin: center 78%;
+}
+.brand-skip {
+  position: absolute;
+  bottom: max(19px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  padding: 8px 11px 8px 14px;
+  border-radius: 22px;
+  border: 1px solid #ffffff35;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #b6c8d7;
 }
 .companion-actions {
   display: flex;
@@ -294,13 +139,13 @@ dialog.bankly-launch::backdrop {
 }
 @media (prefers-reduced-motion: no-preference) {
   .bankly-launch {
-    --takeoff: 1890ms;
-    --flight: 560ms;
-    --climb: cubic-bezier(0.46, 0.08, 0.26, 1);
+    --takeoff: 1320ms;
+    --flight: 450ms;
+    --reveal: 470ms 1710ms cubic-bezier(0.44, 0, 0.28, 1) both;
   }
   /* Avoid a flash of the small loading logo before the first pop. */
   .starting .account-loading {
-    animation: brand-arrive 150ms 320ms backwards;
+    animation: loading-in 150ms 320ms backwards;
   }
   .page-enter,
   main.session {
@@ -313,401 +158,168 @@ dialog.bankly-launch::backdrop {
   .fino-voice[aria-pressed='true'] span {
     animation: voice-ring 0.86s ease-out infinite;
   }
-  /* The curtain physically clears the page. The emblem stays above it. */
+  /* Move the curved edge and its contents by equal amounts in opposite
+     directions. The arriving word stays over the real one as the edge passes. */
   .brand-curtain {
-    animation: brand-uncover 650ms 2020ms cubic-bezier(0.47, 0, 0.28, 1) both;
+    animation: brand-uncover var(--reveal);
   }
-  .brand-engraving {
-    animation: brand-print 2140ms ease-out both;
+  .brand-stage {
+    animation: brand-hold var(--reveal);
   }
-  .brand-glow {
-    animation: brand-light 2210ms ease-out both;
+  .brand-emblem {
+    animation: brand-arrive 660ms both;
   }
-  .brand-seal,
-  .brand-mint,
-  .brand-streak {
-    display: block;
+  .brand-base,
+  .brand-column,
+  .brand-roof,
+  .brand-roof circle {
+    transform-box: fill-box;
+    transform-origin: center bottom;
   }
-  .brand-seal {
-    animation: brand-seal 2220ms both;
+  .brand-base {
+    animation: brand-base 220ms both;
   }
-  .brand-mint {
-    animation: brand-lift 469ms ease-in both;
+  .brand-column {
+    animation: brand-column 235ms calc(85ms + var(--i) * 39ms) both;
   }
-  .brand-edge,
-  .brand-face {
-    animation: brand-turn 375ms both;
+  .brand-roof {
+    animation: brand-roof 285ms 177ms both;
   }
-  .brand-sheen {
-    animation: brand-polish 300ms 120ms ease-in-out both;
+  .brand-roof circle {
+    transform-origin: center;
+    animation: brand-dot 245ms 279ms both;
   }
-  .brand-carriage {
-    animation: brand-slide var(--takeoff) both;
-  }
-  /* Both curves share their time axis. Their values trace the two
-     coordinates of the same cubic curve used in FlightTrail. */
-  .brand-flight {
-    animation: brand-across var(--flight) calc(var(--takeoff) + var(--lag)) cubic-bezier(0.46, -0.67, 0.26, 0.9) both;
-  }
-  .brand-flight > span {
-    animation: brand-up var(--flight) calc(var(--takeoff) + var(--lag)) var(--climb) both;
-  }
-  /* Move the crop with the logo and undo that translation on the ink.
-     The trail is a single static drawing, revealed as the mark passes. */
-  .brand-trail {
-    display: block;
-    overflow: hidden;
-    left: calc(50% + var(--fly-x));
-    top: calc(50% + var(--fly-y));
-    width: calc(-1.28 * var(--fly-x));
-    height: calc(-1 * var(--fly-y));
-    animation: brand-trail-rise var(--flight) var(--takeoff) var(--climb) both;
-  }
-  .brand-trail svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    animation: brand-trail-ink var(--flight) var(--takeoff) var(--climb) both;
-  }
-  .brand-flight img {
-    animation: brand-pop 2570ms both;
-  }
-  .brand-spark {
-    animation: brand-tail 520ms calc(var(--takeoff) + var(--lag)) both;
-  }
-  .brand-emblem > i {
-    animation: brand-ray 390ms 144ms ease-out both;
-  }
-  /* Never two animations on one element here: iPhones then show the last one from the start and skip the others. */
-  .brand-wave {
-    animation: brand-ripple 565ms 194ms ease-out;
-  }
-  .brand-wave.late {
-    animation-duration: 430ms;
-    animation-delay: 1840ms;
-  }
-  .brand-glint {
-    animation: brand-glint 660ms ease-in-out both;
-  }
-  .brand-flight .brand-glint {
-    fill: #ffc358;
-    animation-duration: 285ms;
-  }
-  .brand-streak svg {
-    animation: brand-draw 1800ms both;
-  }
-  .brand-nib {
-    animation: brand-thread 1120ms both;
-  }
+  /* Separate elements keep the two letter movements independent in WebKit. */
   .brand-glyph {
-    animation: letter-rise 290ms var(--in) backwards;
+    animation: letter-rise 310ms calc(507ms + var(--i) * 43ms) both;
   }
   .brand-glyph span {
-    animation: letter-fall 172ms var(--out) forwards;
+    animation: letter-lift 280ms calc(1170ms + (5 - var(--i)) * 25ms) both;
+  }
+  .brand-flight {
+    animation: brand-up var(--flight) var(--takeoff) cubic-bezier(0.57, 0, 0.22, 1) both;
+  }
+  .bankly-launch[data-dock='word'] .brand-mark {
+    --handoff: 0;
+  }
+  .bankly-launch[data-dock='away'] .brand-lockup {
+    animation: brand-away var(--flight) var(--takeoff) ease-in both;
+  }
+  .bankly-launch[data-dock='away'] .brand-flight {
+    animation: none;
   }
   .brand-skip {
-    animation: skip-in 1430ms 540ms both;
+    animation: skip-in 1300ms 335ms both;
   }
-  /* These are the actual header and home controls, including the first
-     visit. All transforms have settled before the modal releases focus. */
-  .launching aside {
-    /* A resize can switch from the menu to the sidebar during the flight.
-       Its logo must already be in place when we measure the new target. */
-    transition: none;
-  }
+  .launching aside,
   .launching :is(.shell, aside) button {
     transition: none;
   }
-  .launching .brand {
-    animation: brand-arrive 160ms 2360ms ease-out backwards;
-  }
   .launching .welcome-land {
-    animation: home-open 480ms 2060ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+    animation: home-open 365ms 1750ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .welcome-land .welcome-fox {
     transform-origin: 50% 100%;
-    animation: home-fox 440ms 2170ms backwards;
+    animation: home-fox 340ms 1820ms backwards;
   }
   .launching .welcome-land .home-voice {
     transform-origin: 85% 100%;
-    animation: home-hello 305ms 2320ms backwards;
+    animation: home-hello 246ms 1920ms backwards;
   }
   .launching :is(.home-grid, .landing-grid) {
-    animation: home-open 455ms 2190ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
-    transform-origin: top;
+    animation: home-open 290ms 1875ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .mobileNav {
-    animation: home-bar 270ms 2380ms ease-out backwards;
+    animation: home-bar 196ms 1970ms ease-out backwards;
   }
-  @keyframes brand-turn {
-    0% {
-      transform: perspective(7em) translateY(0.35em) rotate(-32deg) rotateY(-80deg) scale(0.42) translateZ(var(--mint-depth, 0em));
-    }
-    14% {
-      transform: perspective(7em) translateY(0.04em) rotate(-19deg) rotateY(-71deg) scale(0.85) translateZ(var(--mint-depth, 0em));
-      animation-timing-function: cubic-bezier(0.4, 0.12, 0.21, 1);
-    }
-    55% {
-      transform: perspective(7em) translateY(-0.06em) rotate(6deg) rotateY(12deg) scale(1.09) translateZ(var(--mint-depth, 0em));
-      animation-timing-function: ease-in-out;
-    }
-    82% {
-      transform: perspective(7em) translateY(0.01em) rotate(-1deg) rotateY(-4deg) scale(0.98) translateZ(var(--mint-depth, 0em));
-    }
-    100% {
-      transform: perspective(7em) translateY(0) rotate(0) rotateY(0) scale(1) translateZ(var(--mint-depth, 0em));
-    }
+  @keyframes brand-base {
+    0% { opacity: 0; transform: scaleX(0.12); }
+    38% { opacity: 1; }
+    73% { transform: scaleX(1.05); }
+    100% { transform: none; }
   }
-  @keyframes brand-polish {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(100%); }
+  @keyframes brand-column {
+    0% { opacity: 0; transform: scaleY(0.02); }
+    34% { opacity: 1; }
+    70% { transform: scaleY(1.08); }
+    100% { transform: none; }
   }
-  @keyframes brand-lift {
-    0% { opacity: 0; display: block; animation-timing-function: ease-out; }
-    11%, 80% { opacity: 1; }
-    100% { opacity: 0; display: none; }
+  @keyframes brand-roof {
+    0% { opacity: 0; transform: translateY(-42%) scale(0.76); }
+    37% { opacity: 1; }
+    62% { transform: translateY(7%) scale(1.02); }
+    100% { transform: none; }
   }
-  @keyframes brand-seal {
-    0% { opacity: 0; transform: rotate(-24deg) scale(0.4); }
-    12% { opacity: 0.62; transform: rotate(-6deg) scale(0.98); }
-    20% { opacity: 0.46; transform: rotate(-2deg) scale(1.02); }
-    34% { opacity: 0; transform: rotate(9deg) scale(1.29); }
-    71% { opacity: 0; transform: rotate(15deg) scale(1.25); }
-    84% { opacity: 0.5; transform: rotate(0) scale(0.57); }
-    100% { opacity: 0; transform: rotate(-15deg) scale(1.35); }
+  @keyframes brand-dot {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.35); }
+    100% { transform: none; }
   }
-  @keyframes brand-slide {
-    0%,
-    24% {
-      transform: translateX(calc(50% - 0.445em));
-      animation-timing-function: cubic-bezier(0.36, 0.03, 0.13, 1);
+  @keyframes brand-arrive {
+    0%, 54% {
+      transform: translateX(var(--center-x)) scale(1.4);
+      animation-timing-function: cubic-bezier(0.3, 0.04, 0.12, 1);
     }
-    38%,
-    91% {
-      transform: none;
-      animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
-    }
-    100% {
-      transform: translateX(calc(50% - 0.445em));
-    }
+    100% { transform: none; }
   }
-  @keyframes brand-pop {
-    /* .55 of the 2.36em coin face is the 0.89em mark at 1.4584×. */
-    0%, 15% {
-      transform: scale(1.4584);
-      opacity: 0;
-    }
-    17%, 18.3% {
-      transform: scale(1.4584);
-      opacity: 1;
-    }
-    21% {
-      transform: scale(1.23) rotate(-8deg);
-    }
-    26% {
-      transform: scale(0.97) rotate(3deg);
-    }
-    30%,
-    65% {
-      transform: none;
-    }
-    72% {
-      transform: scale(1.2) rotate(-6deg);
-      filter: brightness(1.34) drop-shadow(0 0.04em 0.18em #00e9ae42);
-    }
-    76% {
-      transform: scale(1.3, 1.09) rotate(4deg);
-    }
-    84%, 87% {
-      transform: scale(0.9, 1.04) rotate(-12deg);
-      filter: brightness(1.06) drop-shadow(0 0.04em 0.065em #041c2b);
-    }
-    95% {
-      transform: none;
-      filter: none;
-      opacity: 1;
-    }
-    100% {
-      transform: none;
-      filter: none;
-      opacity: 0;
-    }
-  }
-  @keyframes brand-across {
-    to {
-      transform: translateX(var(--fly-x));
-    }
-  }
-  @keyframes brand-up {
-    80% { opacity: 1; }
-    to {
-      transform: translateY(var(--fly-y)) scale(var(--dock-size));
-      opacity: var(--handoff, 1);
-    }
-  }
-  @keyframes brand-tail {
-    0%, 96%, 100% { opacity: 0; }
-    26%, 65% { opacity: 1; }
-  }
-  @keyframes brand-trail-rise {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-  @keyframes brand-trail-ink {
-    from { transform: translateY(-100%); opacity: 1; }
-    to { transform: translateY(0); opacity: 0; }
-  }
-  @keyframes brand-draw {
-    0%, 31.75% { opacity: 0; transform: scale(0); }
-    58.5%, 80% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(0); }
-  }
-  /* Catch the rim at the right edge, round the base, then follow the
-     stroke from 571 to 1053ms. The ink itself never needs repainting. */
-  @keyframes brand-thread {
-    0%, 30% { opacity: 0; transform: translate(78%, -0.42em); }
-    34% { opacity: 1; transform: translate(76%, 0.03em); }
-    40% { transform: translate(50%, 0.71em); }
-    51% { transform: translate(0, 0.185em); }
-    94% { opacity: 1; transform: translate(100%, 0.185em); }
-    100% { opacity: 0; transform: translate(100%, 0.185em); }
-  }
-  /* The browser itself switches the visibility, opacity and movement are left to the graphics chip. So no letter can
-     show before its turn, even if the chip gets it wrong. */
   @keyframes letter-rise {
     0% {
       visibility: hidden;
       opacity: 0;
-      transform: translateY(0.36em) scale(0.43) rotate(8deg);
+      transform: translateY(0.28em) scale(0.72);
     }
-    34% {
-      opacity: 1;
-    }
-    55% {
-      transform: translateY(-0.1em) scale(1.07) rotate(-3deg);
-    }
-    79% {
-      transform: translateY(0.025em) scale(0.985);
-    }
-    100% {
-      visibility: visible;
-      transform: none;
-    }
+    46% { opacity: 1; }
+    64% { transform: translateY(-0.055em) scale(1.025); }
+    100% { visibility: visible; transform: none; }
   }
-  @keyframes letter-fall {
-    0% {
-      transform: none;
-      opacity: 1;
-    }
-    33% {
-      transform: translateY(-0.095em) scale(1.035);
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(0.42em) scale(0.38) rotate(-8deg);
-      opacity: 0;
-    }
+  @keyframes letter-lift {
+    0%, 100% { transform: none; }
+    44% { transform: translateY(-0.067em); }
   }
-  @keyframes brand-ray {
-    0% {
-      transform: translateY(-1.06em) scale(0.3);
-      opacity: 0;
-    }
-    33% {
-      opacity: 1;
-      transform: translateY(-1.61em);
-    }
-    100% {
-      transform: translateY(calc(-1 * var(--length))) scale(0.38);
-      opacity: 0;
-    }
-  }
-  @keyframes brand-ripple {
-    from {
-      opacity: 0.57;
-      transform: scale(1.58);
-    }
+  @keyframes brand-up {
+    from { transform: none; }
+    54% { opacity: 1; }
     to {
-      opacity: 0;
-      transform: scale(3.35);
+      transform: translate(var(--fly-x), var(--fly-y)) scale(var(--dock-size));
+      opacity: var(--handoff, 1);
     }
   }
-  @keyframes brand-glint {
-    0%,
-    100% {
-      opacity: 0;
-      transform: scale(0.1) rotate(-20deg);
-    }
-    36% {
-      opacity: 1;
-      transform: scale(1.12) rotate(9deg);
-    }
-    64% {
-      opacity: 0.9;
-      transform: scale(0.82) rotate(24deg);
-    }
-  }
-  @keyframes brand-light {
-    from {
-      opacity: 0.25;
-      transform: scale(0.65);
-    }
-    17%,
-    77% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0.45;
-      transform: scale(1.12);
-    }
-  }
-  @keyframes brand-print {
-    from {
-      opacity: 0;
-      transform: translate(3%, -10%) scale(1.1);
-    }
-    34% {
-      opacity: 0.46;
-      transform: translateX(-2%);
-    }
-    81% {
-      opacity: 0.46;
-      transform: translateX(2%);
-    }
-    to {
-      opacity: 0;
-      transform: translate(-2%, -8%) scale(1.1);
-    }
+  @keyframes brand-away {
+    from { opacity: 1; transform: none; }
+    to { opacity: 0; transform: translateY(-16px) scale(0.92); }
   }
   @keyframes brand-uncover {
     from { transform: none; }
-    to { transform: translateY(calc(100% + var(--crest))); }
+    to { transform: translateY(calc(100% + 10px)); }
+  }
+  @keyframes brand-hold {
+    from { transform: none; }
+    to { transform: translateY(calc(-100% - 10px)); }
   }
   @keyframes skip-in {
     0%, 100% { opacity: 0; }
-    24%, 87% { opacity: 1; }
+    22%, 86% { opacity: 1; }
   }
-  @keyframes brand-arrive {
+  @keyframes loading-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
   @keyframes home-open {
-    from { transform: translateY(48px) scale(0.955); opacity: 0.35; }
+    from { transform: translateY(20px); opacity: 0.56; }
     to { transform: none; opacity: 1; }
   }
   @keyframes home-fox {
-    0% { transform: translateY(58%) scale(0.83) rotate(7deg); }
-    62% { transform: translateY(-4%) scale(1.035) rotate(-3deg); }
+    0% { transform: translateY(26%) scale(0.91); }
+    65% { transform: translateY(-2%) scale(1.018); }
     100% { transform: none; }
   }
   @keyframes home-hello {
-    0% { transform: scale(0.48); opacity: 0; }
-    62% { transform: scale(1.06); opacity: 1; }
+    0% { transform: scale(0.82); opacity: 0; }
+    72% { transform: scale(1.02); opacity: 1; }
     100% { transform: none; }
   }
   @keyframes home-bar {
-    from { transform: translateY(100%); }
+    from { transform: translateY(32px); }
     to { transform: none; }
   }
   @keyframes page-in {
