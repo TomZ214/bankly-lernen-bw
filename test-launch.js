@@ -92,6 +92,8 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       const rect = (selector) => document.querySelector(selector).getBoundingClientRect()
       const center = (r) => [r.x + r.width / 2, r.y + r.height / 2, r.width]
       const logo = rect('.brand-emblem')
+      const coin = rect('.brand-face')
+      const opacity = (selector) => Number(getComputedStyle(document.querySelector(selector)).opacity)
       const brand = document.querySelector(target).closest('.brand')
       const text = document.createRange()
       text.selectNodeContents(brand.lastChild)
@@ -100,6 +102,12 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       wordTarget[1] = center(brand.getBoundingClientRect())[1]
       return {
         coverTop: rect('.brand-curtain').top,
+        ribbon: opacity('.brand-crest'),
+        coin: center(coin),
+        coinOpacity: opacity('.brand-mint'),
+        rim: rect('.brand-edge').right - coin.right,
+        signature: opacity('.brand-streak'),
+        home: getComputedStyle(document.querySelector('.home')).visibility,
         columns: Array.from(document.querySelectorAll('.brand-column'), (node) => node.getBoundingClientRect().height),
         gap: rect('.brand-glyph span').left - logo.right,
         logo: center(logo),
@@ -107,24 +115,35 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
         word: center(rect('.brand-name .brand-flight')),
         wordTarget,
         dock: document.querySelector('.bankly-launch').dataset.dock,
-        markOpacity: Number(getComputedStyle(document.querySelector('.brand-mark .brand-flight')).opacity),
+        markOpacity: opacity('.brand-mark .brand-flight'),
         fox: getComputedStyle(document.querySelector('.welcome-fox')).transform,
         grid: getComputedStyle(document.querySelector('.home-grid, .landing-grid')).opacity,
       }
     }, { ms, target })
-  const [left, middle, right] = (await frame(195)).columns
-  assert(left > middle && middle > right && right > 0, 'Columns rise from left to right')
-  const { logo } = await frame(345)
-  assert(Math.abs(logo[0] - width / 2) < 1 && Math.abs(logo[1] - height / 2) < 1, 'The bank starts centered')
-  for (const ms of [520, 690, 1150, 1440]) {
+  assert((await frame(50)).rim > 1, 'The tilted coin shows its rim in both engines')
+  const { coin, logo, coinOpacity, columns, home } = await frame(432)
+  assert.equal(home, 'hidden', 'The scene waits until the coin has turned')
+  assert.equal(coinOpacity, 1)
+  assert(Math.abs(coin[0] - width / 2) < 1 && Math.abs(coin[1] - height / 2) < 1, 'The coin starts centered')
+  assert.equal(columns.length, 3)
+  const [left, middle, right] = columns
+  assert(left > middle && middle > right && right > 0, 'The columns light up from left to right')
+  // The gold bank spans 110 units of the 200-unit coin.
+  assert([coin[0], coin[1], coin[2] * 0.55].every((v, i) => Math.abs(v - logo[i]) < 1),
+    'The mint bank precisely covers its gold relief')
+  assert.equal((await frame(558)).coinOpacity, 0)
+  for (const ms of [710, 790, 1150, 1660]) {
     assert((await frame(ms)).gap >= 0, 'The moving logo must keep clear of the B at ' + ms + 'ms')
   }
-  const start = await frame(1150)
+  const start = await frame(1270)
   assert(start.coverTop < 0)
-  const flight = await frame(1530)
+  assert.equal(start.home, 'visible', 'The page is ready before the wave starts')
+  assert.equal(start.signature, 1)
+  const flight = await frame(1720)
+  assert.equal(flight.signature, 0)
   assert(flight.word[1] < start.word[1] && flight.word[1] > flight.wordTarget[1], 'The name moves to the header')
   // During the reveal the curtain must move without dragging the lettering off its destination.
-  for (const ms of [1770, 1880]) {
+  for (const ms of [1970, 2160]) {
     const end = await frame(ms)
     assert(end.word.every((value, i) => Math.abs(value - end.wordTarget[i]) < 1), 'Word aligns at ' + ms + 'ms')
     if (target.endsWith('img')) {
@@ -134,12 +153,15 @@ async function checkDock(width, height, target, colorScheme, guest = false) {
       assert.equal(end.dock, 'word')
       assert.equal(end.markOpacity, 0, 'No icon over the B on narrow phones')
     }
-    if (ms === 1880) {
+    if (ms === 1970) {
+      assert.equal(end.ribbon, 0, 'The ribbon stays clear of the arriving logo')
+    } else {
+      assert.equal(end.ribbon, 1)
       assert(end.coverTop > 0 && end.coverTop < height, 'The curved edge reveals the page')
       assert.notEqual(end.fox, 'none')
     }
   }
-  const settled = await frame(2178)
+  const settled = await frame(2458)
   assert(settled.coverTop >= height - 1)
   assert.equal(settled.grid, '1')
   assert.equal(settled.fox, 'none')
@@ -207,6 +229,7 @@ try {
   const played = await page.evaluate(() => window.transitions)
   assert.equal(await page.evaluate(() => window.revealColor), '#ffffff', 'The status bar follows the wave')
   for (const animation of [
+    'brand-turn', 'brand-polish', 'brand-draw', 'brand-swell',
     'brand-arrive', 'brand-column', 'brand-roof', 'letter-rise', 'letter-lift',
     'brand-up', 'brand-uncover', 'brand-hold', 'home-fox', 'home-hello', 'home-bar',
   ]) {
@@ -263,6 +286,7 @@ try {
   await replay.click()
   await dialog.waitFor()
   assert.equal(await dialog.evaluate(el => el.getAnimations({ subtree: true }).length), 0)
+  assert.equal(await dialog.locator('.brand-mint:visible, .brand-glint:visible, .brand-streak:visible').count(), 0)
   assert(await dialog.locator('.brand-emblem').isVisible())
   assert.equal(await dialog.locator('.brand-glyph:visible').count(), 6, 'The static replay shows the full name')
   await page.keyboard.press('Escape')
@@ -274,6 +298,7 @@ try {
   await dialog.waitFor()
   await dialog.locator('.skip-launch').click()
   await dialog.waitFor({ state: 'detached' })
+  assert(await page.locator('.home').isVisible(), 'An early skip releases the page immediately')
   assert.equal(await theme(), '#0f1929')
   await page.close()
   await checkDock(320, 650, 'header .brand', 'dark')
@@ -283,7 +308,7 @@ try {
   await checkDock(412, 915, '.landing-top .brand img', 'light', true)
   assert.deepEqual(errors, [])
   console.log(
-    'Erststart mit Netzausfall, erneuter Versuch, langsamer Start, Startanimation, Logoübergang auf Handy, Desktop und Willkommensseite, Abbruch, Finos Stimme und reduzierte Bewegung OK',
+    'Erststart mit Netzausfall, erneuter Versuch, langsamer Start, Münze, Lichtspur, Welle, Logoübergang auf Handy, Desktop und Willkommensseite, Abbruch, Finos Stimme und reduzierte Bewegung OK',
   )
 } finally {
   await browser.close()

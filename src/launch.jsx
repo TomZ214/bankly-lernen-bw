@@ -38,6 +38,88 @@ function Bank() {
   )
 }
 
+// One continuous curve for the edge of the curtain and its gold inlay.
+// The top fifth of the viewport sits above the screen until the reveal.
+function Crest() {
+  const edge = 'M0 126 C375 154 558 -22 1000 16'
+  return (
+    <svg className="brand-crest" viewBox="0 0 1000 200" preserveAspectRatio="none">
+      <defs>
+        <clipPath id="bankly-edge" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.001)" d={edge + ' V1000 H0Z'} />
+        </clipPath>
+        <linearGradient id="bankly-wave" x2="1" y2=".24">
+          <stop stopColor="#baffea" />
+          <stop offset=".52" stopColor="#3df2c5" />
+          <stop offset="1" stopColor="#00a8ac" />
+        </linearGradient>
+      </defs>
+      <path fill="#05756e" d={edge + ' V50 C558 4 366 186 0 151Z'} />
+      <path fill="url(#bankly-wave)" d={edge + ' V31 C558 5 366 168 0 145Z'} />
+      <path fill="#ffe397" d="M0 139 C337 168 630 -16 1000 27 C635 -5 332 171 0 139Z" />
+    </svg>
+  )
+}
+
+function Engraving() {
+  return (
+    <svg className="brand-engraving" viewBox="0 0 640 200" preserveAspectRatio="none" fill="none">
+      {Array.from({ length: 15 }, (_, i) => (
+        <path
+          key={i}
+          d={`M-8 ${52 + i * 7} C170 ${-73 + i * 9} 268 ${16 + i * 10} 380 ${82 + i * 2} S543 ${152 - i * 6} 650 ${24 + i * 5}`}
+          stroke={i === 6 ? '#ffda82' : 'currentColor'}
+          strokeWidth=".8"
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+    </svg>
+  )
+}
+
+// The raised bank on the coin has the same outline as the live header mark.
+// The face stops turning before the two meet, then the columns light up.
+function Coin() {
+  return (
+    <>
+      <span className="brand-seal" />
+      <span className="brand-mint">
+        <span className="brand-edge" />
+        <span className="brand-edge middle" />
+        <span className="brand-face">
+          <span className="brand-sheen" />
+        </span>
+      </span>
+    </>
+  )
+}
+
+function Signature() {
+  return (
+    <>
+      <span className="brand-streak">
+        <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="bankly-ink">
+              <stop stopColor="#0dc7b6" />
+              <stop offset=".38" stopColor="#70ffdb" />
+              <stop offset=".82" stopColor="#fff4b6" />
+              <stop offset="1" stopColor="#ffba45" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#bankly-ink)" d="M0 31Q150 -7 300 16Q150 4 0 35Z" />
+        </svg>
+        <span className="brand-nib" />
+      </span>
+      {['left', 'right'].map((side) => (
+        <svg key={side} className={'brand-glint ' + side} viewBox="-8 -8 16 16" fill="#ffe89b">
+          <path d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8Z" />
+        </svg>
+      ))}
+    </>
+  )
+}
+
 // Measure the stationary slots, never an in-flight child. The symbol and the
 // name have different proportions in each header, especially below 376px.
 function aimAtBrand(dialog) {
@@ -88,7 +170,7 @@ export function BrandLaunch({ close }) {
       sizes.observe(dialog.querySelector('.brand-lockup'))
     }
     // Release the modal even if the browser interrupts the animation.
-    const timer = setTimeout(close, motion.matches ? 1400 : 2700)
+    const timer = setTimeout(close, motion.matches ? 1400 : 3000)
     motion.addEventListener('change', close)
     return () => {
       window.removeEventListener('resize', aim)
@@ -113,8 +195,10 @@ export function BrandLaunch({ close }) {
     >
       <button className="skip-launch" aria-label="Startanimation überspringen" onClick={close}>
         <span className="brand-curtain" aria-hidden="true">
+          <Engraving />
           <span className="brand-stage">
             <span className="brand-lockup">
+              <Coin />
               <span className="brand-mark">
                 <span className="brand-flight">
                   <Bank />
@@ -129,8 +213,10 @@ export function BrandLaunch({ close }) {
                   ))}
                 </span>
               </span>
+              <Signature />
             </span>
           </span>
+          <Crest />
         </span>
         <span className="brand-skip">
           Überspringen

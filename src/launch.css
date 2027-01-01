@@ -33,16 +33,30 @@ dialog.bankly-launch::backdrop {
   border-color: #728b9f;
 }
 .brand-curtain {
-  --arc: min(14vh, 132px);
   position: absolute;
-  inset: calc(-1 * var(--arc)) 0 0;
+  inset: -20% 0 0;
   overflow: hidden;
-  border-top-left-radius: 100% calc(var(--arc) - 2px);
+  clip-path: url(#bankly-edge);
   background:
-    radial-gradient(ellipse 66% 45% at 35% 45%, #0363554a, transparent),
+    radial-gradient(ellipse 66% 45% at 35% 45%, #04776369, transparent),
     radial-gradient(ellipse at 68% 58%, #0c2640, #081424 72%);
-  box-shadow: 0 -2px 0 #46dbbd, 0 -8px 0 #1abf9e38;
   pointer-events: none;
+}
+.brand-crest {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 20%;
+}
+.brand-engraving {
+  position: absolute;
+  top: 15%;
+  width: max(108%, 58vh);
+  height: min(21vh, 39vw, 260px);
+  right: -4%;
+  color: #38dcc2;
+  opacity: 0.26;
+  mask-image: linear-gradient(90deg, transparent, black 44%, #0009);
 }
 /* Keep the engraving clear of the letters and the skip control. */
 @media (min-height: 510px) {
@@ -58,11 +72,15 @@ dialog.bankly-launch::backdrop {
 .brand-stage {
   position: absolute;
   inset: 0;
-  padding-top: var(--arc);
+  grid-template-rows: calc(100% / 6) 1fr;
   display: grid;
   place-items: center;
 }
 .brand-lockup {
+  --mark: 1.08em;
+  --stamp: 1.32;
+  grid-row: 2;
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.24em;
@@ -76,13 +94,99 @@ dialog.bankly-launch::backdrop {
   display: flex;
 }
 .brand-emblem {
-  width: 1.08em;
-  height: 1.08em;
+  width: var(--mark);
+  height: var(--mark);
 }
 .brand-glyph,
 .brand-glyph span {
   display: block;
   transform-origin: center 78%;
+}
+.brand-mint,
+.brand-seal,
+.brand-glint,
+.brand-streak {
+  display: none;
+  position: absolute;
+}
+.brand-mint,
+.brand-seal {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+}
+.brand-seal {
+  width: min(4.86em, 80vh);
+  background: url('./launch-seal.svg?inline') center / contain no-repeat;
+}
+/* The relief fills 110 of the coin's 200 units. Match it to the mint
+   mark in its first pose so it can light up without a second outline. */
+.brand-mint {
+  width: calc(var(--mark) * var(--stamp) / 0.55);
+}
+/* Project each depth separately so WebKit doesn't flatten the rim. */
+.brand-edge,
+.brand-face,
+.brand-sheen {
+  position: absolute;
+  inset: 0;
+}
+.brand-edge {
+  --mint-depth: -0.16em;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(#78421552 0 1px, transparent 1px 3px),
+    linear-gradient(#ac641c, #ffe394 35%, #b87015 61%, #ffd783 84%, #925220);
+}
+.brand-edge.middle {
+  --mint-depth: -0.08em;
+}
+.brand-face {
+  overflow: hidden;
+  border-radius: 50%;
+  background: url('./launch-coin.svg?inline') center / contain no-repeat;
+  box-shadow: 0 0 0.32em #ffcd5221, 0 0 0.7em #17ffc940;
+}
+.brand-sheen {
+  background: linear-gradient(113deg, transparent 25%, #fff8cc91 43%, transparent 44% 48%, #fffacd69 49%, transparent 66%);
+}
+.brand-streak {
+  --write: 490ms 718ms linear both;
+  width: 96%;
+  left: 2%;
+  top: 98%;
+  height: 0.49em;
+}
+.brand-streak svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.brand-nib {
+  position: absolute;
+  inset: 0;
+}
+.brand-nib::before {
+  content: '';
+  position: absolute;
+  top: -0.05em;
+  left: -0.05em;
+  width: 0.1em;
+  height: 0.1em;
+  border-radius: 50%;
+  background: #fffce7;
+  box-shadow: 0 0 0.07em 0.03em #ffd376, 0 0 0.23em 0.1em #ffac3a8c;
+}
+.brand-glint.left {
+  width: 0.26em;
+  top: 0;
+  left: -0.12em;
+}
+.brand-glint.right {
+  width: 0.21em;
+  top: 11%;
+  right: -0.12em;
 }
 .brand-skip {
   position: absolute;
@@ -139,9 +243,9 @@ dialog.bankly-launch::backdrop {
 }
 @media (prefers-reduced-motion: no-preference) {
   .bankly-launch {
-    --takeoff: 1320ms;
+    --takeoff: 1520ms;
     --flight: 450ms;
-    --reveal: 470ms 1710ms cubic-bezier(0.44, 0, 0.28, 1) both;
+    --reveal: 530ms 1930ms cubic-bezier(0.44, 0, 0.28, 1) both;
   }
   /* Avoid a flash of the small loading logo before the first pop. */
   .starting .account-loading {
@@ -166,8 +270,48 @@ dialog.bankly-launch::backdrop {
   .brand-stage {
     animation: brand-hold var(--reveal);
   }
+  .brand-crest {
+    animation: brand-swell var(--reveal);
+  }
+  .brand-engraving {
+    animation: brand-print 1590ms 330ms ease-out both;
+  }
+  .brand-mint,
+  .brand-seal,
+  .brand-streak {
+    display: block;
+  }
+  .brand-mint {
+    animation: brand-mint 552ms both;
+  }
+  .brand-edge,
+  .brand-face {
+    animation: brand-turn 335ms both;
+  }
+  .brand-sheen {
+    animation: brand-polish 270ms 116ms ease-in-out both;
+  }
+  .brand-seal {
+    animation: brand-seal 805ms both;
+  }
+  .brand-streak {
+    animation: brand-sign 800ms 710ms both;
+  }
+  .brand-streak svg {
+    animation: brand-draw var(--write);
+  }
+  .brand-nib {
+    animation: brand-thread var(--write);
+  }
+  .brand-glint {
+    display: block;
+    animation: brand-glint 480ms 720ms ease-in-out both;
+  }
+  .brand-glint.right {
+    animation-delay: 1050ms;
+  }
   .brand-emblem {
-    animation: brand-arrive 660ms both;
+    animation: brand-arrive 820ms both;
   }
   .brand-base,
   .brand-column,
@@ -177,24 +321,24 @@ dialog.bankly-launch::backdrop {
     transform-origin: center bottom;
   }
   .brand-base {
-    animation: brand-base 220ms both;
+    animation: brand-base 138ms 327ms both;
   }
   .brand-column {
-    animation: brand-column 235ms calc(85ms + var(--i) * 39ms) both;
+    animation: brand-column 155ms calc(365ms + var(--i) * 25ms) both;
   }
   .brand-roof {
-    animation: brand-roof 285ms 177ms both;
+    animation: brand-roof 150ms 432ms both;
   }
   .brand-roof circle {
     transform-origin: center;
-    animation: brand-dot 245ms 279ms both;
+    animation: brand-dot 173ms 487ms both;
   }
   /* Separate elements keep the two letter movements independent in WebKit. */
   .brand-glyph {
-    animation: letter-rise 310ms calc(507ms + var(--i) * 43ms) both;
+    animation: letter-rise 310ms calc(705ms + var(--i) * 45ms) both;
   }
   .brand-glyph span {
-    animation: letter-lift 280ms calc(1170ms + (5 - var(--i)) * 25ms) both;
+    animation: letter-lift 280ms calc(1330ms + (5 - var(--i)) * 25ms) both;
   }
   .brand-flight {
     animation: brand-up var(--flight) var(--takeoff) cubic-bezier(0.57, 0, 0.22, 1) both;
@@ -209,28 +353,97 @@ dialog.bankly-launch::backdrop {
     animation: none;
   }
   .brand-skip {
-    animation: skip-in 1300ms 335ms both;
+    animation: skip-in 1420ms 420ms both;
   }
   .launching aside,
   .launching :is(.shell, aside) button {
     transition: none;
   }
+  /* Delay the first paint of the detailed scene until the signature
+     settles. Keep the header measurable and let a skip reveal everything. */
+  .launching .home {
+    animation: prepare-home 1ms 1210ms backwards;
+  }
   .launching .welcome-land {
-    animation: home-open 365ms 1750ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+    animation: home-open 400ms 1970ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .welcome-land .welcome-fox {
     transform-origin: 50% 100%;
-    animation: home-fox 340ms 1820ms backwards;
+    animation: home-fox 360ms 2020ms backwards;
   }
   .launching .welcome-land .home-voice {
     transform-origin: 85% 100%;
-    animation: home-hello 246ms 1920ms backwards;
+    animation: home-hello 276ms 2150ms backwards;
   }
   .launching :is(.home-grid, .landing-grid) {
-    animation: home-open 290ms 1875ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
+    animation: home-open 350ms 2080ms cubic-bezier(0.2, 0.8, 0.24, 1) backwards;
   }
   .launching .mobileNav {
-    animation: home-bar 196ms 1970ms ease-out backwards;
+    animation: home-bar 225ms 2200ms ease-out backwards;
+  }
+  @keyframes brand-turn {
+    0% {
+      transform: perspective(7em) translateY(0.35em) rotate(-32deg) rotateY(-80deg) scale(0.42) translateZ(var(--mint-depth, 0em));
+    }
+    14% {
+      transform: perspective(7em) translateY(0.04em) rotate(-19deg) rotateY(-71deg) scale(0.85) translateZ(var(--mint-depth, 0em));
+      animation-timing-function: cubic-bezier(0.4, 0.12, 0.21, 1);
+    }
+    55% {
+      transform: perspective(7em) translateY(-0.06em) rotate(6deg) rotateY(12deg) scale(1.09) translateZ(var(--mint-depth, 0em));
+      animation-timing-function: ease-in-out;
+    }
+    82% {
+      transform: perspective(7em) translateY(0.01em) rotate(-1deg) rotateY(-4deg) scale(0.98) translateZ(var(--mint-depth, 0em));
+    }
+    100% {
+      transform: perspective(7em) translateY(0) rotate(0) rotateY(0) scale(1) translateZ(var(--mint-depth, 0em));
+    }
+  }
+  @keyframes brand-polish {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes brand-mint {
+    0% { opacity: 0; }
+    9%, 82% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes brand-seal {
+    0% { opacity: 0; transform: rotate(-23deg) scale(0.52); }
+    35% { opacity: 0.52; transform: rotate(-4deg) scale(0.98); }
+    62% { opacity: 0.36; transform: rotate(0deg) scale(1.02); }
+    100% { opacity: 0; transform: rotate(9deg) scale(1.21); }
+  }
+  @keyframes brand-glint {
+    0%, 100% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+    42% { opacity: 1; transform: scale(1) rotate(9deg); }
+    67% { opacity: 0.88; transform: scale(0.72) rotate(17deg); }
+  }
+  @keyframes brand-print {
+    0% { opacity: 0; transform: translate(3%, -7%); }
+    32% { opacity: 0.3; transform: translate(-2%, 3%); }
+    80% { opacity: 0.3; transform: translateX(1%); }
+    100% { opacity: 0; transform: translate(-1%, -5%); }
+  }
+  @keyframes brand-sign {
+    0% { opacity: 0; }
+    7%, 77% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes brand-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+  /* The stroke has a linear x coordinate. Follow its centerline at
+     quarter intervals, sharing the same clock as the reveal. */
+  @keyframes brand-thread {
+    0% { transform: translate(0, 82.5%); }
+    25% { transform: translate(25%, 47.5%); }
+    50% { transform: translate(50%, 28.75%); }
+    75% { transform: translate(75%, 26.25%); }
+    92% { opacity: 1; }
+    100% { opacity: 0; transform: translate(100%, 40%); }
   }
   @keyframes brand-base {
     0% { opacity: 0; transform: scaleX(0.12); }
@@ -245,9 +458,9 @@ dialog.bankly-launch::backdrop {
     100% { transform: none; }
   }
   @keyframes brand-roof {
-    0% { opacity: 0; transform: translateY(-42%) scale(0.76); }
+    0% { opacity: 0; transform: scale(0.78); }
     37% { opacity: 1; }
-    62% { transform: translateY(7%) scale(1.02); }
+    62% { transform: scale(1.04); }
     100% { transform: none; }
   }
   @keyframes brand-dot {
@@ -256,8 +469,8 @@ dialog.bankly-launch::backdrop {
     100% { transform: none; }
   }
   @keyframes brand-arrive {
-    0%, 54% {
-      transform: translateX(var(--center-x)) scale(1.4);
+    0%, 68% {
+      transform: translateX(var(--center-x)) scale(var(--stamp));
       animation-timing-function: cubic-bezier(0.3, 0.04, 0.12, 1);
     }
     100% { transform: none; }
@@ -266,10 +479,10 @@ dialog.bankly-launch::backdrop {
     0% {
       visibility: hidden;
       opacity: 0;
-      transform: translateY(0.28em) scale(0.72);
+      transform: translateY(0.32em) scale(0.62) rotate(5deg);
     }
     46% { opacity: 1; }
-    64% { transform: translateY(-0.055em) scale(1.025); }
+    64% { transform: translateY(-0.075em) scale(1.045) rotate(-1.5deg); }
     100% { visibility: visible; transform: none; }
   }
   @keyframes letter-lift {
@@ -292,6 +505,11 @@ dialog.bankly-launch::backdrop {
     from { transform: none; }
     to { transform: translateY(calc(100% + 10px)); }
   }
+  /* Let the word meet the header before the ribbon picks up color. */
+  @keyframes brand-swell {
+    0%, 22% { opacity: 0; }
+    40%, 100% { opacity: 1; }
+  }
   @keyframes brand-hold {
     from { transform: none; }
     to { transform: translateY(calc(-100% - 10px)); }
@@ -307,6 +525,10 @@ dialog.bankly-launch::backdrop {
   @keyframes home-open {
     from { transform: translateY(20px); opacity: 0.56; }
     to { transform: none; opacity: 1; }
+  }
+  @keyframes prepare-home {
+    from { visibility: hidden; }
+    to { visibility: visible; }
   }
   @keyframes home-fox {
     0% { transform: translateY(26%) scale(0.91); }
