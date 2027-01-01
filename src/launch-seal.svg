@@ -17,7 +17,7 @@
     <linearGradient id="foil" x1="0" x2="1" y1=".9" y2=".1">
       <stop stop-color="#75fdf1"/>
       <stop offset=".37" stop-color="#13c8af"/>
-      <stop offset=".53" stop-color="#fcdd8c"/>
+      <stop offset=".53" stop-color="#b7fff8"/>
       <stop offset=".68" stop-color="#3ff5c1"/>
       <stop offset="1" stop-color="#18b4e6"/>
     </linearGradient>
@@ -29,5 +29,5 @@
     <use xlink:href="#quarter" transform="rotate(270)"/>
   </g>
   <circle r="135" stroke="#52f9d5" stroke-dasharray="1 7.835" stroke-width="2.5"/>
-  <circle r="100" stroke="#ffe5aa" stroke-dasharray="30 48.54" stroke-opacity=".7"/>
+  <circle r="100" stroke="#bcfff0" stroke-dasharray="30 48.54" stroke-opacity=".7"/>
 </svg>

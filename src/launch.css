@@ -90,10 +90,12 @@ dialog.bankly-launch::backdrop {
   line-height: 1.22;
   color: #f8feff;
 }
-.brand-mark {
+.brand-mark,
+.brand-name {
   position: relative;
 }
 .brand-course,
+.brand-name,
 .brand-flight {
   display: flex;
 }
@@ -108,10 +110,18 @@ dialog.bankly-launch::backdrop {
 }
 .brand-mint,
 .brand-seal,
+.brand-fino,
 .brand-trail,
 .brand-streak {
   display: none;
   position: absolute;
+}
+.brand-fino {
+  width: 1.5em;
+  left: 37.5%;
+  bottom: 58.5%;
+  translate: -50% 0;
+  overflow: hidden;
 }
 .brand-mint,
 .brand-seal {
@@ -140,8 +150,8 @@ dialog.bankly-launch::backdrop {
   --mint-depth: -0.16em;
   border-radius: 50%;
   background:
-    repeating-linear-gradient(#78421552 0 1px, transparent 1px 3px),
-    linear-gradient(#ac641c, #ffe394 35%, #b87015 61%, #ffd783 84%, #925220);
+    repeating-linear-gradient(#0528445c 0 1px, transparent 1px 3px),
+    linear-gradient(#137079, #bffdf3 35%, #0c7480 61%, #68decd 84%, #154564);
 }
 .brand-edge.middle {
   --mint-depth: -0.08em;
@@ -150,10 +160,10 @@ dialog.bankly-launch::backdrop {
   overflow: hidden;
   border-radius: 50%;
   background: url('./launch-coin.svg?inline') center / contain no-repeat;
-  box-shadow: 0 0 0.32em #ffcd5221, 0 0 0.7em #17ffc940;
+  box-shadow: 0 0 0.58em #17ffc92e;
 }
 .brand-sheen {
-  background: linear-gradient(113deg, transparent 25%, #fff8cc91 43%, transparent 44% 48%, #fffacd69 49%, transparent 66%);
+  background: linear-gradient(113deg, transparent 25%, #edffff70 43%, transparent 44% 48%, #e0ffff45 49%, transparent 66%);
 }
 .brand-streak {
   --write: 420ms 692ms linear both;
@@ -188,8 +198,8 @@ dialog.bankly-launch::backdrop {
   width: 0.1em;
   height: 0.1em;
   border-radius: 50%;
-  background: #fffce7;
-  box-shadow: 0 0 0.07em 0.03em #ffd376, 0 0 0.23em 0.1em #ffac3a8c;
+  background: #f0fffc;
+  box-shadow: 0 0 0.07em 0.03em #7fffd7, 0 0 0.21em 0.09em #13d7df80;
 }
 .brand-skip {
   position: absolute;
@@ -270,8 +280,7 @@ dialog.bankly-launch::backdrop {
   .fino-voice[aria-pressed='true'] span {
     animation: voice-ring 0.86s ease-out infinite;
   }
-  /* Move the curved edge and its contents by equal amounts in opposite
-     directions. The arriving word stays over the real one as the edge passes. */
+  /* Hold the symbol over the real header icon as the edge passes. */
   .brand-curtain {
     animation: brand-uncover var(--reveal);
   }
@@ -286,6 +295,7 @@ dialog.bankly-launch::backdrop {
   }
   .brand-mint,
   .brand-seal,
+  .brand-fino,
   .brand-streak {
     display: block;
   }
@@ -338,20 +348,43 @@ dialog.bankly-launch::backdrop {
   .brand-glyph {
     animation: letter-rise 292ms calc(690ms + var(--i) * 38ms) both;
   }
+  /* Keep the width of the word for the flight calculation. Once a letter
+     folds, it stays hidden even when WebKit discards the finished effect. */
   .brand-glyph span {
-    --fold: calc(1310ms + (5 - var(--i)) * 25ms);
-    animation: letter-fold calc(var(--land) + var(--name-delay, 50ms) - var(--fold)) var(--fold) both;
+    opacity: 0;
+    animation: letter-fold 150ms calc(1310ms + (5 - var(--i)) * 25ms) backwards;
   }
-  /* Reposition the word while all six letters are invisible. */
-  .brand-name .brand-flight {
-    animation: brand-place 1ms var(--takeoff) step-end forwards;
+  /* The paws settle after the two middle letters. Fino lets go before
+     the reverse wave reaches them. */
+  .brand-peek,
+  .brand-paws {
+    transform-origin: 50% 92%;
+    opacity: 0;
   }
-  .bankly-launch[data-dock='away'] .brand-name {
-    --return: 0;
+  .brand-peek {
+    animation: brand-peek 609ms 778ms;
   }
-  /* When the header has no icon, cross-fade directly into the B. */
+  .brand-paws {
+    animation: brand-grip 418ms 919ms;
+  }
+  .brand-ear,
+  .brand-eye {
+    transform-box: fill-box;
+    transform-origin: 50% 72%;
+  }
+  .brand-ear {
+    animation: brand-twitch 245ms 935ms ease-in-out both;
+  }
+  .brand-eye {
+    animation: brand-wink 168ms 1020ms both;
+  }
+  .brand-lid {
+    opacity: 0;
+    animation: brand-lid 168ms 1020ms;
+  }
+  /* On small screens the real header starts with a B. Keep the mark
+     until the wave starts, then fade it as the header becomes visible. */
   .bankly-launch[data-dock='word'] {
-    --name-delay: 20ms;
     --handoff: 0;
   }
   /* The first 30% recenters the mark. The remaining 70% follows the
@@ -359,7 +392,7 @@ dialog.bankly-launch::backdrop {
   .brand-course {
     animation: brand-across var(--travel) var(--gather) both;
   }
-  .brand-mark .brand-flight {
+  .brand-flight {
     animation: brand-up var(--travel) var(--gather) var(--rise) both;
   }
   .brand-trail {
@@ -499,13 +532,35 @@ dialog.bankly-launch::backdrop {
   }
   @keyframes letter-fold {
     0% { opacity: 1; transform: none; }
-    7% { opacity: 1; transform: translateY(-0.075em) scale(1.02); }
-    22% { opacity: 0; transform: translateY(0.32em) scale(0.55) rotate(-4deg); }
-    90% { opacity: 0; transform: none; }
-    100% { opacity: var(--return, 1); transform: none; }
+    32% { opacity: 1; transform: translateY(-0.075em) scale(1.02); }
+    100% { opacity: 0; transform: translateY(0.32em) scale(0.55) rotate(-4deg); }
   }
-  @keyframes brand-place {
-    to { transform: translate(var(--fly-x, 0px), var(--fly-y, 0px)) scale(var(--dock-size, 0)); }
+  @keyframes brand-peek {
+    0% { transform: translateY(105%) rotate(-8deg) scale(0.82); opacity: 0; }
+    12%, 92% { opacity: 1; }
+    29% { transform: translateY(-2%) rotate(-5deg); }
+    42% { transform: translateY(1%) rotate(-4deg); }
+    61% { transform: translateY(0) rotate(2deg); }
+    76% { transform: translateY(-1.5%) rotate(2deg); animation-timing-function: ease-in; }
+    100% { transform: translateY(105%) rotate(5deg) scale(0.89); opacity: 0; }
+  }
+  @keyframes brand-grip {
+    0%, 100% { transform: scale(0.9, 0.38) translateY(-8%); opacity: 0; }
+    18% { transform: translateY(-1%); opacity: 1; }
+    33%, 82% { transform: none; opacity: 1; }
+  }
+  @keyframes brand-twitch {
+    0%, 100% { transform: none; }
+    38% { transform: rotate(-12deg); }
+    70% { transform: rotate(4deg); }
+  }
+  @keyframes brand-wink {
+    0%, 100% { transform: none; }
+    26%, 67% { transform: scaleY(0); }
+  }
+  @keyframes brand-lid {
+    0%, 12%, 84%, 100% { opacity: 0; }
+    24%, 68% { opacity: 1; }
   }
   @keyframes brand-across {
     from { transform: none; animation-timing-function: cubic-bezier(0.55, 0, 0.29, 1); }
@@ -518,8 +573,6 @@ dialog.bankly-launch::backdrop {
   @keyframes brand-up {
     from { transform: none; animation-timing-function: ease; }
     30% { transform: translateY(0) scale(1.12) rotate(-4deg); }
-    88% { opacity: 1; }
-    98%, to { opacity: var(--handoff, 1); }
     to { transform: translateY(var(--fly-y)) scale(var(--dock-size)) rotate(0deg); }
   }
   @keyframes brand-track {
@@ -536,13 +589,15 @@ dialog.bankly-launch::backdrop {
     from { transform: none; }
     to { transform: translateY(calc(100% + 10px)); }
   }
-  /* Let the word meet the header before the ribbon picks up color. */
+  /* Let the symbol meet the header before the ribbon picks up color. */
   @keyframes brand-swell {
     0%, 22% { opacity: 0; }
     40%, 100% { opacity: 1; }
   }
   @keyframes brand-hold {
     from { transform: none; }
+    0%, 8% { opacity: 1; }
+    22%, 100% { opacity: var(--handoff, 1); }
     to { transform: translateY(calc(-100% - 10px)); }
   }
   @keyframes skip-in {

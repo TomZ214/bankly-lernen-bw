@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react'
+import { LaunchFino } from './launch-fino'
 import './launch.css'
 
 export function shouldLaunch(data, account) {
@@ -38,7 +39,7 @@ function Bank() {
   )
 }
 
-// One continuous curve for the edge of the curtain and its gold inlay.
+// One continuous curve for the edge of the curtain and its highlight.
 // The top fifth of the viewport sits above the screen until the reveal.
 function Crest() {
   const edge = 'M0 126 C375 154 558 -22 1000 16'
@@ -56,7 +57,7 @@ function Crest() {
       </defs>
       <path fill="#05756e" d={edge + ' V50 C558 4 366 186 0 151Z'} />
       <path fill="url(#bankly-wave)" d={edge + ' V31 C558 5 366 168 0 145Z'} />
-      <path fill="#ffe397" d="M0 139 C337 168 630 -16 1000 27 C635 -5 332 171 0 139Z" />
+      <path fill="#d2fff5" d="M0 139 C337 168 630 -16 1000 27 C635 -5 332 171 0 139Z" />
     </svg>
   )
 }
@@ -68,7 +69,7 @@ function Engraving() {
         <path
           key={i}
           d={`M-8 ${52 + i * 7} C170 ${-73 + i * 9} 268 ${16 + i * 10} 380 ${82 + i * 2} S543 ${152 - i * 6} 650 ${24 + i * 5}`}
-          stroke={i === 6 ? '#ffda82' : 'currentColor'}
+          stroke={i === 6 ? '#a5fff0' : 'currentColor'}
           strokeWidth=".8"
           vectorEffect="non-scaling-stroke"
         />
@@ -102,8 +103,8 @@ function Signature() {
           <linearGradient id="bankly-ink">
             <stop stopColor="#0dc7b6" />
             <stop offset=".38" stopColor="#70ffdb" />
-            <stop offset=".82" stopColor="#fff4b6" />
-            <stop offset="1" stopColor="#ffba45" />
+            <stop offset=".82" stopColor="#ddfff9" />
+            <stop offset="1" stopColor="#4bc6da" />
           </linearGradient>
         </defs>
         <path fill="url(#bankly-ink)" d="M0 31Q150 -7 300 16Q150 4 0 35Z" />
@@ -121,7 +122,7 @@ function FlightLine() {
       <svg viewBox="0 0 112 100" preserveAspectRatio="none">
         <defs>
           <linearGradient id="bankly-trace" x1="0" x2="0" y1="0" y2="1">
-            <stop stopColor="#ffe397" />
+            <stop stopColor="#e2fff9" />
             <stop offset=".56" stopColor="#56f8d1" />
             <stop offset="1" stopColor="#15dbba" stopOpacity="0" />
           </linearGradient>
@@ -138,12 +139,11 @@ function FlightLine() {
   )
 }
 
-// Measure the stationary slots, never an in-flight child. The symbol and the
-// name have different proportions in each header, especially below 376px.
+// Measure the stationary slot, never the flying symbol. Only the real
+// header supplies the name once the launch letters have folded away.
 function aimAtBrand(dialog) {
   const frame = dialog.getBoundingClientRect()
   const mark = dialog.querySelector('.brand-mark')
-  const name = dialog.querySelector('.brand-name')
   const slot = mark.getBoundingClientRect()
   mark.style.setProperty('--center-x', frame.width / 2 - slot.left - slot.width / 2 + 'px')
   const target = Array.from(document.querySelectorAll('header .brand, aside .brand')).find((node) => {
@@ -162,17 +162,12 @@ function aimAtBrand(dialog) {
   const box = target.getBoundingClientRect()
   const icon = target.querySelector('img')?.getBoundingClientRect()
   const hasMark = icon?.width > 0
-  const start = hasMark ? icon.right + parseFloat(getComputedStyle(target).columnGap) : box.left
   dialog.dataset.dock = hasMark ? 'mark' : 'word'
-  function place(node, left, width) {
-    const origin = node.getBoundingClientRect()
-    node.style.setProperty('--fly-x', left - origin.left + (width - origin.width) / 2 + 'px')
-    node.style.setProperty('--fly-y', box.top - origin.top + (box.height - origin.height) / 2 + 'px')
-    node.style.setProperty('--dock-size', width / origin.width)
-  }
-  // Narrow headers only have a B. Fade into it at a readable size.
-  place(mark, box.left, hasMark ? icon.width : box.height * 0.6)
-  place(name, start, box.right - start)
+  // Narrow headers start directly with the B. Fade there at a readable size.
+  const width = hasMark ? icon.width : box.height * 0.6
+  mark.style.setProperty('--fly-x', box.left - slot.left + (width - slot.width) / 2 + 'px')
+  mark.style.setProperty('--fly-y', box.top - slot.top + (box.height - slot.height) / 2 + 'px')
+  mark.style.setProperty('--dock-size', width / slot.width)
 }
 
 export function BrandLaunch({ close }) {
@@ -230,13 +225,12 @@ export function BrandLaunch({ close }) {
                 </span>
               </span>
               <span className="brand-name">
-                <span className="brand-flight">
-                  {'Bankly'.split('').map((letter, i) => (
-                    <span className="brand-glyph" key={letter} style={{ '--i': i }}>
-                      <span>{letter}</span>
-                    </span>
-                  ))}
-                </span>
+                {'Bankly'.split('').map((letter, i) => (
+                  <span className="brand-glyph" key={letter} style={{ '--i': i }}>
+                    <span>{letter}</span>
+                  </span>
+                ))}
+                <LaunchFino />
               </span>
               <Signature />
             </span>

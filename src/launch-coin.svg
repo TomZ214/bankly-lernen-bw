@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200">
   <defs>
-    <linearGradient id="gold" x1=".2" y1="0" x2=".8" y2="1">
-      <stop stop-color="#fffdea"/>
-      <stop offset=".14" stop-color="#ffe89c"/>
-      <stop offset=".32" stop-color="#d8963e"/>
-      <stop offset=".48" stop-color="#ffdc7f"/>
-      <stop offset=".55" stop-color="#fffbcb"/>
-      <stop offset=".72" stop-color="#f8c15e"/>
-      <stop offset=".91" stop-color="#be722a"/>
-      <stop offset="1" stop-color="#ffe49a"/>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#f0ffff"/>
+      <stop offset=".14" stop-color="#abf9ef"/>
+      <stop offset=".32" stop-color="#32969f"/>
+      <stop offset=".48" stop-color="#74dfda"/>
+      <stop offset=".55" stop-color="#e3fffd"/>
+      <stop offset=".72" stop-color="#8bf1dc"/>
+      <stop offset=".91" stop-color="#268997"/>
+      <stop offset="1" stop-color="#b0fff4"/>
     </linearGradient>
     <linearGradient id="lip" x1="0" y1=".1" x2=".8" y2="1">
-      <stop stop-color="#c88128"/>
-      <stop offset=".36" stop-color="#ffe77d"/>
-      <stop offset=".56" stop-color="#a0672b"/>
-      <stop offset="1" stop-color="#ffe5a7"/>
+      <stop stop-color="#07695f"/>
+      <stop offset=".36" stop-color="#b1ffed"/>
+      <stop offset=".56" stop-color="#115767"/>
+      <stop offset="1" stop-color="#8cece7"/>
     </linearGradient>
     <radialGradient id="enamel" cx=".28" cy=".06" r=".99">
-      <stop stop-color="#23d8ac"/>
-      <stop offset=".42" stop-color="#037e74"/>
-      <stop offset=".88" stop-color="#044443"/>
-      <stop offset="1" stop-color="#007165"/>
+      <stop stop-color="#16ad9e"/>
+      <stop offset=".42" stop-color="#086965"/>
+      <stop offset=".88" stop-color="#062e3d"/>
+      <stop offset="1" stop-color="#09525d"/>
     </radialGradient>
     <linearGradient id="relief" x1=".3" y1="0" x2=".67" y2="1">
-      <stop stop-color="#fffef0"/>
-      <stop offset=".33" stop-color="#ffebae"/>
-      <stop offset=".48" stop-color="#ffd173"/>
-      <stop offset=".71" stop-color="#fff5c3"/>
-      <stop offset="1" stop-color="#ffc367"/>
+      <stop stop-color="#ffffff"/>
+      <stop offset=".33" stop-color="#c6fff5"/>
+      <stop offset=".48" stop-color="#72ebde"/>
+      <stop offset=".71" stop-color="#dafff6"/>
+      <stop offset="1" stop-color="#65d5ca"/>
     </linearGradient>
     <g id="bank">
       <path d="M2 11Q1 9 4 8L19 1Q21 0 23 1L39 8Q43 10 39 13H3Z"/>
@@ -38,16 +38,15 @@
     </g>
     <path id="star" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8Z"/>
   </defs>
-  <circle cx="100" cy="100" r="100" fill="url(#gold)"/>
+  <circle cx="100" cy="100" r="100" fill="url(#rim)"/>
   <circle cx="100" cy="100" r="96" fill="url(#lip)"/>
-  <circle cx="100" cy="100" r="91" fill="#053a3c" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="91" fill="#053a3c" stroke="url(#rim)" stroke-width="4"/>
   <circle cx="100" cy="101" r="87" fill="url(#enamel)"/>
-  <g fill="none" stroke="url(#gold)">
+  <g fill="none" stroke="url(#rim)">
     <circle cx="100" cy="100" r="83" stroke-width="2.7" stroke-dasharray="1.25 4.182"/>
     <circle cx="100" cy="100" r="77" stroke-dasharray="110 11" stroke-dashoffset="-5.5"/>
-    <circle cx="100" cy="100" r="71" stroke-opacity=".46" stroke-dasharray="94 17.53" stroke-dashoffset="-8.75"/>
   </g>
-  <g fill="#ffe89b">
+  <g fill="#ccfff5">
     <use xlink:href="#star" x="100" y="27"/>
     <use xlink:href="#star" x="100" y="173"/>
     <use xlink:href="#star" x="27" y="100"/>
@@ -56,9 +55,9 @@
   <!-- The relief and the flying /mark.svg share the same 42-unit outline. -->
   <g transform="translate(45 45) scale(2.61905)">
     <use xlink:href="#bank" fill="#002b32" y="2"/>
-    <use xlink:href="#bank" fill="#af6323" y="1"/>
-    <use xlink:href="#bank" fill="url(#relief)" stroke="#ffefb5" stroke-width=".34"/>
-    <circle cx="21" cy="8" r="2.4" fill="#9e612b"/>
+    <use xlink:href="#bank" fill="#126a78" y="1"/>
+    <use xlink:href="#bank" fill="url(#relief)" stroke="#cefff4" stroke-width=".34"/>
+    <circle cx="21" cy="8" r="2.4" fill="#0e7581"/>
     <circle cx="21" cy="8.3" r="2.05" fill="white"/>
   </g>
 </svg>
